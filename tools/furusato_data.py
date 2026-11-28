@@ -108,8 +108,7 @@ FURUSATO = {
             {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=3330475", "yen": 12500, "brand": "干物詰合せ（15切）＋緒奏 180ml", "accepting": False},
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40610/6968022",
              "yen": 13000, "brand": "在る宵 緒奏（しょそう）720ml", "accepting": False},
-            {"portal": "r", "url": "https://item.rakuten.co.jp/f406104-fukuchi/w37-02/",
-             "yen": 13000, "brand": "在る宵 緒奏（しょそう）720ml", "accepting": False},
+            # 2026-11-28 リンク先が404（取扱終了）のため削除: f406104-fukuchi/w37-02/
             {"portal": "r", "url": "https://item.rakuten.co.jp/f406104-fukuchi/w37-06/",
              "yen": 13500, "brand": "在る宵 寒夜（レモン）500ml", "accepting": False},
             # 2026-10-11 チョイス：牛もつ鍋（4人前／10人前）＋緒奏180ml。返礼品ページで申込可・8,500円を確認（20人前は受付終了）
@@ -128,19 +127,17 @@ FURUSATO = {
              "yen": 6500, "brand": "干物詰合せ＋緒奏 180ml", "accepting": False},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2395838",
              "yen": 7000, "brand": "漬け魚詰合せ＋緒奏 180ml", "accepting": False},
-            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2391200",
-             "yen": 8500, "brand": "牛もつ鍋（2人前×2）＋緒奏 180ml", "accepting": True},
+            # 2026-11-28 リンク先が404（取扱終了）のため削除: product_id=2391200
             # 以下4件は au PAY でのみ確認できた増量版（楽天・チョイスには無い）
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2424336",
              "yen": 12500, "brand": "干物詰合せ（15切）＋緒奏 180ml", "accepting": False},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2395839",
              "yen": 13500, "brand": "漬け魚詰合せ（15切）＋緒奏 180ml", "accepting": False},
-            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2391201",
-             "yen": 13000, "brand": "牛もつ鍋（2人前×5）＋緒奏 180ml", "accepting": True},
+            # 2026-11-28 リンク先が404（取扱終了）のため削除: product_id=2391201
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2391202",
              "yen": 22000, "brand": "牛もつ鍋（2人前×10）＋緒奏 180ml", "accepting": False},
         ],
-        "note": "収録中で最も選択肢が多い。2026-10-11 時点で申し込めるのは牛もつ鍋と緒奏180mlのセット（8,500円から。楽天・チョイス・au PAY）。緒奏720ml・寒夜500ml と、干物・漬け魚とのセットは全ポータルで品切れ",
+        "note": "収録中で最も選択肢が多い。2026-11-28 時点で申し込めるのは牛もつ鍋と緒奏180mlのセット（8,500円から。楽天・チョイス）。緒奏720ml・寒夜500ml と、干物・漬け魚とのセットは全ポータルで品切れ",
     },
 
     "happy-taro": {
