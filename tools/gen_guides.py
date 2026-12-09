@@ -99,7 +99,10 @@ ARTICLE_DATES = {
     "/guide/zenkoji.html": ("2026-08-10", "2026-10-29"),
     "/guide/kioke.html": ("2026-05-31", "2026-10-29"),
     "/guide/new-breweries.html": ("2026-08-10", "2026-08-10"),
-    "/guide/nomeru-kura.html": ("2026-10-28", "2026-10-28"),  # 10-28 夜に解説型へ全面改稿
+    "/guide/nomeru-kura.html": ("2026-10-28", "2026-12-10"),  # 10-28 夜に解説型へ全面改稿・12-10 天郷の蔵開きを過去形に
+    "/guide/hanamoto.html": ("2026-05-31", "2026-12-10"),  # 12-10 一次資料で全面改稿
+    "/guide/doburoku-hozon.html": ("2026-12-10", "2026-12-10"),
+    "/guide/doburoku-jikasei.html": ("2026-12-10", "2026-12-10"),
 }
 
 
@@ -171,7 +174,7 @@ EXTRA_CSS = """
 .readmore__k { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:.8rem; color:var(--accent); letter-spacing:.08em; }
 .readmore__t { font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.18rem; color:var(--ink); margin-top:.3rem; line-height:1.4; }
 
-.sub-h { font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.3rem; color:var(--ink); margin:.4rem 0 .9rem; letter-spacing:.02em; line-height:1.5; }
+.sub-h { font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.3rem; color:var(--ink); margin:.4rem 0 .9rem; letter-spacing:.02em; line-height:1.5; word-break:auto-phrase; text-wrap:pretty; }
 .sub-h.tight { margin-top:1.8rem; }
 .sub-h .accent { color:var(--accent); }
 
@@ -260,6 +263,21 @@ h3.sub-h { font-size:1.08rem; }
 .vcard__links a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--line-soft); }
 @media (max-width:600px){ .cmp--visit .pf { display:none; } .cmp--visit th, .cmp--visit td { padding:.55rem .45rem; } .cmp--visit td.nm { min-width:0; } .cmp--visit th:not(:first-child), .cmp--visit td:not(.nm) { white-space:nowrap; font-size:.78rem; } .vcard { padding:1.1rem 1.1rem 1rem; } .vcard dl { grid-template-columns:1fr; gap:.1rem; } .vcard dd { margin-bottom:.5rem; } }
 .cmp a:hover { color:var(--accent); }
+/* どぶろくの開け方：手順（answer-list と同じ線） */
+.steps { list-style:none; counter-reset:step; padding:0; margin:.8rem 0 1.2rem; max-width:720px; }
+.steps li { counter-increment:step; position:relative; padding:.65rem 0 .65rem 2.4rem; border-top:1px solid var(--line-soft); line-height:1.85; }
+.steps li:last-child { border-bottom:1px solid var(--line-soft); }
+.steps li::before { content:counter(step,decimal-leading-zero); position:absolute; left:0; top:.6rem; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.15rem; color:var(--accent); }
+.steps strong { color:var(--accent); margin-right:.4rem; }
+.cmp-sub { display:block; font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:400; font-size:.76rem; color:var(--ink-mute); margin-top:.15rem; }
+.cmp--hozon td { font-size:.82rem; }
+/* 自家醸造：判定 */
+.verdict { font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:700; white-space:nowrap; }
+.verdict--ok { color:var(--ink); }
+.verdict--ng { color:var(--accent); }
+.verdict--warn { color:var(--warm); }
+.cmp--verdict td.nm { min-width:9rem; }
+blockquote.quote { max-width:720px; margin:1rem 0 1.2rem; padding:1rem 1.3rem; background:var(--paper); font-family:'Shippori Mincho',serif; line-height:1.9; color:var(--ink); }
 """
 
 
@@ -477,7 +495,7 @@ ARTICLES = [
         "category": "deep",
         "eyebrow_en": "HANAMOTO",
         "title": "花酛（はなもと）とは",
-        "summary": "東北に伝わる“幻のどぶろく製法”、花酛。東洋のホップ「唐花草」を使い、ビールのように醸す。なぜ幻になり、haccobaがどう甦らせ、それがなぜクラフトサケの原点なのかを深掘り。",
+        "summary": "唐花草（カラハナソウ）を使う、東北に伝わるとされるどぶろくの製法。唐花草はホップと同じ種の変種。『諸国ドブロク宝典』に残った記録、haccobaの復刻、いま飲める花酛の酒まで、一次資料で。",
     },
     {
         "slug": "doburoku",
@@ -485,6 +503,20 @@ ARTICLES = [
         "eyebrow_en": "WHAT IS DOBUROKU",
         "title": "どぶろくとは",
         "summary": "白く濁った米の酒、どぶろく。にごり酒・甘酒・マッコリとはどう違うのか。酒税法や公的資料をもとに表で整理し、ラベルの見分け方、味わい、造り方、選び方・飲み方まで。",
+    },
+    {
+        "slug": "doburoku-hozon",
+        "category": "know",
+        "eyebrow_en": "OPEN & KEEP",
+        "title": "どぶろくの開け方・保存方法・賞味期限",
+        "summary": "瓶の中で発酵が続く生のどぶろくは、噴き出さない開け方にコツがいる。冷蔵の目安、常温・冷凍の可否、賞味期限が書いていない理由、開封後の扱いを、公的資料と蔵の公式表示の一覧で。",
+    },
+    {
+        "slug": "doburoku-jikasei",
+        "category": "know",
+        "eyebrow_en": "HOMEBREWING & THE LAW",
+        "title": "どぶろくを家で作ると違法？",
+        "summary": "自分で飲むだけでも、少しだけでも、免許なしのどぶろく造りは酒税法違反。梅酒は作れてどぶろくはだめな理由、甘酒、どぶろく特区、最高裁の判決、合法に楽しむ方法まで、条文と国税庁資料で。",
     },
     {
         "slug": "doko-de-kaeru",
@@ -925,9 +957,9 @@ def build_nomikata():
 {section_meta("02", "STORAGE / 保存")}
       <div class="prose">
         <h2 class="sub-h">生酒・にごりは、<span class="accent">冷蔵</span>が基本。</h2>
-        <p>日本酒には、加熱処理（火入れ）を2回・1回・0回と行う段階があり、火入れが少ないほど酵母や酵素が生きていて、味が変わりやすい。クラフトサケに多い<strong>生酒（火入れなし）</strong>や<strong>にごり</strong>は、まさにその変わりやすいタイプ。<strong>約5℃以下の冷蔵</strong>を目安に保管したい。火入れされたものも、品質を保つなら冷暗所が安心だ。</p>
-        <p>大敵は、高温・光・時間。温度が高いと「老香（ひねか）」と呼ばれる劣化した香りが出やすく、紫外線（日光や蛍光灯の光）に当たると「日光臭」というネギのような匂いがつくことがある。<strong>冷蔵庫の奥（温度の変わりやすいドアポケットは避ける）に、立てて、光を遮って</strong>保管するのがいい。</p>
-        <p>開栓したあとは風味が変わりやすい。<strong>生酒・にごりは数日から一週間、火入れしたものはもう少し長く</strong>を目安に。これらはあくまで一般的な目安で、ボトルに「要冷蔵」などの表示があれば、それが何よりのガイドになる。</p>
+        <p>日本酒には、加熱処理（火入れ）を2回・1回・0回と行う段階があり、火入れが少ないほど酵母や酵素が生きていて、味が変わりやすい。クラフトサケに多い<strong>生酒（火入れなし）</strong>や<strong>にごり</strong>は、まさにその変わりやすいタイプ。酒類総合研究所は、生酒や発泡性の清酒を<strong>4℃以下</strong>で、原則として冷蔵庫に保管するよう勧めている。火入れされたものも、品質を保つなら涼しく暗い場所が安心だ。</p>
+        <p>大敵は、高温・光・時間。温度が高いと「老香（ひねか）」と呼ばれる劣化した香りが出やすく、紫外線（日光や蛍光灯の光）に当たると「日光臭」という玉ねぎのような匂いがつくことがある（酒類総合研究所）。<strong>冷蔵庫に、立てて、光を遮って</strong>保管するのがいい。</p>
+        <p>開栓したあとは風味が変わりやすい。クラフトサケの蔵の多くは、開栓後の日数を決めずに「お早めに」と案内している。栓をしっかり閉めて立てて冷蔵し、早めに飲み切りたい。賞味期限の読み方や、蔵ごとの公式の保存表示は<a href="doburoku-hozon.html">どぶろくの開け方・保存方法・賞味期限</a>にまとめた。</p>
         <div class="callout">
           <div class="callout__label">ボトルの表示を確認</div>
           <p>「要冷蔵」「開栓注意」といった表示は、その酒の個性そのもの。ラベルや蔵の案内に従うのが、いちばんおいしく楽しむ近道です。</p>
@@ -1809,11 +1841,66 @@ def build_gift():
 # ────────────── 記事⑥：花酛（はなもと）とは（DEEP） ──────────────
 
 def build_hanamoto():
+    # 🔴 嘘ゼロ：2026-12-09 に一次資料で全面改稿（調査メモ: ナレッジ/記事調査_20261209/hanamoto.md）
+    #   haccoba 公式トップ https://haccoba.com/ （「東北の一部地域に伝わるドブロク製法「花酛」」「明治時代に酒づくりが免許制となり」）
+    #   はなうたホップス https://haccoba.com/products/hanauta-hops23 ／はなうたドロップス（2021・売り切れ）https://haccoba.com/products/hanauta-drops
+    #   haccoba note: 2021-05-07 n714b31f3513a（幻のどぶろく製法・東洋のホップ）／2021-06-25 nd4c9a31b57b6（唐花草を発酵初期に使用）／
+    #     2024-12-14 n7526b61a5ee1（諸国どぶろく宝典・各家庭で酒づくりを楽しんでいた時代の製法）／2026-02-14 na93b1c87ed61（唐花草で酒母）／
+    #     2026-06-11 nb1aaeb51f0cc（水を編む＝花酛の素朴な復刻）／2025-11-07 n86097989d032（唐花草のみ）／2024-06-07 nc6af258d437a（hanamoto bretta）／
+    #     2023-08-29 n83d41194f91a（2021年2月に小高で開始・浪江に2つ目）
+    #   佐藤太亮氏「法的な規制によって廃れました」MONOist 2025-01-14 https://monoist.itmedia.co.jp/mn/articles/2501/14/news002_2.html
+    #   『諸国ドブロク宝典』NDLサーチ https://ndlsearch.ndl.go.jp/books/R100000002-I000001975729 ・2020年合本 R100000002-I030270960（目次「岩手　幻のはなモトでつくってみる」）
+    #   カラハナソウ YList pass=1770 / ホップ pass=5851（別名セイヨウカラハナソウ）／石川県RDB（ホップの変種・北海道・本州中部以北）
+    #   ホップの抗菌：ビール酒造組合 https://brewers.or.jp/contents/koyo/koyo04.html ／生物工学 88(11) 鈴木康司（耐性を持つ乳酸菌）
+    #   野生ホップのビール試験：北海道立食品加工研究センター報告 No.2（1996）https://www.hro.or.jp/upload/43514/0220.pdf
+    #   稲とアガベ 花風：公式EC（原材料 米・米麹・ホップ）／「海と」2024-02-21 n0cb560c18f23・2026-05-12 ncbca8525ea34（寵深花風は唐花草）
+    #   🔴 書かないこと：唐花草の煎じ汁・唐花草自体の抗菌作用・花酛で唐花草を使った理由（資料なし）／唐花草を「別種」「近縁種」と書く（同じ種の変種）／
+    #     ホップの和名＝セイヨウカラハナソウ（標準和名は「ホップ」で、これは別名）／「華もと」表記／ホップサケ全体が花酛から始まったという因果／
+    #     「水を編む」が花酛の名を冠している（花酛の名を冠したのは zairai [花酛 hanamoto]）／『諸国ドブロク宝典』の本文の中身（未読。書誌と目次のみ）
+    import re as _re, collections as _col
+    from breweries_brands import BRANDS as _BR, is_alias as _is_alias
+    # 副原料の素材別の数（括弧の中の品種名などは外して数える）。ホップがいちばん多いときだけ、そう書く
+    _ing = _col.Counter()
+    for _s, _bs in _BR.items():
+        for _i, _b in enumerate(_bs):
+            if _is_alias(_s, _i):
+                continue
+            for _x in {_re.sub(r"[（(].*", "", x).strip() for x in (_b.get("sub_ingredients") or [])}:
+                if _x and not _x.startswith("米のみ"):
+                    _ing[_x] += 1
+    _top = _ing.most_common(2)
+    hop_is_top = bool(_top) and _top[0][0] == "ホップ"
+    hop_n = _ing.get("ホップ", 0)
+    second_name, second_n = (_top[1] if len(_top) > 1 else ("", 0))
+    hop_rank_ja = (f"副原料を素材ごとに数えると、<strong>ホップがいちばん多い</strong>（次に多いのは{second_name}）。"
+                   if hop_is_top else "")
+    # 統計数字は曖昧化（27→20以上）
+    _fl = lambda n: f"{n // 10 * 10}以上" if n >= 10 else f"{n}"
+    hop_brands_ja, hop_breweries_ja = _fl(S['hop_any']), _fl(S['hop_any_breweries'])
+
+    facts = [
+        ("読み", "はなもと。haccoba は「花酛（はなもと）」と表記。『諸国ドブロク宝典』の目次では「はなモト」"),
+        ("何の製法か", "どぶろくの製法。haccoba は、唐花草を<strong>発酵初期・酒母（もと）の段階</strong>で使う製法と説明している"),
+        ("使う植物", "唐花草（カラハナソウ）。ビールに使うホップと<strong>同じ種の変種</strong>で、日本に自生する"),
+        ("伝わる地域", "haccoba は「東北に伝わる」「東北の一部地域に伝わる」と説明。県名は書いていない"),
+        ("記録", "『諸国ドブロク宝典』（貝原浩ほか、農山漁村文化協会、1989年）。haccoba によれば、この本に載っているレシピのひとつ"),
+        ("いま造っている蔵", "haccoba（福島県）。「はなうたホップス」「水を編む」などで花酛の製法を使っている"),
+    ]
+    facts_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="内容">{b}</td></tr>\n' for a, b in facts)
+
+    plants = [
+        ("学名", "<i>Humulus lupulus</i> var. <i>cordifolius</i>", "<i>Humulus lupulus</i> var. <i>lupulus</i>"),
+        ("和名", "カラハナソウ（唐花草）", "ホップ（別名 セイヨウカラハナソウ）"),
+        ("生えている場所", "国内では北海道・本州中部以北に自生", "日本では栽培されるもの"),
+        ("酒との関わり", "花酛で使われる。haccoba・稲とアガベの一部の酒で使用", "ビールの苦味・香り。クラフトサケの副原料としても多い"),
+    ]
+    plants_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="唐花草">{b}</td><td data-label="ホップ">{c}</td></tr>\n' for a, b, c in plants)
+
     hana_terms = term_grid([
-        ("花酛 / 華もと", "HANAMOTO", "東北地方に伝わるとされる、幻のどぶろく製法。唐花草（からはなそう）を用い、まるでビールのように醸す。文献『諸国ドブロク宝典』に記録が残る。"),
-        ("唐花草", "KARAHANASOU", "「東洋のホップ」と呼ばれる、ホップの近縁種。東北の山奥などに自生する。ビールに使うホップの和名は「セイヨウカラハナソウ」。"),
-        ("どぶろく", "DOBUROKU", "もろみを「こさない」米の酒。固液を分けないため清酒の定義を外れ、酒税法上は「その他の醸造酒」に分類される。"),
-        ("ドライホッピング", "DRY HOPPING", "ビールづくり由来の技法。発酵の後半などにホップを加え、華やかな香りを引き出す。haccobaは花酛にこれを掛け合わせる。"),
+        ("花酛", "HANAMOTO", "唐花草を使うどぶろくの製法。haccoba は「東北に伝わる幻のどぶろく製法」と紹介している。"),
+        ("唐花草", "KARAHANASOU", "カラハナソウ。ビールに使うホップと同じ種の変種で、日本に自生するつる草。haccoba は「日本在来のホップ」「東洋のホップ」と呼ぶ。"),
+        ("酒母（もと）", "SHUBO", "酒づくりのはじめに、酵母を健全にたくさん育てておくための仕込み。「酛（もと）」とも書く。花酛の「酛」はこれ。"),
+        ("ドライホップ", "DRY HOPPING", "ビールの技法で、香りを付けるためにホップを加えること。haccoba は「はなうたホップス」で花酛にこれを掛け合わせている。"),
     ])
 
     body = f"""
@@ -1822,98 +1909,117 @@ def build_hanamoto():
     <section class="section">
 {section_meta("01", "WHAT IS / 花酛とは")}
       <div class="prose">
-        <p class="lead">花酛（はなもと）とは、東北地方に伝わるとされる<span class="accent">“幻のどぶろく製法”</span>。「東洋のホップ」と呼ばれる植物<span class="accent">唐花草（からはなそう）</span>を使い、まるでビールのように醸す——米の酒とホップが、ずっと昔に出会っていた証のような造りだ。</p>
-        <p>クラフトサケといえば「ホップを使った日本酒」のイメージを持つ人も多い。その源流をたどると、現代の発明ではなく、<strong>日本の家庭に伝わっていた古い製法</strong>にたどり着く。それが花酛。いまやほとんど忘れられたこの製法を、福島の小さな蔵が甦らせたことから、クラフトサケのひとつの潮流が生まれた。</p>
+        <p class="lead">花酛（はなもと）とは、<span class="accent">唐花草（からはなそう）</span>という植物を使う、どぶろくの製法。唐花草は、ビールに使うホップと同じ種の変種で、日本に自生している。福島の蔵 <a href="../brewery/haccoba.html">haccoba</a> が「東北に伝わる幻のどぶろく製法」として掘り起こし、看板の酒に使っている。</p>
+        <p>クラフトサケには、ホップを使った酒が多い。ビールの原料を米の酒に入れるのは新しい発想に見えるが、haccoba は公式サイトで「一見新しいつくり方にも見えますが、じつは東北の一部地域に伝わるドブロク製法「花酛（はなもと）」に基づいたもの」と書いている。haccoba の説明に従えば、<strong>米の酒とホップの仲間の植物は、日本の古いどぶろくの中で、すでに出会っていた</strong>ことになる。</p>
+        <p>先に要点を3つ書いておく。</p>
+        <ul class="answer-list">
+          <li><strong>何の製法か</strong>　唐花草を、発酵のはじめ（酒母の段階）に使うどぶろくの造り。haccoba はそう説明している。</li>
+          <li><strong>唐花草とは</strong>　カラハナソウ。ホップと同じ種の変種で、国内では北海道・本州中部以北に自生する。</li>
+          <li><strong>記録</strong>　haccoba によれば、1989年の本『諸国ドブロク宝典』に載るレシピ。同書の2020年合本版の目次には「岩手　幻のはなモトでつくってみる」という章がある。</li>
+        </ul>
       </div>
     </section>
 {divider()}
     <section class="section">
-{section_meta("02", "KARAHANASOU / 東洋のホップ")}
+{section_meta("02", "FACTS / 花酛の基本")}
       <div class="prose">
-        <h2 class="sub-h">ホップは、<span class="accent">日本</span>にも生えていた。</h2>
-        <p>花酛の鍵をにぎるのが、<strong>唐花草（からはなそう）</strong>という植物だ。ビールの苦味と香りをつくるホップ。その<strong>近縁種</strong>にあたり、東北の山奥などに<strong>自生</strong>している。だから「東洋のホップ」とも呼ばれる。じつは、ビールに使われるあのホップの和名は<strong>「セイヨウカラハナソウ」</strong>——つまり、日本の唐花草と西洋のホップは、植物として親戚どうしなのだ。</p>
-        <p>かつての人々は、身近な山に生えるこの唐花草を摘み、酒づくりに使った。その煎じ汁には、雑菌の繁殖をやわらげる働きがあるとされ、ホップがビールの保存性を高めるのと同じ知恵が、米の酒にも生きていた。日本の山里に、ホップを効かせた酒が——その事実が、ビールと日本酒をへだてる壁を、軽やかに飛び越えていく。</p>
+        <h2 class="sub-h">花酛を、<span class="accent">表</span>で整理する。</h2>
+        <p>花酛について、確かめられることは多くない。いま花酛を名乗って造っている蔵は、saketto が調べた範囲では haccoba だけだ。ここでは、haccoba の公式情報と、国立国会図書館で確かめられる書誌情報をもとに、言えることだけを並べた。</p>
       </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>項目</th><th>内容</th></tr></thead>
+          <tbody>
+{facts_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">出典：haccoba 公式サイト・公式 note、国立国会図書館サーチ（『諸国ドブロク宝典』1989年版・2020年合本の書誌と目次）。</p>
       {hana_terms}
     </section>
 {divider()}
-    <section class="section">
-{section_meta("03", "WHY PHANTOM / なぜ“幻”になったか")}
+    <section class="section" id="karahanasou">
+{section_meta("03", "KARAHANASOU / 唐花草とホップ")}
       <div class="prose">
-        <h2 class="sub-h">家庭の酒が、<span class="accent">消えた</span>とき。</h2>
-        <p>花酛は、<strong>かつて各家庭でどぶろくづくりを楽しんでいた時代に行われていた</strong>とされる製法だ。専門の蔵だけでなく、ふつうの家の台所で、その土地の植物を使って米を醸す——そんな暮らしの酒の一つだった。記録は、各地の自家醸造を集めた文献『諸国ドブロク宝典』などにわずかに残る。</p>
-        <p>しかし、家庭での酒づくりがやがて姿を消していくなかで、花酛もまた忘れられていった。受け継ぐ人がいなくなれば、製法は途絶える。山の唐花草で醸す酒は、いつしか「幻」と呼ばれるようになった。木桶仕込みがそうであったように、効率や制度の流れのなかで、手のかかる小さな知恵が静かに失われていったのだ。</p>
+        <h2 class="sub-h">唐花草は、日本に生える<span class="accent">ホップの変種</span>。</h2>
+        <p>花酛の鍵をにぎる唐花草（カラハナソウ）は、アサ科のつる草だ。植物の和名と学名をまとめた「YList」では、カラハナソウの学名は <i>Humulus lupulus</i> var. <i>cordifolius</i>、ビールに使うホップは <i>Humulus lupulus</i> var. <i>lupulus</i>。<strong>どちらも同じ種 <i>Humulus lupulus</i> の変種</strong>で、石川県のレッドデータブックも「本種はホップの変種である」と書いている。別の種ではなく、同じ種の中の変種どうしで、日本では唐花草が自生し、ホップは栽培されるもの、という関係だ。</p>
+        <p>名前も入り組んでいる。ホップの標準の和名は「ホップ」で、<strong>「セイヨウカラハナソウ（西洋唐花草）」は別名</strong>にあたる。「西洋の唐花草」という別名があるほど、両者は近い。</p>
+        <p>カラハナソウは、国内では北海道と本州の中部より北に分布する（石川県レッドデータブック）。北海道では野生のものがよく見られ、北海道立食品加工研究センターが野生のカラハナソウを使ってビールを試験醸造したところ、加える量に応じてビールの苦味の指標（苦味価）が上がり、香りにも特色が出たと報告している。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>項目</th><th>唐花草（カラハナソウ）</th><th>ホップ</th></tr></thead>
+          <tbody>
+{plants_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">出典：YList（米倉浩司・梶田忠「植物和名－学名インデックス」）、石川県レッドデータブック（2010）、北海道立食品加工研究センター報告 No.2（1996）。唐花草とホップは、同じ種 <i>Humulus lupulus</i> の変種どうし。</p>
+      <div class="prose">
+        <h3 class="sub-h tight">ホップの<span class="accent">抗菌作用</span>は、唐花草にもある？</h3>
+        <p>ビールでは、ホップに「雑菌の繁殖を抑え、ビールの保存性を高める働き」があるとされる（ビール酒造組合）。ただし、ホップの成分に強い耐性を持つ乳酸菌もいて、すべての菌を抑えるわけではない（生物工学会誌の解説）。</p>
+        <p>では、昔の人は保存のために唐花草を入れたのか。<strong>唐花草そのものの働きや、花酛で唐花草を使った理由を示す資料は、saketto では確認できなかった</strong>。同じ種の変種なので似た成分を持つと考えたくなるが、ここでは推測にとどめておく。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="record">
+{section_meta("04", "RECORD / 『諸国ドブロク宝典』と「幻」")}
+      <div class="prose">
+        <h2 class="sub-h">本に記された、<span class="accent">はなモト</span>。</h2>
+        <p>花酛の出どころとして haccoba が挙げるのが、<strong>『諸国ドブロク宝典』</strong>という本だ。国立国会図書館の書誌によれば、貝原浩ほか著、農山漁村文化協会、1989年3月刊。2020年には『世界手づくり酒宝典』（1998年）と合わせて一冊になり、再び刊行された。紹介文には「全国各地に伝わるドブロクつくりの秘伝を訪ねて3年」とある。</p>
+        <p>2020年版の目次には、「秋田　くされもとを使った伝統的ドブロクづくり」などと並んで、<strong>「岩手　幻のはなモトでつくってみる」</strong>という章がある。花酛を「幻」と呼ぶ言い方は、この本の章名で確かめられる（1989年版の目次は未確認）。</p>
+        <p>haccoba は公式 note で、この本を「私たちのバイブル」と呼び、花酛を「『諸国ドブロク宝典』の幻のレシピ」と紹介している。代表の佐藤太亮氏は、MONOist のインタビュー（2025年1月）で、同書を「民間で伝承されてきた全国各地のお酒造りの話を収めた書籍」と説明している。</p>
+        <h3 class="sub-h tight">なぜ、<span class="accent">廃れた</span>のか</h3>
+        <p>佐藤氏は同じインタビューで、花酛について「残念ながら現在では法的な規制によって廃れました」と話している。haccoba は、花酛を「その昔、各家庭で酒づくりを楽しんでいた時代の製法」と位置づけ、公式サイトでは「明治時代に酒づくりが免許制となり、自由な酒づくりが難しくなってしまいました」と書く。</p>
+        <p>いまの日本では、家でどぶろくを造ることは、自分で飲むためでも酒税法で禁じられている。家庭のどぶろくに伝わってきた製法は、法律の上で受け継ぐ場所を失ったことになる。この法律がどういう仕組みなのかは、<a href="doburoku-jikasei.html">どぶろくを家で作ると違法？</a>で詳しく書いた。</p>
         <div class="callout">
           <div class="callout__label">編集部より</div>
-          <p>花酛の歴史や来歴は、文献や伝承に基づく部分が多く、細部には諸説あります。本記事は、再現に取り組む蔵（haccoba）の公式情報と『諸国ドブロク宝典』等の記述をもとに、一般的に語られる内容を紹介しています。</p>
+          <p>saketto が確かめたのは『諸国ドブロク宝典』の書誌と目次までで、本文は読めていません（国立国会図書館のデジタル版は館内での閲覧に限られます）。昔の花酛の具体的な造り方は書かず、haccoba の公式情報と、佐藤氏のインタビューで確かめられることだけを紹介しています。</p>
         </div>
       </div>
     </section>
 {divider()}
-    <section class="section">
-{section_meta("04", "REVIVAL / 小高から、もう一度")}
+    <section class="section" id="haccoba">
+{section_meta("05", "REVIVAL / haccoba の花酛")}
       <div class="prose">
-        <h2 class="sub-h">「自由を、醸そう。」<span class="accent">はじまりの一本</span>。</h2>
-        <p>その幻の製法に光を当てたのが、<a href="../brewery/haccoba.html">haccoba</a>。2021年、福島県南相馬市小高区で立ち上がったクラフトサケの先駆けだ。この蔵が花酛を再現してつくった「<strong>はなうたドロップス</strong>」は、唐花草の軽やかな苦味で、お米と麹のやさしい味わいを際立たせたどぶろく。失われた製法を、現代の蔵がもう一度かたちにした。</p>
-        <p>さらに haccoba は、この古い花酛に、<strong>ビールの「ドライホッピング」技法を掛け合わせる</strong>。発酵の後半にホップを加えて香りを開かせる、クラフトビールの自由な発想だ。こうして生まれた看板銘柄が「<a href="../brand/haccoba-0.html">はなうたホップス</a>」。米のクリアな甘みと、華やかなホップの香りが同居する一本は、いまのクラフトサケを象徴する味になった。「花酛」の名を冠した復刻版「<a href="../brand/haccoba-4.html">水を編む</a>」もある。</p>
+        <h2 class="sub-h">小高と浪江で、<span class="accent">もう一度</span>。</h2>
+        <p>花酛をいまの酒にしたのが <a href="../brewery/haccoba.html">haccoba</a> だ。2021年2月、福島県南相馬市小高区で酒づくりを始め、2023年には隣の浪江町に2つ目の醸造所をつくった（公式 note）。日本酒の免許ではなく「その他の醸造酒」の製造免許で、ホップや在来植物を使った酒を造っている。</p>
+        <p>haccoba は、花酛を「唐花草を発酵初期に使用する製法」と説明し、いまも<strong>唐花草を使って酒母をつくるところから</strong>仕込む酒がある。花酛の製法を使う主な酒は、次のとおり。</p>
+        <ul class="answer-list">
+          <li><a href="../brand/haccoba-0.html"><strong>はなうたホップス</strong></a>　創業当初からの看板銘柄。公式の説明は「日本在来のホップ “唐花草” による東北秘伝のドブロク製法「花酛」」に、ビールの技法ドライホップを掛け合わせたもの。</li>
+          <li><a href="../brand/haccoba-4.html"><strong>水を編む</strong></a>　2022BY（2022醸造年度）から続くシリーズ。公式は「花酛 (はなもと)」を「素朴に復刻させるシリーズ」と呼び、副原料は唐花草だけ。</li>
+          <li><strong>hanamoto bretta</strong>　花酛と、野生酵母ブレタノマイセスを掛け合わせた酒。Far Yeast Brewing との協業で、オーク樽で熟成させる。</li>
+          <li><strong>zairai [花酛 hanamoto]</strong>　2025年に出た、花酛の名前をそのまま冠した一本。</li>
+        </ul>
+        <p>創業期の2021年には、花酛を再現した「<strong>はなうたドロップス</strong>」も出している。公式の説明は「いまや幻とされる花酛で実際に使われていた東洋のホップ “唐花草” の軽やかな苦味を加えることで、お米と麹のやさしい味わいを際立たせたどぶろく」。いまは公式ショップで売り切れになっている。</p>
+        <p>はなうたホップスは、現行（2026BY）の商品ページで、ホップの品種としてソラチエースとシトラを使うと書かれている。<strong>日本在来の唐花草と、西洋のアロマホップを重ねる</strong>——佐藤氏の言葉を借りれば「在来、外来のホップのハイブリット」だ。</p>
       </div>
     </section>
 {divider()}
     <section class="section">
-{section_meta("05", "MEANING / 「枠の外」の原点")}
+{section_meta("06", "ELSEWHERE / ほかの蔵と花酛")}
       <div class="prose">
-        <h2 class="sub-h">米の酒とホップは、<span class="accent">敵じゃない</span>。</h2>
-        <p>花酛がクラフトサケにとって特別なのは、それが単なる懐古ではないからだ。「日本酒にホップなんて邪道だ」——そんな声に対して、花酛は静かにこう答える。<strong>米の酒とホップは、もともと日本で出会っていた</strong>、と。</p>
-        <p>この「もともとあった」という一点は、思いのほか重い。新しいことを始めるとき、人はしばしば伝統と対立させられる。だが花酛の存在は、<strong>その対立そのものが思い込みだった</strong>と示している。伝統とは固定された一つの形ではなく、失われたものも含めた幅のことだ——そう考えられるようになると、造り手の選択肢は一気に広がる。</p>
-        <p>だから花酛は、いまも参照され続けている。復刻そのものを目指す造りだけでなく、<strong>「昔の人はこう考えたのか」という発想の種</strong>として。山の草を使う、身近な素材で保存性を高める、ビールのような手つきで米を醸す——ひとつひとつは古い知恵だが、組み合わせ直せば新しい酒になる。<strong>過去は、いちばん手つかずのアイデアの宝庫でもある</strong>。</p>
-        <p>失われた製法は、おそらく花酛だけではない。各地の家庭で醸されていた酒には、記録に残らないまま消えた工夫がいくつもあったはずだ。<strong>いま残っている文献は、その氷山の一角</strong>にすぎない。花酛が甦ったことは、まだ他にも掘り起こせるものがあるという合図でもある。</p>
-        <p>クラフトサケは、清酒（日本酒）の定義の<strong>外</strong>で自由に醸される米の酒。ホップや果実を使い、もろみを濾さない。一見すると「新しすぎる」その造りは、じつは古い知恵の再発見でもある。花酛という原点があるからこそ、造り手たちは胸を張ってホップを使い、自由に副原料を選べる。伝統に根ざしながら、誰も見たことのない味へ——その精神の出発点に、花酛は立っている。クラフトサケの成り立ちそのものは、<a href="craftsake-towa.html">クラフトサケとは</a>でも詳しく紹介している。</p>
+        <h2 class="sub-h">秋田でも、<span class="accent">伝承</span>されてきた。</h2>
+        <p>花酛の名前は、秋田の<a href="../brewery/ine-to-agave.html">稲とアガベ</a>の話にも出てくる。定番酒「交酒 花風」の名前について、代表の岡住修兵氏は、同社の WEB メディアで「「花」は、ホップの和名である「西洋唐花草」から来ています」と話し、続けて「古くから、唐花草を使用したどぶろくは「花酛（はなもと）」と呼ばれていて、秋田の農村でも伝承されてきました」と語っている。</p>
+        <p>ただし、ふつうの「交酒 花風」の原材料は「米・米麹・ホップ」（公式ショップ）で、使っているのはホップだ。同社の WEB メディアによれば、唐花草を使っているのは花風の中でも最も高級なラインの「寵深花風（ちょうしんかふう）」だという。</p>
+        <p>saketto が調べた範囲では、花酛の製法そのものを名乗って酒を造っているのは haccoba だけだった。伝わる地域についても、haccoba は「東北」、本の目次は「岩手」、岡住氏は「秋田の農村でも」と、語る人によって少しずつ違う。<strong>確かなのは「東北に伝わるとされる」というところまで</strong>だ。</p>
       </div>
     </section>
 {divider()}
     <section class="section">
-{section_meta("06", "BOTANY / 唐花草という植物")}
+{section_meta("07", "HOP SAKE / ホップを使うクラフトサケ")}
       <div class="prose">
-        <h2 class="sub-h">山に生える、<span class="accent">つる草</span>。</h2>
-        <p>唐花草（カラハナソウ）は、アサ科のつる性植物だ。夏から秋にかけて、松かさのような形の毬花（きゅうか）をつける。この毬花こそが、酒に苦味と香りをもたらす部分——ビールのホップとまったく同じ仕組みだ。</p>
-        <p>ホップと唐花草の関係は、名前を並べるとはっきりする。ビールに使うホップの和名は<strong>セイヨウカラハナソウ</strong>。つまり「西洋の唐花草」であり、日本に自生するカラハナソウは、その変種とされる近縁の植物にあたる。<strong>植物としては、どちらもホップの仲間</strong>だ。</p>
-        <p>毬花のなかには<strong>ルプリン</strong>と呼ばれる黄色い粒がある。ここに苦味と香りのもとが詰まっていて、指でつぶすと独特の香りが立つ。ビール醸造では、この成分を煮出して苦味を取り出す。花酛の造りでは、唐花草を煎じた汁を仕込みに使ったとされる。<strong>使う植物も、狙う効果も、ビールとほとんど変わらない</strong>。</p>
-        <p>もうひとつ知られているのが<strong>抗菌の働き</strong>だ。ホップに含まれる成分には雑菌の繁殖を抑える作用があり、ビールの保存性を高めてきた。冷蔵設備のない時代、山の草がその役目を果たしていた——花酛が生まれた背景には、こうした経験の蓄積があったと考えられる。</p>
-        <div class="callout">
-          <div class="callout__label">編集部より</div>
-          <p>唐花草の分類や成分については一般に知られている範囲を記しています。花酛での具体的な使用法は文献・伝承に基づく部分が多く、細部には諸説あります。</p>
-        </div>
+        <h2 class="sub-h">ホップを使う、<span class="accent">米の酒</span>。</h2>
+        <p>花酛から離れて、いまのクラフトサケ全体を見てみる。saketto の収録銘柄のうち、副原料にホップを使うのは<strong>{hop_brands_ja}銘柄</strong>で、{hop_breweries_ja}蔵が手がけている。{hop_rank_ja}</p>
+        <p>ホップを使うクラフトサケのすべてが花酛から生まれたわけではなく、理由は蔵ごとにさまざまだ。それでも、haccoba などが伝える<strong>米の酒にホップの仲間の植物を入れる古い造り</strong>は、この酒を「どこか遠くから来た新しいもの」とだけ見ないための手がかりになる。</p>
+        <p>ホップの使い方も蔵ごとに違う。品種名をラベルや公式の説明に載せる蔵もあり、saketto のデータにはシトラ、ソラチエース、ネルソンソーヴィン、ハラタウ系の名前が出てくる。クラフトビールでおなじみの品種名が、米の酒の説明に並んでいる。</p>
       </div>
     </section>
 {divider()}
     <section class="section">
-{section_meta("07", "NOW / ホップサケの現在地")}
-      <div class="prose">
-        <h2 class="sub-h">古い製法が、<span class="accent">いちばん新しい</span>棚をつくった。</h2>
-        <p>花酛の再現から始まったホップの酒は、いまクラフトサケの主要なジャンルのひとつになっている。saketto がジャンル軸で「ホップサケ」に分類するのは10蔵。米と麹だけの古典どぶろく（16蔵）、果実サケ（12蔵）に次ぐ規模だ。<strong>最大勢力ではないが、この酒が「日本酒の外」へ出るとき最初に開いた扉がここだった</strong>。</p>
-        <p>おもしろいのは、<strong>蔵ごとにホップの使い方がまるで違う</strong>ことだ。仕込みの最初から入れて苦味を酒に溶かし込む造り、発酵の後半に加えて香りだけを立たせる造り、品種を明示して個性を打ち出す造り。ビール由来の技法を、それぞれが自分なりに翻訳している。</p>
-        <p>ホップの品種名がラベルに載ることも増えた。シトラは柑橘を思わせる香り、ネルソンソーヴィンは白ワインのような風味、ハラタウブランは白ワインを思わせる華やかなアロマ——<strong>ビール好きなら馴染みのある名前が、米の酒のラベルに並ぶ</strong>。これは十年前には考えにくかった光景だ。</p>
-        <p>花酛という原点がなければ、ここまで堂々とホップを使えただろうか。「日本酒にホップは邪道」という声に対して、<strong>「もともと日本にあった」と答えられる根拠</strong>があることの意味は大きい。古い製法が、いちばん新しい棚をつくっている。</p>
-      </div>
-    </section>
-{divider()}
-    <section class="section">
-{section_meta("08", "SPREAD / 数字で見る、ホップの広がり")}
-      <div class="prose">
-        <h2 class="sub-h">{S['brands']}本のうち、<span class="accent">{S['hop_any']}本</span>。</h2>
-        <p>花酛から始まったホップの酒は、いまどれくらいの規模になっているのか。saketto の収録{S['brands']}銘柄を副原料で分類すると、<strong>ホップを使った銘柄は{S['hop_any']}</strong>。米と麹だけの{S['rice_only']}銘柄、果実系の{S['fruit']}銘柄、アガベ・蜂蜜・出汁などの特殊副原料（{S['special']}銘柄）に次ぐ規模で、茶葉・ハーブ（{S['tea_herb']}銘柄）を上回る一角だ。蔵の数でいえば{S['hop_any_breweries']}蔵が手がけている。</p>
-        <p>副原料そのものは<strong>全体で{S['ingredient_variants']}通り</strong>を数えるが、そのなかで<strong>ホップは単独の素材として突出して多い</strong>。果実は苺・ぶどう・柑橘などに分かれるため、「ひとつの素材」として見ればホップが最大勢力といっていい。<strong>幻の製法だったものが、いまジャンルの背骨のひとつになっている</strong>。</p>
-        <p>使われ方も一様ではない。品種名まで公開している銘柄があり、シトラを使ったものだけで複数確認できる。ハラタウブランやネルソンソーヴィンといった、クラフトビールで名の通った品種も登場する。<strong>ビールの語彙が、そのまま米の酒のラベルに移植されている</strong>。</p>
-        <p>唐花草を煎じて雑菌を抑えた昔の造りと、品種を選んで香りを設計する現在の造り。<strong>技術の精度はまるで違うが、「米の酒にホップを使う」という一点は同じ</strong>だ。19という数字は、その連続性が現実の棚の上で確かめられるところまで来たことを示している。</p>
-      </div>
-    </section>
-{divider()}
-    <section class="section">
-{section_meta("09", "IN SAKETTO / ホップの酒を探す")}
+{section_meta("08", "IN SAKETTO / ホップの酒を探す")}
       <div class="prose">
         <h2 class="sub-h">花酛から、<span class="accent">いまの一本</span>へ。</h2>
-        <p>花酛を起点に生まれた「ホップサケ」は、いまや各地の蔵が手がけるジャンルになった。先駆者 <a href="../brewery/haccoba.html">haccoba</a> の<a href="../brand/haccoba-0.html">はなうたホップス</a>や、花酛の名を冠した復刻版<a href="../brand/haccoba-4.html">水を編む</a>はもちろん、収録する蔵にもホップの造り手は多い。</p>
-        <p>たとえば、新潟・福島潟のほとりで醸す<a href="../brewery/lagoon.html">LAGOON BREWERY</a>の「翔空 HOP SAKE」、ホップ品種を打ち出す福岡の<a href="../brewery/librom.html">LIBROM</a>、低アルコールのホップサケも手がける福島・小高の<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>、糀屋ならではのホップどぶろくを醸す滋賀の<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>、そして「花風」でホップ（唐花草）を使う<a href="../brewery/ine-to-agave.html">稲とアガベ</a>。それぞれの解釈で、米とホップの出会いを描いている。唐花草・ホップを使った酒は、saketto の各軸からたどれる。</p>
+        <p>花酛の酒を飲むなら、まずは <a href="../brewery/haccoba.html">haccoba</a> の<a href="../brand/haccoba-0.html">はなうたホップス</a>と<a href="../brand/haccoba-4.html">水を編む</a>。副原料が唐花草だけの「水を編む」と、西洋ホップも重ねた「はなうたホップス」を飲み比べると、花酛の土台と、そこに足したものの違いがわかりやすい。</p>
+        <p>ホップを使うクラフトサケは、ほかの蔵にも多い。新潟・福島潟のほとりの <a href="../brewery/lagoon.html">LAGOON BREWERY</a>、福岡の <a href="../brewery/librom.html">LIBROM</a>、福島・小高の<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>、滋賀の糀屋が営む<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>、そしてホップの「交酒 花風」を定番にする秋田の<a href="../brewery/ine-to-agave.html">稲とアガベ</a>。副原料やジャンルから、まとめてたどれる。</p>
         <div class="pill-links">
           <a href="../subingredients/">副原料「ホップ」から<span class="arr">→</span></a>
           <a href="../genre/">ジャンル「ホップサケ」から<span class="arr">→</span></a>
@@ -1922,29 +2028,43 @@ def build_hanamoto():
       </div>
     </section>
 {divider()}
-    <section class="section">
-{section_meta("10", "FAQ / よくある質問")}
+    <section class="section" id="faq">
+{section_meta("09", "FAQ / よくある質問")}
       <div class="prose">
-        <h2 class="sub-h tight">花酛のお酒は、どんな<span class="accent">味</span>？</h2>
-        <p>唐花草やホップ由来の軽やかな苦味と華やかな香りに、米と麹のやさしい甘みが重なります。ビールほど苦くなく、日本酒ほど甘くない——その中間のような心地よさ、とイメージするとわかりやすいでしょう。よく冷やして、香りの立つグラスで楽しむのがおすすめです。</p>
-        <h2 class="sub-h tight">唐花草とビールのホップは、<span class="accent">同じもの</span>？</h2>
-        <p>近縁の“別種”です。ビールに使うホップの和名は「セイヨウカラハナソウ」、日本の山に自生するのが「カラハナソウ（唐花草）」。いわば親戚どうしで、どちらも酒に苦味と香りをもたらします。だから、唐花草で醸す花酛は「日本に昔からあったホップの酒」とも言えるのです。</p>
-        <h2 class="sub-h tight">花酛のお酒は、<span class="accent">どこで買える</span>？</h2>
-        <p>haccobaの公式オンラインショップや取扱酒販店、楽天市場などで手に入ります。少量生産で、季節やロットによって入荷が変わるため、気になる一本は見かけたときが買いどきです。</p>
+        <h3 class="sub-h tight">花酛は、<span class="accent">何と読む</span>？</h3>
+        <p>「はなもと」と読みます。「酛（もと）」は酒母のことで、生酛（きもと）や山廃酛の「酛」と同じ字です。『諸国ドブロク宝典』の目次では「はなモト」と書かれています。</p>
+        <h3 class="sub-h tight">唐花草とビールのホップは、<span class="accent">同じもの</span>？</h3>
+        <p>同じ種の、別の変種です。学名はどちらも <i>Humulus lupulus</i> で、唐花草（カラハナソウ）は日本に自生する変種、ビールのホップは日本では栽培される変種です。ホップには「セイヨウカラハナソウ」という別名もあります。くわしくは<a href="#karahanasou">唐花草とホップ</a>へ。</p>
+        <h3 class="sub-h tight">唐花草は、どこに<span class="accent">生えて</span>いる？</h3>
+        <p>国内では北海道と本州の中部より北に分布します。石川県レッドデータブック（2010）では、準絶滅危惧とされています。</p>
+        <h3 class="sub-h tight">花酛のお酒は、どんな<span class="accent">味</span>？</h3>
+        <p>酒によって違います。haccoba の公式の説明では、はなうたドロップスは「唐花草の軽やかな苦味」で「お米と麹のやさしい味わい」を際立たせたどぶろく、「水を編む」は唐花草が「通常の日本酒より少しだけフルーティーさやハーバルなニュアンス」を添える酒です。はなうたホップスは、そこに西洋のアロマホップの香りが加わります。</p>
+        <h3 class="sub-h tight">なぜ「<span class="accent">幻</span>」と呼ばれる？</h3>
+        <p>『諸国ドブロク宝典』の目次に「幻のはなモト」という章があり、haccoba も「幻のどぶろく製法」と紹介しています。くわしくは<a href="#record">『諸国ドブロク宝典』と「幻」</a>へ。</p>
+        <h3 class="sub-h tight">花酛は、日本酒の<span class="accent">製法</span>？</h3>
+        <p>どぶろくの製法として伝わってきたものです。haccoba は清酒（日本酒）の製造免許を持っておらず、花酛の酒は「その他の醸造酒」として造っています。</p>
+        <h3 class="sub-h tight">花酛のどぶろくを、<span class="accent">家で造って</span>もいい？</h3>
+        <p>いいえ。製造免許を受けずにアルコール分1度以上の酒を造ることは、自分で飲むためでも酒税法で禁じられています。くわしくは<a href="doburoku-jikasei.html">どぶろくを家で作ると違法？</a>へ。</p>
+        <h3 class="sub-h tight">花酛のお酒は、<span class="accent">どこで買える</span>？</h3>
+        <p>haccoba の公式オンラインショップや取扱店で買えます。売り切れや入れ替わりがあるので、最新の在庫は公式ショップで確かめてください。saketto の<a href="../brewery/haccoba.html">haccoba のページ</a>に、収録している銘柄と買える場所をまとめています。</p>
       </div>
     </section>
 {divider()}
     <section class="section">
-{section_meta("11", "READ ON / もっと味わう")}
+{section_meta("10", "READ ON / もっと味わう")}
       <div class="prose">
-        <p>花酛は、クラフトサケの自由を支える原点のひとつ。木桶仕込みや全麹など、ほかの造りのことばも知れば、ひと口の背景がさらに立体的になる。</p>
+        <p>花酛は、どぶろくの古い製法のひとつ。どぶろくそのものや、ほかの造りのことばも知れば、一杯の背景がさらに立体的になる。</p>
         <div class="callout">
           <div class="callout__label">楽しむ前に</div>
           <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
         </div>
         <div class="readmore">
-          <a href="kioke.html">
+          <a href="doburoku.html">
             <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">どぶろくとは</div>
+          </a>
+          <a href="kioke.html">
+            <div class="readmore__k">DEEP</div>
             <div class="readmore__t">木桶仕込みとは</div>
           </a>
           <a href="osusume.html">
@@ -1957,15 +2077,15 @@ def build_hanamoto():
 
   </div>
 """
-    html = page_head("花酛（はなもと）とは — 東洋のホップで醸す、幻のどぶろく",
-                     "花酛（はなもと）とは何か。東北に伝わる幻のどぶろく製法で、「東洋のホップ」唐花草を使いビールのように醸す。なぜ幻になり、haccobaがどう甦らせ、それがなぜクラフトサケの原点なのかを、一次情報をもとに深掘りします。",
+    html = page_head("花酛（はなもと）とは — 唐花草で醸す“幻”のどぶろく製法とhaccoba",
+                     "花酛（はなもと）とは、ホップと同じ種の変種「唐花草（カラハナソウ）」を使うどぶろくの製法。『諸国ドブロク宝典』に残り、haccobaが「東北に伝わる幻のどぶろく製法」として復刻した。唐花草とホップの違い、記録、いま飲める酒を一次資料で解説します。",
                      "/guide/hanamoto.html", "article")
     html += masthead(article_masthead_label("hanamoto"), "A Field Guide")
     html += article_crumbs("hanamoto")
     html += hero(
         article_eyebrow("hanamoto"),
-        '花酛とは。<br>米とホップの、<span class="accent">古い約束</span>。',
-        "東北に伝わる幻のどぶろく製法、花酛。東洋のホップ「唐花草」で醸すその酒に、クラフトサケの自由の原点がある。")
+        '花酛とは。<br>米とホップの、<span class="accent">古い出会い</span>。',
+        "唐花草を使う、東北に伝わるとされるどぶろくの製法。本に記された「はなモト」を、福島の蔵が今の酒にした。")
     html += body
     html += footer()
     return html
@@ -2152,11 +2272,11 @@ def build_doburoku():
         <h3 class="sub-h tight">どんな<span class="accent">味</span>がする？</h3>
         <p>甘酒のような甘口から、ヨーグルトのような酸味のあるもの、発泡するものまでさまざまです。米粒が残る、とろりとした口当たりが共通点です。くわしくは上の「味わいと造り」へ。</p>
         <h3 class="sub-h tight">どぶろくを<span class="accent">家で造って</span>もいい？</h3>
-        <p>いいえ。家庭で造ることは法律で禁じられています。製造免許を受けずに、アルコール分1度以上の酒や、酒母・もろみを造ると、酒税法違反になります（10年以下の拘禁刑または100万円以下の罰金）。梅酒づくりのような例外は、自分で飲むために、課税済みのアルコール分20度以上の酒に梅などを漬ける場合に限られます。米・麦などの穀類やそのこうじ、ぶどうなどは混ぜられず、漬けたあとに発酵させることも、販売することもできません（国税庁）。</p>
+        <p>いいえ。家庭で造ることは法律で禁じられています。製造免許を受けずに、アルコール分1度以上の酒や、酒母・もろみを造ると、酒税法違反になります（10年以下の拘禁刑または100万円以下の罰金）。梅酒づくりのような例外は、自分で飲むために、課税済みのアルコール分20度以上の酒に梅などを漬ける場合に限られます。米・麦などの穀類やそのこうじ、ぶどうなどは混ぜられず、漬けたあとに発酵させることも、販売することもできません（国税庁）。くわしくは<a href="doburoku-jikasei.html">どぶろくを家で作ると違法？</a>へ。</p>
         <h3 class="sub-h tight">どぶろく特区とは？</h3>
         <p>構造改革特別区域法の特例です。国の認定を受けた特区の中で、農家民宿などを営む農業者が、自ら生産した米（これに準ずるものを含む）でこさない濁酒を自分の製造場で造る場合に、年6キロリットルの最低製造数量が適用されません。製造免許は必要です。</p>
         <h3 class="sub-h tight">開けるときに<span class="accent">吹きこぼれ</span>ませんか？</h3>
-        <p>生タイプや活性タイプは瓶内で発酵が続いていることがあり、勢いよく噴き出すことがあります。<strong>よく冷やし、瓶を立てたまま、栓を少しずつ開けてはガスを逃がす</strong>——これを数回くり返すのが基本です。シンクの上で開けると安心です。商品に開け方の案内があれば、それに従ってください。</p>
+        <p>生タイプや活性タイプは瓶内で発酵が続いていることがあり、勢いよく噴き出すことがあります。<strong>よく冷やし、瓶を立てたまま、栓を少しずつ開けてはガスを逃がす</strong>——これを数回くり返すのが基本です。シンクの上で開けると安心です。商品に開け方の案内があれば、それに従ってください。くわしくは<a href="doburoku-hozon.html">どぶろくの開け方・保存方法・賞味期限</a>へ。</p>
         <h3 class="sub-h tight">どこで<span class="accent">買え</span>ますか？</h3>
         <p>酒販店、蔵の直売所や公式の通販、ネット通販、ふるさと納税などで買えます。入口ごとの違いは<a href="doko-de-kaeru.html">クラフトサケはどこで買える？</a>にまとめています。</p>
       </div>
@@ -2974,7 +3094,7 @@ NOMERU_STORY = {
     ],
     "amanosato": [
         "福岡・福智町で2025年に生まれた蔵。福岡県産の山田錦、合鴨農法のヒノヒカリ、町でとれた無農薬の果物やハーブで、「在る」シリーズなどを醸す。",
-        "ふだんの来訪・試飲の案内は公式に無いが、2025年に初めての蔵開きを開き、<strong>第2回を2026年11月1日に開く</strong>（入場無料）。催しは公式の催しページで告知されるので、<strong>門が開く日を狙って訪ねたい</strong>。",
+        "ふだんの来訪・試飲の案内は公式に無いが、2025年に初めての蔵開きを開き、<strong>2026年11月1日に第2回を開いた</strong>（入場無料）。催しは公式の催しページで告知されるので、<strong>門が開く日を狙って訪ねたい</strong>。",
     ],
 }
 
@@ -3201,6 +3321,603 @@ def build_nomeru_kura():
 
 # ────────────── 実行 ──────────────
 
+# ────────────── 記事：どぶろくの開け方・保存方法・賞味期限（KNOW） ──────────────
+
+# 蔵ごとの公式表示（2026-12-09〜10 に各蔵の公式ページで原文確認。調査メモ: ナレッジ/記事調査_20261209/hozon_kura_1.md・hozon_kura_2.md）
+# 🔴 原文の言い回しを崩さない。公式で確認できない値（取扱店だけの表記）は載せない
+HOZON_KURA = [
+    {"slug": "nondo", "item": "どぶろく 水酛・生酛・速醸（生）",
+     "keep": "「必ず冷蔵（3度以下）で保存」。振動を避けて移動・保管",
+     "open": "よく冷えた状態で、瓶の下にボウルを置き、蓋をゆっくり開け閉めしてガス抜き。「20分以上かかる場合も」",
+     "date": "開封後はお早めに",
+     "src": "https://nondo-tono.life/products/どぶろく-水酛"},
+    {"slug": "nondo", "item": "どぶろく 速醸火入れ",
+     "keep": "直射日光を避けて冷蔵保存",
+     "open": "「生のどぶろく特有の噴き出しがないため扱いやすく」",
+     "date": "冷蔵保存の上、お早めに",
+     "src": "https://nondo-tono.life/products/%E3%81%A9%E3%81%B6%E3%82%8D%E3%81%8F-%E9%80%9F%E9%86%B8%E7%81%AB%E5%85%A5%E3%82%8C-500ml"},
+    {"slug": "haccoba", "item": "はなうたホップス ほか（生のおり酒）",
+     "keep": "到着後すぐに冷蔵保管",
+     "open": "長期間の保管で吹き出す可能性。よく冷やし、ガスを抜くようにゆっくり開栓。注ぐ前にゆっくり混ぜる",
+     "date": "期限の記載なし",
+     "src": "https://haccoba.com/products/hanauta-hops23"},
+    {"slug": "heiwa-namba", "item": "平和どぶろく（難波・兜町の瓶）",
+     "keep": "冷蔵で保存",
+     "open": "まれに吹きこぼれる。「振る前に開栓し、再度キャップを閉めてゆっくりと混ぜて」",
+     "date": "「賞味期限はございません」。開栓後はお早めに",
+     "src": "https://www.makuake.com/project/heiwashuzou_namba/"},
+    {"slug": "amanosato", "item": "在る 小暖 Premium（強い微発泡）",
+     "keep": "要冷蔵。振らずに立てて保存",
+     "open": "冷やした状態のまま、キャップを少しずつ緩めてガスを抜きながら開栓",
+     "date": "期限の記載なし",
+     "src": "https://shop.amanosato-sake.com/products/koharu_premium-500ml"},
+    {"slug": "nomu", "item": "TABERU（どぶろく）",
+     "keep": "要冷蔵。全商品をクール便で配送",
+     "open": "開栓時は吹きこぼれに注意",
+     "date": "<strong>賞味期限 製造より6ヶ月（未開封時）</strong>。開栓後はお早めに",
+     "src": "https://nomu.okinawa/products/クラフト酒-taberu-タベル"},
+    {"slug": "cultiva", "item": "Sankeinishiki（生酛・木桶仕込み・瓶燗火入れ）",
+     "keep": "要冷蔵（4℃以下）。「噴きこぼれや破瓶の恐れがあるため、常温放置はお避けください」",
+     "open": "火入れ後も発酵がわずかに続くことがある。よく冷やし、振らずにゆっくり開栓",
+     "date": "期限の記載なし。開栓後はお早めに",
+     "src": "https://cultiva-sake.com/item/sankeinishiki-nagano-2025by/"},
+    {"slug": "happy-taro", "item": "湖北はみ出し米 ほか（公式ショップの酒）",
+     "keep": "要冷蔵 5℃以下。製造年月を表示",
+     "open": "「噴き出し注意！ゆっくりお開けください。」",
+     "date": "期限の記載なし（製造年月のみ）",
+     "src": "https://happytaro.thebase.in/items/65530586"},
+    {"slug": "dejima-hosendo", "item": "芳扇（吟雲・桜雲・友・波 ほか）",
+     "keep": "保存温度の記載なし。クール便で配送",
+     "open": "発酵由来の発泡感があるため、よく冷やして強く振らずにゆっくり",
+     "date": "期限の記載なし",
+     "src": "https://shop.djm-hosendo.co.jp/products/detail/119"},
+    {"slug": "adachi-noujo", "item": "KOYOI",
+     "keep": "「直射日光を避け、冷蔵にて保管してください」",
+     "open": "開栓手順の記載なし",
+     "date": "期限の記載なし",
+     "src": "https://adachi-noujo.com/product/koyoi-1/"},
+    {"slug": "ine-to-agave", "item": "全商品",
+     "keep": "裏ラベルに「要冷蔵」とあれば冷蔵、なければ冷暗所",
+     "open": "開栓手順の記載なし",
+     "date": "開封後は「要冷蔵」と書かれていなくても冷蔵",
+     "src": "https://shop.inetoagave.com/products/%E7%81%AB%E6%8A%98"},
+    {"slug": "sakenova", "item": "Brew Note シリーズ（生酒）",
+     "keep": "生酒のため要冷蔵。必ず冷蔵庫で保管",
+     "open": "開栓手順の記載なし",
+     "date": "期限の記載なし",
+     "src": "https://sakenovabrewery.jp/products/brewnote001"},
+    {"slug": "iyasaka", "item": "ITTEKI 十割麹酒（公式ストアの現行品）",
+     "keep": "要冷蔵（無濾過生酒など）。通常便で届いても到着後は冷蔵",
+     "open": "開栓手順の記載なし",
+     "date": "期限の記載なし",
+     "src": "https://iyasaka-brewery.com/policies/shipping-policy"},
+    {"slug": "linne", "item": "800 シリーズ",
+     "keep": "冷蔵（10℃以下）または冷暗所。800 米は「冷蔵保管（10℃以下）推奨 常温可」",
+     "open": "開栓手順の記載なし",
+     "date": "期限の記載なし",
+     "src": "https://linne-co.jp/products/800-003-002"},
+    {"slug": "tokyo-station", "item": "東京駅 どぶろく（店頭販売の瓶）",
+     "keep": "ボトルはすべて瓶火入れ。生どぶろくはバーでの提供のみ",
+     "open": "具体的な手順の記載なし",
+     "date": "「BEST BEFOREの表示がありますが、消費期限ではありません」",
+     "src": "https://www.tokyostation-sakebrewery.com/"},
+    {"slug": "fermenteria", "item": "サケベイビー（店頭テイクアウトの活性生酒）",
+     "keep": "冷蔵庫で保管。2日以上保管するなら冷凍庫（2024年の公式発表）",
+     "open": "カップにガス抜き穴があるので、必ず立てて持ち運ぶ",
+     "date": "なるべく当日中に",
+     "src": "https://prtimes.jp/main/html/rd/p/000000003.000135255.html"},
+]
+
+
+def build_hozon():
+    # 🔴 嘘ゼロ：2026-12-09〜10 に一次資料で作成（調査メモ: ナレッジ/記事調査_20261209/hozon_kouteki.md・hozon_kura_1.md・hozon_kura_2.md）
+    #   期限表示の省略：食品表示基準 第3条第3項 https://laws.e-gov.go.jp/law/427M60000002010 ／国税庁「食品表示法における酒類の表示のQ&A」問25
+    #   表示義務事項：酒類業組合法 第86条の5・施行令 第8条の3 ／清酒の製造時期は令和4年国税庁告示第30号で任意（2023-01-01施行）
+    #   どぶろく＝その他の醸造酒：酒類総合研究所「日本酒ラベルの用語事典」https://www.nrib.go.jp/sake/pdf/nlziten_j.pdf
+    #   保管温度・老香・日光臭・縦置き・冷凍で容器破損・開栓後1か月（清酒）：酒類総合研究所「日本酒保管ガイド」https://www.nrib.go.jp/sake/pdf/seisyu_hokan_guide_jp.pdf
+    #   生酒・にごり酒（賞味期限が短くなる）・古いお酒：酒類総合研究所 FAQ https://www.nrib.go.jp/sake/sakefaq01.html ・sakefaq02.html
+    #   開け方の手順：天領酒造 https://www.tenryou.co.jp/product/282 ／酒田醗酵 https://sakatahakko.com/products/gindobu/happou ／山岡酒造 https://zuikan.jp/shouhin_20230112/
+    #     小金井酒造 https://koganeishuzou.com/masuyadobu/ ／仙醸 https://www.senjyo.co.jp/2013/03/19/696/ ／金井酒造店（にごり酒の解説）／旭酒造 FAQ https://www.asahishuzo.ne.jp/faq/
+    #   冷凍前提の商品：三輪酒造 https://miwashuzo.co.jp/item/doburoku/ ・/item/namagenshu/
+    #   上澄み：朝日酒造 KUBOTAYA https://magazine.asahi-shuzo.co.jp/know/89
+    #   内圧の事故：NITE 事故情報 https://www.nite.go.jp/data/000005567.pdf ／東京都生活文化局（ペットボトル飲料）
+    #   🔴 書かないこと：「どぶろくの賞味期限は○日」と一律に／「日本酒は製造年月の表示が義務」（2023年から任意・どぶろくは清酒ではない）／
+    #     「どぶろくは○℃で保存」と公的基準のように（公的な数字は清酒向けの4℃以下だけ）／冷凍保存の一般化／清酒の「1か月以内」をどぶろくの数字に／
+    #     「火入れなら噴き出さない」（酒田醗酵・Cultiva・獺祭の例）／国民生活センターがどぶろくの噴き出しに注意喚起している（見つからない）
+    from breweries_master import by_slug as _by
+
+    type_rows = [
+        ("生（火入れなし）・活性", "冷蔵。蔵の表示では「3度以下」「5℃以下」など",
+         "よく冷やし、立てたまま、振らずに、少しずつガスを抜く", "期限を書かない蔵が多い。「お早めに」「当日中に」"),
+        ("火入れ", "冷蔵を求める蔵が多い。一回火入れで「常温保存可」とする酒もある",
+         "火入れでも発酵が続き、噴くことがある", "「BEST BEFORE」は「消費期限ではありません」とする蔵も"),
+        ("冷凍で届くもの", "冷凍庫。解凍は流水か冷蔵庫で（メーカーの案内）",
+         "メーカーによっては「必ず開栓した後に解凍」", "冷凍のままなら長く保てるとするメーカーもある"),
+    ]
+    type_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="保存">{b}</td><td data-label="開け方">{c}</td><td data-label="期限">{d}</td></tr>\n'
+                        for a, b, c, d in type_rows)
+
+    kura_html = ""
+    for r in HOZON_KURA:
+        name = _by(r["slug"])["name"]
+        kura_html += (f'            <tr><td class="nm"><a href="../brewery/{r["slug"]}.html">{name}</a>'
+                      f'<span class="cmp-sub">{r["item"]}</span></td>'
+                      f'<td data-label="保存">{r["keep"]}</td><td data-label="開け方">{r["open"]}</td>'
+                      f'<td data-label="期限・開栓後">{r["date"]}</td>'
+                      f'<td data-label="出典"><a href="{r["src"]}" target="_blank" rel="noopener">公式</a></td></tr>\n')
+    n_kura = len({r["slug"] for r in HOZON_KURA})
+
+    body = f"""
+  <div class="article">
+
+    <section class="section">
+{section_meta("01", "ANSWER / 結論")}
+      <div class="prose">
+        <p class="lead">どぶろくは、<span class="accent">冷やしてから、少しずつ</span>開ける。保存は冷蔵庫に立てて。賞味期限はラベルと蔵の案内で確かめる——法律上、お酒には期限を書かなくてよいので、<strong>どぶろくの期限は蔵ごとに違う</strong>。</p>
+        <p>どぶろくは、もろみをこさずに瓶に詰めた米の酒だ。火入れ（加熱殺菌）をしない生のものは、瓶の中で酵母が生きていて、発酵が続くことがある。だから<strong>開けた瞬間に噴き出したり、置いておくうちに味が変わったり</strong>する。ふつうの日本酒の感覚で扱うと、失敗しやすい酒なのだ。</p>
+        <p>この記事では、酒類総合研究所などの公的な資料と、メーカーや蔵が公式に出している手順をもとに、開け方・保存・賞味期限をまとめた。saketto 収録の{n_kura}蔵が公式に書いている表示も、一覧にしている。先に要点を3つ書いておく。</p>
+        <ul class="answer-list">
+          <li><strong>開け方</strong>　よく冷やす、立てておく、振らない、栓を少し緩めてはガスを抜いて閉める——を繰り返す。</li>
+          <li><strong>保存</strong>　冷蔵庫に立てて、光を避ける。冷凍は、冷凍で売られている商品のほかは避ける。</li>
+          <li><strong>賞味期限</strong>　お酒は期限の表示を省略できる。「製造から6か月」と書く蔵もあれば、「賞味期限はございません」と書く蔵もある。開けたら早めに。</li>
+        </ul>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("02", "QUICK GUIDE / タイプ別の早見表")}
+      <div class="prose">
+        <h2 class="sub-h">生か、火入れか。<span class="accent">それだけで</span>扱いが変わる。</h2>
+        <p>まずラベルで、<strong>生（火入れなし）か、火入れか</strong>を見る。「生」「生酒」「活性」と書かれていれば、瓶の中で発酵が続いているかもしれない酒だ。迷ったら、生のつもりで扱えば間違いない。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>タイプ</th><th>保存</th><th>開け方</th><th>期限の考え方</th></tr></thead>
+          <tbody>
+{type_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">出典：各蔵・メーカーの公式表示（下の一覧と本文）、酒類総合研究所。商品ごとの表示がある場合は、そちらを優先してください。</p>
+    </section>
+{divider()}
+    <section class="section" id="why">
+{section_meta("03", "WHY / なぜ噴き出す・吹きこぼれるのか")}
+      <div class="prose">
+        <h2 class="sub-h">瓶の中で、<span class="accent">まだ発酵</span>している。</h2>
+        <p>酒類総合研究所は、粗くこしただけの活性清酒（にごり酒）について、「生のものは酵母が生きており、常温では発酵して炭酸ガスが発生することがあるため、取り扱いに注意が必要」と説明している。こしていないどぶろくの生も同じで、<strong>酵母が糖を食べて、瓶の中にガスをためていく</strong>。</p>
+        <p>開けたとたんに噴き出す、吹きこぼれる——その原因は温度にある。岐阜の天領酒造は、生どぶろくの注意書きで「酵母が生きているため、温度が上がると発酵が進み、容器内の圧力が高まります」と書く。<strong>温度が上がるほど、瓶の中の圧力は高くなる</strong>。冷蔵庫から出して置いておいたり、ぬるいまま開けたりすると噴きやすいのは、このためだ。</p>
+        <h3 class="sub-h tight">火入れなら、<span class="accent">安心</span>？</h3>
+        <p>火入れをすると酵母の働きは止まる。岩手・遠野の nondo は、火入れのどぶろくを「生のどぶろく特有の噴き出しがないため扱いやすく」と紹介している。ただし、<strong>火入れなら絶対に噴かない、とは言えない</strong>。福岡の Cultiva糸島醸造所は、瓶燗火入れをしていても「残存する酵母の働きにより、わずかに発酵が続いている場合があります」として、開栓時の吹き出しに注意を促している。山形の酒田醗酵が出す火入れの発泡どぶろくも、ガス圧の高い酒として開栓の手順を案内している。</p>
+        <h3 class="sub-h tight">揺らした直後も、<span class="accent">噴きやすい</span></h3>
+        <p>天領酒造は「2時間以上の車移動後に開栓し、噴き出した事例があります」と書き、酒田醗酵は、届いたあとは「お酒が落ち着くまで冷蔵庫で数日置いて下さい」と案内している。nondo も、生のどぶろくは「可能な限り振動を避けて移動・保管してください」。<strong>持ち帰った日や届いた日に、すぐ開けない</strong>のがいちばんの予防だ。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="open">
+{section_meta("04", "HOW TO OPEN / 開け方")}
+      <div class="prose">
+        <h2 class="sub-h">噴き出さない、<span class="accent">6つの手順</span>。</h2>
+        <p>蔵やメーカーの公式の手順を突き合わせると、言っていることはほとんど同じだった。共通する流れを、順番に並べる。</p>
+        <ol class="steps">
+          <li><strong>よく冷やす</strong>　冷蔵庫でしっかり冷やしたまま開ける。天領酒造は「暖かい状態では、噴き出しや開栓困難の原因になります」。持ち帰った直後や届いた直後は、冷蔵庫で落ち着かせる。</li>
+          <li><strong>立てておく</strong>　冷蔵庫の中でも寝かせない。栓にガス抜きの穴がある瓶は、横にしないよう案内されている（小金井酒造・仙醸）。</li>
+          <li><strong>振らない</strong>　にごっていても、開ける前に振って混ぜない。混ぜるのは、ガスが抜けてから。</li>
+          <li><strong>汚れてよい場所で</strong>　汚れて困る物のそばでは開けない。天領酒造は、心配なら浴室などで開けるようすすめている。瓶の下にボウルを置き、タオルや布巾を用意する（nondo・酒田醗酵・金井酒造店）。</li>
+          <li><strong>少し緩めて、閉める</strong>　栓を一気に開けない。少し緩めてガスを逃がし、泡が上がってきたら閉める。落ち着いたら、また少し緩める。これを繰り返す。nondo は「ガス抜きが完了するまで20分以上かかる場合も」と書いている。</li>
+          <li><strong>混ぜてから注ぐ</strong>　ガスが抜けたら、栓を閉めて瓶をゆっくり上下に返し、沈んだ澱（おり）を混ぜる。nondo は、ボウルにあけてお玉で混ぜてから取り分ける方法も案内している。</li>
+        </ol>
+        <p>混ぜる順番は、蔵によって少し違う。平和酒造は「振る前に開栓し、再度キャップを閉めてゆっくりと混ぜてください」と、先に開けてから混ぜる。酒田醗酵は、ガス抜きと天地返しを交互に2〜3回繰り返す手順を示している。逆に、みんなのさかぐらの微発泡どぶろく「いちごヨーグル」のように、「開栓前は軽く上下に混ぜてから」と案内する商品もある。<strong>瓶やラベルに手順が書いてあれば、それがいちばん確か</strong>だ。</p>
+        <h3 class="sub-h tight">やってはいけないこと</h3>
+        <ul class="answer-list">
+          <li><strong>ぬるいまま開ける</strong>　圧力が高くなっていて、噴き出しやすい。</li>
+          <li><strong>振ってから開ける</strong>　ガスが一気に出る。</li>
+          <li><strong>ガラスの容器に移し替える</strong>　天領酒造は「ガラス容器への移し替えは絶対にしないでください」「内圧により破損する危険があります」としている。移すなら、炭酸飲料に使えるPETボトルに。</li>
+          <li><strong>開けかけで放っておく</strong>　室内に置いていた炭酸飲料の瓶で、栓の留め具をはがして置いたところ、1〜2分後に栓が飛び出して目に当たった事故が報告されている（製品評価技術基盤機構）。開けると決めたら、目を離さない。</li>
+        </ul>
+        <div class="callout">
+          <div class="callout__label">噴き出してしまったら</div>
+          <p>泡が上がってきたら栓を閉め、落ち着くのを待ってから、また少しずつ開けてください。山岡酒造は「液面を注意しながら、根気よく開け閉め」するよう案内しています。キャップの部分から漏れていたら、nondo の案内のように清潔な布巾で拭き取ります。</p>
+        </div>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="keep">
+{section_meta("05", "STORAGE / 保存方法")}
+      <div class="prose">
+        <h2 class="sub-h">冷蔵庫に、<span class="accent">立てて</span>、光を避ける。</h2>
+        <p>どぶろくを名指しした公的な保存温度は、見当たらない。参考になるのは日本酒の目安で、酒類総合研究所は<strong>生酒・発泡性清酒・吟醸酒は「４℃以下」</strong>で、原則として冷蔵庫に、推奨温度がわからない酒は「５～15℃」の涼しい場所に、としている。蔵の表示では、nondo の生どぶろくが「3度以下」、天領酒造の生どぶろくとハッピー太郎醸造所が「5℃以下」、Cultiva が銘柄により「4℃以下」「10℃以下」。<strong>生のどぶろくは、冷蔵庫に入れるのが基本</strong>と考えてよい。</p>
+        <p>温度のほかに気をつけたいのが、光と向きだ。酒類総合研究所は、日本酒を傷める3つの要素を「温度」「光」「酸素」とし、紫外線に当たると「日光臭」という玉ねぎのような異臭が出ること、長く置くと「老香（ひねか）」という焦げたような香りが出ることを挙げている。紫外線は蛍光灯の光にも含まれる。<strong>瓶は立てて保管するのが基本</strong>で、光が避けられないときは瓶を紙で包むのも効果的だという。</p>
+        <h3 class="sub-h tight">常温で置いてもいい？</h3>
+        <p>生のどぶろくは避けたい。nondo は「常温で放置すると瓶から吹き出す場合がございます」、Cultiva は火入れの酒でも「噴きこぼれや破瓶の恐れがあるため、常温放置はお避けください」と書いている。一方で、足立農醸の一回火入れの酒のように「常温保存可」、LINNÉ の「800 米」のように「冷蔵保管（10℃以下）推奨 常温可」とする酒もある。稲とアガベは、裏ラベルに「要冷蔵」とあれば冷蔵、なければ冷暗所、と案内している。<strong>ラベルの「要冷蔵」が判断の目印</strong>になる。</p>
+        <h3 class="sub-h tight">冷凍してもいい？</h3>
+        <p>瓶のどぶろくを家庭で冷凍するのは避けたい。酒類総合研究所は、冷凍庫（－18℃以下）で日本酒を保管すると「凍結し容器が破損してしまう可能性が高い」と注意している。</p>
+        <p>ただし、<strong>はじめから冷凍で売られている商品</strong>は別だ。岐阜の三輪酒造は「白川郷」の銘柄で、発酵中のもろみを生で瓶に詰め、マイナス20度で凍らせて出荷する「冷凍どぶろく」を出している。同社は、解凍は流水（お湯は厳禁）か冷蔵庫で行い、「必ず開栓した後に解凍をして下さい」と注意している。冷凍の商品は、その商品の案内どおりに扱いたい。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="kigen">
+{section_meta("06", "BEST BEFORE / 賞味期限")}
+      <div class="prose">
+        <h2 class="sub-h">お酒には、期限を<span class="accent">書かなくてよい</span>。</h2>
+        <p>どぶろくの瓶を見て、賞味期限が見つからないことがある。それは表示漏れではない。食品表示基準（第3条第3項）は、<strong>酒類について「消費期限又は賞味期限」と「保存の方法」の表示を省略してよい</strong>と定めている。国税庁の Q&amp;A も同じで、表示する場合は食品表示基準に沿う必要がある、としている。</p>
+        <p>お酒のラベルに必ず書かれるのは、製造者の名前と所在地、内容量、品目、アルコール分など（酒類業組合法）。日本酒の「製造時期（製造年月）」も、かつては必ず書く項目だったが、2023年1月から任意の記載になった。しかも<strong>どぶろくは清酒ではなく「その他の醸造酒」</strong>なので、清酒の表示のルールはそもそも当てはまらない。期限を書くかどうかは、蔵が決めている。</p>
+        <h3 class="sub-h tight">蔵によって、<span class="accent">こんなに違う</span></h3>
+        <ul class="answer-list">
+          <li><strong>数字で書く</strong>　沖縄の NOMU醸造所は、どぶろく「TABERU」に「賞味期限 製造より6ヶ月（未開封時）」。神奈川の小金井酒造は「升屋のどぶろく」の賞味期限を「一か月」としている。</li>
+          <li><strong>期限は無いと書く</strong>　平和酒造は、平和どぶろくについて「賞味期限はございませんが、開栓後はお早めに」。</li>
+          <li><strong>目安として書く</strong>　東京駅酒造場は「BEST BEFOREの表示がありますが、消費期限ではありません」。</li>
+          <li><strong>製造年月だけ書く</strong>　ハッピー太郎醸造所は、酒の商品ページに製造年月と「要冷蔵 5℃以下」を表示している。</li>
+        </ul>
+        <p>saketto 収録の蔵を調べた範囲では、多くの蔵が期限を書かず、「お早めに」とだけ案内していた。<strong>「どぶろくの賞味期限は○日」と一律に言える数字は無い</strong>。</p>
+        <h3 class="sub-h tight">期限を過ぎたら、<span class="accent">飲めない</span>？</h3>
+        <p>酒類総合研究所は、古くなったお酒について「古くなったお酒が原因で、健康上の問題が起きることはありませんが、貯蔵中の酸素・温度・光の影響で、酒質が変化していることが考えられます」としている。生酒についても「貯蔵により酒質は変わるものの、飲めなくなることではありません」。にごり酒は火入れをしないことが多く、「酒質が変わりやすいため賞味期限が短くなります」。いずれも、清酒などについての一般的な説明だ。</p>
+        <p>つまり、期限は「その酒がいちばんおいしい時期」の目安と考えるとよい。生のどぶろくは、時間とともに味わいが変わっていく。平和酒造は、店で出す火入れをしないどぶろくについて、数日たって熟成が少しずつ進むと「旨みや香りの奥深さが増していく」と紹介している。<strong>見た目やにおいがおかしいと感じたら飲まず、気になることは蔵に問い合わせたい</strong>。</p>
+        <h3 class="sub-h tight">開けたら、何日もつ？</h3>
+        <p>どぶろくの開栓後の日数を示した公的な資料は見当たらない。酒類総合研究所が示す「遅くても１か月以内」は清酒（日本酒）についての目安で、生のどぶろくにはそのまま当てはめにくい。saketto 収録の蔵でも、日数を書いている蔵はなかった。案内がある蔵も「開栓後はお早めに」まで（Fermenteria の「サケベイビー」は「なるべく当日中に」）。開けたら<strong>栓をしっかり閉めて、立てて冷蔵庫へ</strong>。ガスは抜けていくので、しゅわしゅわ感を楽しむなら早めに（発泡するにごり酒について「その日のうち〜数日」と案内する蔵もある）。haccoba は、王冠を再び蓋に使えるとし、ワインやシャンパン用のストッパーがあればそれで栓をするよう勧めている。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="kura">
+{section_meta("07", "BY BREWERY / 蔵ごとの公式表示")}
+      <div class="prose">
+        <h2 class="sub-h">{n_kura}蔵の、<span class="accent">公式の言葉</span>で。</h2>
+        <p>saketto 収録の蔵が、公式サイトや公式ショップに書いている保存・開け方・期限の表示を集めた。表現は、なるべく原文のまま載せている。同じ蔵でも銘柄によって違うことがあるので、買った瓶のラベルも確かめてほしい。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare cmp--hozon">
+          <thead><tr><th>蔵・銘柄</th><th>保存</th><th>開け方</th><th>期限・開栓後</th><th>出典</th></tr></thead>
+          <tbody>
+{kura_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">2026年12月に各蔵の公式サイト・公式ショップ・公式発表で確認（平和どぶろくは平和酒造株式会社が実行者のクラウドファンディングのページ）。公式に記載が見つからなかった項目は「記載なし」としています。商品の改定で表示が変わることがあります。</p>
+    </section>
+{divider()}
+    <section class="section" id="carry">
+{section_meta("08", "CARRY / 持ち帰る・届く・贈る")}
+      <div class="prose">
+        <h2 class="sub-h">届いたら、<span class="accent">すぐ冷蔵庫</span>へ。</h2>
+        <p>生のどぶろくは、クール便で送る蔵も多い。NOMU醸造所は全商品をクール宅急便で送り、通常便は受け付けていない。さらに「クール便の保管期限は、最初の配達日より3日間」と、受け取りの期限まで案内している。不在が続くと返送されるので、受け取れる日に届くよう手配したい。</p>
+        <p>弥栄醸造のように通常便とクール便を選べる蔵もあるが、同社は「要冷蔵の商品は、配送方法にかかわらず到着後に冷蔵保存してください」としている。届いたら箱から出して、<strong>立てて冷蔵庫に入れ、すぐには開けない</strong>。揺られてきた瓶は、冷蔵庫で落ち着かせてから開けるのが安全だ。</p>
+        <p>蔵や店で買って持ち帰るときも同じ。保冷バッグがあると安心で、仙台駅の Fermenteria は、店頭のテイクアウトの生酒「サケベイビー」について、カップにガス抜きの穴があるので「必ず立てた状態で」持ち運ぶよう案内している。贈りものにするなら、要冷蔵であることと、開けるときの注意をひとこと添えたい。贈り方は<a href="gift.html">ギフトに贈るクラフトサケ</a>にもまとめた。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="uwazumi">
+{section_meta("09", "LAYERS / 上澄みと澱")}
+      <div class="prose">
+        <h2 class="sub-h">上澄みから飲むか、<span class="accent">混ぜて</span>飲むか。</h2>
+        <p>しばらく置いたどぶろくは、上が澄み、下に白い澱（おり）が沈む。澱は、もろみの中にある原料の米や米麹、その分解物、酵母のことだ（酒類総合研究所）。</p>
+        <p>飲み方は好みでいい。新潟の朝日酒造は、にごり酒の楽しみ方として、混ぜてとろりとした口当たりにする飲み方と、<strong>まず上澄みのすっきりした味を楽しみ、飲み進めるにつれて澱の口当たりを加えていく</strong>飲み方を紹介している。一本で二つの味が楽しめるのは、こさない酒ならではだ。</p>
+        <p>気をつけたいのは混ぜ方で、<strong>活性のものや生のどぶろくは、開ける前に振らない</strong>。開けてガスを抜いてから、ゆっくり瓶を上下に返して混ぜる。発泡しないにごり酒なら、ゆっくり振ってから注いでもよいとする蔵もあるが、迷ったら「開けてから混ぜる」と覚えておけば安全だ。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="faq">
+{section_meta("10", "FAQ / よくある質問")}
+      <div class="prose">
+        <h3 class="sub-h tight">どぶろくの<span class="accent">賞味期限</span>はどれくらい？</h3>
+        <p>決まった長さはありません。お酒は賞味期限の表示を省略できるため、期限を書くかどうか、何か月にするかは蔵が決めています。NOMU醸造所の「製造より6ヶ月（未開封時）」のように数字を書く蔵もあれば、平和酒造のように「賞味期限はございません」とする蔵もあります。ラベルと蔵の案内を確かめてください。</p>
+        <h3 class="sub-h tight">賞味期限が<span class="accent">書いていない</span>のはなぜ？</h3>
+        <p>食品表示基準で、酒類は「消費期限又は賞味期限」と「保存の方法」の表示を省略してよいとされているからです。表示漏れではありません。くわしくは<a href="#kigen">賞味期限</a>へ。</p>
+        <h3 class="sub-h tight">期限切れのどぶろくは<span class="accent">飲める</span>？</h3>
+        <p>酒類総合研究所は、古くなったお酒が原因で健康上の問題が起きることはないが、酒質は変化していると説明しています（清酒などについての一般的な説明）。味や香りは変わっているので、見た目やにおいがおかしいと感じたら飲まないでください。</p>
+        <h3 class="sub-h tight">開けたあと、<span class="accent">何日</span>もつ？</h3>
+        <p>どぶろくについて日数を示した公的な資料はなく、案内がある蔵も「お早めに」です。栓をしっかり閉め、立てて冷蔵庫に入れ、早めに飲み切ってください。</p>
+        <h3 class="sub-h tight">常温で保存できる？</h3>
+        <p>生のどぶろくはできません。常温では発酵が進み、噴き出しや瓶が割れるおそれがあります。火入れの酒には「常温保存可」とするものもあるので、ラベルの「要冷蔵」の有無で判断してください。</p>
+        <h3 class="sub-h tight">冷凍できる？</h3>
+        <p>瓶のまま家庭で冷凍するのは避けてください。酒類総合研究所は、冷凍庫で保管すると容器が破損する可能性が高いと注意しています。冷凍で売られている商品は、その商品の案内に従ってください。</p>
+        <h3 class="sub-h tight">開けたら<span class="accent">噴き出して</span>しまった。</h3>
+        <p>泡が上がってきたら栓を閉め、落ち着くのを待ってから、また少しずつ開けてください。次からは、よく冷やし、振らずに、栓を少し緩めてはガスを抜く——を繰り返します。くわしくは<a href="#open">開け方</a>へ。</p>
+        <h3 class="sub-h tight">どれくらい冷やせば<span class="accent">噴かない</span>？</h3>
+        <p>決まった温度はありませんが、冷蔵庫でしっかり冷やすのが基本です。蔵の表示では、nondo の生どぶろくが「3度以下」、天領酒造の生どぶろくが「5℃以下」で冷蔵保存するよう案内しています。冷えていても、少しずつ開けてください。</p>
+        <h3 class="sub-h tight">ペットボトルに<span class="accent">移し替えて</span>もいい？</h3>
+        <p>ガラスの容器には移さないでください（内圧で割れる危険があります）。移すなら炭酸飲料に使えるPETボトルを使い、水やお茶用のボトルは使わないよう、天領酒造は注意しています。</p>
+        <h3 class="sub-h tight">上澄みだけ飲んでもいい？</h3>
+        <p>かまいません。上澄みはすっきり、混ぜればとろりと、一本で違う味が楽しめます。混ぜるときは、ガスを抜いてから瓶をゆっくり上下に返してください。</p>
+        <h3 class="sub-h tight">温めて飲んでもいい？</h3>
+        <p>銘柄によります。nondo は火入れのどぶろくを「冬はお燗にして」とすすめています。生や活性のものは、温めるとガスが出やすくなるので、まず冷えた状態でガスを抜いておくと安心です。飲み方は<a href="nomikata.html">クラフトサケの飲み方</a>にまとめています。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("11", "READ ON / もっと知る")}
+      <div class="prose">
+        <p>扱い方がわかったら、次は一本を選ぶ番。どぶろくとはどんな酒か、どこで買えるかも、あわせてどうぞ。</p>
+        <div class="callout">
+          <div class="callout__label">楽しむ前に</div>
+          <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
+        </div>
+        <div class="readmore">
+          <a href="doburoku.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">どぶろくとは</div>
+          </a>
+          <a href="nomikata.html">
+            <div class="readmore__k">KNOW</div>
+            <div class="readmore__t">クラフトサケの飲み方</div>
+          </a>
+          <a href="doko-de-kaeru.html">
+            <div class="readmore__k">CHOOSE</div>
+            <div class="readmore__t">どこで買える？</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+"""
+    html = page_head("どぶろくの開け方・保存方法・賞味期限 — 噴き出さない6つの手順",
+                     f"どぶろくは、よく冷やして立てたまま、栓を少しずつ緩めてガスを抜きながら開ける。保存は冷蔵庫に立てて光を避ける。お酒は賞味期限の表示を省略できるため期限は蔵ごとに違う。噴き出す理由、常温・冷凍の可否、開封後の目安、{n_kura}蔵の公式表示一覧まで解説します。",
+                     "/guide/doburoku-hozon.html", "article")
+    html += masthead(article_masthead_label("doburoku-hozon"), "A Field Guide")
+    html += article_crumbs("doburoku-hozon")
+    html += hero(
+        article_eyebrow("doburoku-hozon"),
+        'どぶろくの<br><span class="accent">開け方・保存・<br>賞味期限</span>',
+        "冷やして、ゆっくり。瓶の中でまだ発酵している酒の、噴き出さない開け方、冷蔵庫での置き方、賞味期限の読み方を、蔵の公式の言葉とともに。")
+    html += body
+    html += footer()
+    return html
+
+
+
+# ────────────── 記事：どぶろくを家で作ると違法？（KNOW） ──────────────
+
+def build_jikasei():
+    # 🔴 嘘ゼロ：2026-12-09 に一次資料で作成（調査メモ: ナレッジ/記事調査_20261209/jikasei_houritsu.md）。🔴 レシピ・作り方は書かない
+    #   酒税法（現行・2026-05-25施行版）https://laws.e-gov.go.jp/law/328AC0000000006
+    #     第2条（酒類＝1度以上）第3条第24号・第25号（酒母・もろみ）第7条（製造免許・最低製造数量 その他の醸造酒6kL）第8条（酒母・もろみの免許）
+    #     第43条第1項・第11項・第12項（みなし製造・自家製の例外・販売禁止）第54条（十年以下の拘禁刑又は百万円以下の罰金・未遂・没収）第56条第1項第4号・第7号
+    #     「懲役」→「拘禁刑」は 2025-06-01 施行（令和4年法律第68号）
+    #   施行令 第50条第14項 https://laws.e-gov.go.jp/law/337CO0000000097 ／施行規則 第13条第3項 https://laws.e-gov.go.jp/law/337M50000040026
+    #   国税庁 Q&A 自家醸造 Q1（32.htm）・梅酒をふるまう（35.htm）・ビールキット（34.htm）https://www.nta.go.jp/taxes/sake/qa/06/
+    #   国税庁 法令解釈通達 第3条（もろみは「アルコール分の有無を問わない」）2-02.htm ／第7条（試験製造免許は自家用目的を対象としない）2-04.htm ／第43条（同居の親族）2-18.htm
+    #   最高裁 平成元年12月14日 第一小法廷判決 昭和61(あ)1226 刑集43巻13号841頁 https://www.courts.go.jp/hanrei/50336/detail2/index.html
+    #   福岡高裁 昭和33年2月18日判決（自家用の意図でも処罰）https://www.courts.go.jp/assets/hanrei/hanrei-pdf-23684.pdf
+    #   構造改革特別区域法 第25条（どぶろく特区）・第27条（清酒の製造体験）https://laws.e-gov.go.jp/law/414AC0000000189
+    #   国税庁 特区の手引 menkyo2.pdf ／酒のしおり（令和7年7月）付表3・付表8（令和5年度末 濁酒175場・清酒製造体験 承認4件）
+    #   内閣府 特区マニュアル 712（清酒の製造体験の定義）https://www.chisou.go.jp/tiiki/kouzou2/manual/05_kouzou_zaimusyo.pdf
+    #   農林水産省 甘酒・白酒 https://www.maff.go.jp/j/heya/sodan/1201/a02.html （米麹甘酒は1%未満・白酒は家庭でつくることは禁止）
+    #   1899年の自家醸造禁止：国税庁 https://www.nta.go.jp/taxes/sake/koujikin/pdf/0021012-102_01.pdf （build_doburoku と同じ書き方）
+    #   🔴 書かないこと：「1%未満に管理すれば家で発酵させてよい」／「懲役10年」／「意図せず1%を超えたら処罰される（されない）」と断定／
+    #     判決を被告人名・どぶろくの事件として断定（判決文に名前も「どぶろく」の語も無い）／「最高裁が酒を造る権利を否定した」／
+    #     「日本酒は梅酒に使えない」と一律に書く（条件は20度以上・課税済み）／一般の蔵の体験で参加者の法的立場を断定／特区の件数を日付なしで
+    from visit_info import VISIT as _V
+
+    rows = [
+        ("米・米麹・水でどぶろくを仕込む", "ng", "できない", "免許なしで酒類や、酒母・もろみを造ることになる（第7条・第8条・第54条）"),
+        ("自分で飲むだけ、人にあげるだけ", "ng", "できない", "目的を問わず免許が要る。最高裁も合憲と判断（平成元年12月14日判決）"),
+        ("米麹で甘酒を作る", "ok", "できる", "米麹の甘酒はアルコール1%未満で、お酒ではない（農林水産省）"),
+        ("焼酎などに梅を漬けて、自分で飲む", "ok", "できる", "20度以上・酒税課税済みの酒を使い、漬けたあと発酵させない場合に限る（第43条第11項）"),
+        ("自家製の梅酒を、無償でふるまう・贈る", "ok", "できる", "無償なら問題ない（国税庁 Q&amp;A）"),
+        ("焼酎などに米・麹・ぶどうを漬ける", "ng", "できない", "混ぜてはいけない物品として法令に明記（施行規則第13条第3項）"),
+        ("漬けたあとで発酵させる", "ng", "できない", "例外は「混和後新たにアルコール分が一度以上の発酵がない」場合だけ（施行令第50条）"),
+        ("自家製の梅酒を売る", "ng", "できない", "販売は禁止（第43条第12項・第56条）"),
+        ("ビールキットで造る", "warn", "条件つき", "1度以上になれば免許が要る。国税庁は1度未満になるよう案内している"),
+        ("趣味のために試験製造免許を取る", "ng", "取れない", "自家用の酒を造る目的は、試験製造免許の対象にならない（国税庁の通達）"),
+        ("どぶろく特区で造る", "warn", "条件つき", "特区内で農家民宿などを営む農業者が対象。製造免許は必要（特区法第25条）"),
+    ]
+    mark = {"ok": '<span class="verdict verdict--ok">○ {}</span>', "ng": '<span class="verdict verdict--ng">× {}</span>',
+            "warn": '<span class="verdict verdict--warn">△ {}</span>'}
+    rows_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="判定">{mark[k].format(v)}</td><td data-label="理由">{r}</td></tr>\n'
+                        for a, k, v, r in rows)
+
+    yamane = _V.get("yamane", {})
+    mingura = _V.get("mingura", {})
+
+    body = f"""
+  <div class="article">
+
+    <section class="section">
+{section_meta("01", "ANSWER / 結論")}
+      <div class="prose">
+        <p class="lead">どぶろくを家で作ることは、<span class="accent">違法</span>だ。製造免許を受けずにアルコール分1度以上の酒を造ると酒税法違反になり、自分で飲むためだけでも変わらない。刑は<strong>「十年以下の拘禁刑又は百万円以下の罰金」</strong>（酒税法第54条）。</p>
+        <p>ネットで作り方を調べると、甘酒やヨーグルトメーカーを使う「自家製どぶろく」の話が出てくる。けれども日本の法律では、材料や道具が何であれ、免許なしでお酒を造ること自体ができない。saketto は作り方を載せない。代わりに、<strong>何がだめで、何ならよいのか</strong>を、条文と国税庁の資料、最高裁の判決をもとに整理する。</p>
+        <p>先に要点を3つ書いておく。</p>
+        <ul class="answer-list">
+          <li><strong>罰則</strong>　免許なしで酒類・酒母・もろみを造ると、十年以下の拘禁刑または百万円以下の罰金。造りかけでも同じ刑になる。</li>
+          <li><strong>自分で飲むだけでも</strong>　違法。最高裁は1989年（平成元年）、自分で飲むための酒造りを罰しても憲法違反ではないと判断している。</li>
+          <li><strong>できること</strong>　米麹の甘酒づくり、条件を守った梅酒づくり、蔵の見学や体験、そして蔵が造ったどぶろくを買って飲むこと。</li>
+        </ul>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("02", "CHART / できること・できないこと")}
+      <div class="prose">
+        <h2 class="sub-h">家でやってよいこと、<span class="accent">いけないこと</span>。</h2>
+        <p>よく聞かれるものを、表にまとめた。「○」は免許なしでできること、「×」はできないこと、「△」は条件しだいのこと。根拠の条文と資料は、下の節でくわしく書く。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare cmp--verdict">
+          <thead><tr><th>やりたいこと</th><th>判定</th><th>理由・根拠</th></tr></thead>
+          <tbody>
+{rows_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">出典：酒税法・同施行令・同施行規則（e-Gov法令検索、現行版）、国税庁「酒税法等に関するQ&amp;A【自家醸造】」・法令解釈通達、最高裁判所 平成元年12月14日 第一小法廷判決、構造改革特別区域法、農林水産省「消費者の部屋」。法令・判決・農林水産省は2026年12月に確認、国税庁の資料はInternet Archiveの保存版（2026年）で確認。</p>
+    </section>
+{divider()}
+    <section class="section" id="law">
+{section_meta("03", "LAW / 酒税法のしくみ")}
+      <div class="prose">
+        <h2 class="sub-h">1度以上は「お酒」。造るには<span class="accent">免許</span>が要る。</h2>
+        <p>酒税法は、<strong>アルコール分1度以上の飲料</strong>を「酒類」と決めている（第2条）。どぶろくは米・米麹・水を発酵させた、こさない酒で、清酒ではなく「その他の醸造酒」にあたる（<a href="doburoku.html">どぶろくとは</a>）。</p>
+        <p>酒類を造ろうとする人は、造る酒の品目ごと、製造場ごとに、税務署長の<strong>製造免許</strong>を受けなければならない（第7条第1項）。そして免許は、1年間に造る見込みの量が一定に届かないと受けられない。この「最低製造数量」は、清酒で60キロリットル、どぶろくが入る「その他の醸造酒」で<strong>6キロリットル</strong>（同条第2項）。720mlの瓶にすると8,000本を超える量で、家庭で飲む分を造るための免許は、制度の上で用意されていない。</p>
+        <p>酒税法が免許を求めるのは、できあがった酒だけではない。<strong>酒母（しゅぼ）ともろみ</strong>も、造るには免許が要る（第8条）。酒母は酵母を育てたもの、もろみは原料に発酵させる手段を講じたもので、国税庁の通達は、どちらも<strong>「アルコール分の有無を問わない」</strong>としている。もろみについては、冷やすなどして1度未満に抑えていても、ふつうに置いておけば1度以上になるものは含まれる、とまで書かれている。</p>
+        <h3 class="sub-h tight">罰則は、<span class="accent">十年以下の拘禁刑</span></h3>
+        <p>免許を受けずに酒類・酒母・もろみを造った人は、<strong>十年以下の拘禁刑又は百万円以下の罰金</strong>に処せられる（第54条第1項）。造りはじめて完成しなかった場合も同じ刑で（同条第2項）、造った酒や原料、器具や容器は没収される（同条第4項）。造る目的で原料や器具を準備しただけでも、<strong>一年以下の拘禁刑又は五十万円以下の罰金</strong>の対象になる（第56条第1項第7号）。</p>
+        <p>なお、以前は「懲役」と書かれていたが、刑法の改正にあわせて2025年6月1日から「拘禁刑」に変わった。国税庁の古い案内には「懲役」の表記が残っているものもある。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="saiban">
+{section_meta("04", "JUDGMENT / 自分で飲むだけでも")}
+      <div class="prose">
+        <h2 class="sub-h">「売らないなら、いいのでは？」に、<span class="accent">最高裁</span>が答えた。</h2>
+        <p>自分で飲む酒まで取り締まるのはおかしい——そう争った裁判がある。いわゆる「どぶろく裁判」として知られる、<strong>最高裁判所 平成元年（1989年）12月14日 第一小法廷判決</strong>だ（昭和61年(あ)第1226号、刑集43巻13号841頁）。</p>
+        <p>上告した側は、自分で飲むための酒造りは放っておいても酒税が減るおそれがなく、それを罰するのは個人の酒造りの自由を理由なく制限するもので、憲法31条・13条に反すると主張した。最高裁はこれを退け、裁判要旨は次のとおり。</p>
+        <blockquote class="quote">酒税法七条一項、五四条一項の規定は、自己消費目的の酒類製造を処罰する場合においても、憲法三一条、一三条に違反しない。</blockquote>
+        <p>理由として判決は、自分で飲むための酒造りでも、放っておけば「酒税収入の減少など酒税の徴収確保に支障を生じる事態が予想される」ため、法律は<strong>「製造目的のいかんを問わず」</strong>酒造りを一律に免許の対象にした、と述べている。自分で飲むための酒造りの自由が制約されるとしても、その規制は立法府の裁量の範囲を明らかに超えるほど不合理とはいえない、という判断だ。</p>
+        <p>それより前の高等裁判所の判決にも、免許なしで焼酎を造れば「たとえこれを自家用にのみ供する意図であつたとしても」処罰される、としたものがある（福岡高裁 昭和33年2月18日判決）。<strong>量が少なくても、売らなくても、目的は関係ない</strong>というのが、これらの判決の考え方だ。</p>
+        <div class="callout">
+          <div class="callout__label">編集部より</div>
+          <p>裁判所が公開している判決文には、被告人の名前も「どぶろく」という言葉も出てきません（「酒類製造」とだけ書かれています）。この記事では、判決文で確かめられる内容だけを紹介しています。</p>
+        </div>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="umeshu">
+{section_meta("05", "EXCEPTION / 梅酒はなぜ作れる？")}
+      <div class="prose">
+        <h2 class="sub-h">梅酒は「例外」。どぶろくは<span class="accent">例外に入らない</span>。</h2>
+        <p>家で梅酒を漬ける人は多い。それが許されているのは、法律に<strong>はっきりした例外</strong>があるからだ。</p>
+        <p>酒税法では、お酒に水以外のものを混ぜて、混ぜたあともお酒であれば、<strong>新しくお酒を造ったものとみなされる</strong>（第43条第1項、みなし製造）。焼酎に梅を漬けるのも、本来はこれにあたる。ただし、消費者が自分で飲むために混ぜる場合は、条件を満たせば製造にあたらないとされている（同条第11項）。条件は次の3つだ（施行令第50条第14項・施行規則第13条第3項）。</p>
+        <ul class="answer-list">
+          <li><strong>使う酒</strong>　アルコール分20度以上で、酒税が課税済みのもの。</li>
+          <li><strong>混ぜるもの</strong>　米・麦などの穀類やでんぷん、<strong>それらのこうじ</strong>、ぶどう（やまぶどうを含む）、酒かすなどは混ぜてはいけない。</li>
+          <li><strong>発酵させない</strong>　混ぜたあと、新たにアルコール分が1度以上増える発酵がないこと。</li>
+        </ul>
+        <p>「自分で」には同居の親族も含まれる（国税庁の通達）。国税庁の Q&amp;A によれば、自分で飲むために作った梅酒を、ホームパーティーで友人にふるまったり贈ったりするのは、無償なら問題ない。一方、この例外で作った酒は<strong>販売してはならない</strong>（第43条第12項）。</p>
+        <p>どぶろくは、この例外にまったく当てはまらない。米や米こうじは混ぜてはいけないものとして名指しされているうえ、どぶろくは「お酒に何かを漬ける」のではなく、米を発酵させてお酒そのものを生み出す造りだからだ。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="amazake">
+{section_meta("06", "AMAZAKE / 甘酒・ヨーグルトメーカーは？")}
+      <div class="prose">
+        <h2 class="sub-h">甘酒は作ってよい。<span class="accent">その先</span>が問題になる。</h2>
+        <p>米麹の甘酒は、麹の酵素が米のでんぷんを糖に変えた飲みものだ。農林水産省は、米麹の甘酒のアルコール度数を<strong>1%未満</strong>としている。1度未満の飲料は酒類ではないので（酒税法第2条）、<strong>米麹で甘酒を作ることは、家でしてかまわない</strong>。ヨーグルトメーカーで甘酒を作ってもよい。</p>
+        <p>問題は、その先だ。どぶろくは、麹が糖を作るのと同時に、<strong>酵母がその糖をアルコールに変えていく</strong>酒である（<a href="doburoku.html#amazake">甘酒との違い</a>）。ネットで見かける「甘酒から作るどぶろく」「ヨーグルトメーカーで作るどぶろく」は、どれも酵母にアルコール発酵をさせる話で、材料や道具が身近でも、やっていることは酒やもろみの製造になる。</p>
+        <h3 class="sub-h tight">「1%未満に抑えれば大丈夫」とは<span class="accent">言えない</span></h3>
+        <p>「アルコールが1%を超えなければお酒ではないから、大丈夫」という説明を見かけることもある。確かに、1度未満の飲料は酒類ではない。国税庁もビールキットについて、取扱説明書に沿って「アルコール分が1度未満となるようにしてください」と案内している。</p>
+        <p>けれども、さきに書いたとおり、酒税法はもろみの製造にも免許を求め、国税庁の通達は、もろみを「アルコール分の有無を問わない」ものとしている。<strong>発酵を管理して1%未満に保てば家でどぶろくを仕込んでよい、とする公的な資料は見当たらない</strong>。</p>
+        <p>なお、甘酒を置いておいたら発酵してしまった、といった意図しないケースの扱いを説明した公的資料も、saketto では見つけられなかった。米麹の甘酒は品質が変わりやすいので、酒類総合研究所は「都度甘酒を造る方がいいでしょう」としている。</p>
+        <p>ちなみに、ひな祭りの<strong>白酒（しろざけ）</strong>は甘酒とは別物で、アルコール度数は10%前後ある。農林水産省は「家庭でつくることは禁止されています」と書いている。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("07", "HISTORY / なぜ禁止されているのか")}
+      <div class="prose">
+        <h2 class="sub-h">家の酒が、<span class="accent">消えた</span>理由。</h2>
+        <p>国税庁の資料に収められた論評によると、自家用の酒造りが原則として禁じられたのは1899年（明治32年）。同じ報告書の本文は、沖縄の宮古・八重山では大正期まで認められていたと記している。以来、家庭の酒造りは法律の外に置かれてきた。</p>
+        <p>なぜ禁じるのか。最高裁の判決が挙げた理由は、<strong>酒税は国の重要な財政収入で、その徴収を確保するため</strong>というものだった。自分で飲む分を認めれば、その分だけ酒税が納められない酒が増える、という考え方だ。</p>
+        <p>福島の蔵 haccoba が復刻した<a href="hanamoto.html">花酛（はなもと）</a>を、haccoba は「その昔、各家庭で酒づくりを楽しんでいた時代」の製法として紹介している。代表の佐藤太亮氏は、花酛について「法的な規制によって廃れました」と語っている（MONOist、2025年1月）。いまその味に出会えるのは、免許を持つ蔵が造った酒の中だけだ。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="tokku">
+{section_meta("08", "TOKKU / どぶろく特区")}
+      <div class="prose">
+        <h2 class="sub-h">特区でも、<span class="accent">免許</span>は要る。</h2>
+        <p>「どぶろく特区なら造れる」と聞いたことがあるかもしれない。これは構造改革特別区域法の特例で、正確には次のような制度だ。</p>
+        <p>国の認定を受けた特区の中で、<strong>農家民宿や農園レストランなど、お酒を自分の店で出す商売をしている農業者</strong>が、自分で作った米（これに準ずるものを含む）を使って、こさない濁酒を、特区内の自分の製造場で造る場合に、年6キロリットルの最低製造数量が適用されない（特区法第25条）。外れるのは量の条件だけで、<strong>製造免許そのものは必要</strong>だ。ほかの免許の要件は審査される。</p>
+        <p>つまり、特区に住んでいれば誰でも家で造れる、という制度ではない。国税庁「酒のしおり（令和7年7月）」付表によれば、この特例でどぶろくの製造免許を受けた製造場は、<strong>令和5年度末（2024年3月31日）時点で175</strong>ある。特区のどぶろくは、農家民宿や農園レストランで、その土地の米の酒として味わえる。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="taiken">
+{section_meta("09", "EXPERIENCE / 合法に「造る」に触れる")}
+      <div class="prose">
+        <h2 class="sub-h">造りたいなら、<span class="accent">蔵へ</span>行く。</h2>
+        <p>自分の手で造ってみたい、という気持ちに応える場所もある。どれも、<strong>製造免許を持つ蔵が開いている</strong>ものだ。</p>
+        <ul class="answer-list">
+          <li><a href="../brewery/yamane.html"><strong>やまね酒造（埼玉・飯能）</strong></a>　{yamane.get("tour", "")}（2022年掲載の案内）</li>
+          <li><a href="../brewery/mingura.html"><strong>みんなのさかぐら（岩手・大船渡）</strong></a>　{mingura.get("tour", "")}</li>
+        </ul>
+        <p>見学なら、もっと身近だ。茨城の<a href="../brewery/tsuchiura.html">土浦醸造</a>は醸造工程の見学から試飲までのプログラムを、滋賀の<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>や新潟の<a href="../brewery/lagoon.html">LAGOON BREWERY</a>は予約制の見学を案内している。東京駅や仙台駅のエキナカの蔵のように、ガラス越しにタンクが見える蔵もある。訪ねられる蔵は<a href="nomeru-kura.html">クラフトサケ・どぶろくが飲める醸造所</a>にまとめた。</p>
+        <p>法律の上にも、体験のための制度がある。構造改革特区の「清酒の製造体験」の特例（特区法第27条）で、清酒の製造免許を持つ蔵が、特区内の施設に体験用の製造場を設けられる。内閣府のマニュアルは、この体験を「認定計画特定清酒製造者の指導の下」で「清酒の製造工程（例えば、もろみの仕込み等）に自ら携わること」と説明している。対象は清酒（こした酒）で、令和5年度末の承認件数は4件と、まだ少ない（酒のしおり 付表8）。</p>
+        <div class="callout">
+          <div class="callout__label">参加する前に</div>
+          <p>体験の内容・日程・年齢の条件は蔵ごとに違い、酒造りの状況で受け付けられないこともあります。申し込む前に、各蔵の公式の案内を確かめてください。</p>
+        </div>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("10", "DRINK / 蔵のどぶろくを飲む")}
+      <div class="prose">
+        <h2 class="sub-h">いちばんの近道は、<span class="accent">造り手</span>の一本。</h2>
+        <p>家で造れないぶん、いまは<strong>免許を持つ小さな蔵が、驚くほど多様などぶろくを造っている</strong>。米と麹だけの古典的なもの、ホップや果実を合わせたもの、搾りたての生のもの。saketto では、どぶろくを造る蔵の酒を、確認できたスペックと買える場所といっしょに収録している。</p>
+        <p>生のどぶろくは瓶の中で発酵が続いていることがあり、開け方と保存にコツがいる。買ったら、<a href="doburoku-hozon.html">どぶろくの開け方・保存方法・賞味期限</a>も読んでおきたい。</p>
+        <div class="pill-links">
+          <a href="../genre/#g-doburoku">ジャンル「古典どぶろく」から<span class="arr">→</span></a>
+          <a href="osusume.html">おすすめ12選<span class="arr">→</span></a>
+          <a href="doko-de-kaeru.html">どこで買える？<span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="faq">
+{section_meta("11", "FAQ / よくある質問")}
+      <div class="prose">
+        <h3 class="sub-h tight">少しだけ、自分で飲む分なら<span class="accent">いい</span>？</h3>
+        <p>いいえ。無免許の製造を罰する規定（第54条）は、量や目的で区別していません。最高裁は、自分で飲むための酒造りを罰しても憲法に違反しないと判断しています（平成元年12月14日判決）。くわしくは<a href="#saiban">自分で飲むだけでも</a>へ。</p>
+        <h3 class="sub-h tight">罰則は<span class="accent">どれくらい</span>？</h3>
+        <p>免許を受けずに酒類・酒母・もろみを造ると、十年以下の拘禁刑または百万円以下の罰金です（酒税法第54条）。完成しなくても同じで、造る目的で原料や器具を準備しただけでも、一年以下の拘禁刑または五十万円以下の罰金の対象になります（第56条）。</p>
+        <h3 class="sub-h tight">甘酒を作るのは<span class="accent">大丈夫</span>？</h3>
+        <p>米麹の甘酒はアルコール1%未満（農林水産省）で、お酒ではないので作ってかまいません。ただし、酵母でアルコール発酵させてどぶろくにすることはできません。くわしくは<a href="#amazake">甘酒・ヨーグルトメーカーは？</a>へ。</p>
+        <h3 class="sub-h tight">梅酒に<span class="accent">日本酒</span>を使ってもいい？</h3>
+        <p>日本酒でも焼酎でも、使える酒はアルコール分20度以上で酒税が課税済みのものに限られます。20度未満の日本酒は使えません。漬ける前に、ラベルの度数を確かめてください。米・麹・ぶどうは、どの酒にも漬けてはいけません。</p>
+        <h3 class="sub-h tight">自家製の梅酒を、人にあげてもいい？</h3>
+        <p>無償でふるまったり贈ったりするのは問題ありません（国税庁 Q&amp;A）。販売はできません。</p>
+        <h3 class="sub-h tight">自家製の果実酒が<span class="accent">発酵</span>してしまったら？</h3>
+        <p>家庭での例外は「混ぜたあと、新たにアルコール分1度以上の発酵がないもの」に限られています（施行令第50条）。発酵させる造り方はできません。</p>
+        <h3 class="sub-h tight">ビールキットは<span class="accent">違法</span>？</h3>
+        <p>できあがりがアルコール分1度以上になれば、免許が必要です。国税庁は、取扱説明書に沿ってアルコール分が1度未満になるようにと案内しています。</p>
+        <h3 class="sub-h tight">趣味で<span class="accent">免許</span>を取れない？</h3>
+        <p>取れません。どぶろくの免許は年6キロリットル以上を造る見込みが要り、研究のための「試験製造免許」も、国税庁の通達で、自家用の酒を造る目的なら対象にならないとされています。</p>
+        <h3 class="sub-h tight">どぶろく特区に住めば、造れる？</h3>
+        <p>いいえ。特区の特例は、特区内で農家民宿などを営む農業者が、自分で作った米で、自分の製造場で造る場合に、最低製造数量を外すものです。製造免許は必要です。くわしくは<a href="#tokku">どぶろく特区</a>へ。</p>
+        <h3 class="sub-h tight">酒蔵の仕込み体験とは？</h3>
+        <p>製造免許を持つ蔵が、自分の製造場で開いているものです。参加者の法的な扱いを説明した公的な資料は見当たらないため、参加できるかどうか、どこまで作業できるかは、各蔵の案内に従ってください。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("12", "READ ON / もっと知る")}
+      <div class="prose">
+        <p>どぶろくがどんな酒なのか、いまどこで飲めるのか。法律の線の内側で、どぶろくを楽しむための記事。</p>
+        <div class="callout">
+          <div class="callout__label">楽しむ前に</div>
+          <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
+        </div>
+        <div class="readmore">
+          <a href="doburoku.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">どぶろくとは</div>
+          </a>
+          <a href="nomeru-kura.html">
+            <div class="readmore__k">CHOOSE</div>
+            <div class="readmore__t">飲める醸造所</div>
+          </a>
+          <a href="hanamoto.html">
+            <div class="readmore__k">DEEP</div>
+            <div class="readmore__t">花酛とは</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+"""
+    html = page_head("どぶろくを家で作ると違法？ 自家醸造の法律と罰則、梅酒・甘酒との違い",
+                     "どぶろくを家で作ることは、自分で飲むためでも酒税法違反（十年以下の拘禁刑又は百万円以下の罰金）。梅酒は作れてどぶろくはだめな理由、甘酒やヨーグルトメーカー、どぶろく特区、最高裁の「どぶろく裁判」、合法に楽しむ方法まで、条文と国税庁資料で解説します。",
+                     "/guide/doburoku-jikasei.html", "article")
+    html += masthead(article_masthead_label("doburoku-jikasei"), "A Field Guide")
+    html += article_crumbs("doburoku-jikasei")
+    html += hero(
+        article_eyebrow("doburoku-jikasei"),
+        'どぶろくは、<br>家で<span class="accent">作れる</span>？',
+        "答えは「作れない」。自分で飲むだけでも、少しだけでも。法律の線と、その内側でどぶろくを楽しむ方法。")
+    html += body
+    html += footer()
+    return html
+
+
 def main():
     OUT_DIR.mkdir(exist_ok=True)
     (OUT_DIR / "index.html").write_text(build_index(), encoding="utf-8")
@@ -3211,6 +3928,8 @@ def main():
     (OUT_DIR / "gift.html").write_text(build_gift(), encoding="utf-8")
     (OUT_DIR / "hanamoto.html").write_text(build_hanamoto(), encoding="utf-8")
     (OUT_DIR / "doburoku.html").write_text(build_doburoku(), encoding="utf-8")
+    (OUT_DIR / "doburoku-hozon.html").write_text(build_hozon(), encoding="utf-8")
+    (OUT_DIR / "doburoku-jikasei.html").write_text(build_jikasei(), encoding="utf-8")
     (OUT_DIR / "doko-de-kaeru.html").write_text(build_doko_de_kaeru(), encoding="utf-8")
     (OUT_DIR / "furusato.html").write_text(build_furusato_guide(), encoding="utf-8")
     (OUT_DIR / "zenkoji.html").write_text(build_zenkoji(), encoding="utf-8")

@@ -349,7 +349,7 @@ footer { margin-top:5rem; border-top:1px solid var(--ink); position:relative; z-
 .readmore__k { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:.8rem; color:var(--accent); letter-spacing:.08em; }
 .readmore__t { font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.18rem; color:var(--ink); margin-top:.3rem; line-height:1.4; }
 
-.sub-h { font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.3rem; color:var(--ink); margin:.4rem 0 .9rem; letter-spacing:.02em; line-height:1.5; }
+.sub-h { font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.3rem; color:var(--ink); margin:.4rem 0 .9rem; letter-spacing:.02em; line-height:1.5; word-break:auto-phrase; text-wrap:pretty; }
 .sub-h.tight { margin-top:1.8rem; }
 .sub-h .accent { color:var(--accent); }
 
@@ -438,3 +438,18 @@ h3.sub-h { font-size:1.08rem; }
 .vcard__links a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--line-soft); }
 @media (max-width:600px){ .cmp--visit .pf { display:none; } .cmp--visit th, .cmp--visit td { padding:.55rem .45rem; } .cmp--visit td.nm { min-width:0; } .cmp--visit th:not(:first-child), .cmp--visit td:not(.nm) { white-space:nowrap; font-size:.78rem; } .vcard { padding:1.1rem 1.1rem 1rem; } .vcard dl { grid-template-columns:1fr; gap:.1rem; } .vcard dd { margin-bottom:.5rem; } }
 .cmp a:hover { color:var(--accent); }
+/* どぶろくの開け方：手順（answer-list と同じ線） */
+.steps { list-style:none; counter-reset:step; padding:0; margin:.8rem 0 1.2rem; max-width:720px; }
+.steps li { counter-increment:step; position:relative; padding:.65rem 0 .65rem 2.4rem; border-top:1px solid var(--line-soft); line-height:1.85; }
+.steps li:last-child { border-bottom:1px solid var(--line-soft); }
+.steps li::before { content:counter(step,decimal-leading-zero); position:absolute; left:0; top:.6rem; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.15rem; color:var(--accent); }
+.steps strong { color:var(--accent); margin-right:.4rem; }
+.cmp-sub { display:block; font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:400; font-size:.76rem; color:var(--ink-mute); margin-top:.15rem; }
+.cmp--hozon td { font-size:.82rem; }
+/* 自家醸造：判定 */
+.verdict { font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:700; white-space:nowrap; }
+.verdict--ok { color:var(--ink); }
+.verdict--ng { color:var(--accent); }
+.verdict--warn { color:var(--warm); }
+.cmp--verdict td.nm { min-width:9rem; }
+blockquote.quote { max-width:720px; margin:1rem 0 1.2rem; padding:1rem 1.3rem; background:var(--paper); font-family:'Shippori Mincho',serif; line-height:1.9; color:var(--ink); }

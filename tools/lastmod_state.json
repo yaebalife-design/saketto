@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-10-29",
-  "hash": "1f800e538b037b8496915d0afbf2143a"
+  "date": "2026-12-10",
+  "hash": "4bd67b68a938720cc6895e8fdc0a2aa8"
  },
  "/about": {
   "date": "2026-10-29",
@@ -724,8 +724,8 @@
   "hash": "d7ad0beb7cece7c2c87be00dff610eae"
  },
  "/brewery/amanosato": {
-  "date": "2026-11-28",
-  "hash": "05fd81a28b8285931199d44b1f53faf3"
+  "date": "2026-12-10",
+  "hash": "5f2ab49be18891534f542fd1afa594c5"
  },
  "/brewery/cultiva": {
   "date": "2026-11-28",
@@ -848,56 +848,64 @@
   "hash": "718960b1128c009fb3aa94b5afb55907"
  },
  "/guide/": {
-  "date": "2026-10-29",
-  "hash": "c9a10af6a8aa97a71e09e9b9cfd8617e"
+  "date": "2026-12-10",
+  "hash": "555fbf5637142bcd190279d7832d659c"
  },
  "/guide/craftsake-towa": {
-  "date": "2026-10-29",
-  "hash": "d6730759789abac8638e7a7a2645a0d3"
+  "date": "2026-12-10",
+  "hash": "c1f31cf8e86ef33e609d3697ab7b7144"
  },
  "/guide/doburoku": {
-  "date": "2026-10-29",
-  "hash": "42778dd92fa5db90dfe6bc309d108a81"
+  "date": "2026-12-10",
+  "hash": "ed856bfabaca83dc5a9aa49c8be8f6f0"
+ },
+ "/guide/doburoku-hozon": {
+  "date": "2026-12-10",
+  "hash": "a629b7e2aa765577f19e06a15d9493ee"
+ },
+ "/guide/doburoku-jikasei": {
+  "date": "2026-12-10",
+  "hash": "210f27cada62c6b1ab8b7c9fde33afd7"
  },
  "/guide/doko-de-kaeru": {
-  "date": "2026-10-29",
-  "hash": "167ba679a09dccc63ec4bd669297f834"
+  "date": "2026-12-10",
+  "hash": "f98eb0eb9792403eca051979513bf6ba"
  },
  "/guide/furusato": {
-  "date": "2026-11-28",
-  "hash": "42f8c9acbfaa5585e4c80cd21b04cc06"
+  "date": "2026-12-10",
+  "hash": "5a9a220640f3e6e7d4637b6de40270b7"
  },
  "/guide/gift": {
-  "date": "2026-10-29",
-  "hash": "ce1bd1932a8755b4dbcff395a9f407b3"
+  "date": "2026-12-10",
+  "hash": "f2eb05a6d41a3ccf12a1f9cb739e77e2"
  },
  "/guide/hanamoto": {
-  "date": "2026-10-29",
-  "hash": "dc4962d54876305659adecaf84fd1d3b"
+  "date": "2026-12-10",
+  "hash": "0ebd1f149a590d2db2695a697f70c329"
  },
  "/guide/kioke": {
-  "date": "2026-10-29",
-  "hash": "03efb83517710051f6be5c78a0f6d09f"
+  "date": "2026-12-10",
+  "hash": "2d4c53e88b974b311222c9b255fa91a3"
  },
  "/guide/new-breweries": {
-  "date": "2026-10-29",
-  "hash": "f8cd8db83d0922aef7d156d23373f501"
+  "date": "2026-12-10",
+  "hash": "dbc6237151b8a9e8cf1fb7c41b7ae01d"
  },
  "/guide/nomeru-kura": {
-  "date": "2026-10-29",
-  "hash": "4570031920e8e8f718ed6ebec41f25c3"
+  "date": "2026-12-10",
+  "hash": "50c26b6e94cc76f2c434dbf1bc8576e8"
  },
  "/guide/nomikata": {
-  "date": "2026-10-29",
-  "hash": "2102fcf3970b740b8fbc57a1026f5681"
+  "date": "2026-12-10",
+  "hash": "65b5673cc1822cc3b69752790556f3e4"
  },
  "/guide/osusume": {
-  "date": "2026-10-29",
-  "hash": "b5e9e8dc1d82fda200e97e38053ccf0c"
+  "date": "2026-12-10",
+  "hash": "4f8b2fdc2f0bb0196c287d1de8a942f1"
  },
  "/guide/zenkoji": {
-  "date": "2026-10-29",
-  "hash": "bfb568a43bc1c5c73d0152ec27b0c4e8"
+  "date": "2026-12-10",
+  "hash": "e30916deeede303f8010121e2827ecb2"
  },
  "/privacy": {
   "date": "2026-10-29",

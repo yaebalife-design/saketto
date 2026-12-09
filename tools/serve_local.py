@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 """ローカル確認用サーバ（Cloudflare Pages と同じURL解決をする）
 
+🔴 使用禁止（2026/10/29 社長：ローカルのHTTPサーバーは立てない）。
+   代わりに 100_クロードコード経営/ツール共通/local_site.py を使う
+   （使い方: 100_クロードコード経営/ナレッジ/ローカル確認ツール.md）。参考に残しているだけ。
+
 Cloudflare Pages は拡張子なしのURL `/brand/haccoba-0` で `brand/haccoba-0.html` を
 返し、`.html` 付きでアクセスすると拡張子なしへ308でリダイレクトする。
 python -m http.server は逆の挙動（.html だけ200）なので、そのままでは
