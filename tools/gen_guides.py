@@ -105,6 +105,7 @@ ARTICLE_DATES = {
     "/guide/doburoku-jikasei.html": ("2026-12-10", "2026-12-10"),
     "/guide/makkori-amazake.html": ("2026-12-10", "2026-12-10"),
     "/guide/craftsake-award.html": ("2026-12-10", "2026-12-10"),
+    "/guide/doburoku-osusume.html": ("2026-12-10", "2026-12-10"),
 }
 
 
@@ -222,6 +223,8 @@ EXTRA_CSS = """
 .pick__btn:hover { background:var(--accent-deep); border-color:var(--accent-deep); }
 .pick__btn--amazon { color:var(--accent); background:transparent; border:1px solid var(--accent); margin-left:.5rem; }
 .pick__btn--amazon:hover { color:var(--paper); background:var(--accent); }
+.pick__btn--line { color:var(--accent); background:transparent; border:1px solid var(--accent); }
+.pick__btn--line:hover { color:var(--paper); background:var(--accent); }
 .pick__pr { font-size:.72rem; color:var(--ink-mute); letter-spacing:.04em; }
 /* 銘柄のボトル（画像の無い銘柄は同じ大きさの線画） */
 .pick__fig { display:block; align-self:start; }
@@ -534,6 +537,13 @@ ARTICLES = [
         "eyebrow_en": "WORLD CRAFT SAKE AWARD 2026",
         "title": "クラフトサケアワード2026の結果",
         "summary": "第1回 WORLD CRAFT SAKE AWARD の総合グランプリは稲とアガベ「ASIAN WISDOM SAKE」。サケ・どぶろく・プレミアムの部門優勝と決勝6銘柄、受賞酒の入手の手がかり、審査のしくみ、ICC SAKE AWARDとの違いまで。",
+    },
+    {
+        "slug": "doburoku-osusume",
+        "category": "choose",
+        "eyebrow_en": "DOBUROKU PICKS",
+        "title": "どぶろくのおすすめ12選",
+        "summary": "公式に「どぶろく」と書かれ、通販で在庫を確かめた12本。米と麹だけの古典どぶろく、遠野の酒母違い、ホップ・果実・ハーブの副原料どぶろくに分けて、度数・価格の比較と選び方、店で飲めるどぶろくまで。",
     },
     {
         "slug": "doko-de-kaeru",
@@ -2128,9 +2138,12 @@ def build_doburoku():
     import re as _re
     from breweries_brands import BRANDS as _BR, is_alias as _is_alias
     # 度数の幅：名前に「どぶろく・ドブロク・濁酒・DOBUROKU」が入る銘柄だけで数える（メモに濁酒とあるだけの澄んだ酒を拾わない）
+    #   名前に入っていないが公式が「どぶろく」と書く銘柄は個別に足す（芳扇 桜雲・波 目黒米雄町＝
+    #   公式「ニュークラシックなどぶろく」 https://shop.djm-hosendo.co.jp/products/detail/164 ・/148 2026-12-10確認）
+    _named_doburoku = {("dejima-hosendo", 3), ("dejima-hosendo", 11)}
     _abv = sorted(b["abv"] for s, bs in _BR.items() for i, b in enumerate(bs)
                   if not _is_alias(s, i) and isinstance(b.get("abv"), (int, float))
-                  and _re.search("どぶろく|ドブロク|濁酒|DOBUROKU", b["name"]))
+                  and (_re.search("どぶろく|ドブロク|濁酒|DOBUROKU", b["name"]) or (s, i) in _named_doburoku))
     abv_lo, abv_hi = _abv[0], _abv[-1]
     n_under10 = sum(1 for a in _abv if a < 10)
     _tenths = round(n_under10 / len(_abv) * 10)  # 統計は曖昧化して書く（○割ほど）
@@ -2239,7 +2252,7 @@ def build_doburoku():
       <div class="prose">
         <h2 class="sub-h">初めての一本は、<span class="accent">ラベル</span>で選ぶ。</h2>
         <p>どぶろくを選ぶときに見ておきたいのは、3つの表示だ。<strong>ひとつめは「要冷蔵」</strong>。要冷蔵の表示があるものは、生タイプなど味が動きやすいものが多く、買ったらすぐ冷蔵庫へ入れる。<strong>ふたつめは「活性」「発泡」「開栓注意」</strong>といった表示。瓶の中でガスが生きているので、開け方に気をつけたい。<strong>みっつめは度数</strong>。どぶろくは{abv_lo}度ほどの軽いものから、日本酒並みの度数のものまである。</p>
-        <p>米と麹だけの味を知りたいなら、副原料を使わない<a href="../genre/">「古典どぶろく」</a>から。慣れてきたら、ホップや果実を使ったものに進むと、違いがよくわかる。</p>
+        <p>米と麹だけの味を知りたいなら、副原料を使わない<a href="../genre/">「古典どぶろく」</a>から。慣れてきたら、ホップや果実を使ったものに進むと、違いがよくわかる。いま通販で買える銘柄は<a href="doburoku-osusume.html">どぶろくのおすすめ12選</a>にまとめた。</p>
         <h3 class="sub-h tight">飲む前に、<span class="accent">そっと混ぜる</span></h3>
         <p>どぶろくは、瓶の底に米や麹の粒が沈んでいることが多い。飲む前に<strong>瓶をゆっくり回すように傾けて</strong>、全体をなじませる。上澄みだけをまず飲んで、あとから混ぜて味の変化を楽しむ人もいる。活性タイプは振ると噴き出すので、混ぜるときもやさしく。よく冷やして飲むのが基本だが、ぬる燗にすると甘みがふくらむものもある。</p>
         <h3 class="sub-h tight">保存は、<span class="accent">冷蔵・立てて・早めに</span></h3>
@@ -4468,6 +4481,278 @@ def _award_buy_html():
 
 
 
+# ────────────── どぶろくのおすすめ12選 ──────────────
+# 🔴 嘘ゼロ：2026-12-10 に一次資料で作成（調査メモ: ナレッジ/記事調査_20261210/doburoku_osusume.md）
+#   選んだ条件：①公式に「どぶろく／ドブロク／濁酒」または「圧搾しない・こさない」と書かれている
+#              ②2026-12-10 に、公式ECの在庫あり、または楽天・Yahoo!の取扱店で同じ銘柄の在庫ありを確かめた
+#   🔴 書かないこと：haccoba（はなうたホップス・水を編む）を「どぶろく」と書く（公式は「生のおり酒」・水を編むは「槽搾り」）／
+#     亀の尾どぶろくを「米粒たっぷり」と書く（公式は「米粒はあまりなく」「ニゴリ酒（ほぼほぼ日本酒）」）／
+#     マルゲリータ・酔いどれメロンのYahoo!商品をドブロク版として案内する（版が確かめられない）／
+#     在庫の数（残り○点）／平和どぶろく・東京駅どぶろく・ツチブルを「通販で買える」と書く／ぷくぷく醸造・木花之醸造所をどぶろくとして書く
+#   公式ページ（2026-12-10確認）：
+#     nondo 水もと https://nondo-tono.life/products/どぶろく-水酛 ・生酛 /products/どぶろく-生酛 ・速醸火入れ /products/どぶろく-速醸火入れ-500ml
+#     LAGOON マルゲリータ Unpressed https://lagoonbrew.official.ec/items/69755182 ・亀の尾 /items/126203987 ・イチゴ /items/78443967
+#     ハッピー太郎 うきうきホップ https://happytaro.thebase.in/items/85440425 ・湖北はみ出し米 /items/65530586
+#       ハッピーどぶろく シリーズ https://happytaro.jp/doburoku/lineup/happy/ ・ハーブティー https://happytaro.jp/doburoku/seasonal/freshherb/
+#     でじま芳扇堂 桜雲 https://shop.djm-hosendo.co.jp/products/detail/164 ・波 目黒米雄町 /148
+#     Cultiva https://cultiva-sake.com/item/sankeinishiki-nagano-2025by/ （公式ショップはSTORESのロボット確認で開けず、在庫は未確認）
+DOBU_OFFICIAL = {
+    ("nondo", 5): "https://nondo-tono.life/products/どぶろく-水酛",
+    ("nondo", 6): "https://nondo-tono.life/products/どぶろく-生酛",
+    ("nondo", 8): "https://nondo-tono.life/products/どぶろく-速醸火入れ-500ml",
+    ("lagoon", 5): "https://lagoonbrew.official.ec/items/69755182",
+    ("lagoon", 6): "https://lagoonbrew.official.ec/items/126203987",
+    ("lagoon", 11): "https://lagoonbrew.official.ec/items/78443967",
+    ("happy-taro", 3): "https://happytaro.thebase.in/items/85440425",
+    ("happy-taro", 13): "https://happytaro.thebase.in/items/65530586",
+    ("dejima-hosendo", 11): "https://shop.djm-hosendo.co.jp/products/detail/148",
+}
+
+DOBU_PICKS = [
+    ("米と麹だけの、古典どぶろく", "CLASSIC", "happy-taro", 0,
+     "滋賀・長浜で糀屋が営むハッピー太郎醸造所が、醸造所を立ち上げて最初につくった「ハッピーどぶろく」の一本（公式は「クラシカルかつ上品な味わいのどぶろく」と紹介）。裏ラベルの名前は「穂の恵み（すいのめぐみ）」。取扱店（酒泉洞堀一）の紹介では、粒を残した口当たりに田んぼのような清々しさと糀のコクがあり、甘さはしつこくなく、切れがいい。12月10日の時点で公式ショップには載っておらず、楽天・Yahoo!の取扱店で買える。"),
+    ("米と麹だけの、古典どぶろく", "CLASSIC", "happy-taro", 13,
+     "無農薬の田んぼでとれる、虫がついたり割れたりした小さな「はみ出し米」を主原料にしたどぶろく。公式は「大粒のお米は銀シャリで。はみだし米はどぶろくで。」と書く。同じ蔵のどぶろくの中で「唯一日本酒らしい味わい」というのが公式の位置づけで、「清々しい綺麗な香りと豊かなお米の旨味が味わえます」と説明している。"),
+    ("米と麹だけの、古典どぶろく", "CLASSIC", "dejima-hosendo", 3,
+     "長崎のでじま芳扇堂が「ニュークラシックなどぶろく」と呼ぶシリーズのうち、米粒をすり潰した滑らかで濃厚な「雲」の一本。米は酒米の愛山を使う。公式の説明では、蜜のような華やかな甘みと愛山らしいリッチな味わいを、白麹由来の酸が引き締める。冷やしても、40〜45度のぬる燗でも。12月10日の時点で公式ショップは品切れで、Yahoo!ショッピングの取扱店で買える。"),
+    ("米と麹だけの、古典どぶろく", "CLASSIC", "dejima-hosendo", 11,
+     "同じでじま芳扇堂の「波」は、米を麹の力でしっかり溶かし切った、さらりとした口当たりのシリーズ。この一本は岡山・倉敷の酒米、雄町を100%使い、菩提もと（ぼだいもと。室町時代からの古い酒母の造り方。次の遠野の項でも触れる）で仕込む。度数は17%で、saketto が収録しているどぶろくの中でいちばん高い。キレのあるドライな味わいで、公式はイワシの梅煮や秋刀魚の塩焼き、赤身の刺身を合う料理に挙げている。"),
+    ("酒母の違いを飲み比べる、遠野のどぶろく", "TONO", "nondo", 5,
+     "岩手・遠野のnondoが、室町時代の「水もと（みずもと。菩提もととも呼ぶ）」で仕込むどぶろく。乳酸も酵母も加えず、米と水で天然の乳酸菌を増やし、蔵に棲む酵母で発酵させる。公式は「自然の乳酸菌と酵母菌を生かしたフレッシュでナチュラルな味わい」と説明している。"),
+    ("酒母の違いを飲み比べる、遠野のどぶろく", "TONO", "nondo", 6,
+     "同じnondoの、江戸時代の「生酛（きもと）」で仕込むどぶろく。すり潰した米の中で自然の乳酸菌が雑菌を抑え、蔵付きの酵母が発酵させる。乳酸も酵母も加えない点は水もとと同じで、酒母の育て方が違う。度数は10〜12%と、ロットで幅がある。"),
+    ("酒母の違いを飲み比べる、遠野のどぶろく", "TONO", "nondo", 8,
+     "公式が「『速醸仕込み』のどぶろくの火入れタイプ」と説明する一本。速醸（そくじょう）は、乳酸を加えて短い期間で酒母を育てる、いまの日本酒づくりで主流の造り方だ。公式は「酸味を抑えたまろやかでクリーミーな味わい」と書き、火入れ（加熱処理）で生のどぶろくより酸味がまろやかになったという。火入れしてあっても、保存は冷蔵で、早めに飲むよう公式はすすめている。公式ショップのほか、楽天市場の取扱店でも買える。"),
+    ("ホップ・果実・ハーブを醸した、副原料どぶろく", "WITH HOPS & FRUIT", "happy-taro", 3,
+     "ハッピー太郎醸造所が「ポップなホップどぶろく」と呼ぶ定番。焼酎用の白麹（クエン酸を出す麹）に合う柑橘のような香りのホップを、ビール醸造家の大西康平さん（FLORA FERMENTATION）が選んだ。ホップはタラスで、原材料は米麹とホップだけ。公式の説明は「まるでグレープフルーツのような味わい」で、ホップを使っていても「苦味はそれほど感じず」。度数は8%（2026年11月製造のロット）と軽め。"),
+    ("ホップ・果実・ハーブを醸した、副原料どぶろく", "WITH HOPS & FRUIT", "happy-taro", 8,
+     "広島・梶谷農園の季節のハーブで淹れたハーブティーを、仕込み水に使うどぶろく。ハーブはミントが主体で、種類は時期によって変わる（公式）。2022年夏に生まれた、蔵のフラッグシップだ。公式は「どぶろくなのに重さを感じさせない仕上がり」と書いている。度数は公式で5〜8%（2026年のロットは7%）。12月10日の時点で公式ショップには載っておらず、楽天・Yahoo!の取扱店で買える。"),
+    ("ホップ・果実・ハーブを醸した、副原料どぶろく", "WITH HOPS & FRUIT", "lagoon", 11,
+     "新潟のLAGOON BREWERYが、イチゴの越後姫を醸した「酔いどれイチゴ」の、搾らない版。公式は「圧搾を行っていないドブロクバージョン」と書き、搾った版とは別の商品として並べている。日本酒度は-16.5（マイナスが大きいほど甘口の目安）、酸度は3.1と甘口の数字だが、蔵は「甘ったるいデザート酒ではなく”ちゃんとSAKE”を目指しています」と書いている。"),
+    ("ホップ・果実・ハーブを醸した、副原料どぶろく", "WITH HOPS & FRUIT", "lagoon", 5,
+     "同じLAGOON BREWERYの、トマトとバジルを副原料にした「マルゲリータのようなSAKE」。公式に「搾っていないドブロク状」と書かれた Unpressed 版だ。同じ名前で Amber という別の版も公式ショップに並ぶので、買うときは「Unpressed」の表記を確かめたい。公式の表示は酸度5.7、アミノ酸度2.2と、酸と旨みの数字が高い。"),
+    ("どぶろくの名を持つ、日本酒に近い一本", "NEAR SAKE", "lagoon", 6,
+     "名前は「どぶろく」だが、公式は「タンク内で沈殿する部分を除いてボトリングするため米粒はあまりなく」、「果実味あるジューシードライなニゴリ酒（ほぼほぼ日本酒）」と説明している。とろりとした濃さを求める人より、日本酒に近い飲み口のにごりを探している人向け。自然栽培の酒米、亀の尾を100%使い、度数は16.5%。ロットごとに本数を限った限定品だ。"),
+]
+
+DOBU_GROUP_INTROS = {
+    "米と麹だけの、古典どぶろく": "副原料を使わず、米と米麹だけで、こさずに仕上げたどぶろく。同じ米だけの酒でも、米の品種や麹、仕込み方で、とろりと濃いものから、さらりとドライなものまで分かれる。",
+    "酒母の違いを飲み比べる、遠野のどぶろく": "岩手・遠野のnondoは、酒母（しゅぼ。酵母を増やした、発酵のスターターになる小さな仕込み）の造り方を変えたどぶろくを並べて出している。水もと（みずもと）・生酛（きもと）・速醸（そくじょう）。造り方の違いが味にどう出るかを、同じ蔵の酒で確かめられる。",
+    "ホップ・果実・ハーブを醸した、副原料どぶろく": "どぶろくに、ホップや果物、ハーブを合わせたもの。米のコクに、ほろ苦さや甘酸っぱさが重なる。度数が7〜8%と軽めの銘柄もある。",
+    "どぶろくの名を持つ、日本酒に近い一本": "名前に「どぶろく」と付いていても、つくり方で口当たりはずいぶん違う。最後に、日本酒に近い一本を。",
+}
+
+
+def _dobu_links(slug, idx, name):
+    """公式ショップ（アフィリなし）→ 楽天 → Yahoo! の順にボタンを返す。(html, 買える所の表記, yahooを出したか)"""
+    import urllib.parse as _up
+    from moshimo_link import resolve_yahoo
+    btns, where, aff = [], [], False
+    off = DOBU_OFFICIAL.get((slug, idx))
+    if off:
+        href = _up.quote(off, safe=":/?=&")
+        btns.append(f'<a class="pick__btn{{CLS}}" href="{href}" target="_blank" rel="noopener">公式ショップ →</a>')
+        where.append("公式")
+    rk = resolve_rakuten(slug, idx, name) if RAKUTEN_ENABLED else None
+    if rk:
+        btns.append(f'<a class="pick__btn{{CLS}}" href="{rk}" target="_blank" rel="nofollow sponsored noopener">楽天で探す →</a>')
+        where.append("楽天")
+        aff = True
+    yh = resolve_yahoo(slug, idx, name)
+    if yh:
+        btns.append(f'<a class="pick__btn{{CLS}}" href="{yh}" target="_blank" rel="nofollow sponsored noopener">Yahoo!で探す →</a>')
+        where.append("Yahoo!")
+        aff = True
+    # 1つめを塗り、2つめ以降は線のボタン（osusume と同じ見せ方）
+    out = "".join(b.replace("{CLS}", "" if i == 0 else " pick__btn--line") for i, b in enumerate(btns))
+    if aff:
+        out += '<span class="pick__pr">PR</span>'
+    return out, "・".join(where), bool(yh)
+
+
+def build_doburoku_osusume():
+    from moshimo_link import yahoo_impression_tag
+    cards = PICK_IMGNOTE
+    cur_group = None
+    any_yahoo = False
+    rows = ""
+    for i, (group, group_en, slug, idx, comment) in enumerate(DOBU_PICKS, start=1):
+        if group != cur_group:
+            cur_group = group
+            cards += f'    <div class="pick-group">{group}<span class="en">{group_en}</span></div>\n'
+            cards += f'    <p class="cat-lead" style="max-width:820px;">{DOBU_GROUP_INTROS[group]}</p>\n'
+        kura = by_slug(slug)
+        b = BRANDS[slug][idx]
+        btn, where, yh = _dobu_links(slug, idx, b["name"])
+        any_yahoo = any_yahoo or yh
+        cards += f"""    <div class="pick">
+      <div class="pick__no">{i:02d}</div>
+      <div class="pick__body">
+        <div class="pick__head">
+          <span class="pick__kura"><a href="../brewery/{slug}.html">{kura['name']}</a>　{kura['prefecture']}</span>
+          <span class="pick__name">{b['name']}</span>
+        </div>
+        <div class="pick__tags">{_osusume_tags(b)}</div>
+        <div class="pick__spec">{_osusume_spec(b)}</div>
+        <p class="pick__note">{comment}</p>
+        <div class="pick__links">
+          <a class="pick__detail" href="../brand/{slug}-{idx}.html">銘柄の詳細を見る →</a>
+          {btn}
+        </div>
+      </div>
+      <a class="pick__fig" href="../brand/{slug}-{idx}.html" tabindex="-1" aria-hidden="true">{thumb_tag(slug, idx, cls="pick__thumb")}</a>
+    </div>
+"""
+        subs = [s for s in (b.get("sub_ingredients") or []) if not s.startswith("米のみ")]
+        typ = "・".join(subs) if subs else "なし（米のみ）"
+        abv = f"{b['abv']}%" if b.get("abv") is not None else "—"
+        vol = f"{b['volume_ml']}ml" if b.get("volume_ml") else "—"
+        price = f"¥{b['price']:,}" if b.get("price") else "—"
+        rows += (f'            <tr><td class="nm"><a href="../brand/{slug}-{idx}.html">{b["name"]}</a></td>'
+                 f'<td data-label="蔵">{kura["name"]}</td><td data-label="副原料">{typ}</td><td data-label="度数">{abv}</td>'
+                 f'<td data-label="容量">{vol}</td><td data-label="参考価格">{price}</td><td data-label="買える所">{where}</td></tr>\n')
+
+    choose_grid = term_grid([
+        ("とろりと濃いのが好き", "RICH", "米粒をすり潰した滑らかで濃厚な芳扇の「雲」〈芳扇 桜雲〉。"),
+        ("さらりと飲みたい", "SMOOTH", "米を溶かし切った芳扇の「波」〈芳扇 波 目黒米雄町〉、重さを感じさせないと公式が書く〈フレッシュハーブティー〉、日本酒に近い〈亀の尾どぶろく〉、まろやかでクリーミーと公式が書く〈とおの どぶろく 速醸火入れ〉。"),
+        ("酸を楽しみたい", "SOUR", "白麹由来の引き締まった酸の〈芳扇 桜雲〉、酸度5.7と高い〈SAKEマルゲリータ Unpressed〉、白麹のクエン酸の〈うきうきホップ〉。"),
+        ("甘いのが好き", "SWEET", "日本酒度-16.5（マイナスが大きいほど甘口の目安）の〈酔いどれイチゴ ドブロク〉。"),
+        ("ビールが好き", "HOP", "ビール醸造家がホップを選んだ〈うきうきホップ〉。グレープフルーツのような味わいで、苦味は強くない。"),
+        ("度数低めから試したい", "LOW ABV", "〈フレッシュハーブティー〉（5〜8%）、〈うきうきホップ〉（8%）、〈とおの どぶろく 水もと〉（9%）。それでもビールより高めなので、少しずつ。"),
+    ])
+
+    imp = yahoo_impression_tag() if any_yahoo else ""
+    _prices = [BRANDS[sl][ix]["price"] for _g, _ge, sl, ix, _c in DOBU_PICKS if BRANDS[sl][ix].get("price")]
+    _plo, _phi = min(_prices), max(_prices)
+
+    body = f"""
+  <div class="article">
+
+    <section class="section">
+{section_meta("01", "PICKS / この12本について")}
+      <div class="prose">
+        <p class="lead">どぶろくは、米と米麹を発酵させて、<span class="accent">こさずに</span>仕上げた酒。同じどぶろくでも、とろりと濃いもの、さらりとドライなもの、ホップや果物を醸したものまで幅がある。saketto 編集部が、<span class="accent">いま通販で買える12本</span>を選んだ。</p>
+        <p>選んだ条件は2つ。<strong>蔵の公式が「どぶろく」と呼んでいること（「ドブロク」「濁酒」「搾っていない」などの表記も含む）</strong>と、<strong>2026年12月10日に、公式ショップか楽天市場・Yahoo!ショッピングの取扱店で在庫があると確かめられたこと</strong>。度数・価格などのスペックは原則として各蔵の公式情報で、公式ショップに載っていない銘柄は取扱店の表示で確かめた。好みで絞りたい人は、先に<a href="#choose">選び方</a>へ。</p>
+        <div class="callout">
+          <div class="callout__label">読む前に</div>
+          <p><strong>番号は人気や売上の順位ではなく</strong>、タイプ別に並べた見取り図です。どぶろくは少量の仕込みが多く、在庫は日によって変わります。価格は記載時点の参考価格で、店によって違います。最新の価格・在庫は、各リンク先で確かめてください。</p>
+        </div>
+        <p>どぶろくそのもの（にごり酒・甘酒・マッコリとの違い、法律上の扱い）は、<a href="doburoku.html">どぶろくとは</a>でくわしく書いている。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="picks">
+{section_meta("02", "THE 12 / 12本")}
+      <div class="prose">
+        <p>購入ボタンは、その銘柄の取扱いを確かめられた店にだけ出している。「公式ショップ」は蔵の公式ショップへの普通のリンク、楽天市場・Yahoo!ショッピングのボタンは広告リンク（PR）だ。</p>
+      </div>
+{cards}    </section>
+{divider()}
+    <section class="section" id="compare">
+{section_meta("03", "COMPARISON / スペック比較")}
+      <div class="prose">
+        <h2 class="sub-h">12本を、<span class="accent">ひと目</span>で。</h2>
+        <p>度数・容量・参考価格と、買える所の一覧。度数はロットで変わるものがあり、「10〜12」のような幅は公式の表記のまま載せている。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>銘柄</th><th>蔵</th><th>副原料</th><th>度数</th><th>容量</th><th>参考価格</th><th>買える所</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">買える所は2026年12月10日に確かめた時点のもの。楽天・Yahoo!は、蔵ではなく取扱店の出品です。</p>
+    </section>
+{divider()}
+    <section class="section" id="choose">
+{section_meta("04", "HOW TO CHOOSE / 選び方")}
+      <div class="prose">
+        <h2 class="sub-h">濃さ、酸、<span class="accent">度数</span>で選ぶ。</h2>
+        <p>どぶろく選びで迷ったら、まず<strong>口当たりの濃さ</strong>と<strong>甘いか酸っぱいか</strong>を決めると、候補がぐっと減る。12本から、好みの入り口ごとに分けた。</p>
+      </div>
+      {choose_grid}
+      <div class="prose">
+        <h3 class="sub-h tight">「生」か「火入れ」か</h3>
+        <p>火入れ（加熱処理）をしていない<strong>生のどぶろく</strong>は、瓶の中で酵母や酵素が働いていて、味が動く。要冷蔵で、クール便で届くことが多い（送料のほかにクール便の料金がかかることもある）。12本では、とおの どぶろくの水もと・生酛が生、速醸火入れが火入れのタイプだ。火入れの速醸火入れも、公式は冷蔵での保存をすすめている。ほかの銘柄の保存方法は、各リンク先の表示で確かめてほしい。届いたら、すぐ冷蔵庫に入れたい。</p>
+        <h3 class="sub-h tight">容量と、開けるとき</h3>
+        <p>参考価格は1本{_plo:,}〜{_phi:,}円（送料は別）。容量は、ハッピー太郎醸造所が480ml、nondo・LAGOON BREWERYが500ml、でじま芳扇堂が720ml。はじめてなら、500ml前後から試すと飲み切りやすい。発泡するどぶろくは、開けるときに吹き出すことがあるので、<strong>よく冷やして、振らずに、少しずつ</strong>開ける。でじま芳扇堂も、桜雲について「開栓時はよく冷やして強く振らずにゆっくりとお開けください」と書いている。開け方と保存は<a href="doburoku-hozon.html">どぶろくの開け方・保存・賞味期限</a>にまとめた。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="not-listed">
+{section_meta("05", "NOT LISTED / 12本に入れなかったどぶろく")}
+      <div class="prose">
+        <h2 class="sub-h">売り切れ、<span class="accent">または確かめられなかった</span>もの。</h2>
+        <p>saketto に収録しているどぶろくのうち、条件に合わず12本から外したものもある。外した理由とあわせて書いておく。</p>
+        <ul class="answer-list">
+          <li><strong>公式で売り切れ</strong>　<a href="../brand/nondo-7.html">とおの どぶろく 速醸 生</a>（nondo）、<a href="../brand/lagoon-3.html">翔空 酔いどれメロン2025 ドブロク</a>（LAGOON BREWERY）、<a href="../brand/ine-to-agave-12.html">DOBUROKU ホップ</a>（稲とアガベ）。稲とアガベのDOBUROKU ホップは、年に1回だけ仕込む定番のどぶろくだ。</li>
+          <li><strong>公式ショップを確かめられなかった</strong>　福岡・糸島の<a href="../brewery/cultiva.html">Cultiva糸島醸造所</a>は、米の品種ごとに生酛・木桶でどぶろくを仕込む蔵。公式サイトに商品ページはあるが、12月10日の時点で公式ショップの在庫を確かめられなかった。茨城の<a href="../brewery/tsuchiura.html">土浦醸造</a>の「ツチブル」も、公式に「どぶろくタイプ」があるが、12月10日の時点で公式ショップを確認できなかった。数量限定のため、受付が終わっている場合もある。</li>
+          <li><strong>どぶろくではない</strong>　haccoba の<a href="../brand/haccoba-0.html">はなうたホップス</a>は、東北のどぶろく製法「花酛」を下敷きにした酒だが、公式は商品を「生のおり酒」と説明している。このため12本には入れていない（<a href="hanamoto.html">花酛とは</a>）。</li>
+        </ul>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="shops">
+{section_meta("06", "AT THE BREWERY / 店で飲む・買う")}
+      <div class="prose">
+        <h2 class="sub-h">通販にない、<span class="accent">できたて</span>のどぶろく。</h2>
+        <p>どぶろくには、醸造所の店でしか飲めない・買えないものもある。とくに都市の駅や百貨店、街なかに、造ったその場で出す店がある。</p>
+        <p>東京駅の改札内にある<a href="../brewery/tokyo-station.html">東京駅酒造場</a>（はせがわ酒店 グランスタ東京店）は、完成から1週間ほどの時期に<strong>生どぶろくを少量</strong>出している。瓶詰めの商品も同じ店で買え、公式によればボトルの商品はすべて瓶火入れ。2026年12月10日の時点で、公式の通販は見つからなかった。改札の内側なので、駅を利用しないときは入場券が要る。</p>
+        <p>和歌山で「紀土」を醸す平和酒造は、日本橋兜町の<a href="../brewery/heiwa-kabutocho.html">兜町醸造所</a>と、大阪高島屋の地下1階の<a href="../brewery/heiwa-namba.html">平和どぶろく難波醸造所</a>で、できたての平和どぶろくを出している。どちらの店も物販がある。兜町は支払いがキャッシュレスのみ。新橋の<a href="../brewery/ubu.html">ubu</a>は、店で醸したどぶろく・クラフトサケに鮨や肴を合わせる小さな醸造所だ。</p>
+        <p>ほかにも、醸造所でどぶろくを飲める蔵は各地にある。一覧は<a href="nomeru-kura.html">クラフトサケが飲める醸造所</a>へ。</p>
+        <div class="pill-links">
+          <a href="nomeru-kura.html">飲める醸造所<span class="arr">→</span></a>
+          <a href="../genre/">ジャンルから探す<span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="faq">
+{section_meta("07", "FAQ / よくある質問")}
+      <div class="prose">
+        <h2 class="sub-h tight">どぶろくとにごり酒は、どう違いますか。</h2>
+        <p>大きな違いは「こすかどうか」です。どぶろくは、もろみをこさずに仕上げます。にごり酒は、粗くこした清酒（日本酒）です。甘酒・マッコリとの違いも含めて、<a href="doburoku.html">どぶろくとは</a>で表にしています。</p>
+        <h2 class="sub-h tight">通販で買うとき、気をつけることは？</h2>
+        <p>生のどぶろくは要冷蔵で、クール便で届くことが多いので、受け取ったらすぐ冷蔵庫へ。発泡するものは、開けるときに吹き出すことがあります。よく冷やして、振らずにゆっくり開けてください。くわしくは<a href="doburoku-hozon.html">開け方・保存・賞味期限</a>へ。</p>
+        <h2 class="sub-h tight">どぶろくは、どう飲むのがいいですか。</h2>
+        <p>まずはよく冷やして、そのままで。燗をすすめる蔵もあり、でじま芳扇堂は桜雲を40〜45度のぬる燗でも、波 目黒米雄町を冷酒から燗までと案内しています。瓶の底に米や麹が沈んでいたら、ゆっくり傾けてなじませてから注ぎます。発泡するものは振らないでください。温度や器のコツは<a href="nomikata.html">飲み方・楽しみ方</a>にまとめています。</p>
+        <h2 class="sub-h tight">どぶろくは家で造れますか。</h2>
+        <p>酒類の製造免許を持たずにどぶろくを造ることは、酒税法で禁じられています。詳しくは<a href="doburoku-jikasei.html">どぶろくを家で作ると違法？</a>で解説しています。</p>
+        <div class="callout">
+          <div class="callout__label">楽しむ前に</div>
+          <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
+        </div>
+        <div class="readmore">
+          <a href="doburoku.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">どぶろくとは？</div>
+          </a>
+          <a href="osusume.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">クラフトサケ おすすめ12選</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+{imp}
+"""
+    html = page_head("どぶろくのおすすめ12選｜通販で買える古典・ホップ・果実どぶろくを比較",
+                     "どぶろくのおすすめを12本。蔵の公式に「どぶろく」と書かれ、2026年12月10日に通販で在庫を確かめた銘柄だけを、米と麹だけの古典どぶろく、遠野の酒母違い、ホップ・果実・ハーブの副原料どぶろくに分けて紹介。度数・価格の比較、選び方、店で飲めるどぶろくまで。",
+                     "/guide/doburoku-osusume.html", "article")
+    html += masthead(article_masthead_label("doburoku-osusume"), "A Field Guide")
+    html += article_crumbs("doburoku-osusume")
+    html += hero(
+        article_eyebrow("doburoku-osusume"),
+        'どぶろく、<br><span class="accent">いま買える12本</span>。',
+        "米と麹だけの古典どぶろくから、ホップや果物を醸した一本まで。公式に「どぶろく」と書かれ、通販で在庫を確かめた12本を、確認済みのスペックとともに。")
+    html += body
+    html += footer()
+    return html
+
+
+
 def main():
     OUT_DIR.mkdir(exist_ok=True)
     (OUT_DIR / "index.html").write_text(build_index(), encoding="utf-8")
@@ -4482,6 +4767,7 @@ def main():
     (OUT_DIR / "doburoku-jikasei.html").write_text(build_jikasei(), encoding="utf-8")
     (OUT_DIR / "makkori-amazake.html").write_text(build_makkori(), encoding="utf-8")
     (OUT_DIR / "craftsake-award.html").write_text(build_craftsake_award(), encoding="utf-8")
+    (OUT_DIR / "doburoku-osusume.html").write_text(build_doburoku_osusume(), encoding="utf-8")
     (OUT_DIR / "doko-de-kaeru.html").write_text(build_doko_de_kaeru(), encoding="utf-8")
     (OUT_DIR / "furusato.html").write_text(build_furusato_guide(), encoding="utf-8")
     (OUT_DIR / "zenkoji.html").write_text(build_zenkoji(), encoding="utf-8")

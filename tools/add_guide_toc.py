@@ -33,6 +33,7 @@ RELATED = {
     "doburoku-hozon":  [("doburoku", "どぶろくとは"), ("nomikata", "飲み方・楽しみ方"), ("doko-de-kaeru", "どこで買える？")],
     "doburoku-jikasei": [("doburoku", "どぶろくとは"), ("nomeru-kura", "飲める醸造所"), ("hanamoto", "花酛とは")],
     "craftsake-award": [("osusume", "おすすめ12選"), ("craftsake-towa", "クラフトサケとは"), ("nomeru-kura", "飲める醸造所")],
+    "doburoku-osusume": [("doburoku", "どぶろくとは"), ("doburoku-hozon", "開け方・保存・賞味期限"), ("nomeru-kura", "飲める醸造所")],
     "makkori-amazake": [("doburoku", "どぶろくとは"), ("doburoku-hozon", "開け方・保存・賞味期限"), ("doburoku-jikasei", "家で作ると違法？")],
 }
 

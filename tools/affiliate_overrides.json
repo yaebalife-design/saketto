@@ -141,7 +141,7 @@
       "query": null
     },
     "yahoo": {
-      "show": true,
+      "show": false,
       "query": "翔空 SAKEマルゲリータ",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/kojimaya-jizake/shouku-sakemarugerita.html"
@@ -153,6 +153,9 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（ダーツ用品・ピザ・クエルボのマルガリータのみ。該当酒なし）",
       "yahoo": "2026-10-11 「翔空 SAKEマルゲリータ」の上位1位に「翔空 SAKEマルゲリータ 500ml」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261210": {
+      "yahoo": "2026-12-10 公式ECに「マルゲリータ Amber（500ml）」と「Unpressed（500ml/720ml）」が並ぶ。Yahoo!の「翔空 SAKEマルゲリータ 500ml」（13.9度）はページにUnpressedの記載がなく、どの版か確かめられない→ボタン非表示。買い先は公式EC"
     }
   },
   "lagoon:6": {
@@ -1694,11 +1697,11 @@
       "product_url": null
     },
     "rakuten": {
-      "show": true,
+      "show": false,
       "query": "haccoba はなうたホップス"
     },
     "yahoo": {
-      "show": true,
+      "show": false,
       "query": "haccoba はなうたホップス",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/s-wine/523.html"
@@ -1709,6 +1712,10 @@
       "rakuten": "2026-10-11 「haccoba はなうたホップス」の上位1位に「haccoba はなうたホップス 2025BY No.6 720ml 【要冷蔵】 四合瓶 日本酒 清」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 「haccoba はなうたホップス」の上位1位に「haccoba はなうたホップス 2025BY No.6 720ml 要冷蔵 四合瓶 日本酒 清酒 」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 「haccoba はなうたホップス」の上位はふるさと納税（南相馬市）の2本セットだけ。単品の出品なし→ボタン非表示",
+      "yahoo": "2026-12-10 同じくふるさと納税の2件だけ→ボタン非表示。公式ECは2026BY新酒の在庫あり"
     }
   },
   "haccoba:1": {
@@ -3086,7 +3093,7 @@
       "product_url": null
     },
     "rakuten": {
-      "show": true,
+      "show": false,
       "query": "稲とアガベ DOBUROKU ホップ"
     },
     "yahoo": {
@@ -3101,6 +3108,10 @@
       "rakuten": "2026-10-11 「稲とアガベ DOBUROKU ホップ」の上位1位に「稲とアガベ DOBUROKUホップ 01 BY2026 500ml 秋田県 男鹿 稲とアガベ 冷蔵便」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 「稲とアガベ DOBUROKU ホップ」の上位2位に「稲とアガベ DOBUROKU ホップ 500ml 2026」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 上位5件に該当なし（稲と綯交・交酒 花風など別銘柄だけ）→ボタン非表示",
+      "yahoo": "2026-12-10 地酒の小島屋に在庫あり（少数）。公式ECはSold Out"
     }
   },
   "ine-to-agave:13": {
