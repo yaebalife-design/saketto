@@ -623,18 +623,27 @@ def build_html(brand, detail, brewery, idx):
             _who.append("媒体記事")
         if any(w in _st for w in ("口コミ", "SNS", "ブログ", "イベントレポ")):
             _who.append("飲んだ人の記述")
+        # 「成分値」は日本酒度・酸度の数値が実際にあって図に効いたときだけ書く
+        # （以前は味の記述があるだけで一律「成分値」と書いていたが、数値が載っている銘柄はわずか）
+        import re as _re
+        _ftxt = " ".join(str(x) for x in (d.get("flavor_basis"), d.get("tasting_nose"), d.get("tasting_palate"),
+                                          d.get("tasting_finish"), d.get("sub_ingredients_detail"), d.get("story"),
+                                          b.get("note")) if x)
+        _chem = [w for w, pat in (("日本酒度", r"日本酒度[-−]?\s*[+\-]?\d"), ("酸度", r"酸度\s*[0-9]"))
+                 if _re.search(pat, _ftxt)]
+        _chem_txt = ("（" + "・".join(_chem) + "）") if _chem else ""
         if _who:
-            _base = "・".join(_who) + ("と成分値" if has_tasting else "")
+            _base = "・".join(_who) + (f"と成分値{_chem_txt}" if _chem else ("" if has_tasting else "（製法・原料）"))
         elif has_tasting:
-            _base = "公表されたテイスティング記述・成分値"
+            _base = "公表された味の記述" + (f"と成分値{_chem_txt}" if _chem else "")
         else:
-            _base = "公表された製法・原料・成分の情報"
+            _base = "公表された製法・原料の情報" + (f"と成分値{_chem_txt}" if _chem else "")
         _cap = f"{_base}に基づく saketto 編集部評価。"
         if _why:
             _cap += "造りからの読み取り（" + "／".join(w.split("（")[0] for w in _why[:3]) + "）を含みます。"
         boxes = f'<div class="flavor-box"><div class="flavor-box__title">— STRUCTURE　<strong>4軸構造スケール</strong></div>{gen_scale4_svg(scale4)}<div class="flavor-box__cap">{_cap}</div></div>'
         if not flat_radar:   # 平坦な6軸レーダーは「特徴の無い酒」に見えるため出さない
-            boxes += f'<div class="flavor-box"><div class="flavor-box__title">— PROFILE　<strong>6軸レーダー</strong></div>{gen_radar6_svg(radar6)}<div class="flavor-box__cap">同上。飲み手の印象を6軸で。</div></div>'
+            boxes += f'<div class="flavor-box"><div class="flavor-box__title">— PROFILE　<strong>6軸レーダー</strong></div>{gen_radar6_svg(radar6)}<div class="flavor-box__cap">同じ根拠から、味の印象を6軸で表したもの。</div></div>'
         flavor_section = f"""
   <section class="section">
     <div class="section-meta"><span class="section-meta__num">§NUM§</span><h2 class="section-meta__label">FLAVOR PROFILE / 味わいの構造</h2><span class="section-meta__rule"></span></div>

@@ -388,8 +388,10 @@ def is_accepting(slug):
 
 
 def item_count(slug, accepting_only=True):
-    return len([i for i in items_of(slug)
-                if i.get("accepting", True) or not accepting_only])
+    """返礼品の数。同じ品を複数ポータルで出しているときは1品と数える
+    （以前はポータルのリンク数を数えていて、蔵ページの「/ N 品」と食い違っていた）。"""
+    return len({i["brand"] for i in items_of(slug)
+                if i.get("accepting", True) or not accepting_only})
 
 
 def for_brewery(slug):
