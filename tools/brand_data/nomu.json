@@ -3,9 +3,9 @@
   "_note": "沖縄県初のクラフトサケ醸造所(運営=TABELU、沖縄市コザ)。免許2025-10-28取得、技術協力=木花之醸造所。自家製造の白麹",
   "brands": {
     "シシカム": {
-      "abv": 8,
+      "abv": 11,
       "volume_ml": 500,
-      "price": 1800,
+      "price": 1980,
       "price_note": "公式EC500ml¥1,800〜。720ml6本入はふるさと納税でも",
       "sub_ingredients_detail": "発芽玄米（国産）。果実・ハーブ等の副原料は使わない",
       "rice_variety": null,
@@ -31,8 +31,9 @@
       "story": "沖縄方言で『シシ』は肉『カム』は食べる。肉料理を最高に楽しむため設計。記念すべき1本目",
       "story_source_url": "https://furusato.ana.co.jp/donation/g/g47211-BCES007/",
       "awards": [],
-      "flavor_basis": "その他の醸造酒・うす濁り。乳酸にフォーカスした甘酸っぱい設計で、アルコール8度と低め。精米歩合92%、発芽玄米を使用",
-      "tasting_source_type": "公式"
+      "flavor_basis": "その他の醸造酒・うす濁り。乳酸にフォーカスした甘酸っぱい設計。11度・精米歩合92%、発芽玄米を使用（公式）",
+      "tasting_source_type": "公式",
+      "_check_20261210": "公式で再確認（度数・価格など）"
     },
     "OFFZAKE（ノンアル甘酒）": {
       "abv": 0,
@@ -61,8 +62,9 @@
       "story": "アルコールをOFFにしたからだ想いの甘酒。完全自社製造の白麹で仕込んだノンアル甘酒",
       "story_source_url": "https://nomu.okinawa/products/offzake-asoto",
       "awards": [],
-      "flavor_basis": "ノンアルコール甘酒・白麹仕込み・要冷凍・4フレーバー",
-      "tasting_source_type": "公式"
+      "flavor_basis": "ノンアルコール甘酒・自社製造の白麹仕込み（公式）",
+      "tasting_source_type": "公式",
+      "_check_20261210": "公式で再確認（度数・価格など）"
     },
     "NOMU シークヮーサー": {
       "abv": 13,
@@ -98,7 +100,7 @@
       "tasting_source_type": "公式"
     },
     "TABERU（食べる酒）": {
-      "abv": 14,
+      "abv": 15,
       "volume_ml": 500,
       "price": 1980,
       "price_note": "公式EC¥1,980〜。在庫切れ",
@@ -124,8 +126,9 @@
       "story": "『酔える食べ物、食べるお酒』の濃厚などぶろく",
       "story_source_url": "https://nomu.okinawa/products/クラフト酒-taberu-タベル",
       "awards": [],
-      "flavor_basis": "濃厚な濁り(どぶろく)・米のみ・白黒麹併用・ABV14",
-      "tasting_source_type": "公式"
+      "flavor_basis": "濾さずに仕上げた濃厚などぶろく（品目は濁酒）・米と米麹のみ・15度（公式）",
+      "tasting_source_type": "公式",
+      "_check_20261210": "公式で再確認（度数・価格など）"
     }
   },
   "confidence_notes": "公式EC nomu.okinawa中心。シシカム/TABERU/OFFZAKEは公式確認。NOMUシークヮーサーは2026/10/26に公式ECで発売済み・500ml・13度・税込2,420円を確認。酒母・酵母・水・容器・受賞は非公開null。"

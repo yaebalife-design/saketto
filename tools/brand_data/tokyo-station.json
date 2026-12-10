@@ -239,8 +239,9 @@
       "story": "季節限定フルーツどぶろくの一つ",
       "story_source_url": "https://www.tokyostation-sakebrewery.com/",
       "awards": [],
-      "flavor_basis": "濁りベース+レモン+はちみつ・低アルコール5%・甘口・ヨーグルト様",
-      "tasting_source_type": "公式"
+      "flavor_basis": "濁りベース+果汁（公式の原材料表示は清酒・果汁）・低アルコール5%・ヨーグルト様",
+      "tasting_source_type": "公式",
+      "_check_20261210": "公式で再確認"
     }
   },
   "confidence_notes": "どぶろく(米のみ)はせがわ酒店公式リリースで高信頼(ABV7/精米60/山田錦/300ml/三段仕込/火入れ)。フルーツどぶろくはABV5%・清酒+果汁・ヨーグルト様まで確認、個別容量/価格/製法は非公開null。原料米は2020年山田錦単独→現行山田錦+ななつぼし併用でロット変動。受賞なし。"

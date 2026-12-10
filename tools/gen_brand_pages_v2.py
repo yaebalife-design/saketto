@@ -511,7 +511,7 @@ def build_html(brand, detail, brewery, idx):
                     f'<div class="recipe-row__value">{"・".join(_linked)}{_sub_html}</div></div>')
     elif subs:  # 米のみ系のみ
         rows.append('<div class="recipe-row"><div class="recipe-row__label">原料</div>'
-                    '<div class="recipe-row__value">米・米麹のみ'
+                    f'<div class="recipe-row__value">{"米麹のみ" if any("米麹100%" in s for s in subs) else "米・米麹のみ"}'
                     '<small><a href="../subingredients/#cat-rice-koji">同じ「米と麹だけ」の酒を見る →</a></small>'
                     '</div></div>')
     elif sub_detail:

@@ -26,6 +26,7 @@ from furusato_block import (
 )
 from tasting import TASTING
 from brewery_about import about_of, founder_of
+from brewery_faq import FAQ as BREWERY_FAQ, CHECKED as FAQ_CHECKED, SUBS_NOTE
 from seo_meta import BREWERY_SEO
 from gen_axes_pages import categorize_ingredient, region_anchor
 from site_common import head_extra, seo_head, breadcrumb, SITE_URL, pr_notice
@@ -244,6 +245,13 @@ main { position:relative; z-index:1; }
 /* 蔵のファクトシート */
 .factsheet { border:1px solid var(--line); margin-top:1.9rem; }
 .visit-note { margin-top:.9rem; }
+/* よくある質問 */
+.kura-faq { border-top:1px solid var(--line); }
+.kura-faq__item { border-bottom:1px solid var(--line); padding:1.3rem 0; }
+.kura-faq__q { font-family:'Shippori Mincho', serif; font-weight:600; font-size:1.08rem; line-height:1.6; color:var(--ink); margin:0 0 .55rem; word-break:auto-phrase; }
+.kura-faq__q::before { content:"Q."; color:var(--accent); font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:700; margin-right:.5rem; }
+.kura-faq__a { font-size:.97rem; line-height:1.95; color:var(--ink); margin:0; }
+.kura-faq__a a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent); }
 .visit-note a { color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent); }
 .visit-note a:hover { border-bottom-color:var(--accent); }
 .fact-row { display:grid; grid-template-columns:140px 1fr; border-bottom:1px solid var(--line); padding:.9rem 1.5rem; background:var(--bg); }
@@ -617,7 +625,7 @@ def render_brand_card(brand, idx=0, brewery_slug="", with_thumb=False):
     if non_rice:
         sub_label, sub_val = "副原料", "、".join(non_rice)
     elif subs:
-        sub_label, sub_val = "原料", "米と米麹のみ"
+        sub_label, sub_val = "原料", ("米麹のみ" if any("米麹100%" in s for s in subs) else "米と米麹のみ")
     else:
         sub_label, sub_val = "副原料", "公式非開示"
     sub_html = f'<div class="brand-card__sub"><span class="brand-card__sub-label">{sub_label}</span>{sub_val}</div>'
@@ -689,7 +697,7 @@ def render(brewery, index, prev_brewery, next_brewery):
     fact("所在地", _addr or f'{brewery["prefecture"]}・{brewery["city"]}')
     fact("創業", (f'{brewery["founded"]}年' if str(brewery.get("founded", "")).isdigit() else brewery.get("founded")) if brewery.get("founded") else None)
     fact("代表者", founder_of(slug))
-    fact("協会", "クラフトサケ協会 加盟" if brewery.get("association") else "非加盟（独立系）")
+    fact("協会", "クラフトサケブリュワリー協会 加盟" if brewery.get("association") else "非加盟")
     fact("収録銘柄", f'{len(listed(brewery["slug"]))} 銘柄' if brands else None)
     if slug in FURUSATO:
         fact("ふるさと納税", '返礼品を確認済み（<a href="../furusato/">ふるさと納税から探す</a>）')
@@ -716,7 +724,7 @@ def render(brewery, index, prev_brewery, next_brewery):
         if not cat:
             return name  # 「◯◯製法」等は副原料ではないのでリンクしない
         return f'<a href="../subingredients/#cat-{cat}">{name}</a>'
-    fact("主な副原料", "・".join(_sub_link(s) for s in subs[:8]) if subs else None)
+    fact("主な副原料", SUBS_NOTE.get(slug) or ("・".join(_sub_link(s) for s in subs[:8]) if subs else None))
 
     mtags = method_tags_for(slug)
     if mtags:
@@ -756,7 +764,8 @@ def render(brewery, index, prev_brewery, next_brewery):
     brand_cards_html = ''.join(render_brand_card(b, i, brewery["slug"], _with_thumb) for i, b in listed(brewery["slug"]))
     _thumb_note = ('ボトルの画像は、商品写真をもとに作り直したイメージです（線画は画像の無い銘柄）。' if _with_thumb else '')
     if not brands:
-        brand_cards_html = '<div class="no-brands">銘柄情報は調査中です</div>'
+        brand_cards_html = ('<div class="no-brands">銘柄カードは準備中です。いま出ている酒は、下の<a href="#faq">よくある質問</a>にまとめています。</div>'
+                            if BREWERY_FAQ.get(brewery["slug"]) else '<div class="no-brands">銘柄情報は調査中です</div>')
 
     # 1つの店がこの蔵の酒をまとめて扱っているときの「店でまとめて探す」（moshimo_link.BREWERY_SHOPS）
     _bshops = brewery_shop_links(brewery["slug"])
@@ -836,6 +845,14 @@ def render(brewery, index, prev_brewery, next_brewery):
         visit_section_num = section_n
         section_n += 1
         extra_sources.extend(_v.get("sources") or [])
+    # よくある質問（tools/brewery_faq.py。検索語に一次ソースの事実で答える）
+    _faq = BREWERY_FAQ.get(brewery["slug"]) or []
+    faq_section_num = None
+    if _faq:
+        faq_section_num = section_n
+        section_n += 1
+        for _q, _a, _srcs in _faq:
+            extra_sources.extend(_srcs or [])
     awards_section_num = None
     tasting_section_num = None
     if tasting_html_block:
@@ -884,7 +901,7 @@ def render(brewery, index, prev_brewery, next_brewery):
             seen.add(u)
     sources_html = ''.join(src_links)
 
-    _vc = VI.CHECKED.split("-")
+    _vc = (_v.get("checked") or VI.CHECKED).split("-")
     visit_section = f"""
   <section class="section" id="visit">
     <div class="section-meta">
@@ -895,6 +912,18 @@ def render(brewery, index, prev_brewery, next_brewery):
     <div class="factsheet">{''.join(f'<div class="fact-row"><div class="fact-row__label">{lab}</div><div class="fact-row__value">{val}</div></div>' for lab, val in _v_rows)}</div>
     <p class="brands-note visit-note">{int(_vc[0])}年{int(_vc[1])}月{int(_vc[2])}日に公式サイトなどで確かめた内容です。営業日・時間・料金は変わることがあるので、訪ねる前に{(f'<a href="{_v_official}" target="_blank" rel="noopener">蔵の公式サイト</a>') if _v_official else "蔵の最新の案内"}で確かめてください。ほかの蔵は<a href="../guide/nomeru-kura.html{VI.anchor(brewery["slug"])}">クラフトサケが飲める醸造所</a>にまとめています。</p>
   </section>""" if visit_section_num else ''
+
+    _fc = FAQ_CHECKED.split("-")
+    faq_section = f"""
+  <section class="section" id="faq">
+    <div class="section-meta">
+      <span class="section-meta__num">No. {faq_section_num:02d}</span>
+      <h2 class="section-meta__label">Q&amp;A / よくある質問</h2>
+      <span class="section-meta__rule"></span>
+    </div>
+    <div class="kura-faq">{''.join(f'<div class="kura-faq__item"><h3 class="kura-faq__q">{q}</h3><p class="kura-faq__a">{a}</p></div>' for q, a, _ in _faq)}</div>
+    <p class="brands-note visit-note">{int(_fc[0])}年{int(_fc[1])}月{int(_fc[2])}日に、公式サイトなど下の出典で確かめた内容です。</p>
+  </section>""" if faq_section_num else ''
 
     awards_section = f"""
   <section class="section">
@@ -944,6 +973,8 @@ def render(brewery, index, prev_brewery, next_brewery):
     <p class="section-morelink"><a href="../region/#{region_anchor(brewery["region"])}">{brewery["region"]}の蔵をすべて見る →</a></p>
   </section>"""
 
+    _visit_label = (f"。「訪ねる」は{int(_vc[0])}年{int(_vc[1])}月" if visit_section_num else "")
+    _faq_label = (f"。よくある質問と蔵の紹介は{int(_fc[0])}年{int(_fc[1])}月に確認" if faq_section_num else "")
     sources_section = f"""
   <section class="section">
     <div class="section-meta">
@@ -951,7 +982,7 @@ def render(brewery, index, prev_brewery, next_brewery):
       <h2 class="section-meta__label" style="margin:0">SOURCES ／ 出典</h2>
       <span class="section-meta__rule"></span>
     </div>
-    <p class="brands-note">このページの情報は下記の一次ソースで確認しています（銘柄情報の最終確認 2026年8月。「訪ねる」は2026年10月）。</p>
+    <p class="brands-note">このページの情報は下記の一次ソースで確認しています（銘柄情報の最終確認 2026年8月{_visit_label}{_faq_label}）。</p>
     <div class="sources"><ul>{sources_html}</ul></div>
   </section>"""
 
@@ -1056,6 +1087,8 @@ def render(brewery, index, prev_brewery, next_brewery):
   </section>
 
   {visit_section}
+
+  {faq_section}
 
   {tasting_section}
 

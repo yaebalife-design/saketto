@@ -11,7 +11,7 @@
       "rice_variety": "コシヒカリ(兵庫県丹波産・自社復田地、2021年収穫100%)",
       "rice_polish": 80,
       "shubo": null,
-      "koji": "こうじ(国産米)。麹菌種別は未確認(白麹は確認できずnull)",
+      "koji": "こうじ(国産米)。麹菌の種類は公式で未確認",
       "yeast": "青森県産酵母 まほろば吟×まほろば芳 の2種ブレンド",
       "water": null,
       "vessel": null,
@@ -38,8 +38,8 @@
     },
     "KOYOI La deuxième": {
       "abv": 14,
-      "volume_ml": 720,
-      "price": 3960,
+      "volume_ml": null,
+      "price": null,
       "price_note": "税込・公式EC。400本限定。別版Premium Dropsは60本限定33,000円",
       "sub_ingredients_detail": null,
       "rice_variety": "丹波産コシヒカリ100%",
@@ -64,10 +64,11 @@
       "story_source_url": "https://adachi-noujo.com/koyoi/",
       "awards": [],
       "flavor_basis": "清酒・生原酒(直汲み)・袋吊り清澄。ライト〜中ボディ。葡萄様の穏やかな香り/繊細な甘み。精米歩合非公開",
-      "tasting_source_type": "公式＋販売店"
+      "tasting_source_type": "公式＋販売店",
+      "_check_20261210": "公式で再確認（度数・価格など）"
     },
     "MIYOI(美酔) -ライチ- 生 720ml": {
-      "abv": 12,
+      "abv": 10,
       "volume_ml": 720,
       "price": 2420,
       "price_note": "公式サイト／公式ショップ・確認日 2026/08/09",
@@ -90,15 +91,16 @@
       "tasting_finish": "後味すっきりと軽やかで、余韻に上品な甘み。あとの方にほんのり苦味",
       "tasting_source_name": "足立農醸 公式／SAKETIME 口コミ",
       "tasting_source_url": "http://adachi-noujo.com/product/miyoi-lychee/",
-      "story": "公式ショップが「足立農醸の唯一の定番商品」と記載。搾り月でサブタイトルが変わる（「ライチの7月搾り」「12月搾り White Snow（おり増し）」など）",
+      "story": "公式ショップは「足立農醸の唯一の定番酒で一番人気のライチ！」と紹介。搾った月で名前が変わる（「ライチの9月搾り」など）",
       "story_source_url": "https://adachi-noujo.com/product/miyoi-lychee/",
       "awards": [],
       "flavor_basis": "醪にライチを一緒に発酵させる定番酒。甘口寄りで軽快だが、瓶内二次発酵による強いガス感が甘さを引き締める。現行ロットは「12月搾り White Snow（おり増し）」で濁りがあるが、搾り月ごとにロットが変わる",
-      "tasting_source_type": "公式＋ユーザー口コミ"
+      "tasting_source_type": "公式＋ユーザー口コミ",
+      "_check_20261210": "公式で再確認（度数・価格など）"
     },
     "MIYOI -旨すぎて御燗弁。- 燗酒専用酒 720ml": {
       "abv": 15,
-      "volume_ml": 720,
+      "volume_ml": null,
       "price": 2530,
       "price_note": "公式サイト・確認日 2026/08/09。公式ショップでは在庫切れ",
       "sub_ingredients_detail": "原材料名は『米(国産米)、米麹、出汁(かつお節、昆布)』。昆布と鰹節の特製出汁を醪へ仕込む",
@@ -129,8 +131,9 @@
           "where": "第30回和酒フェス大賞（中目黒）"
         }
       ],
-      "flavor_basis": "かつお節と昆布の特製出汁を醪へ仕込む燗酒専用酒。日本酒度-8／酸度2.5。数値は甘口方向だが、蔵元・販売店・実飲レポとも甘さより酸と旨味を報告する。麹歩合35%、白麹の歩合を抑えて仕込み段階の酸を抑制。精米歩合70%",
-      "tasting_source_type": "公式＋販売店"
+      "flavor_basis": "かつお節と昆布の特製出汁を醪へ仕込む燗酒専用酒（公式）。15度。公式の推奨温度は「50℃〜」",
+      "tasting_source_type": "公式＋販売店",
+      "_check_20261210": "白麹・日本酒度などは今の公式で確認できないため外した。容量も今の商品ページに表示なし"
     }
   },
   "confidence_notes": "abv/容量/価格/丹波コシヒカリは公式確認。la première année精米80%・酵母・1回火入れ・袋吊りは祝寿で確認。白麹は全ソースで未確認のためnull(嘘ゼロ)。La deuxièmeは直汲み生原酒。委託先=八戸酒造。"

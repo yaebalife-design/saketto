@@ -118,18 +118,18 @@ TASTING = {
     "adachi-noujo": [
         {
             "brand": "KOYOI ～la première année～",
-            "notes": "葡萄を想わせるほのかな香り。酒米とはまた違ったコシヒカリの優しい甘み、白麹由来の上品な酸とのバランス。自家栽培コシヒカリ（耕作放棄地を再生）・精米歩合80%。",
+            "notes": "葡萄を想わせるほのかな香り。酒米とはまた違ったコシヒカリの優しい甘み。自家栽培コシヒカリ（耕作放棄地を再生）・精米歩合80%。",
             "temp": None,
-            "pairing": "ワイングラスで楽しむ前提、和洋どちらの料理にも寄り添う設計",
+            "pairing": "公式は「ワイングラスに合う日本酒」と紹介",
             "source_name": "足立農醸 公式",
-            "source_url": "https://adachi-noujo.com/product/koyoi-1/",
+            "source_url": "http://web.archive.org/web/20260808195253/https://adachi-noujo.com/product/koyoi-1/",
         },
     ],
 
     "tokyo-station": [
         {
             "brand": "東京駅 どぶろく",
-            "notes": "なめらかな口当たりで、お米の甘みと爽やかな酸味のバランスが良い。フレッシュな甘味と爽やかな酸味は、まるで大人のヨーグルトのような飲みやすさ。三段仕込み（清酒同様）、ABV 7%の低アルコール設計。",
+            "notes": "なめらかな口当たりで、お米の甘みと爽やかな酸味のバランスが良い。フレッシュな甘味と爽やかな酸味は、まるで大人のヨーグルトのような飲みやすさ。三段仕込み（清酒同様）で、アルコール度数も7%と飲みやすく仕上げている（公式）。",
             "source_name": "東京駅酒造場 公式 / 大人の週末",
             "source_url": "https://www.tokyostation-sakebrewery.com/",
         },

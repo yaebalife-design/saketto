@@ -278,17 +278,17 @@ BRANDS = {
 
     "adachi-noujo": [
         {"name": "KOYOI ～la première année～", "abv": 13, "volume_ml": 720,
-         "sub_ingredients": ["米のみ（白麹仕込み・精米歩合80%）"], "price": 3960,
-         "note": "第一弾。スッキリした綺麗さと心地よい酸"},
-        {"name": "KOYOI La deuxième", "abv": 14, "volume_ml": 720,
-         "sub_ingredients": ["米のみ"], "price": 3960, "note": "第二弾"},
+         "sub_ingredients": ["米のみ（精米歩合80%）"], "price": 3960,
+         "note": "第一弾。品目は清酒で、団地の蔵ができる前に八戸酒造の協力で委託醸造した（一般販売900本限定）"},
+        {"name": "KOYOI La deuxième", "abv": 14, "volume_ml": None,
+         "sub_ingredients": ["米のみ"], "price": None, "note": "第二弾。いま公式で売っているのは3年熟成の「Premium Drops」（60本限定）"},
         # ── 2026/08/09 公式サイト・公式ショップで確認して追加（MIYOIは自社醸造所の主力ブランド。KOYOIは委託醸造の第一弾で品目=清酒） ──
-        {"name": "MIYOI(美酔) -ライチ- 生 720ml", "abv": 12, "volume_ml": 720,
+        {"name": "MIYOI(美酔) -ライチ- 生 720ml", "abv": 10, "volume_ml": 720,
          "sub_ingredients": ["ライチ果汁"], "price": 2420,
-         "note": "公式ショップが「足立農醸の唯一の定番商品」と記載。日本酒の発酵途中でライチを共発酵。原材料は米・米麹・ライチ果汁。搾り月でサブタイトルが変わる"},
-        {"name": "MIYOI -旨すぎて御燗弁。- 燗酒専用酒 720ml", "abv": 15, "volume_ml": 720,
+         "note": "公式ショップは「足立農醸の唯一の定番酒」と紹介。醪にライチを加えて一緒に発酵させる。搾った月で名前が変わり、度数もロットで変わる（9月搾りは10%）"},
+        {"name": "MIYOI -旨すぎて御燗弁。- 燗酒専用酒 720ml", "abv": 15, "volume_ml": None,
          "sub_ingredients": ["出汁（かつお節）", "出汁（昆布）"], "price": 2530,
-         "note": "昆布と鰹節の特製出汁を醪へ仕込んだ燗酒専用クラフトサケ。公式推奨温度は50〜60度"},
+         "note": "昆布と鰹節の特製出汁を醪へ仕込んだ燗酒専用クラフトサケ。公式の推奨温度は「50℃〜」"},
     ],
 
     # ── 協会非加盟16社（Agent A 2026/05/30公式EC個別確認版） ──
@@ -368,51 +368,51 @@ BRANDS = {
          "note": "公式に発芽玄米Verの言及あり。詳細仕様非開示"},
     ],
 
-    # 平和どぶろく兜町醸造所（東京）/ 看板3副原料 + 本日のどぶろく
+    # 平和どぶろく兜町醸造所（東京）/ 看板3副原料 + 期間限定のどぶろく
     "heiwa-kabutocho": [
         {"name": "平和どぶろく プレーン", "abv": 9, "volume_ml": 720,
-         "sub_ingredients": ["米のみ"], "price": 1320,
-         "note": "店内提供70ml/500円"},
+         "sub_ingredients": ["米のみ"], "price": 1452,
+         "note": "瓶詰版は「壱ノ濁」（米・米こうじ、9度・720ml）"},
         {"name": "平和どぶろく 小豆", "abv": None, "volume_ml": None,
          "sub_ingredients": ["小豆"], "price": None,
-         "note": "看板副原料3種の一つ"},
+         "note": "兜町で醸す定番のひとつ（マルコメの取材記事・2022年）"},
         {"name": "平和どぶろく 黒豆", "abv": None, "volume_ml": None,
          "sub_ingredients": ["黒豆"], "price": None,
-         "note": "看板副原料3種の一つ"},
+         "note": "兜町で醸す定番のひとつ（マルコメの取材記事・2022年）"},
         {"name": "平和どぶろく ホップ", "abv": 9, "volume_ml": 720,
-         "sub_ingredients": ["ホップ"], "price": 1760,
-         "note": "看板副原料3種の一つ"},
-        {"name": "本日のどぶろく（生姜など）", "abv": None, "volume_ml": 70,
-         "sub_ingredients": ["季節副原料"], "price": 550,
-         "note": "店内日替り。生姜等"},
+         "sub_ingredients": ["ホップ"], "price": 1936,
+         "note": "兜町で醸す定番のひとつ（マルコメの取材記事・2022年）"},
+        {"name": "期間限定のどぶろく", "abv": None, "volume_ml": None,
+         "sub_ingredients": ["季節副原料"], "price": None,
+         "note": "定番とは別の期間限定のどぶろく（内容は時期で変わる）"},
     ],
 
     # 平和どぶろく難波醸造所（大阪・なんば高島屋B1F）
     "heiwa-namba": [
         {"name": "どぶろく プレーン", "abv": 9, "volume_ml": 720,
          "sub_ingredients": ["米のみ"], "price": 1452,
-         "note": "店内提供70ml/500円・120ml/950円"},
+         "note": "瓶詰版は「壱ノ濁」（米・米こうじ、9度・720ml）"},
         {"name": "どぶろく 小豆", "abv": None, "volume_ml": None,
-         "sub_ingredients": ["小豆"], "price": None, "note": "兜町と共通の看板副原料"},
+         "sub_ingredients": ["小豆"], "price": None, "note": "兜町の定番として紹介されている（マルコメの取材記事・2022年）。難波で出しているかは公式に記載がない"},
         {"name": "どぶろく 黒豆", "abv": None, "volume_ml": None,
-         "sub_ingredients": ["黒豆"], "price": None, "note": "兜町と共通の看板副原料"},
+         "sub_ingredients": ["黒豆"], "price": None, "note": "兜町の定番として紹介されている（マルコメの取材記事・2022年）。難波で出しているかは公式に記載がない"},
         {"name": "どぶろく ホップ", "abv": 9, "volume_ml": 720,
-         "sub_ingredients": ["ホップ"], "price": 1936, "note": "兜町と共通の看板副原料"},
+         "sub_ingredients": ["ホップ"], "price": 1936, "note": "瓶詰版は「参ノ濁」（米・米こうじ・ホップ、9度）"},
         {"name": "どぶろく 白麹", "abv": 9, "volume_ml": 720,
          "sub_ingredients": ["白麹（焼酎用）"], "price": 1936,
-         "note": "焼酎用白麹仕込み。ただし難波店で飲んだ人の記録では「酸が穏やかでまろやか」とあり、瓶詰の弐ノ濁（白麹）の「クエン酸が攻撃してくる」評とは方向が違う。店舗ロットで差がある可能性"},
+         "note": "瓶詰版は「弐ノ濁」。焼酎に使う白麹で仕込み、平和酒造は「特有の癖になる酸味」と説明している"},
         {"name": "どぶろく 桜（季節限定）", "abv": None, "volume_ml": None,
          "sub_ingredients": ["塩漬け桜葉"], "price": None,
-         "note": "塩漬け桜葉を副原料に。春限定"},
+         "note": "難波の季節限定として紹介されている（Sake World の取材記事・2025年4月）"},
         {"name": "どぶろく 抹茶（季節限定）", "abv": None, "volume_ml": None,
-         "sub_ingredients": ["抹茶"], "price": None, "note": "季節限定"},
+         "sub_ingredients": ["抹茶"], "price": None, "note": "難波の季節限定として紹介されている（Sake World の取材記事・2025年4月）"},
     ],
 
     # 東京駅酒造場（東京駅エキナカ、はせがわ酒店）
     "tokyo-station": [
         {"name": "東京駅 どぶろく", "abv": 7, "volume_ml": 300,
          "sub_ingredients": ["米のみ"], "price": 1320,
-         "note": "エキナカ初醸造。アルコール7%で軽快"},
+         "note": "エキナカ初醸造。価格は2020年発売時のもの"},
         {"name": "季節のフルーツどぶろく マンゴー", "abv": 5, "volume_ml": None,
          "sub_ingredients": ["マンゴー果汁"], "price": None,
          "note": "ヨーグルト風の酸+果実の甘み"},
@@ -427,14 +427,14 @@ BRANDS = {
         {"name": "季節のフルーツどぶろく みかん", "abv": 5, "volume_ml": None,
          "sub_ingredients": ["みかん果汁"], "price": None, "note": "季節限定"},
         {"name": "季節のフルーツどぶろく ハニーレモン", "abv": 5, "volume_ml": None,
-         "sub_ingredients": ["蜂蜜", "レモン"], "price": None, "note": "季節限定"},
+         "sub_ingredients": ["果汁（はちみつレモン）"], "price": None, "note": "季節限定。公式の名前は「はちみつレモンどぶろく」（原材料表示は清酒・果汁）"},
     ],
 
     # 弥栄醸造（新潟）/ 阿部酒造委託でスタート
     "iyasaka": [
-        {"name": "ITTEKI（一擲）十割麹酒 Vol.0-1", "abv": 14, "volume_ml": 500,
-         "sub_ingredients": ["米のみ（米麹100%）"], "price": 2500,
-         "note": "新潟県柏崎市宮之下産コシヒカリ100%。阿部酒造委託醸造。米麹のみのため清酒規格外"},
+        {"name": "ITTEKI（一擲）十割麹酒 Vol.0-1", "abv": None, "volume_ml": 500,
+         "sub_ingredients": ["米のみ（米麹100%）"], "price": None,
+         "note": "2024年12月に新潟県内限定で出た最初の一本（阿部酒造で委託醸造）。原材料は米麹のみ。いまは販売していない（現行の6種は下のよくある質問で紹介）"},
     ],
 
     # SAKENOVA BREWERY（新潟・佐渡）/ Crafted Series -Brew Note- が自社醸造
@@ -492,27 +492,27 @@ BRANDS = {
 
     # NOMU醸造所（沖縄・コザ）
     "nomu": [
-        {"name": "シシカム", "abv": 8, "volume_ml": 500,
+        {"name": "シシカム", "abv": 11, "volume_ml": 500,
          # 2026/09/02 訂正：公式の原材料は「米・米麹・発芽玄米」で「米のみ」ではなかった
-         "sub_ingredients": ["発芽玄米"], "price": 1800,
-         "note": "肉に合う甘酸ニゴリ。500ml/720ml/1800ml展開"},
+         "sub_ingredients": ["発芽玄米"], "price": 1980,
+         "note": "肉料理に合わせて造った、甘酸っぱいうす濁りの食中酒。赤ラベル（火入れ）と、店舗限定の青ラベル（生酒）がある。500ml/720ml/1800ml"},
         {"name": "OFFZAKE（ノンアル甘酒）", "abv": 0, "volume_ml": None,
-         "sub_ingredients": ["白麹", "沖縄県産米"], "price": 3150,
-         "note": "ノンアル甘酒。プレーン/パイン/島ソルト/黒糖の4種"},
+         "sub_ingredients": ["米のみ"], "price": 3150,
+         "note": "ノンアルコール甘酒。完全自社製造の白麹で仕込む（公式）。価格はアソートセット"},
         # 2026/10/26 更新：発売済み。公式EC（nomu.okinawa）で 500ml・13度・税込2,420円を確認。旧名「NOMU（クラフトサケ）」
         {"name": "NOMU シークヮーサー", "abv": 13, "volume_ml": 500,
          "sub_ingredients": ["シークヮーサー果汁"], "price": 2420,
-         "note": "コアライン。県産シークヮーサー果汁を使う、微発泡の澄んだタイプ"},
-        {"name": "TABERU（食べる酒）", "abv": 14, "volume_ml": 500,
+         "note": "県産シークヮーサー果汁を使う、微発泡の澄んだタイプ。米は西表島産ひとめぼれ"},
+        {"name": "TABERU（食べる酒）", "abv": 15, "volume_ml": 500,
          "sub_ingredients": ["米のみ"], "price": 1980,
-         "note": "無濾過の濃厚どぶろく"},
+         "note": "濾さずに仕上げた濃厚などぶろく（品目は濁酒）"},
     ],
 
     # 鮭酒造（千葉・多古）
     "salmon-brewery": [
-        {"name": "生酛純米酒 鮭（第1弾）", "abv": 15, "volume_ml": 500,
-         "sub_ingredients": ["米のみ"], "price": 1650,
-         "note": "千葉県多古町産中生神力（合鴨農法）。精米歩合90%・生酛・無濾過原酒・瓶燗一度火入れ・おりがらみ。43日発酵"},
+        {"name": "生酛純米酒 鮭（第1弾）", "abv": None, "volume_ml": None,
+         "sub_ingredients": ["米のみ"], "price": None,
+         "note": "第1弾（2025年）。500ml瓶で600本造った（東京新聞の報道）。精米歩合90%の生酛造り純米酒で、瓶燗一度火入れ（公式）。いまの公式ストアには無く、現行の「童豊露」は下のよくある質問で紹介"},
     ],
 
     # 土浦醸造（茨城）/ 2026春オープン、銘柄未発表
@@ -530,13 +530,13 @@ BRANDS = {
          "note": "ホップの香りをよりしっかり感じられる一本。程よい旨味とのバランスを取り、食中酒としても楽しめる。2026年8月1日発売"},
         {"name": "ツチブルほっぷ タイプA 爽やかな酸 澄み酒タイプ", "abv": None, "volume_ml": 500,
          "sub_ingredients": ["ホップ"], "price": 2970,
-         "note": "どぶろくタイプを搾った澄み酒版。2026年8月15日発売"},
+         "note": "同じ仕込みから生まれる澄み酒タイプ。2026年8月15日発売"},
         {"name": "ツチブルほっぷ タイプB 香るホップ 澄み酒タイプ", "abv": None, "volume_ml": 500,
          "sub_ingredients": ["ホップ"], "price": 2970,
-         "note": "どぶろくタイプを搾った澄み酒版。2026年8月15日発売"},
-        {"name": "ツチブルいちご", "abv": None, "volume_ml": None,
-         "sub_ingredients": ["いちご"], "price": None,
-         "note": "シリーズ第1弾。石岡市八郷地区のいちごを使用。2026年6月6日発売。度数・容量・価格は公式ニュースに記載がない"},
+         "note": "同じ仕込みから生まれる澄み酒タイプ。2026年8月15日発売"},
+        {"name": "ツチブルいちご", "abv": None, "volume_ml": 500,
+         "sub_ingredients": ["いちご"], "price": 2420,
+         "note": "シリーズ第1弾。石岡市八郷地区のいちごを使用。2026年6月6日発売・限定200本。度数は公式ニュースに記載がない"},
     ],
 
     # ── 2026/08/31 追加の3蔵。蔵の実在と免許は公式で確認済みだが、

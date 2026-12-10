@@ -69,7 +69,9 @@ def _rows(slug, limit=None):
     grouped = {}
     for it in items_of(slug):
         g = grouped.setdefault(it["brand"], {"yen": it.get("yen"),
-                                             "urls": {}, "accepting": False})
+                                             "urls": {}, "accepting": False, "yens": set()})
+        if it.get("yen"):
+            g["yens"].add(it["yen"])
         g["urls"].setdefault(it["portal"], it["url"])
         if it.get("accepting", True):
             g["accepting"] = True
@@ -87,7 +89,8 @@ def _rows(slug, limit=None):
                                   kv[1]["yen"] or 10 ** 9))
     if limit:
         rows = rows[:limit]
-    return [(b, g["yen"], g["accepting"], _portal_links(slug, b, g["urls"]))
+    # ポータルで寄附額が違うときは最安に「〜」を付ける（最安の額だけだと他のポータルで違って見える）
+    return [(b, (f'{g["yen"]:,}円〜' if len(g["yens"]) > 1 else g["yen"]), g["accepting"], _portal_links(slug, b, g["urls"]))
             for b, g in rows]
 
 
@@ -107,7 +110,7 @@ def render(slug, brewery_name, rel="../", limit=None, section_num=None, compact=
 
     body = []
     for brand, yen, accepting, portals in rows:
-        yen_txt = f'{yen:,}円' if yen else '寄附額はリンク先で確認'
+        yen_txt = (yen if isinstance(yen, str) else f'{yen:,}円') if yen else '寄附額はリンク先で確認'
         sold = '' if accepting else '<span class="fz-sold">品切れ中</span>'
         body.append(f'<li class="fz-item"><div class="fz-item__head">'
                     f'<span class="fz-brand">{brand}</span>'
@@ -130,7 +133,8 @@ def render(slug, brewery_name, rel="../", limit=None, section_num=None, compact=
     lead = ''
     if not compact:
         status = '' if is_accepting(slug) else '（現在はすべて品切れ）'
-        lead = (f'<p class="fz-lead">{data["city"]}への寄附で、{brewery_name}の酒が'
+        _what = data.get("lead_what") or f'{brewery_name}の酒'
+        lead = (f'<p class="fz-lead">{data["city"]}への寄附で、{_what}が'
                 f'返礼品として届きます{status}。'
                 f'寄附額と在庫は変わるので、申し込む前にリンク先で確かめてください。</p>')
 
