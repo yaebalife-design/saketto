@@ -19,7 +19,7 @@
       "draft": null,
       "serving_temp": null,
       "glass": null,
-      "preservation": "冷蔵推奨(クール便)。微発泡のため横倒し厳禁",
+      "preservation": null,
       "pairing": null,
       "tasting_nose": "香りは穏やかで、ほんのり甘やかな麹の栗香。ラ・フランスやマスカットを想わせる爽やかさ",
       "tasting_palate": "口当たりに円みがあり軽やかなタッチ。柔らかな飲み口に甘酒のような素朴な米の旨み。そこに乳酸系の爽やかな酸味がバランスよく存在する。米粒感はありつつ、しっかり米が溶けていて飲み心地がよい",
@@ -49,7 +49,7 @@
       "draft": null,
       "serving_temp": "雪冷え/花冷え/涼冷え、ソーダ割りも可",
       "glass": null,
-      "preservation": "冷蔵推奨(クール便)。微発泡",
+      "preservation": null,
       "pairing": [
         "和食",
         "スパイス料理"
@@ -82,7 +82,7 @@
       "draft": null,
       "serving_temp": "雪冷え/花冷え/涼冷え、ソーダ割り推奨",
       "glass": null,
-      "preservation": "冷蔵推奨(クール便)",
+      "preservation": null,
       "pairing": [
         "和食",
         "スパイス料理"

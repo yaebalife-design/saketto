@@ -211,7 +211,7 @@ BREWERIES = [
         "city": "柏崎市宮之下集落",
         "region": "中部",
         "founded": "2026",
-        "official_url": "https://sakestreet.com/ja/media/pioneers-iyasaka-brewery-niigata",
+        "official_url": "https://iyasaka-brewery.com/",
         "philosophy": "米麹100%の「十割麹酒」で清酒規格にとらわれない新しい酒のかたちを提案。",
         "features": "2026年1月「その他の醸造酒」製造免許取得。副原料なしだが米麹のみで造るため清酒規格外。",
         "association": True,  # 協会公式「会員一覧」に掲載（2026-10-29 確認）
