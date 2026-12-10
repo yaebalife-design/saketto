@@ -4248,5 +4248,797 @@
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
+  },
+  "iyasaka:1": {
+    "name": "ITTEKI（一擲）十割麹酒 穂芳（すいほう）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": null,
+      "product_url": "https://store.shopping.yahoo.co.jp/hirase-saketen/iyasaka-2.html"
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 ヒラセ酒店（新潟県見附市）が ITTEKI（一擲）十割麹酒 穂芳（すいほう） 500ml を2,420円で出品。公式と同じ商品（容量・価格一致）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "iyasaka:2": {
+    "name": "ITTEKI（一擲）十割麹酒 銀嶺（ぎんれい）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": null,
+      "product_url": "https://store.shopping.yahoo.co.jp/hirase-saketen/iyasaka-3.html"
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 ヒラセ酒店（新潟県見附市）が ITTEKI（一擲）十割麹酒 銀嶺（ぎんれい） 500ml を2,420円で出品。公式と同じ商品（容量・価格一致）。ただし販売店の味の説明（白い花や和梨）は公式（柑橘）と異なる。ロット違いの可能性あり、次回点検で再確認",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "iyasaka:3": {
+    "name": "ITTEKI（一擲）十割麹酒 吟香（ぎんか）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "iyasaka:4": {
+    "name": "ITTEKI（一擲）十割麹酒 月光（げっこう）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "iyasaka:5": {
+    "name": "ITTEKI（一擲）十割麹酒 北斗（ほくと）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "iyasaka:6": {
+    "name": "ITTEKI（一擲）十割麹酒 五分五分（ごぶごぶ）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "iyasaka:7": {
+    "name": "ITTEKI（一擲）十割麹酒 月下氷吟",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "弥栄醸造 一擲ITTEKI 月下氷吟"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 魚沼の里 芳屋が「弥栄醸造 一擲ITTEKI 月下氷吟 500ml」を出品",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "salmon-brewery:1": {
+    "name": "生酛純米にごり 鮭 童豊露（R7BY）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "salmon-brewery:2": {
+    "name": "生酛純米にごり 鮭 童豊露（どぶろ）ゆず（R7BY）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "tsuchiura:6": {
+    "name": "彩典-SAITEN- どぶろくタイプ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "tsuchiura:7": {
+    "name": "彩典-SAITEN- 澄み酒タイプ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "tsuchiura:8": {
+    "name": "彩焔-SAIEN- どぶろくタイプ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "tsuchiura:9": {
+    "name": "彩焔-SAIEN- 澄み酒タイプ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "tsuchiura:10": {
+    "name": "彩焔-SAIEN- 花火玉ボトル",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "hajimari:0": {
+    "name": "はじまりのお酒 #04 2026 和紅茶",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "hajimari:1": {
+    "name": "はじまりのお酒 #05 2025 緑茶とゆず",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "hajimari:2": {
+    "name": "はじまりのお酒 #06 2026 ほうじ茶",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "hajimari:3": {
+    "name": "はじまりのお酒 #07 2026 りんご",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "hajimari:4": {
+    "name": "はじまりのお酒 #08 2026 ぶどう",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "hajimari:5": {
+    "name": "はじまりのお酒 #09 2026 甘茶",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "hajimari:6": {
+    "name": "はじまりのお酒 #10 2026 青山椒",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "hajimari:7": {
+    "name": "はじまりのお酒 #11 2026 ホップ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "hajimari:8": {
+    "name": "はじまりのお酒 #12 2026 全麹",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "mingura:0": {
+    "name": "どぶろく つぶつぶ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "mingura:1": {
+    "name": "どぶろく トロトロっ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "mingura:2": {
+    "name": "うまっ つぶ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "mingura:3": {
+    "name": "うまっ トロっ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "mingura:4": {
+    "name": "あおっ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "mingura:5": {
+    "name": "どぶろく あおっ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "mingura:6": {
+    "name": "あかっ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "mingura:7": {
+    "name": "どぶろく あかっ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "mingura:8": {
+    "name": "いちごヨーグル",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "ubu:0": {
+    "name": "うぶ仕込み（新橋のうまいどぶろく）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "ubu:1": {
+    "name": "うぶすだち",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "ubu:2": {
+    "name": "うぶさんしょ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "ubu:3": {
+    "name": "うぶガリ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261210": {
+      "rakuten": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
+      "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
+    }
   }
 }

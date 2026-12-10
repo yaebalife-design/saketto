@@ -99,7 +99,7 @@ def next_section_html(slug, idx, num_str="No. 08"):
     for bslug, i, b, reason in rel:
         brw = by_slug(bslug)
         subs = [s for s in (b.get("sub_ingredients") or []) if s and "米のみ" not in s]
-        sub_txt = "・".join(subs[:2]) if subs else "米と米麹のみ"
+        sub_txt = "・".join(subs[:2]) if subs else ("副原料は公式非公表" if b.get("sub_ingredients") is None else "米と米麹のみ")
         cards += f"""
       <a class="next-card" href="../brand/{bslug}-{i}.html">
         {thumb_tag(bslug, i, cls="next-card__thumb")}

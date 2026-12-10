@@ -135,6 +135,16 @@ def structural_signals(detail, brand):
 # 副原料を使わず搾った酒は「清酒」、発泡性を付けたものは「発泡酒」など。
 # 推測はせず、**公式・蔵の記述で品目が確認できた銘柄だけ**をここに置く。
 # 未確認の銘柄はクラフトサケの大半が該当する「その他の醸造酒」を既定値にする。
+# 購入欄の「どこで売っているか」を蔵ごとに。定型文が実態と合わない蔵だけ書く（2026-12-10 公式で確認）
+PURCHASE_WHERE = {
+    "salmon-brewery": "鮭酒造には訪ねられる醸造所や店舗はなく、公式ネットショップと、道の駅 多古 あじさい館などの取扱店で販売しています。多古町のふるさと納税の返礼品にもなっています。",
+    "ubu": "通販の案内は見当たりません。新橋の店「UBU」の店頭と、提携酒販店で販売しています（運営会社の発表）。",
+    "tsuchiura": "土浦醸造の直売所、佐藤酒店の3店舗（沢辺本店・イオンモール土浦店・プレイアトレ土浦店）、公式オンラインショップで販売しています。",
+    "iyasaka": "公式オンラインストアのほか、新潟県内外の酒販店で扱いがあります（蔵の取扱店一覧）。",
+    "mingura": "大船渡の醸造所の店頭、魚の駅、公式オンラインショップで販売しています。",
+    "hajimari": "公式オンラインショップのほか、紫波町・盛岡・仙台・東京の取扱店で販売しています（蔵の取扱店一覧）。",
+}
+
 CATEGORY_OVERRIDE = {
     # 公式が品目を明記
     ("lagoon", 7): "発泡酒",            # 「蔵初の品目【発泡酒】製品」
@@ -147,6 +157,11 @@ CATEGORY_OVERRIDE = {
     ("ine-to-agave", 14): "清酒",        # 土田酒造での生酛・純米。副原料なし
     ("adachi-noujo", 0): "清酒",         # 公式表記「清酒(純米)」
     ("adachi-noujo", 1): "清酒",         # 公式表記「清酒・生原酒(直汲み)」
+    ("salmon-brewery", 0): "清酒",       # 公式「90％精米の生酛造り純米酒」（純米酒＝清酒）
+    # 公式に品目の記載がないものは None ＝ 品目の行を出さない（推測で「その他の醸造酒」と書かない）
+    ("salmon-brewery", 1): None,         # 「にごり純米酒」とも「辛口のドブロク」とも書かれ、品目の記載なし
+    ("salmon-brewery", 2): None,         # 柚子・甘酒入りだが品目の記載なし
+    **{("tsuchiura", i): None for i in range(11)},   # 公式ニュースに品目の記載なし
 }
 
 
@@ -668,17 +683,25 @@ def build_html(brand, detail, brewery, idx):
         purchase_inner = ('<div class="purchase-card__btns">' + "".join(_btns) + '</div>'
                           '<div class="purchase-card__note">PR ／ アフィリエイトリンクを含みます</div>'
                           + _imp)
+    elif d.get("sold_out_text"):
+        purchase_inner = (f'<div class="purchase-card__pending">{esc(d["sold_out_text"])}</div>'
+                          '<div class="purchase-card__btns">'
+                          f'<a class="purchase-card__btn purchase-card__btn--official" href="../brewery/{slug}.html">この蔵のいまの銘柄を見る →</a></div>')
     else:
         # 通販に無い銘柄（143中85）。ここが唯一の出口なので、テキストリンクではなく
         # ボタンとして公式サイトへ送る（未使用だった --official クラスを使用）。
         _ofs = brewery.get("official_url", "")
         _alt = []
+        if d.get("shop_url"):   # 公式ショップの商品ページが分かっている銘柄は、そこへ直接
+            _alt.append(f'<a class="purchase-card__btn purchase-card__btn--official" href="{d["shop_url"]}" target="_blank" rel="noopener">公式ショップの商品ページへ →</a>')
+            _ofs = ""
         if _ofs:
             _alt.append(f'<a class="purchase-card__btn purchase-card__btn--official" href="{_ofs}" target="_blank" rel="noopener">蔵の公式サイトで探す →</a>')
         _alt.append('<a class="purchase-card__btn purchase-card__btn--official" href="/guide/doko-de-kaeru.html">買える場所の探し方 →</a>')
+        _where = PURCHASE_WHERE.get(slug,
+            '少量生産のため、蔵の公式オンラインショップや醸造所併設の店舗での販売が中心です。')
         purchase_inner = (
-            '<div class="purchase-card__pending">通販モールでの取り扱いは確認できていません。'
-            '少量生産のため、蔵の公式オンラインショップや醸造所併設の店舗での販売が中心です。</div>'
+            f'<div class="purchase-card__pending">通販モールでの取り扱いは確認できていません。{_where}</div>'
             '<div class="purchase-card__btns">' + "".join(_alt) + '</div>')
 
     kura_section = f"""

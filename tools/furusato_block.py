@@ -122,7 +122,7 @@ def render(slug, brewery_name, rel="../", limit=None, section_num=None, compact=
         more = (f'<a class="fz-more" href="{rel}furusato/">'
                 f'ほか{total - len(rows)}品を見る</a>')
 
-    head = f'<h3 class="fz-title">ふるさと納税でもらう</h3>'
+    head = f'<h3 class="fz-title">ふるさと納税でもらう（この蔵の返礼品）</h3>'
     if not compact and section_num:
         head = (f'<div class="section-meta">'
                 f'<span class="section-meta__num">No. {section_num:02d}</span>'

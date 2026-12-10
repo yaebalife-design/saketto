@@ -308,6 +308,31 @@ FURUSATO = {
         "lead_what": "はじまりの学校が企画した日本酒「はじまりのお酒 #03」（製造は町内の月の輪酒造店）",
         "note": "4ポータルとも同じ商品(DK002)で、2026/08/31時点はすべて品切れ。中身は紫波町の月の輪酒造店が醸した樽酒で、はじまりの学校の自社醸造施設（2026年5月完成）で醸したものではないと商品説明にある",
     },
+
+    # 2026-12-10 追加。事業者（提供元）が「労働者協同組合鮭酒造」であることを各ポータルで確認
+    "salmon-brewery": {
+        "city": "千葉県香取郡多古町",
+        "items": [
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f123471-tako/takaa002/",
+             "yen": 10000, "brand": "童豊露 480ml 1本", "accepting": True},
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f123471-tako/takaa003/",
+             "yen": 10500, "brand": "童豊露 ゆず 480ml 1本", "accepting": True},
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f123471-tako/takaa006/",
+             "yen": 17000, "brand": "童豊露・童豊露 ゆず 各1本セット", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2801240",
+             "yen": 10000, "brand": "童豊露 480ml 1本", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2801241",
+             "yen": 10500, "brand": "童豊露 ゆず 480ml 1本", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2801283",
+             "yen": 17000, "brand": "童豊露・童豊露 ゆず 各1本セット", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/12347/7208894",
+             "yen": 10000, "brand": "童豊露 480ml 1本", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/12347/7208895",
+             "yen": 10500, "brand": "童豊露 ゆず 480ml 1本", "accepting": True},
+        ],
+        "lead_what": "鮭酒造のにごり酒「童豊露」と「童豊露 ゆず」",
+        "note": "事業者は労働者協同組合鮭酒造。どのポータルにも2本入り（童豊露2本 16,500円・ゆず2本 17,500円）もある。2026/12/10 確認",
+    },
 }
 
 

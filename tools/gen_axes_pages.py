@@ -349,7 +349,7 @@ def categorize_ingredient(ing):
                              "あまおう", "越後姫", "桃", "マンゴー", "パイナップル",
                              "パイン", "シークワーサー", "シークヮーサー", "アセロラ", "ミカン",
                              "黒イチジク", "レモン", "カボス", "果汁", "果物",
-                             "柚子", "八朔", "ブルーベリー"])
+                             "柚子", "ゆず", "すだち", "いちご", "苺", "八朔", "ブルーベリー"])
             and "レモングラス" not in s and "レモネード" not in s):  # レモングラス/レモネードは茶ハーブ
         return "fruit"
     if "茶" in s and "焼酎" not in s:
@@ -358,6 +358,8 @@ def categorize_ingredient(ing):
                             "在来", "バジル", "ミント", "レモングラス",
                             "レモネード", "花酛"]):
         return "tea-herb"
+    if "酢" in s:            # 米酢は「米」を含むが、米・麹の仲間ではない
+        return "special"
     if "米" in s or "玄米" in s or ("麹" in s and "アガベ" not in s):
         return "rice-koji"
     # 残りは special

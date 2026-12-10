@@ -974,6 +974,8 @@ def render(brewery, index, prev_brewery, next_brewery):
   </section>"""
 
     _visit_label = (f"。「訪ねる」は{int(_vc[0])}年{int(_vc[1])}月" if visit_section_num else "")
+    # 2026-12-10 に銘柄を追加・再確認した蔵は確認時期の幅を出す（追加分は12月、既存分は8月）
+    _brand_chk = "2026年8月〜12月" if any("_check_20261210" in d for d in _DETAILS.get(slug, [])) else "2026年8月"
     _faq_label = (f"。よくある質問と蔵の紹介は{int(_fc[0])}年{int(_fc[1])}月に確認" if faq_section_num else "")
     sources_section = f"""
   <section class="section">
@@ -982,7 +984,7 @@ def render(brewery, index, prev_brewery, next_brewery):
       <h2 class="section-meta__label" style="margin:0">SOURCES ／ 出典</h2>
       <span class="section-meta__rule"></span>
     </div>
-    <p class="brands-note">このページの情報は下記の一次ソースで確認しています（銘柄情報の最終確認 2026年8月{_visit_label}{_faq_label}）。</p>
+    <p class="brands-note">このページの情報は下記の一次ソースで確認しています（銘柄情報の確認 {_brand_chk}{_visit_label}{_faq_label}）。</p>
     <div class="sources"><ul>{sources_html}</ul></div>
   </section>"""
 
