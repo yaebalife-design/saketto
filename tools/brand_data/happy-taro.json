@@ -95,10 +95,10 @@
       "tasting_source_type": "販売店"
     },
     "something happy うきうきホップ": {
-      "abv": null,
+      "abv": 8,
       "volume_ml": 480,
       "price": 2530,
-      "price_note": "蔵元BASE・IMADEYA¥2,530。蔵元ABV6〜8%",
+      "price_note": "蔵元BASE税込¥2,530（2026/12/10確認）。R8/11製造ロットの度数8%（蔵元の度数表記は6〜8%）",
       "sub_ingredients_detail": "ホップTALUS(タラス、ビール醸造家大西康平セレクト)",
       "rice_variety": "ありがとう米(滋賀県長浜市)等",
       "rice_polish": null,
@@ -279,9 +279,9 @@
       "tasting_palate": "黄麹・白麹の爽快な調和",
       "tasting_finish": null,
       "tasting_source_name": "ハッピー太郎醸造所 公式オンラインショップ",
-      "tasting_source_url": "https://happytaro.thebase.in/items/75563807",
+      "tasting_source_url": "https://happytaro.jp/doburoku/seasonal/freshherb/",
       "story": "2022年夏の誕生以来のフラッグシップ商品",
-      "story_source_url": "https://happytaro.thebase.in/items/75563807",
+      "story_source_url": "https://happytaro.jp/doburoku/seasonal/freshherb/",
       "awards": [],
       "flavor_basis": "ハーブティー仕込み。甘やかで透明感のある香り、黄麹・白麹の爽快な調和。どぶろく(にごり)。度数7%",
       "tasting_source_type": "公式"
@@ -311,7 +311,7 @@
       "tasting_source_name": "ハッピー太郎醸造所 公式オンラインショップ",
       "tasting_source_url": "https://happytaro.thebase.in/items/71577253",
       "story": "既収録『菅浦の八朔』の今期初登場BITTERバージョン。3か月熟成させ、冬限定商品を夏向けに仕立てた",
-      "story_source_url": "https://happytaro.thebase.in/items/71577253",
+      "story_source_url": "https://happytaro.jp/doburoku/seasonal/hassaku/",
       "awards": [],
       "flavor_basis": "菅浦産八朔の苦味を多めに抽出し3か月熟成。ビター。柑橘の酸味。どぶろく(にごり)。度数9%",
       "tasting_source_type": "公式"

@@ -182,10 +182,10 @@
       "tasting_source_type": "公式"
     },
     "翔空 自然栽培亀の尾どぶろく": {
-      "abv": 17,
+      "abv": 16.5,
       "volume_ml": 500,
-      "price": 2100,
-      "price_note": "公式EC税込。192本限定・SOLD OUT。バッジR703",
+      "price": 2200,
+      "price_note": "公式EC税込¥2,200（2026/12/10確認）。168本限定・バッジR803（令和8醸造年度の3号）。前ロットR703は192本・17度・¥2,100",
       "sub_ingredients_detail": "副原料なし(米・米こうじのみ)。自然栽培の亀の尾",
       "rice_variety": "亀の尾(新潟市北区産)100%",
       "rice_polish": 70,
@@ -205,10 +205,10 @@
       "tasting_finish": "ドライ",
       "tasting_source_name": "LAGOON公式EC",
       "tasting_source_url": "https://lagoonbrew.official.ec/items/126203987",
-      "story": "米と米麹のみのシンプルどぶろく。自然栽培亀の尾使用、192本限定",
+      "story": "米と米麹のみのどぶろく。自然栽培の亀の尾を使う。タンク内で沈殿する部分を除いて瓶詰めするため米粒は少なく、公式は「ニゴリ酒（ほぼほぼ日本酒）」と説明する。R803ロットは168本限定",
       "story_source_url": "https://lagoonbrew.official.ec/items/126203987",
       "awards": [],
-      "flavor_basis": "にごり・精米70%・ABV17(原酒級)。ジューシードライ。亀の尾",
+      "flavor_basis": "にごり・精米70%・ABV16.5(R803)。ジューシードライ。亀の尾",
       "tasting_source_type": "公式"
     },
     "翔空 微発泡の HOP SAKE ほっぺ": {

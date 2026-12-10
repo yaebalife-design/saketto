@@ -64,7 +64,7 @@ BRANDS = {
     ],
 
     "haccoba": [
-        {"name": "はなうたホップス", "abv": 13, "volume_ml": 720,
+        {"name": "はなうたホップス", "abv": 11, "volume_ml": 720,
          "sub_ingredients": ["ホップ"], "price": 2420,
          "note": "看板銘柄。「花酛」とクラフトビールのドライホッピングを融合"},
         {"name": "hanamoto bretta [kriek]", "abv": 13, "volume_ml": 500,
@@ -100,9 +100,9 @@ BRANDS = {
         {"name": "翔空 SAKEマルゲリータ Unpressed", "abv": 14, "volume_ml": 500,
          "sub_ingredients": ["トマト", "バジル"], "price": 1980,
          "note": "ピザマルゲリータをイメージしたドブロク"},
-        {"name": "翔空 自然栽培亀の尾どぶろく", "abv": 17, "volume_ml": 500,
-         "sub_ingredients": ["米のみ"], "price": 2100,
-         "note": "幻の米「亀ノ尾」100%使用、192本限定"},
+        {"name": "翔空 自然栽培亀の尾どぶろく", "abv": 16.5, "volume_ml": 500,
+         "sub_ingredients": ["米のみ"], "price": 2200,
+         "note": "亀ノ尾100%使用。沈殿部分を除いて瓶詰めするため米粒は少なく、公式は「ニゴリ酒（ほぼほぼ日本酒）」と説明。R803ロットは168本限定"},
         # ── 2026/08/09 公式オンラインショップ(BASE)で確認して追加 ──
         {"name": "翔空 微発泡の HOP SAKE ほっぺ", "abv": 15, "volume_ml": 720,
          "sub_ingredients": ["ホップ（シトラ）"], "price": 2530,
@@ -202,7 +202,7 @@ BRANDS = {
          "note": "生もと造り、酵母無添加"},
         {"name": "ハッピーどぶろく ホップ Huell Melon", "abv": 13, "volume_ml": 480,
          "sub_ingredients": ["ホップ（Huell Melon）"], "price": 2310, "note": ""},
-        {"name": "something happy うきうきホップ", "abv": None, "volume_ml": 480,
+        {"name": "something happy うきうきホップ", "abv": 8, "volume_ml": 480,
          "sub_ingredients": ["ホップ"], "price": 2530, "note": ""},
         {"name": "something happy 菅浦の八朔", "abv": None, "volume_ml": 480,
          "sub_ingredients": ["八朔"], "price": 2970, "note": ""},
@@ -317,7 +317,7 @@ BRANDS = {
          "sub_ingredients": ["米のみ"], "price": 2970, "note": "生酛・無添加"},
         {"name": "とおの どぶろく 速醸 生", "abv": "10〜12", "volume_ml": 500,
          "sub_ingredients": ["米のみ"], "price": 2750, "note": "速醸仕込み・生"},
-        {"name": "とおの どぶろく 速醸火入れ", "abv": 13, "volume_ml": 500,
+        {"name": "とおの どぶろく 速醸火入れ", "abv": 12, "volume_ml": 500,
          "sub_ingredients": ["米のみ"], "price": 2420, "note": "速醸火入れ"},
     ],
 
