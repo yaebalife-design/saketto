@@ -28,6 +28,9 @@ AWARDS = {
          "source": "https://note.com/inetoagave/n/n50e1f47f6856"},
     ],
     "haccoba": [
+        {"type": "award", "year": 2026, "title": "東北 クラフトサケ Award 2026 受賞（初開催・来場者の試飲投票で6蔵の頂点）",
+         "brand": "zairai [海 sea]",
+         "source": "https://prtimes.jp/main/html/rd/p/000000008.000186926.html"},
         {"type": "award", "year": 2025, "title": "日本パッケージデザイン大賞 銀賞（酒類カテゴリ）",
          "brand": "水を編む シリーズ",
          "source": "https://designcolon.com/haccoba-packageaward2025/"},

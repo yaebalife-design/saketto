@@ -1655,7 +1655,7 @@ def gen_awards():
   <section class="awards-sec">
     <div class="section-meta"><span class="section-meta__num">No. 04</span><span class="section-meta__label">OTHER ACCOLADES</span><span class="section-meta__count">/ {len(other_awards)} 件</span><span class="section-meta__rule"></span></div>
     <h2 class="cat-title">その他の受賞。</h2>
-    <p class="awards-sec__desc">日本パッケージデザイン大賞、東北アントレプレナー大賞、Tokyo酒チャレンジ金賞 — 味だけでなく、デザイン・起業・品質でも評価される。</p>
+    <p class="awards-sec__desc">東北 クラフトサケ Award、日本パッケージデザイン大賞、東北アントレプレナー大賞、Tokyo酒チャレンジ金賞 — 味だけでなく、デザイン・起業・品質でも評価される。</p>
 
     <div>{other_rows}
     </div>

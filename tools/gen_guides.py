@@ -4212,7 +4212,8 @@ def build_craftsake_award():
     #   結果・決勝6銘柄・部門・審査基準・審査員・出品数・日程：公式 https://event.stables.jp/worldcraftsakeaward2026/
     #   開催決定の発表（主催・共催・出品料無料・1醸造所3銘柄まで・決勝6醸造所）：NEWSCAST 2026-08-28 https://newscast.jp/news/7653529
     #   協会の定義：https://craftsakebreweries.com/ （craftsake-towa と同じ）
-    #   ICC SAKE AWARD：industry-co-creation.com/news/127652（KYOTO 2026）・121817（FUKUOKA 2026）・109728（FUKUOKA 2025）ほか icc_results.md
+    #   東北 クラフトサケ Award 2026：辺境同盟実行委員会 PR TIMES 000000008.000186926（2026-12-02）
+#   ICC SAKE AWARD：industry-co-creation.com/news/127652（KYOTO 2026）・121817（FUKUOKA 2026）・109728（FUKUOKA 2025）ほか icc_results.md
     #   🔴 書かないこと：「日本一」「世界一のクラフトサケ」（賞の名前以上の言い方）／点数・順位の推測（公式は優勝と決勝進出のみ）／
     #     受賞酒とDBの銘柄を、公式で同じと確かめられないまま同一視する／次回の開催予定（未発表）／「ICCより格上」等の比較
     from awards import WCSA_2026, WCSA_2026_SOURCE
@@ -4344,6 +4345,8 @@ def build_craftsake_award():
         <p>限定品や、公式の通販に載っていない酒が多く、12月10日の時点で公式ショップから買えるものは見当たりません。蔵ごとの入手の手がかりは<a href="#buy">上の表</a>へ。</p>
         <h3 class="sub-h tight">ICC SAKE AWARD とは<span class="accent">違う</span>？</h3>
         <p>違う賞です。ICC SAKE AWARD は酒の種類を問わない勝ち抜き戦で、蔵ごとの順位を決めます（<a href="#icc">比較表</a>）。</p>
+        <h3 class="sub-h tight">ほかにクラフトサケの<span class="accent">アワード</span>はある？</h3>
+        <p>2026年11月28日には、山形県鶴岡市で「東北 クラフトサケ Award 2026」が初めて開かれました。東北の6蔵が出展し、来場者の試飲投票で <a href="../brewery/haccoba.html">haccoba</a> の「zairai [海 sea]」が受賞しています（主催の辺境同盟実行委員会の発表）。</p>
         <h3 class="sub-h tight">次回の<span class="accent">開催</span>は？</h3>
         <p>2026年12月10日の時点で、次回の日程は公式サイトに載っていません。発表されたら、この記事も更新します。</p>
       </div>
