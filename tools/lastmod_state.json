@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-10",
-  "hash": "4bd67b68a938720cc6895e8fdc0a2aa8"
+  "hash": "a3a107b5b3fe13b4c53909d49d7ef879"
  },
  "/about": {
   "date": "2026-10-29",
@@ -849,7 +849,7 @@
  },
  "/guide/": {
   "date": "2026-12-10",
-  "hash": "555fbf5637142bcd190279d7832d659c"
+  "hash": "ff9fb966492bdbd5ba17ecb5aeedd9ea"
  },
  "/guide/craftsake-towa": {
   "date": "2026-12-10",
@@ -857,7 +857,7 @@
  },
  "/guide/doburoku": {
   "date": "2026-12-10",
-  "hash": "ed856bfabaca83dc5a9aa49c8be8f6f0"
+  "hash": "5fb5923e149a27e4cac5963f3e4bddbd"
  },
  "/guide/doburoku-hozon": {
   "date": "2026-12-10",
@@ -886,6 +886,10 @@
  "/guide/kioke": {
   "date": "2026-12-10",
   "hash": "2d4c53e88b974b311222c9b255fa91a3"
+ },
+ "/guide/makkori-amazake": {
+  "date": "2026-12-10",
+  "hash": "0079a0d968bc28cde780aa3d880d7852"
  },
  "/guide/new-breweries": {
   "date": "2026-12-10",

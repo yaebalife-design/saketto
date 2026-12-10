@@ -20,7 +20,7 @@ GUIDE = os.path.join(ROOT, "guide")
 # 記事どうしの関連（同カテゴリ＋文脈の近さで手当て。行き止まりを作らない）
 RELATED = {
     "craftsake-towa":  [("doburoku", "どぶろくとは"), ("nomikata", "飲み方・楽しみ方"), ("osusume", "おすすめ12選")],
-    "doburoku":        [("doburoku-hozon", "開け方・保存・賞味期限"), ("doburoku-jikasei", "家で作ると違法？"), ("hanamoto", "花酛とは")],
+    "doburoku":        [("makkori-amazake", "マッコリと甘酒の違い"), ("doburoku-hozon", "開け方・保存・賞味期限"), ("doburoku-jikasei", "家で作ると違法？")],
     "nomikata":        [("doburoku-hozon", "開け方・保存・賞味期限"), ("osusume", "おすすめ12選"), ("doko-de-kaeru", "どこで買える？")],
     "osusume":         [("doko-de-kaeru", "どこで買える？"), ("gift", "ギフトに贈る"), ("nomikata", "飲み方・楽しみ方")],
     "doko-de-kaeru":   [("nomeru-kura", "飲める醸造所"), ("osusume", "おすすめ12選"), ("gift", "ギフトに贈る")],
@@ -32,6 +32,7 @@ RELATED = {
     "nomeru-kura":     [("new-breweries", "新しい蔵"), ("doko-de-kaeru", "どこで買える？"), ("nomikata", "飲み方・楽しみ方")],
     "doburoku-hozon":  [("doburoku", "どぶろくとは"), ("nomikata", "飲み方・楽しみ方"), ("doko-de-kaeru", "どこで買える？")],
     "doburoku-jikasei": [("doburoku", "どぶろくとは"), ("nomeru-kura", "飲める醸造所"), ("hanamoto", "花酛とは")],
+    "makkori-amazake": [("doburoku", "どぶろくとは"), ("doburoku-hozon", "開け方・保存・賞味期限"), ("doburoku-jikasei", "家で作ると違法？")],
 }
 
 TOC_CSS = """<style>
