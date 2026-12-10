@@ -104,6 +104,7 @@ ARTICLE_DATES = {
     "/guide/doburoku-hozon.html": ("2026-12-10", "2026-12-10"),
     "/guide/doburoku-jikasei.html": ("2026-12-10", "2026-12-10"),
     "/guide/makkori-amazake.html": ("2026-12-10", "2026-12-10"),
+    "/guide/craftsake-award.html": ("2026-12-10", "2026-12-10"),
 }
 
 
@@ -228,6 +229,7 @@ EXTRA_CSS = """
 .pick__thumb img { display:block; width:100%; height:100%; object-fit:cover; }
 .pick__thumb--none { background:var(--bg-alt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 90' fill='none' stroke='%23D9CDB8' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M16 4h8v5h-8z'/%3E%3Cpath d='M16.5 9v13c0 4-8.5 8-8.5 16v44a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V38c0-8-8.5-12-8.5-16V9'/%3E%3C/svg%3E") center/34px auto no-repeat; }
 .pick-imgnote { font-family:'Zen Kaku Gothic Antique',sans-serif; font-size:.78rem; color:var(--ink-mute); max-width:820px; margin:.2rem 0 0; }
+.pick-imgnote a { color:inherit; }
 @media (max-width:600px){ .pick { grid-template-columns:1fr 64px; gap:.2rem .9rem; } .pick__no { font-size:1.4rem; grid-column:1/-1; }
   .pick__thumb { width:64px; height:137px; } .pick__thumb--none { background-size:24px auto; } }
 
@@ -239,7 +241,7 @@ EXTRA_CSS = """
 .answer-list li { padding:.6rem 0; border-top:1px solid var(--line-soft); line-height:1.85; }
 .answer-list li:last-child { border-bottom:1px solid var(--line-soft); }
 .answer-list strong { color:var(--accent); margin-right:.4rem; }
-@media (max-width:600px){ .cmp.cmp--compare thead { display:none; } .cmp.cmp--compare, .cmp.cmp--compare tbody, .cmp.cmp--compare tr, .cmp.cmp--compare td { display:block; width:100%; } .cmp.cmp--compare tr { border-bottom:1px solid var(--line-soft); padding:.7rem 0; } .cmp.cmp--compare td { border:0; padding:.15rem 0; min-width:0; } .cmp.cmp--compare td.nm { font-size:1rem; padding-bottom:.3rem; } .cmp.cmp--compare td[data-label]::before { content:attr(data-label); display:inline-block; width:6.5em; font-family:'Zen Kaku Gothic Antique',sans-serif; font-size:.72rem; font-weight:700; letter-spacing:.04em; color:var(--accent); } }
+@media (max-width:600px){ .cmp.cmp--compare thead { display:none; } .cmp.cmp--compare, .cmp.cmp--compare tbody, .cmp.cmp--compare tr, .cmp.cmp--compare td { display:block; width:100%; } .cmp.cmp--compare tr { border-bottom:1px solid var(--line-soft); padding:.7rem 0; } .cmp.cmp--compare td { border:0; padding:.15rem 0; min-width:0; } .cmp.cmp--compare td[data-label] { padding-left:calc(6.5 * .72rem); text-indent:calc(-6.5 * .72rem); } .cmp.cmp--compare td[data-label]::before { text-indent:0; } .cmp.cmp--compare td.nm { font-size:1rem; padding-bottom:.3rem; } .cmp.cmp--compare td[data-label]::before { content:attr(data-label); display:inline-block; width:6.5em; font-family:'Zen Kaku Gothic Antique',sans-serif; font-size:.72rem; font-weight:700; letter-spacing:.04em; color:var(--accent); } }
 .cmp { width:100%; border-collapse:collapse; font-size:.84rem; white-space:nowrap; }
 .cmp th, .cmp td { text-align:left; padding:.6rem .8rem; border-bottom:1px solid var(--line-soft); }
 .cmp thead th { font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:700; letter-spacing:.06em; font-size:.72rem; color:var(--ink); border-bottom:1px solid var(--line); }
@@ -525,6 +527,13 @@ ARTICLES = [
         "eyebrow_en": "MAKGEOLLI VS AMAZAKE",
         "title": "マッコリと甘酒の違い",
         "summary": "いちばんの違いはアルコール。マッコリは韓国の濁り酒、米麹の甘酒は1%未満でお酒ではない。酒粕の甘酒、ヌルクと米麹、甘味料、日本で「リキュール」になる理由まで、公的資料とメーカー表示で表に。",
+    },
+    {
+        "slug": "craftsake-award",
+        "category": "choose",
+        "eyebrow_en": "WORLD CRAFT SAKE AWARD 2026",
+        "title": "クラフトサケアワード2026の結果",
+        "summary": "第1回 WORLD CRAFT SAKE AWARD の総合グランプリは稲とアガベ「ASIAN WISDOM SAKE」。サケ・どぶろく・プレミアムの部門優勝と決勝6銘柄、受賞酒の入手の手がかり、審査のしくみ、ICC SAKE AWARDとの違いまで。",
     },
     {
         "slug": "doko-de-kaeru",
@@ -1149,7 +1158,7 @@ OSUSUME_PICKS = [
     ("古典どぶろく・純米 — 米の旨み", "DOBUROKU", "nondo", 5,
      "岩手・遠野で、自然栽培米「遠野1号」を醸すnondo。この一本は、室町期に生まれた古い酒母づくり「水もと」で、酵母も加えずに仕込んだ生のどぶろくだ。乳酸由来のきれいな酸が、米の濃い旨みをきりりと引き締める。四代目が長年取り組んできた遠野の風土の酒で、要冷蔵で味わう生きた発酵の余韻は格別。古典製法の奥行きを知りたい人に。"),
     ("通好み・受賞蔵・特別な一本", "CONNOISSEUR", "pukupuku", 4,
-     "haccobaで醸造責任者を務めた造り手が独立して立ち上げた、福島・小高のぷくぷく醸造。全量“酵母無添加”の自然発酵に、ビールの技法を掛け合わせる蔵だ。この“#ODAKA”は、蔵に棲みつく蔵付き酵母を使い、木桶で醸したどぶろく。ICC SAKE AWARD 2025で蔵が優勝したとき、決勝で出したのがこの酒。発酵そのものの力強さを味わえる、通好みの一杯。"),
+     "haccobaで醸造責任者を務めた造り手が独立して立ち上げた、福島・小高のぷくぷく醸造。全量“酵母無添加”の自然発酵に、ビールの技法を掛け合わせる蔵だ。この“#ODAKA”は、蔵に棲みつく蔵付き酵母を使い、木桶で醸したどぶろく。ICC SAKE AWARD（2025年京都大会）で蔵が優勝したとき、決勝で出したのがこの酒。発酵そのものの力強さを味わえる、通好みの一杯。"),
     ("通好み・受賞蔵・特別な一本", "CONNOISSEUR", "nondo", 0,
      "nondoの上級シリーズ「権化（ごんげ）」。水もと × 木桶 × 150日を超える長期発酵という、手間を惜しまない造りで生まれる。米糠まで活かし、柑橘を思わせる香りと軽やかな甘みをまとった、複雑で奥行きのある味わい。一本一本に蔵の思想が宿る、特別な酒だ。じっくり時間をかけて向き合いたい、贈り物にもふさわしい一本。"),
     ("通好み・受賞蔵・特別な一本", "CONNOISSEUR", "adachi-noujo", 0,
@@ -1330,7 +1339,8 @@ def build_osusume():
       <div class="prose">
         <h2 class="sub-h">好みの前に、<span class="accent">実績</span>で選ぶ。</h2>
         <p>「編集部が選んだ」と言われても、どこまで信用していいか分からない——そう感じる方には、<strong>第三者の評価という物差し</strong>があります。クラフトサケにも、審査を経て評価された蔵と酒があります。</p>
-        <p>代表的なのが<strong>ICC SAKE AWARD</strong>です。順位は<strong>蔵（酒造）に贈られ</strong>、勝ち抜き戦では試合ごとに酒を替えて出します。2023年の初代優勝は<a href="../brewery/ine-to-agave.html">稲とアガベ</a>（決勝で出したのは「稲とアガベ OGAラベル」）。2024年は同蔵が第3位（3位決定戦は「花風」）。2025年の優勝は<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>で、決勝に出したのが木桶どぶろく「#ODAKA」。準優勝は京都の<a href="../brewery/linne.html">LINNÉ</a>（決勝は「800 大麦 樽熟成」）です。ぷくぷく醸造は2024年にも決勝トーナメント（予選を抜けた6社）に進んでおり、<strong>連続して評価されている蔵</strong>と言えます。</p>
+        <p>クラフトサケ専門の賞としては、2026年に始まった<strong>WORLD CRAFT SAKE AWARD</strong>があります。第1回の総合グランプリは<a href="../brewery/ine-to-agave.html">稲とアガベ</a>の「ASIAN WISDOM SAKE」、どぶろく部門の優勝は<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>の「ぷくぷくホップ VaVaVa -DDH Doburoku-」でした（<a href="craftsake-award.html">結果と決勝6銘柄の解説</a>）。</p>
+        <p>酒の種類を問わない勝ち抜き戦が<strong>ICC SAKE AWARD</strong>です。順位は<strong>蔵（酒造）に贈られ</strong>、試合ごとに酒を替えて出します。2023年京都大会の初代優勝は稲とアガベ（決勝で出したのは「稲とアガベ OGAラベル」）、2025年京都大会の優勝はぷくぷく醸造（決勝は木桶どぶろく「#ODAKA」）。準優勝には<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>（2024年京都）、<a href="../brewery/haccoba.html">haccoba</a>（2025年福岡）、<a href="../brewery/linne.html">LINNÉ</a>（2025年京都）が入っています。稲とアガベとぷくぷく醸造は別の大会でも勝ち上がっており、<strong>くり返し評価されている蔵</strong>と言えます。</p>
         <p>ほかにも、長崎の<a href="../brewery/dejima-hosendo.html">でじま芳扇堂</a>「芳扇 吟雲」が2025年のTokyo酒チャレンジで金賞を受賞。九州で初めて作付け・収穫された美山錦を100%使ったどぶろくです。<a href="../brewery/haccoba.html">haccoba</a>は2025年、日本パッケージデザイン大賞の銀賞（酒類カテゴリ）を「水を編む」シリーズで受賞しました。<strong>味だけでなく、瓶に立つ姿まで評価されている</strong>という点で、贈りものを探す方には見逃せない一本です。</p>
         <p>視点を海外に移すと、評価はさらに鮮明です。岩手・遠野の<a href="../brewery/nondo.html">nondo</a>は、世界ベストレストラン2024年1位に選ばれたバルセロナの「Disfrutar」と、スペインの旧3つ星「Mugaritz」で提供されました。<strong>世界最高峰の料理人が、日本のどぶろくを自分たちの皿に合わせている</strong>——これ以上の評価はそうありません。</p>
         <div class="callout">
@@ -1540,7 +1550,7 @@ def build_kioke():
       <p class="pick-imgnote">酒母の「—」は、公式情報に記載がないもの。</p>
       <div class="prose">
         <p>岩手・遠野の{kura_link("nondo")}は、「権化」シリーズを水もとと木桶で醸してきた。公式の説明では、「権化 Rafters」は「お米由来の軽やかな甘みと心地よい酸味。グレープフルーツや柑橘系の香りも感じられる味わいです。」。福岡の{kura_link("cultiva")}は生酛と木桶で仕込み、福岡産ヒノヒカリについて「製法は山田錦のときと変わらず、生酛造りと木桶での仕込み」と説明している。味は、ヒノヒカリが「酸度が高く、全体としてすっきりとした印象」、山田錦が「とろみのあるテクスチャーとともに濃厚な甘味」だという。</p>
-        <p>福島・小高の{kura_link("pukupuku")}は、福島県産の杉と竹で組んだ木桶を使う。ICC SAKE AWARD 2025 で蔵が優勝したとき、決勝で出したのは蔵付き酵母で造る木桶どぶろく「#ODAKA」だった。埼玉・飯能の{kura_link("yamane")}は、地元・西川材の道具と木桶で仕込んでいる。</p>
+        <p>福島・小高の{kura_link("pukupuku")}は、福島県産の杉と竹で組んだ木桶を使う。ICC SAKE AWARD（2025年京都大会）で蔵が優勝したとき、決勝で出したのは蔵付き酵母で造る木桶どぶろく「#ODAKA」だった。埼玉・飯能の{kura_link("yamane")}は、地元・西川材の道具と木桶で仕込んでいる。</p>
         <div class="pill-links">
           <a href="../genre/#g-kioke">ジャンル「木桶仕込み」から探す<span class="arr">→</span></a>
           <a href="zenkoji.html">全麹仕込みとは<span class="arr">→</span></a>
@@ -1640,7 +1650,7 @@ GIFT_PICKS = [
     ("お祝い・改まった贈り物に", "CELEBRATION", "heiroku", 2,
      "「百年の眠りから目覚めた酵母」で醸す平六醸造の最高峰。発芽玄米ベースの奥行きある味わいは、忘れられない記念の贈り物に。古民家を改装した蔵から生まれる、物語のある一本。"),
     ("自分へのご褒美に", "FOR YOURSELF", "pukupuku", 4,
-     "ICC SAKE AWARD 2025で優勝したぷくぷく醸造が、決勝の舞台に選んだ一本。頑張った自分へのご褒美に、頂点を決めた味を確かめてみては。蔵付き酵母と木桶が生む、発酵の力を存分に味わえる。"),
+     "ICC SAKE AWARD（2025年京都大会）で優勝したぷくぷく醸造が、決勝の舞台に選んだ一本。頑張った自分へのご褒美に、頂点を決めた味を確かめてみては。蔵付き酵母と木桶が生む、発酵の力を存分に味わえる。"),
     ("自分へのご褒美に", "FOR YOURSELF", "nondo", 2,
      "nondoが水もと・木桶で醸す、権化シリーズの無濾過生原酒。米糠まで活かした濃密で複雑な味わいは、特別な夜にゆっくり向き合いたい。誰かにではなく、頑張った自分へ贈る一本。"),
 ]
@@ -4197,6 +4207,264 @@ def build_makkori():
     return html
 
 
+def build_craftsake_award():
+    # 🔴 嘘ゼロ：2026-12-10 に一次資料で作成（調査メモ: ナレッジ/記事調査_20261210/wcsa2026.md・icc_results.md）
+    #   結果・決勝6銘柄・部門・審査基準・審査員・出品数・日程：公式 https://event.stables.jp/worldcraftsakeaward2026/
+    #   開催決定の発表（主催・共催・出品料無料・1醸造所3銘柄まで・決勝6醸造所）：NEWSCAST 2026-08-28 https://newscast.jp/news/7653529
+    #   協会の定義：https://craftsakebreweries.com/ （craftsake-towa と同じ）
+    #   ICC SAKE AWARD：industry-co-creation.com/news/127652（KYOTO 2026）・121817（FUKUOKA 2026）・109728（FUKUOKA 2025）ほか icc_results.md
+    #   🔴 書かないこと：「日本一」「世界一のクラフトサケ」（賞の名前以上の言い方）／点数・順位の推測（公式は優勝と決勝進出のみ）／
+    #     受賞酒とDBの銘柄を、公式で同じと確かめられないまま同一視する／次回の開催予定（未発表）／「ICCより格上」等の比較
+    from awards import WCSA_2026, WCSA_2026_SOURCE
+
+    res_rows = ""
+    for prize, dept, brand, kura, pref, slug in WCSA_2026:
+        kura_html = f'<a href="../brewery/{slug}.html">{kura}</a>' if slug else kura
+        res_rows += (f'            <tr><td class="nm">{prize}</td><td data-label="銘柄">{brand}</td>'
+                     f'<td data-label="蔵">{kura_html}</td><td data-label="所在地">{pref}</td><td data-label="部門">{dept}</td></tr>\n')
+
+    icc_rows = [
+        ("対象の酒", "クラフトサケ（米・米麹が主体）。蒸留酒は対象外", "種類を問わない（日本酒・シードル・ビール・ジン・泡盛など）"),
+        ("結果の出し方", "銘柄ごと（銘柄名と蔵名で発表）", "蔵ごとの順位（試合ごとに酒を替えて出す）"),
+        ("決め方", "事前選考（ブラインド70点＋オープン30点）→ 決勝6銘柄のプレゼンとテイスティング", "予選のあと、勝ち抜き戦。審査員の投票（ベスト・インプレッション）"),
+        ("開催", "2026年に初開催（決勝は12月6日・東京 高輪）", "2023年から。年2回（福岡・京都のICCサミット）"),
+    ]
+    icc_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="WORLD">{b}</td><td data-label="ICC">{c}</td></tr>\n'
+                       for a, b, c in icc_rows)
+
+    body = f"""
+  <div class="article">
+
+    <section class="section">
+{section_meta("01", "RESULTS / 結果")}
+      <div class="prose">
+        <p class="lead">第1回クラフトサケアワード（<span class="accent">WORLD CRAFT SAKE AWARD 2026</span>）の総合グランプリは、<strong>稲とアガベ（秋田県男鹿市）の「ASIAN WISDOM SAKE」</strong>。決勝は2026年12月6日、東京・高輪で開かれた。</p>
+        <p>国内外の31醸造所・72銘柄から事前選考で6銘柄にしぼり、決勝のステージで各賞を決めた。受賞は次の5つ（公式サイトの発表より）。</p>
+        <ul class="answer-list">
+          <li><strong>総合グランプリ</strong>　稲とアガベ「ASIAN WISDOM SAKE」</li>
+          <li><strong>プレミアム部門 優勝</strong>　稲とアガベ「ASIAN WISDOM SAKE」</li>
+          <li><strong>サケ部門 優勝</strong>　秋保ハートロックサケ（宮城県仙台市）「磊眞 -RAIZIN- 和紅茶スパークリング」</li>
+          <li><strong>どぶろく部門 優勝</strong>　ぷくぷく醸造（福島県南相馬市）「ぷくぷくホップ VaVaVa -DDH Doburoku-」</li>
+          <li><strong>Makuake賞</strong>　同じく「ぷくぷくホップ VaVaVa -DDH Doburoku-」。投票権つき観覧チケットを持つ観客の投票で決まる賞</li>
+        </ul>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="list">
+{section_meta("02", "AWARDS / 受賞と決勝6銘柄")}
+      <div class="prose">
+        <h2 class="sub-h">決勝に残った、<span class="accent">6つの酒</span>。</h2>
+        <p>決勝には、各部門の上位2銘柄が進んだ。1つの醸造所から決勝に出られるのは1銘柄まで。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>賞</th><th>銘柄</th><th>蔵</th><th>所在地</th><th>部門</th></tr></thead>
+          <tbody>
+{res_rows}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">出典：<a href="{WCSA_2026_SOURCE}" target="_blank" rel="noopener">WORLD CRAFT SAKE AWARD 2026 公式サイト</a>（2026年12月10日に確認）。公式が発表しているのは賞と決勝進出までで、点数や順位は公表されていない。結果は銘柄ごとに発表されている。</p>
+    </section>
+{divider()}
+{{FINALISTS}}
+{divider()}
+{{BUY}}
+{divider()}
+    <section class="section" id="about">
+{section_meta("05", "ABOUT / どんなアワード？")}
+      <div class="prose">
+        <h2 class="sub-h">クラフトサケの世界大会、<span class="accent">第1回</span>。</h2>
+        <p>WORLD CRAFT SAKE AWARD は、2026年に始まったクラフトサケのアワード。主催はワールドクラフトサケアワード実行委員会（株式会社STABLES）、共催は<strong>クラフトサケブリュワリー協会</strong>。協会の会長は稲とアガベの岡住修兵さん、副会長はhaccobaの佐藤太亮さんだ（開催決定の発表より）。</p>
+        <p>主催者は開催決定の発表で、これを「日本初となるクラフトサケの世界的アワード」とうたっている。出品料は無料で、1醸造所3銘柄まで。11月11日・12日の事前選考には72銘柄（サケ34・どぶろく24・プレミアム14）が集まり、海外からはカンボジア・タイ・中国・韓国・英国の5か国が出品した。</p>
+        <p>審査では、味や香りに加えて「どれだけ酒の世界を広げるか」「どれだけワクワクさせられるか」も基準にする、と公式サイトは書いている。</p>
+        <h3 class="sub-h tight">3つの<span class="accent">部門</span></h3>
+        <ul class="answer-list">
+          <li><strong>サケ部門</strong>　搾って液体だけにしたクラフトサケ（公式の表現は「もろみを漉したもの（上槽を行ったもの）」）。</li>
+          <li><strong>どぶろく部門</strong>　もろみ（発酵中の米と麹）を漉さずに仕上げたクラフトサケ。</li>
+          <li><strong>プレミアム部門</strong>　サケ・どぶろくのうち、720ml以下で税込5,500円以上のもの。</li>
+        </ul>
+        <p>総合グランプリは、3部門の優勝酒の中から選ぶ。公式は「次代を創るクラフトサケ」に贈る最高賞と説明している。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="shinsa">
+{section_meta("06", "JUDGING / 審査のしくみ")}
+      <div class="prose">
+        <h2 class="sub-h">審査は、ブラインド70点＋<span class="accent">オープン30点</span>。</h2>
+        <p>事前選考は2段階だ。最初は、銘柄や醸造所の名前を伏せた<strong>ブラインドテイスティング</strong>（70点）。味わい・香り・ワクワク感を見る。次は、ボトルのデザインやお酒の情報を見せたうえでの<strong>オープン審査</strong>（30点）。製法へのこだわりとクラフトマンシップ、創造性・革新性、想いへの共感、デザインとブランディングを評価する。</p>
+        <p>決勝では、6つの醸造所の造り手がステージで5分ずつプレゼンテーションをし、審査員がそろってテイスティングして採点した。評価シートはテイスティング70点＋プレゼン30点で、もっとも心を動かされた1銘柄に「Best Impression」5点を加える。審査員は決勝審査員15名とオーディエンス審査員10名の予定で、当日は「決勝審査員14名・オーディエンス審査員9名で審査しました」と公式は記している。</p>
+        <p>決勝審査員には、獺祭の桜井一宏さん、コエドブルワリーの朝霧重治さん、ヤッホーブルーイングの森田正文さん、発酵デザイナーの小倉ヒラクさん、『dancyu』編集長の藤岡郷子さん、Bar BenFiddich の鹿山博康さんらが名を連ねる。公式は審査員を「酒類業界の専門家をはじめ、ガストロノミー・メディア・ビジネスの最前線で活躍する文化の創造者たち」と紹介している。</p>
+        <p>Makuake賞は、決勝の投票権つき観覧チケットを持つ観客の投票で決まる。チケットを持つ人は、決勝の6銘柄を審査員と同じ条件で飲み比べて投票した（審査に加わるオーディエンス審査員とは別）。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="teigi">
+{section_meta("07", "DEFINITION / どこまでがクラフトサケ？")}
+      <div class="prose">
+        <h2 class="sub-h">出品できるのは、<span class="accent">米・米麹が主体</span>の醸造酒。</h2>
+        <p>公式サイトは「本アワードはあえて定義を固定せず」と書き、造り手の考えを世に問う場にしたいとしている。出品できるのは、米・米麹を主体にして「従来の日本酒ではできない表現に挑戦している醸造酒」。対象の範囲は「醸造酒、醸造酒をベースとしたリキュール、および醸造の工程で他の酒類を加えたもの」で、蒸留酒は対象外になる。</p>
+        <p>共催するクラフトサケブリュワリー協会は、クラフトサケを「日本酒（清酒）の製造技術をベースとして、お米を原料としながら従来の『日本酒』では法的に採用できないプロセスを取り入れた、新しいジャンルのお酒」と定義している。協会の定義と日本酒との違いは<a href="craftsake-towa.html">クラフトサケとは</a>にまとめた。</p>
+        <p>決勝には、韓国の伝統酒・三亥酒（サムヘジュ）をヌルクで仕込んだ OMONA YANGJO の「SAMHAE」も残った。ヌルクと日本の米麹の違いは<a href="makkori-amazake.html#koji">マッコリと甘酒の違い</a>で書いている。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="icc">
+{section_meta("08", "ICC / ICC SAKE AWARD との違い")}
+      <div class="prose">
+        <h2 class="sub-h">もうひとつの「SAKE AWARD」と<span class="accent">比べる</span>。</h2>
+        <p>決勝に残った蔵のうち3つは、ICCサミット（年2回・福岡と京都）で開かれる「ICC SAKE AWARD」でも入賞している。こちらは酒の種類を問わず、日本酒もシードルもジンも同じ土俵で、蔵どうしが勝ち抜き戦を戦う。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>項目</th><th>WORLD CRAFT SAKE AWARD</th><th>ICC SAKE AWARD</th></tr></thead>
+          <tbody>
+{icc_html}          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>ICC SAKE AWARD では、2023年の第1回（京都）で稲とアガベが初代優勝、2025年の京都大会でぷくぷく醸造が優勝し、ハッピー太郎醸造所は2024年の京都大会で準優勝している。</p>
+        <p>二つの賞は物差しも結果の出し方も違い、<strong>どちらが上というものではない</strong>。ほかの蔵の戦績も含め、saketto に収録している蔵の受賞は<a href="../awards/">受賞一覧</a>に大会ごとにまとめている。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="faq">
+{section_meta("09", "FAQ / よくある質問")}
+      <div class="prose">
+        <h3 class="sub-h tight">クラフトサケアワードとは<span class="accent">何</span>？</h3>
+        <p>2026年に始まったクラフトサケのアワード「WORLD CRAFT SAKE AWARD」です。主催はワールドクラフトサケアワード実行委員会（株式会社STABLES）、共催はクラフトサケブリュワリー協会です。</p>
+        <h3 class="sub-h tight">2026年の<span class="accent">総合グランプリ</span>は？</h3>
+        <p>稲とアガベ（秋田県男鹿市）の「ASIAN WISDOM SAKE」です。プレミアム部門の優勝も受けました。</p>
+        <h3 class="sub-h tight">どぶろく部門の<span class="accent">優勝</span>は？</h3>
+        <p>ぷくぷく醸造（福島県南相馬市）の「ぷくぷくホップ VaVaVa -DDH Doburoku-」です。Makuake賞も受けました。</p>
+        <h3 class="sub-h tight">何銘柄が<span class="accent">出品</span>された？</h3>
+        <p>国内外の31醸造所から72銘柄です。海外からは5か国の出品がありました。</p>
+        <h3 class="sub-h tight">どんなお酒が<span class="accent">出品</span>できる？</h3>
+        <p>米・米麹を主体として「従来の日本酒ではできない表現に挑戦している醸造酒」です。醸造酒をベースとしたリキュールなども対象で、蒸留酒は対象外です。</p>
+        <h3 class="sub-h tight">受賞酒は<span class="accent">買える</span>？</h3>
+        <p>限定品や、公式の通販に載っていない酒が多く、12月10日の時点で公式ショップから買えるものは見当たりません。蔵ごとの入手の手がかりは<a href="#buy">上の表</a>へ。</p>
+        <h3 class="sub-h tight">ICC SAKE AWARD とは<span class="accent">違う</span>？</h3>
+        <p>違う賞です。ICC SAKE AWARD は酒の種類を問わない勝ち抜き戦で、蔵ごとの順位を決めます（<a href="#icc">比較表</a>）。</p>
+        <h3 class="sub-h tight">次回の<span class="accent">開催</span>は？</h3>
+        <p>2026年12月10日の時点で、次回の日程は公式サイトに載っていません。発表されたら、この記事も更新します。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("10", "READ ON / もっと知る")}
+      <div class="prose">
+        <p>受賞した蔵のページでは、収録しているほかの銘柄も見られます。クラフトサケそのものを知りたい人は、定義の記事から。</p>
+        <div class="callout">
+          <div class="callout__label">楽しむ前に</div>
+          <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
+        </div>
+        <div class="readmore">
+          <a href="../awards/">
+            <div class="readmore__k">あわせて見る</div>
+            <div class="readmore__t">受賞一覧</div>
+          </a>
+          <a href="craftsake-towa.html">
+            <div class="readmore__k">KNOW</div>
+            <div class="readmore__t">クラフトサケとは</div>
+          </a>
+          <a href="osusume.html">
+            <div class="readmore__k">CHOOSE</div>
+            <div class="readmore__t">おすすめ12選</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+"""
+    body = body.replace("{FINALISTS}", _award_finalists_html()).replace("{BUY}", _award_buy_html())
+    html = page_head("クラフトサケアワード2026結果｜グランプリは稲とアガベ 部門優勝・決勝6銘柄",
+                     "第1回 WORLD CRAFT SAKE AWARD（ワールドクラフトサケアワード）2026の結果。総合グランプリは稲とアガベ「ASIAN WISDOM SAKE」。サケ・どぶろく・プレミアムの部門優勝と決勝6銘柄、受賞酒の入手の手がかり、審査のしくみ、ICC SAKE AWARDとの違いまで公式発表をもとに解説します。",
+                     "/guide/craftsake-award.html", "article")
+    html += masthead(article_masthead_label("craftsake-award"), "A Field Guide")
+    html += article_crumbs("craftsake-award")
+    html += hero(
+        article_eyebrow("craftsake-award"),
+        'クラフトサケ<br>アワード<br><span class="accent">2026 結果</span>',
+        "総合グランプリは稲とアガベ「ASIAN WISDOM SAKE」。2026年12月6日の決勝で決まった部門優勝と決勝6銘柄、受賞酒の入手先、審査のしくみを、公式の発表から。")
+    html += body
+    html += footer()
+    return html
+
+def _award_finalists_html():
+    # 銘柄の事実：ASIAN WISDOM＝稲とアガベ PR TIMES 000000061.000097044（2026-09）／磊眞＝https://heartrock-sake.co.jp/products ・会社概要 /company
+    #   あまおうのおさけ＝https://librom.jp/products/amaouno-osake ／VaVaVa＝ぷくぷく醸造 公式note n052867015a09（自社ECなし）
+    #   やまのかみさん＝https://happytaro.jp/doburoku/ （共同開発商品の名前）／OMONA＝https://www.misfitsjapan.com/about
+    #   決勝6銘柄の紹介文（「」内）は大会公式サイトの決勝進出銘柄の欄から
+    return f"""    <section class="section" id="finalists">
+{section_meta("03", "FINALISTS / 6銘柄の特徴と蔵")}
+      <div class="prose">
+        <h2 class="sub-h">6つの酒と、<span class="accent">造った蔵</span>。</h2>
+        <p>各銘柄の最初の「」は、大会の公式サイトの紹介文の引用。そのほかは、各蔵の公式発表や公式ショップで確かめた情報だけを書いている（2026年12月10日に確認）。</p>
+
+        <h3 class="sub-h tight">総合グランプリ　稲とアガベ「<span class="accent">ASIAN WISDOM SAKE</span>」</h3>
+        <p>「One Asia in a Bottle。アジア5つの国と地域を象徴する素材を、日本の酒造りでひとつのボトルに重ねた『アジア酒』」。稲とアガベの発表では、商品名は「ASIAN WISDOM（アジアンウィズダム）」。原材料は米と米麹に、<strong>唐花草（日本）・朝鮮五味子（韓国）・桂花茶（中国）・紅玉紅茶（台湾）・クローブ（インドネシア）</strong>。品目はその他の醸造酒で、720ml。蔵はこれを「当社最高級のクラフトサケ」と呼んでいる。</p>
+        <p>販売は、2026年9月16日から29日までの大丸東京店で<strong>1,000本限定・15,000円（税抜）</strong>と発表された（なくなり次第終了）。日本の素材に選ばれた唐花草は、日本に自生するホップの仲間で、伝承どぶろく「花酛」にも使われる植物だ（<a href="hanamoto.html">花酛とは</a>）。醸造元は秋田・男鹿の{kura_link("ine-to-agave")}。</p>
+
+        <h3 class="sub-h tight">サケ部門 優勝　秋保ハートロックサケ「<span class="accent">磊眞 -RAIZIN- 和紅茶スパークリング</span>」</h3>
+        <p>「仙台の老舗茶舗『お茶の井ヶ田』の和紅茶で醸す低アルコールのスパークリング。リンゴの蜜のような甘みと上品な香り」。公式の商品ページでは、アルコール<strong>7度・500ml</strong>、原材料は米・茶葉・米麹。低アルコールの繊細さを生かすため「搾り後速やかに瓶詰め・火入れ」をすると書いている。</p>
+        <p>秋保ハートロックサケは、2024年11月に仙台市で設立された会社。公式サイトでは、浅勘酒造店との協業で酒造りを実現したと紹介し、「近い将来」秋保で醸造する予定だとしている。saketto にはまだ収録していない。</p>
+
+        <h3 class="sub-h tight">どぶろく部門 優勝・Makuake賞　ぷくぷく醸造「<span class="accent">ぷくぷくホップ VaVaVa -DDH Doburoku-</span>」</h3>
+        <p>「在来ホップ『唐花草』の伝承どぶろく『花酛』に、クラフトビールのDDH技術を融合。マンゴーや柑橘の芳醇なアロマ」。</p>
+        <p>福島・小高の{kura_link("pukupuku")}は、全量を酵母無添加の自然発酵で造り、ビールの技法を掛け合わせる蔵。VaVaVa は取扱店の表示では Spring・SUMMER・AUTUMN 2026 と季節ごとに出ている。大会に出したのがどの回かは、公式の情報では確かめられなかった（saketto には「<a href="../brand/pukupuku-1.html">VaVaVa Spring 2026 DDH Doburoku</a>」を収録）。</p>
+
+        <h3 class="sub-h tight">決勝進出（サケ部門）　LIBROM「<span class="accent">Pulcino あまおうのおさけ</span>」</h3>
+        <p>「福岡名物あまおうを使用。フレッシュな酸味とお米の旨みが調和した、お酒初心者にもやさしい果実感たっぷりの一本」。公式ショップでは、低アルコールシリーズ「Pulcino（プルチーノ）」の<strong>定番酒</strong>として、アルコール4%・500ml・税込2,750円。原材料は米（福岡県産）・米麹・いちごで、福岡県筑後市の彩果農園のあまおうを使う。</p>
+        <p>福岡市の{kura_link("librom")}はバーを併設した醸造所で、saketto でも<a href="../brand/librom-3.html">あまおうのおさけ</a>のページで詳しく紹介している。</p>
+
+        <h3 class="sub-h tight">決勝進出（どぶろく部門）　ハッピー太郎醸造所「<span class="accent">やまのかみさん 園田のクレオパトラ</span>」</h3>
+        <p>「ローゼルの鮮やかな色に、バラとカルダモンの香り。古代の女王が愛した植物で醸す、暮らしに花を添えるどぶろく」。「やまのかみさん」は、ハッピー太郎醸造所が共同開発商品として出しているシリーズの名前で、saketto には「<a href="../brand/happy-taro-12.html">やまのかみさん 大原の赤紫蘇</a>」を収録している。「園田のクレオパトラ」は、2026年12月10日の時点で蔵の公式サイトと公式ショップに載っていない。</p>
+        <p>滋賀・長浜の{kura_link("happy-taro")}は、糀屋が営むどぶろくの醸造所。</p>
+
+        <h3 class="sub-h tight">決勝進出（プレミアム部門）　OMONA YANGJO「<span class="accent">SAMHAE</span>」</h3>
+        <p>「韓国の伝統酒・三亥酒（サムヘジュ）を、亥の日に三度仕込み、約百日の低温発酵と二年の熟成で仕上げた原酒」。副原料は使わず、ヌルク（韓国の伝統的な麹）で仕込む。</p>
+        <p>OMONA YANGJO は、島根県雲南市の生マッコリ工房。運営する Misfits Japan合同会社の公式サイトによれば、2024年5月14日に酒類製造免許（品目：その他の醸造酒）を取り、同じ月の23日に工房を開いた。SAMHAE は、2026年12月10日の時点で公式の通販には載っていない。saketto にはまだ収録していない。</p>
+      </div>
+    </section>"""
+
+
+def _award_buy_html():
+    rows = [
+        ("ASIAN WISDOM SAKE", "稲とアガベ", "2026年9月に大丸東京店で1,000本限定（15,000円・税抜）の販売が発表された。公式オンラインショップでは見当たらない"),
+        ("磊眞 -RAIZIN- 和紅茶スパークリング", "秋保ハートロックサケ", "公式のオンラインショップはなく、公式サイトの取扱店一覧で販売店を案内（在庫は各店に問い合わせ、と公式）"),
+        ("ぷくぷくホップ VaVaVa -DDH Doburoku-", "ぷくぷく醸造", "自社のオンラインストアは持たず、酒販店で扱う。発売の告知は Instagram・X"),
+        ("Pulcino あまおうのおさけ", "LIBROM", "公式ショップの定番酒（税込2,750円）。12月10日の時点では売り切れ"),
+        ("やまのかみさん 園田のクレオパトラ", "ハッピー太郎醸造所", "公式サイト・公式ショップに掲載なし"),
+        ("SAMHAE", "OMONA YANGJO", "公式の通販に掲載なし"),
+    ]
+    tr = "".join(f'            <tr><td class="nm">{a}</td><td data-label="蔵">{b}</td><td data-label="入手">{c}</td></tr>\n' for a, b, c in rows)
+    return f"""    <section class="section" id="buy">
+{section_meta("04", "WHERE TO BUY / 受賞酒を飲む・買う")}
+      <div class="prose">
+        <h2 class="sub-h">受賞酒は、<span class="accent">どこで</span>手に入る？</h2>
+        <p>決勝の6銘柄には、限定品や、公式の通販に載っていない酒が多い。2026年12月10日の時点で、各蔵の公式情報から分かる入手先をまとめた。在庫は日々変わるので、買う前に蔵の公式サイトや取扱店で確かめてほしい。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>銘柄</th><th>蔵</th><th>入手の手がかり（公式情報）</th></tr></thead>
+          <tbody>
+{tr}          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>受賞した酒そのものが手に入らなくても、<strong>同じ蔵のほかの銘柄</strong>なら買えることがある。saketto の蔵のページには、収録している銘柄と、公式ショップや取扱店へのリンクをまとめている。LIBROM・ハッピー太郎醸造所・ぷくぷく醸造には、醸造所に併設した飲める場所があり、稲とアガベは直営のラーメン店で酒を出している（<a href="nomeru-kura.html">クラフトサケが飲める醸造所</a>）。</p>
+        <p>大会の公式サイトによれば、受賞した酒には、提携する飲食店・酒販店・ECでの取り扱いの後押しと、駅ビルや商業施設の期間限定イベントへの出店権がつく。どこで扱われるかは、12月10日の時点ではまだ発表されていない。</p>
+        <div class="pill-links">
+          <a href="../brewery/ine-to-agave.html">稲とアガベの銘柄<span class="arr">→</span></a>
+          <a href="../brewery/pukupuku.html">ぷくぷく醸造の銘柄<span class="arr">→</span></a>
+          <a href="../brewery/librom.html">LIBROMの銘柄<span class="arr">→</span></a>
+          <a href="../brewery/happy-taro.html">ハッピー太郎醸造所の銘柄<span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>"""
+
+
+
 def main():
     OUT_DIR.mkdir(exist_ok=True)
     (OUT_DIR / "index.html").write_text(build_index(), encoding="utf-8")
@@ -4210,6 +4478,7 @@ def main():
     (OUT_DIR / "doburoku-hozon.html").write_text(build_hozon(), encoding="utf-8")
     (OUT_DIR / "doburoku-jikasei.html").write_text(build_jikasei(), encoding="utf-8")
     (OUT_DIR / "makkori-amazake.html").write_text(build_makkori(), encoding="utf-8")
+    (OUT_DIR / "craftsake-award.html").write_text(build_craftsake_award(), encoding="utf-8")
     (OUT_DIR / "doko-de-kaeru.html").write_text(build_doko_de_kaeru(), encoding="utf-8")
     (OUT_DIR / "furusato.html").write_text(build_furusato_guide(), encoding="utf-8")
     (OUT_DIR / "zenkoji.html").write_text(build_zenkoji(), encoding="utf-8")

@@ -14,7 +14,7 @@ from collections import defaultdict
 sys.path.insert(0, os.path.dirname(__file__))
 from breweries_master import BREWERIES, REGIONS, by_slug
 from breweries_brands import BRANDS, is_alias
-from awards import AWARDS
+from awards import AWARDS, WCSA_2026, WCSA_2026_SOURCE, icc_event_key, icc_match_label
 from urllib.parse import quote
 
 from furusato_data import (
@@ -1356,6 +1356,22 @@ AWARDS_CSS = """
 .awards-sec { margin-bottom:3.5rem; }
 .awards-sec__desc { color:var(--ink-soft); font-size:.97rem; line-height:1.85; max-width:680px; margin:-1rem 0 1.75rem; }
 
+/* WORLD CRAFT SAKE AWARD 決勝6銘柄 */
+.wcsa-list { border-top:1px solid var(--line); }
+.wcsa-row { display:grid; grid-template-columns:10.5em 1fr; gap:1.2rem; align-items:center; padding:1.05rem 0; border-bottom:1px solid var(--line); }
+.wcsa-row .rank-chip { justify-self:start; white-space:normal; line-height:1.45; text-align:center; }
+.wcsa-row__brand { font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.1rem; color:var(--ink); line-height:1.5; word-break:auto-phrase; }
+.wcsa-row__meta { font-size:.85rem; color:var(--ink-soft); margin-top:.25rem; line-height:1.6; }
+.wcsa-row__meta a { color:inherit; }
+@media (max-width:520px) { .wcsa-row { grid-template-columns:1fr; gap:.45rem; } }
+.wcsa-row .rank-chip { padding:.45rem .6rem; }
+.wcsa-row .rank-chip--fin { border-color:var(--line); color:var(--ink-soft); }
+.wcsa-note { font-size:.8rem; color:var(--ink-mute); line-height:1.8; margin:1rem 0 1.4rem; }
+.wcsa-note a { color:inherit; }
+.wcsa-more { margin:0 0 1rem; }
+.wcsa-more a { display:inline-flex; align-items:center; gap:.5rem; padding:.6rem 1.1rem; border:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:.92rem; transition:border-color .2s, color .2s; }
+.wcsa-more a:hover { border-color:var(--accent); color:var(--accent); }
+
 /* ICC 殿堂（墨バンド） */
 .icc { background:var(--ink); position:relative; overflow:hidden; margin:1.5rem 0 3.5rem; }
 .icc__inner { max-width:1100px; margin:0 auto; padding:3.75rem 2rem 4rem; position:relative; z-index:1; }
@@ -1456,6 +1472,8 @@ def gen_awards():
     for slug, items in AWARDS.items():
         for it in items:
             if it["type"] == "award":
+                if "WORLD CRAFT SAKE AWARD" in it["title"]:
+                    continue  # 決勝6銘柄の表（WCSA_2026）で別に出す
                 if "ICC SAKE AWARD" in it["title"]:
                     icc_entries.append((slug, it))
                 else:
@@ -1481,36 +1499,62 @@ def gen_awards():
             return (4, "決勝T進出", "fin")
         return (5, "出場", "fin")
 
-    award_brewery_count = len(set(s for s, _ in icc_entries) | set(s for s, _ in other_awards))
+    award_brewery_count = len(set(s for s, _ in icc_entries) | set(s for s, _ in other_awards)
+                              | set(r[5] for r in WCSA_2026 if r[5]))
 
-    html = page_head("クラフトサケの受賞と海外進出", "ICC SAKE AWARD歴代の頂点、Disfrutar・Mugaritzでの提供、欧米アジア輸出 — クラフトサケと世界のつながり。", "/awards/")
+    html = page_head("クラフトサケの受賞一覧｜WORLD CRAFT SAKE AWARD・ICC SAKE AWARD",
+                     "クラフトサケアワード（WORLD CRAFT SAKE AWARD 2026）の総合グランプリ・部門優勝と決勝6銘柄、ICC SAKE AWARD 全大会の入賞蔵、海外のレストランでの提供まで。公式発表で確認した受賞だけを載せています。",
+                     "/awards/")
     html += f"<style>{AWARDS_CSS}</style>"
     html += masthead("EXTRA — ACCOLADES & GLOBAL", f"{award_brewery_count} breweries awarded")
     html += crumbs("受賞・海外進出")
     html += hero(
         "— 実績で選ぶ ／ ACCOLADES & GLOBAL",
         '頂点と、<span class="accent">世界</span>から。',
-        'まだ10年に満たない新ジャンルが、競技会で頂点を競い、世界のトップレストランに選ばれ、欧米アジアへ渡っていく。クラフトサケの"現在地"を、受賞と海外進出から見つける。',
+        'まだ10年に満たない新ジャンルが、専門のアワードで頂点を競い、世界のトップレストランに選ばれ、欧米アジアへ渡っていく。クラフトサケの"現在地"を、受賞と海外進出から見つける。',
         '評価の物差しがまだ固まっていない新ジャンルだからこそ、第三者の評価は銘柄選びの確かな手がかりになる。ここに載せているのは、コンテストの受賞歴や海外進出の実績を、蔵やコンテストの公式発表で確認できたものだけ。賞は「その年・その場での評価」であって絶対の序列ではないが、初めての一本を外したくないとき、贈り物で間違いたくないときの指針には十分役立つ。受賞した蔵のページへ進めば、同じ蔵の別の表現にも出会える。贈答用途なら<a href="../guide/gift.html">ギフトガイド</a>も合わせてどうぞ。'
     )
     html += '<div class="awards-wrap">'
 
-    # ── No.01 ICC SAKE AWARD（墨の殿堂）──
-    # 年別グルーピング（新しい年順）、各年内はランク序列
+    # ── No.01 WORLD CRAFT SAKE AWARD 2026（クラフトサケ専門のアワード）──
+    wcsa_rows = ""
+    for prize, dept, brand, kura, pref, slug in WCSA_2026:
+        win = prize != "決勝進出"
+        variant = "win" if win else "fin"
+        kura_html = (f'<a href="../brewery/{slug}.html">{kura}</a>' if slug else kura)
+        wcsa_rows += f"""
+      <div class="wcsa-row">
+        <span class="rank-chip rank-chip--{variant}">{prize.replace("・", "<br>")}</span>
+        <div><div class="wcsa-row__brand">{brand}</div>
+        <div class="wcsa-row__meta">{kura_html}（{pref}）・{dept}部門{"" if slug else "・saketto未収録"}</div></div>
+      </div>"""
+    html += f"""
+  <section class="awards-sec">
+    <div class="section-meta"><span class="section-meta__num">No. 01</span><span class="section-meta__label">WORLD CRAFT SAKE AWARD 2026</span><span class="section-meta__count">/ 決勝 6 銘柄</span><span class="section-meta__rule"></span></div>
+    <h2 class="cat-title">クラフトサケアワード、<br>最初の頂点。</h2>
+    <p class="awards-sec__desc">2026年に始まった、クラフトサケ専門のアワード。主催はワールドクラフトサケアワード実行委員会（株式会社STABLES）、共催はクラフトサケブリュワリー協会。12月6日の決勝で、総合グランプリと3部門の優勝が決まった（公式サイトの発表より）。</p>
+    <div class="wcsa-list">{wcsa_rows}
+    </div>
+    <p class="wcsa-note">結果は銘柄ごとに発表されています。部門は「サケ」（もろみを漉したもの）・「どぶろく」（漉していないもの）・「プレミアム」（720ml以下・税込5,500円以上）。出典：<a href="{WCSA_2026_SOURCE}" target="_blank" rel="noopener">WORLD CRAFT SAKE AWARD 2026 公式サイト</a></p>
+    <p class="wcsa-more"><a href="../guide/craftsake-award.html">審査のしくみと決勝6銘柄の解説を読む<span aria-hidden="true">→</span></a></p>
+  </section>"""
+
+    # ── No.02 ICC SAKE AWARD（墨の殿堂）──
+    # 大会別グルーピング（新しい大会順）、各大会内はランク序列
     by_year = defaultdict(list)
     for slug, it in icc_entries:
-        by_year[it.get("year") or 0].append((slug, it))
+        by_year[(icc_event_key(it), it.get("event") or str(it.get("year") or "年不明"))].append((slug, it))
     icc_rows = ""
-    for y in sorted(by_year.keys(), reverse=True):
-        ylabel = str(y) if y else "年不明"
+    for key in sorted(by_year.keys(), reverse=True):
+        ylabel = key[1].replace("ICC ", "")
         icc_rows += f'\n        <div class="icc-year">{ylabel}</div>'
-        for slug, it in sorted(by_year[y], key=lambda x: rank_meta(x[1]["title"])[0]):
+        for slug, it in sorted(by_year[key], key=lambda x: rank_meta(x[1]["title"])[0]):
             b = by_slug(slug)
             if not b:
                 continue
             _, label, variant = rank_meta(it["title"])
             # 順位は蔵に贈られる。brand は「その順位を決めた試合で出した酒」なので、そう書く
-            _match = "3位決定戦で出した酒" if variant == "3rd" else "決勝で出した酒"
+            _match = icc_match_label(it["title"])
             brand_html = (f'<div class="icc-row__brand"><span class="icc-row__match">{_match}</span>'
                           f'「{it["brand"]}」</div>') if it.get("brand") else ''
             # 行は蔵のページへ（賞は蔵のもの）。画像は置かない：蔵の風景イメージは受賞した酒の写真と
@@ -1533,9 +1577,9 @@ def gen_awards():
       <text x="110" y="156" text-anchor="middle" font-family="'Zen Kaku Gothic Antique', sans-serif" font-weight="700" font-size="16" letter-spacing="6" fill="#D9694F">SAKE AWARD</text>
     </svg>
     <div class="icc__inner">
-      <div class="icc__eyebrow">— No.01 ／ ICC SAKE AWARD</div>
-      <h2 class="icc__title">クラフトサケ、<br>歴代の頂点。</h2>
-      <p class="icc__desc">ICCサミットが主催するSAKEの品評会「ICC SAKE AWARD」。米×副原料の新ジャンルが、年に一度ここで頂点を競う。saketto収録の蔵が刻んだ戦績を、序列で並べた。</p>
+      <div class="icc__eyebrow">— No.02 ／ ICC SAKE AWARD</div>
+      <h2 class="icc__title">酒の種類を越えて、<br>勝ち抜いた蔵。</h2>
+      <p class="icc__desc">ICCサミット（年2回・福岡と京都）で開かれる「ICC SAKE AWARD」。日本酒・シードル・ビール・ジン・泡盛まで、種類の違う酒が同じ土俵で勝ち抜き戦を戦う。saketto収録の蔵が残した戦績を、大会ごとに並べた。</p>
       <p class="icc__note">順位は蔵（酒造）に贈られる賞です。勝ち抜き戦では試合ごとに酒を替えて出すため、各蔵には順位を決めた試合で出した酒を添えています（ICC公式の結果発表より）。</p>
       <div class="icc-list">{icc_rows}
       </div>
@@ -1586,7 +1630,7 @@ def gen_awards():
       </div>"""
     html += f"""
   <section class="awards-sec">
-    <div class="section-meta"><span class="section-meta__num">No. 02</span><span class="section-meta__label">GLOBAL EXPANSION</span><span class="section-meta__count">/ {len(set(s for s,_ in global_entries))} 蔵</span><span class="section-meta__rule"></span></div>
+    <div class="section-meta"><span class="section-meta__num">No. 03</span><span class="section-meta__label">GLOBAL EXPANSION</span><span class="section-meta__count">/ {len(set(s for s,_ in global_entries))} 蔵</span><span class="section-meta__rule"></span></div>
     <h2 class="cat-title">世界へ、渡っていく。</h2>
     <p class="awards-sec__desc">世界ベストレストラン2024年1位「Disfrutar」、旧3つ星「Mugaritz」が選んだ遠野のどぶろく。欧米・アジアへの輸出、海外法人の設立 — クラフトサケはもう国境を越えている。</p>
     {dest_html}
@@ -1609,7 +1653,7 @@ def gen_awards():
     other_rows = "".join(acc_row(s, it) for s, it in sorted(other_awards, key=lambda x: -(x[1].get("year") or 0)))
     html += f"""
   <section class="awards-sec">
-    <div class="section-meta"><span class="section-meta__num">No. 03</span><span class="section-meta__label">OTHER ACCOLADES</span><span class="section-meta__count">/ {len(other_awards)} 件</span><span class="section-meta__rule"></span></div>
+    <div class="section-meta"><span class="section-meta__num">No. 04</span><span class="section-meta__label">OTHER ACCOLADES</span><span class="section-meta__count">/ {len(other_awards)} 件</span><span class="section-meta__rule"></span></div>
     <h2 class="cat-title">その他の受賞。</h2>
     <p class="awards-sec__desc">日本パッケージデザイン大賞、東北アントレプレナー大賞、Tokyo酒チャレンジ金賞 — 味だけでなく、デザイン・起業・品質でも評価される。</p>
 

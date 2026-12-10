@@ -117,7 +117,14 @@
       "tasting_source_url": "https://librom.jp/collections/all/products/amaouno-osake",
       "story": "低アルコール「Pulcino（プルチーノ）」シリーズの一つ。低アルコールでも日本酒の良さを味わえるよう設計され、お酒初心者やアルコールに弱い人向け。",
       "story_source_url": "https://librom.jp/collections/all/products/amaouno-osake",
-      "awards": [],
+      "awards": [
+        {
+          "year": "2026",
+          "title": "WORLD CRAFT SAKE AWARD 2026 決勝進出（サケ部門）",
+          "where": "「Pulcino（プルチーノ）あまおうのおさけ」として",
+          "source": "https://event.stables.jp/worldcraftsakeaward2026/"
+        }
+      ],
       "flavor_basis": "米（福岡県産）使用、精米歩合92%。低アルコール(4%)のPulcinoシリーズ。あまおう苺で甘酸っぱさ＝甘味＋酸の方向、フレッシュ・軽快なボディ。蔵全体として乳酸多めの造り。成分値・にごり清澄は非公開。",
       "tasting_source_type": "公式"
     },

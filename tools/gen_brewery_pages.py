@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from breweries_master import BREWERIES
 from breweries_brands import BRANDS, listed, is_alias
 import visit_info as VI
-from awards import AWARDS
+from awards import AWARDS, icc_match_label
 from furusato_data import FURUSATO
 from furusato_block import (
     render as furusato_render, has_furusato as furusato_has,
@@ -783,8 +783,9 @@ def render(brewery, index, prev_brewery, next_brewery):
         brand_html = f'<div class="acc-brand">{it["brand"]}</div>' if it.get("brand") else ''
         if it.get("brand") and "ICC SAKE AWARD" in it["title"]:
             # ICC は蔵に贈られる賞。brand は「その順位を決めた試合で出した酒」
-            _match = "3位決定戦で出した酒" if "第3位" in it["title"] else "決勝で出した酒"
-            brand_html = f'<div class="acc-brand">{_match}「{it["brand"]}」</div>'
+            _match = icc_match_label(it["title"])
+            _ev = f'（{it["event"].replace("ICC ", "")}）' if it.get("event") else ''
+            brand_html = f'<div class="acc-brand">{_match}「{it["brand"]}」{_ev}</div>'
         awards_cards.append(f"""
       <div class="acc-card acc-card--{cls}">
         <div class="acc-type{type_cls}">— {label}</div>
