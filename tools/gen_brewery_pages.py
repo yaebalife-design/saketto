@@ -19,7 +19,7 @@ from breweries_master import BREWERIES
 from breweries_brands import BRANDS, listed, is_alias
 import visit_info as VI
 from awards import AWARDS, icc_match_label
-from furusato_data import FURUSATO
+from furusato_data import FURUSATO, price_range as furusato_range, is_accepting as furusato_accepting
 from furusato_block import (
     render as furusato_render, has_furusato as furusato_has,
     CSS as FURUSATO_BLOCK_CSS,
@@ -700,7 +700,10 @@ def render(brewery, index, prev_brewery, next_brewery):
     fact("協会", "クラフトサケブリュワリー協会 加盟" if brewery.get("association") else "非加盟")
     fact("収録銘柄", f'{len(listed(brewery["slug"]))} 銘柄' if brands else None)
     if slug in FURUSATO:
-        fact("ふるさと納税", '返礼品を確認済み（<a href="../furusato/">ふるさと納税から探す</a>）')
+        _band = furusato_range(slug)
+        _fz = ((f'寄附額 {_band[0]:,}円' + ('' if _band[0] == _band[1] else '〜')) if _band else '返礼品あり') \
+            if furusato_accepting(slug) else 'いまは品切れ中'
+        fact("ふるさと納税", f'<a href="#furusato">返礼品を見る</a>（{_fz}）')
 
     subs = []
     for br in brands:

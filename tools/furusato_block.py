@@ -32,14 +32,14 @@ def has_furusato(slug):
     return bool(FURUSATO.get(slug))
 
 
-def _portal_links(slug, brand, item_urls):
+def _portal_links(slug, brand, item_urls, no_yen=()):
     """ある返礼品（銘柄名で束ねたもの）のポータルリンク群。"""
     out = []
     for code in PORTAL_ORDER:
         u = item_urls.get(code)
         if not u:
             continue
-        label = PORTAL_NAMES.get(code, code)
+        label = PORTAL_NAMES.get(code, code) + ('（額はリンク先で確認）' if code in no_yen else '')
         if code == "r":
             out.append(f'<a class="fz-portal" href="{rakuten_url(u)}" target="_blank" '
                        f'rel="nofollow sponsored noopener">{label}</a>')
@@ -67,11 +67,17 @@ def _is_food_set(brand):
 def _rows(slug, limit=None):
     """返礼品を銘柄名で束ね、(銘柄, 寄附額, 申込可, ポータルHTML) を安い順に返す。"""
     grouped = {}
+    # 同じ返礼品に受付中と品切れのポータルが混じるときは、受付中のポータルだけを並べる
+    live = {i["brand"] for i in items_of(slug) if i.get("accepting", True)}
     for it in items_of(slug):
+        if it["brand"] in live and not it.get("accepting", True):
+            continue
         g = grouped.setdefault(it["brand"], {"yen": it.get("yen"),
-                                             "urls": {}, "accepting": False, "yens": set()})
+                                             "urls": {}, "accepting": False, "yens": set(), "no_yen": set()})
         if it.get("yen"):
             g["yens"].add(it["yen"])
+        else:
+            g["no_yen"].add(it["portal"])
         g["urls"].setdefault(it["portal"], it["url"])
         if it.get("accepting", True):
             g["accepting"] = True
@@ -90,7 +96,7 @@ def _rows(slug, limit=None):
     if limit:
         rows = rows[:limit]
     # ポータルで寄附額が違うときは最安に「〜」を付ける（最安の額だけだと他のポータルで違って見える）
-    return [(b, (f'{g["yen"]:,}円〜' if len(g["yens"]) > 1 else g["yen"]), g["accepting"], _portal_links(slug, b, g["urls"]))
+    return [(b, (f'{g["yen"]:,}円〜' if len(g["yens"]) > 1 else g["yen"]), g["accepting"], _portal_links(slug, b, g["urls"], g["no_yen"] if g["yen"] else ()))
             for b, g in rows]
 
 
@@ -132,13 +138,19 @@ def render(slug, brewery_name, rel="../", limit=None, section_num=None, compact=
 
     lead = ''
     if not compact:
-        status = '' if is_accepting(slug) else '（現在はすべて品切れ）'
         _what = data.get("lead_what") or f'{brewery_name}の酒'
-        lead = (f'<p class="fz-lead">{data["city"]}への寄附で、{_what}が'
-                f'返礼品として届きます{status}。'
-                f'寄附額と在庫は変わるので、申し込む前にリンク先で確かめてください。</p>')
+        # 期限は毎年同じなので日付つきの煽りにせず、事実として1文だけ書く。品切れの蔵には出さない
+        if is_accepting(slug):
+            lead = (f'<p class="fz-lead">{data["city"]}への寄附で、{_what}が返礼品として届きます。'
+                    f'寄附額と在庫は変わるので、申し込む前にリンク先で確かめてください。'
+                    f'寄附した年の税の控除に入れるには、その年の12月31日までに支払いを終える必要があります'
+                    f'（<a href="{rel}guide/furusato.html#s03" style="color:var(--accent)">手続きと期限</a>）。</p>')
+        else:
+            lead = (f'<p class="fz-lead">{data["city"]}のふるさと納税に、{_what}があります。'
+                    f'いまは品切れ中です。受付が戻っているかは、リンク先で確かめられます。</p>')
 
-    return (f'<section class="section fz-block">{head}{lead}'
+    _id = '' if compact else ' id="furusato"'
+    return (f'<section class="section fz-block"{_id}>{head}{lead}'
             f'<ul class="fz-list">{"".join(body)}</ul>{more}'
             f'<p class="fz-note">※ ポータルへのリンクはアフィリエイト広告（PR）です。'
             f'寄附額に影響はありません。</p></section>')

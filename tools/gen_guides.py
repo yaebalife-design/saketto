@@ -57,7 +57,7 @@ def _furusato_gift_summary():
     """ギフト記事のふるさと納税の段落。furusato_data から、いま申し込める返礼品のある蔵と最少額を出す。
     （以前は本文に直書きで、終了した返礼品や古い寄附額が残っていた。2026-10-11）"""
     import breweries_master as _bm
-    from furusato_data import FURUSATO as _F
+    from furusato_data import FURUSATO as _F, CHECKED_LABEL as CHECKED
     rows = []
     for b in _bm.BREWERIES:
         d = _F.get(b["slug"])
@@ -69,7 +69,7 @@ def _furusato_gift_summary():
         lo = min(live, key=lambda i: i["yen"])
         rows.append(f'<a href="../brewery/{b["slug"]}.html">{b["name"]}</a>'
                     f'（{d.get("city", "")}・{lo["yen"]:,}円から・{lo["brand"]}）')
-    return (f"saketto が各ポータルの返礼品ページで確認した範囲では、いま申し込める返礼品があるのは"
+    return (f"saketto が各ポータルの返礼品ページで確認した範囲では（{CHECKED}時点）、申し込める返礼品があるのは"
             f"<strong>{len(rows)}蔵</strong>です。" + "、".join(rows) + "。")
 
 
@@ -92,7 +92,7 @@ ARTICLE_MODIFIED = "2026-06-03"
 # 記事ごとの公開日の上書き（あとから追加した記事はここに入れる）。
 # 全記事で同じ日付を配信すると、新しい記事も旧日付で公開されたとGoogleに伝わるため。
 ARTICLE_DATES = {
-    "/guide/furusato.html": ("2026-09-02", "2026-09-02"),
+    "/guide/furusato.html": ("2026-09-02", "2026-12-23"),  # 12-23 期限の説明を追加・寄附額を更新
     "/guide/craftsake-towa.html": ("2026-05-31", "2026-10-29"),
     "/guide/doburoku.html": ("2026-08-10", "2026-12-10"),  # 12-10 税関の事前教示を差し替え・マッコリ記事へのリンク
     "/guide/doko-de-kaeru.html": ("2026-08-10", "2026-08-10"),
@@ -2536,7 +2536,6 @@ def build_furusato_guide():
     live = [i for i in items_all if i.get("accepting", True)]
     yens = sorted(y for i in live if (y := i.get("yen")))
     yen_min, yen_max = (yens[0], yens[-1]) if yens else (0, 0)
-    n_under20k = sum(1 for y in yens if y < 20000)
 
     # ポータル別の取扱蔵数（受付中のみ）
     portal_rows = ""
@@ -2559,7 +2558,7 @@ def build_furusato_guide():
             f'<tr><td class="nm"><a href="../brewery/{s}.html">{b["name"]}</a></td>'
             f'<td>{FD.FURUSATO[s].get("city") or b["prefecture"]}</td>'
             f'<td class="p">{band_txt}</td>'
-            f'<td>{n_portal}ポータル</td><td>{status}</td></tr>\n')
+            f'<td>{f"{n_portal}ポータル" if n_portal else "—"}</td><td>{status}</td></tr>\n')
 
     ch_terms = term_grid([
         ("控除の仕組み", "TAX CREDIT", "寄附額のうち2,000円を超える部分が、収入や家族構成に応じた上限の範囲内で所得税・住民税から控除される制度。上限は総務省や各ポータルの目安表・シミュレーションで確認できる。"),
@@ -2590,7 +2589,7 @@ def build_furusato_guide():
       <div class="prose">
         <div class="callout">
           <div class="callout__label">制度の詳細は公的情報で</div>
-          <p>ここに書いた仕組みは2026年9月時点の一般的な説明です。控除の条件・手続き・期限の詳細は、総務省のふるさと納税ポータルサイトと各自治体の案内を必ずご確認ください。</p>
+          <p>ここに書いた仕組みは2026年12月時点の一般的な説明です。控除の条件・手続き・期限の詳細は、総務省のふるさと納税ポータルサイトと各自治体の案内を必ずご確認ください。</p>
         </div>
       </div>
     </section>
@@ -2601,6 +2600,14 @@ def build_furusato_guide():
         <h2 class="sub-h">流れは、<span class="accent">4ステップ</span>。</h2>
         <p><strong>① 控除上限を確認する</strong>——シミュレーションで自分の目安額を知る。<strong>② ポータルで申し込む</strong>——蔵のページから辿るか、ポータルで蔵名・銘柄名を検索して寄附する。<strong>③ 控除の手続き</strong>——ワンストップ特例の申請書を出すか、確定申告で寄附金控除を申告する。<strong>④ 返礼品を受け取る</strong>——クラフトサケは要冷蔵の生酒が多いので、受け取れる時期に申し込むのがコツだ。</p>
         <p>なお、<strong>酒類の返礼品は20歳以上のみ</strong>申し込める。ポータルの申込画面でも確認される。</p>
+        <h2 class="sub-h">覚えておく期限は、<span class="accent">3つ</span>。</h2>
+        <ul class="answer-list">
+          <li><strong>12月31日まで — 支払いを終える</strong>　その年の控除に入るかどうかは、申し込んだ日ではなく、支払いが済んだ日で決まる。クレジットカードならその場で終わるが、払込票や現金書留は日数がかかることがある。</li>
+          <li><strong>翌年1月10日まで — ワンストップ特例の申請書</strong>　寄附した自治体すべてに、この日までに届いている必要がある（必着）。間に合わなければ、確定申告で控除を受けられる。</li>
+          <li><strong>翌年3月15日まで — 確定申告</strong>　ワンストップ特例を使わない人はこちら。寄附先が6自治体以上になった人も確定申告になる。</li>
+        </ul>
+        <p style="margin-top:1.4rem">間に合わせるのは支払いだけでよく、<strong>酒が届くのは年が明けてからでもかまわない</strong>。年末は発送が混み合い、受付を早めに締める自治体もある。年内に飲みたいなら、返礼品ページの発送時期を先に見ておくといい。</p>
+        <p class="pick-imgnote">出典：<a href="https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/furusato/mechanism/procedure.html" target="_blank" rel="noopener">総務省「ふるさと納税の流れ」</a>、<a href="https://www.furusato-tax.jp/about/due_date" target="_blank" rel="noopener">ふるさとチョイス「ふるさと納税の申込期限はいつまで？」</a>（2026年12月23日確認）</p>
       </div>
     </section>
 {divider()}
@@ -2608,11 +2615,11 @@ def build_furusato_guide():
 {section_meta("04", "DATA / 確認できている蔵")}
       <div class="prose">
         <h2 class="sub-h">一次ソース確認済み、<span class="accent">{n_kura}蔵</span>。</h2>
-        <p>saketto では、返礼品ページのURLまで実際に開いて確認できたものだけを掲載している。現在確認できているのは次の{n_kura}蔵。寄附額{yen_min:,}円台からの返礼品もあり、{n_under20k}件は2万円未満で申し込める（額・受付状況は確認時点のもの。変動が早いので、最新はリンク先で確認してほしい）。</p>
+        <p>saketto では、返礼品ページのURLまで実際に開いて確認できたものだけを掲載している。現在確認できているのは次の{n_kura}蔵。寄附額は{yen_min:,}円からで、2万円未満の返礼品もある（額・受付状況は{FD.CHECKED_LABEL}の確認。さとふる・ANAのふるさと納税の受付状況は、それ以前の確認。変動が早いので、最新はリンク先で確かめてほしい）。</p>
       </div>
       <div style="overflow-x:auto">
       <table class="cmp">
-        <thead><tr><th>蔵</th><th>出品自治体</th><th>寄附額の目安</th><th>取扱</th><th>状況</th></tr></thead>
+        <thead><tr><th>蔵</th><th>出品自治体</th><th>寄附額の目安</th><th>申し込めるポータル</th><th>状況</th></tr></thead>
         <tbody>
 {kura_rows}        </tbody>
       </table>
@@ -2628,11 +2635,11 @@ def build_furusato_guide():
 {section_meta("05", "PORTAL / どのポータルで探すか")}
       <div class="prose">
         <h2 class="sub-h">同じ返礼品でも、<span class="accent">入口</span>はいくつもある。</h2>
-        <p>ふるさと納税のポータルは複数あり、<strong>同じ蔵の返礼品が複数のポータルに並んでいる</strong>ことも多い。普段使うポイント経済圏や、使い慣れた画面で選べばいい。saketto が確認できた取扱は次のとおり。</p>
+        <p>ふるさと納税のポータルは複数あり、<strong>同じ蔵の返礼品が複数のポータルに並んでいる</strong>ことも多い。使い慣れた画面で選べばいい。いま申し込める蔵の数は次のとおり。</p>
       </div>
       <div style="overflow-x:auto">
       <table class="cmp">
-        <thead><tr><th>ポータル</th><th>取扱を確認できた蔵</th></tr></thead>
+        <thead><tr><th>ポータル</th><th>申し込める蔵</th></tr></thead>
         <tbody>
 {portal_rows}        </tbody>
       </table>
@@ -2647,7 +2654,7 @@ def build_furusato_guide():
       <div class="prose">
         <h2 class="sub-h">品切れは、<span class="accent">ひんぱんに動く</span>。</h2>
         <p>クラフトサケの返礼品でいちばん多いつまずきは<strong>品切れ</strong>だ。少量生産ゆえに数量限定が基本で、受付と品切れが短いサイクルで入れ替わる。品切れでも受付が戻ることは珍しくないので、気になる蔵はときどき見に行ってほしい。</p>
-        <p>もうひとつは<strong>受け取りのタイミング</strong>。多くが要冷蔵の生酒で、長期の不在にはあわせにくい。発送時期の記載を確認し、受け取れる時期に申し込むこと。年末は控除の締切（その年の12月31日まで）に向けて申し込みが集中し、品切れも起きやすい。</p>
+        <p>もうひとつは<strong>受け取りのタイミング</strong>。多くが要冷蔵の生酒で、長期の不在にはあわせにくい。発送時期の記載を確認し、受け取れる時期に申し込むこと。</p>
       </div>
     </section>
 {divider()}

@@ -60,9 +60,9 @@ FURUSATO = {
             # 2026-10-11 さとふる（r.jina.ai 経由で返礼品ページを開いて確認）
             {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=1493903", "yen": 14000, "brand": "I'm home! -TARAGI- 500ml", "accepting": False, "city": "熊本県多良木町"},
             {"portal": "r", "url": "https://item.rakuten.co.jp/f072125-minamisoma/41001/",
-             "yen": 20000, "brand": "はなうたホップス 720ml×2本", "accepting": True},
+             "yen": 21000, "brand": "はなうたホップス 720ml×2本", "accepting": True},
             {"portal": "f", "url": "https://furunavi.jp/product_detail.aspx?pid=470819",
-             "yen": 20000, "brand": "はなうたホップス 720ml×2本", "accepting": True},
+             "yen": 21000, "brand": "はなうたホップス 720ml×2本", "accepting": True},
             # 蔵の地元とは別の自治体からの出品。現在は品切れ
             {"portal": "ANA", "url": "https://furusato.ana.co.jp/donation/g/g43505-024-0701/",
              "yen": 14000, "brand": "I'm home! -TARAGI- 500ml", "accepting": False,
@@ -107,10 +107,10 @@ FURUSATO = {
             {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=3330474", "yen": 6500, "brand": "干物詰合せ（5切）＋緒奏 180ml", "accepting": False},
             {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=3330475", "yen": 12500, "brand": "干物詰合せ（15切）＋緒奏 180ml", "accepting": False},
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40610/6968022",
-             "yen": 13000, "brand": "在る宵 緒奏（しょそう）720ml", "accepting": False},
+             "yen": 13500, "brand": "在る宵 緒奏（しょそう）720ml", "accepting": False},
             # 2026-11-28 リンク先が404（取扱終了）のため削除: f406104-fukuchi/w37-02/
             {"portal": "r", "url": "https://item.rakuten.co.jp/f406104-fukuchi/w37-06/",
-             "yen": 13500, "brand": "在る宵 寒夜（レモン）500ml", "accepting": False},
+             "yen": 13500, "brand": "在る宵 寒夜（レモン）500ml", "accepting": True},
             # 2026-10-11 チョイス：牛もつ鍋（4人前／10人前）＋緒奏180ml。返礼品ページで申込可・8,500円を確認（20人前は受付終了）
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40610/7220439",
              "yen": 8500, "brand": "牛もつ鍋（4〜10人前）＋緒奏 180ml", "accepting": True},
@@ -120,9 +120,9 @@ FURUSATO = {
             {"portal": "r", "url": "https://item.rakuten.co.jp/f406104-fukuchi/w61-178/",
              "yen": 6500, "brand": "干物詰合せ＋緒奏 180ml", "accepting": False},
             {"portal": "r", "url": "https://item.rakuten.co.jp/f406104-fukuchi/w61-14/",
-             "yen": 8500, "brand": "牛もつ鍋＋緒奏 180ml", "accepting": True},
+             "yen": 10500, "brand": "牛もつ鍋＋緒奏 180ml", "accepting": False},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2385617",
-             "yen": 13000, "brand": "在る宵 緒奏（しょそう）720ml", "accepting": False},
+             "yen": 13500, "brand": "在る宵 緒奏（しょそう）720ml", "accepting": False},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2424335",
              "yen": 6500, "brand": "干物詰合せ＋緒奏 180ml", "accepting": False},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2395838",
@@ -137,41 +137,43 @@ FURUSATO = {
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2391202",
              "yen": 22000, "brand": "牛もつ鍋（2人前×10）＋緒奏 180ml", "accepting": False},
         ],
-        "note": "収録中で最も選択肢が多い。2026-11-28 時点で申し込めるのは牛もつ鍋と緒奏180mlのセット（8,500円から。楽天・チョイス）。緒奏720ml・寒夜500ml と、干物・漬け魚とのセットは全ポータルで品切れ",
+        "note": "収録中で最も選択肢が多い。2026-12-23 時点で申し込めるのは、寒夜（レモン）500ml（13,500円・楽天）と、牛もつ鍋と緒奏180mlのセット（8,500円から・チョイス）。緒奏720ml と、干物・漬け魚とのセットは品切れ（さとふるは確認できず）",
     },
 
     "happy-taro": {
         "city": "滋賀県長浜市",
         "items": [
+            # 2026-12-23 寄附額の改定を確認（チョイス・楽天・ふるなび・au PAY。17,000→19,000／20,000→21,000・22,000／82,000→91,000）。
+            # さとふるは Access Denied で確認できないため、額は None（古い額を最安として出さない）
             # 2026-10-11 さとふる（r.jina.ai 経由で返礼品ページを開いて確認）
-            {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=1425664", "yen": 17000, "brand": "ハッピーどぶろく 480ml×2本", "accepting": True},
-            {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=1632614", "yen": 20000, "brand": "ハッピーどぶろく＋something happy オリエンタルホエー", "accepting": True},
+            {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=1425664", "yen": None, "brand": "ハッピーどぶろく 480ml×2本", "accepting": True},
+            {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=1632614", "yen": None, "brand": "ハッピーどぶろく＋something happy オリエンタルホエー", "accepting": True},
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/25203/6338700",
-             "yen": 17000, "brand": "ハッピーどぶろく 480ml×2本", "accepting": True},
+             "yen": 19000, "brand": "ハッピーどぶろく 480ml×2本", "accepting": True},
             {"portal": "r", "url": "https://item.rakuten.co.jp/f252034-nagahama/11551-30047299/",
-             "yen": 17000, "brand": "ハッピーどぶろく 480ml×2本", "accepting": True},
+             "yen": 19000, "brand": "ハッピーどぶろく 480ml×2本", "accepting": True},
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/25203/6593072",
-             "yen": 20000, "brand": "ハッピーどぶろく＋something happy オリエンタルホエー", "accepting": True},
+             "yen": 21000, "brand": "ハッピーどぶろく＋something happy オリエンタルホエー", "accepting": True},
             {"portal": "r", "url": "https://item.rakuten.co.jp/f252034-nagahama/aqar004/",
-             "yen": 20000, "brand": "ハッピーどぶろく＋something happy オリエンタルホエー", "accepting": True},
+             "yen": 21000, "brand": "ハッピーどぶろく＋something happy オリエンタルホエー", "accepting": True},
             {"portal": "f", "url": "https://furunavi.jp/product_detail.aspx?pid=1583248",
-             "yen": 20000, "brand": "ハッピーどぶろく＋something happy オリエンタルホエー", "accepting": True},
+             "yen": 21000, "brand": "ハッピーどぶろく＋something happy オリエンタルホエー", "accepting": True},
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/25203/7136707",
-             "yen": 20000, "brand": "ハッピーどぶろく＋お楽しみどぶろく 2本セット", "accepting": True},
+             "yen": 22000, "brand": "ハッピーどぶろく＋お楽しみどぶろく 2本セット", "accepting": True},
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/25203/6593073",
-             "yen": 82000, "brand": "お楽しみどぶろく 全4回定期便", "accepting": True},
+             "yen": 91000, "brand": "お楽しみどぶろく 全4回定期便", "accepting": True},
             {"portal": "r", "url": "https://item.rakuten.co.jp/f252034-nagahama/aqar005/",
-             "yen": 82000, "brand": "お楽しみどぶろく 全4回定期便", "accepting": True},
+             "yen": 91000, "brand": "お楽しみどぶろく 全4回定期便", "accepting": True},
             {"portal": "f", "url": "https://furunavi.jp/product_detail.aspx?pid=1583249",
-             "yen": 82000, "brand": "お楽しみどぶろく 全4回定期便", "accepting": True},
+             "yen": 91000, "brand": "お楽しみどぶろく 全4回定期便", "accepting": True},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=1500511",
-             "yen": 17000, "brand": "ハッピーどぶろく 480ml×2本", "accepting": True},
+             "yen": 19000, "brand": "ハッピーどぶろく 480ml×2本", "accepting": True},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2121963",
-             "yen": 20000, "brand": "ハッピーどぶろく＋something happy オリエンタルホエー", "accepting": True},
+             "yen": 21000, "brand": "ハッピーどぶろく＋something happy オリエンタルホエー", "accepting": True},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2716898",
-             "yen": 20000, "brand": "ハッピーどぶろく＋お楽しみどぶろく 2本セット", "accepting": True},
+             "yen": 22000, "brand": "ハッピーどぶろく＋お楽しみどぶろく 2本セット", "accepting": True},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2121964",
-             "yen": 82000, "brand": "お楽しみどぶろく 全4回定期便", "accepting": True},
+             "yen": 91000, "brand": "お楽しみどぶろく 全4回定期便", "accepting": True},
         ],
         "note": "提供事業者は醸造所が入る「湖のスコーレ株式会社」。同じ事業者の米糀チーズケーキは酒を含まないため掲載していない",
     },
@@ -234,7 +236,7 @@ FURUSATO = {
         "city": "和歌山県海南市",
         "items": [
             # 2026-10-11 さとふる（r.jina.ai 経由で返礼品ページを開いて確認）
-            {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=1714609", "yen": 25500, "brand": "平和どぶろく 壱ノ濁・弐ノ濁・参ノ濁 720ml×3本", "accepting": True, "city": "和歌山県海南市"},
+            {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=1714609", "yen": None, "brand": "平和どぶろく 壱ノ濁・弐ノ濁・参ノ濁 720ml×3本", "accepting": True, "city": "和歌山県海南市"},
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/30202/6984105",
              "yen": 26000, "brand": "平和どぶろく 壱ノ濁・弐ノ濁・参ノ濁 720ml×3本", "accepting": True},
             {"portal": "ANA", "url": "https://furusato.ana.co.jp/donation/g/g30202-W032/",
@@ -250,7 +252,7 @@ FURUSATO = {
         "city": "和歌山県海南市",
         "items": [
             # 2026-10-11 さとふる（r.jina.ai 経由で返礼品ページを開いて確認）
-            {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=1714609", "yen": 25500, "brand": "平和どぶろく 壱ノ濁・弐ノ濁・参ノ濁 720ml×3本", "accepting": True, "city": "和歌山県海南市"},
+            {"portal": "s", "url": "https://www.satofull.jp/products/detail.php?product_id=1714609", "yen": None, "brand": "平和どぶろく 壱ノ濁・弐ノ濁・参ノ濁 720ml×3本", "accepting": True, "city": "和歌山県海南市"},
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/30202/6984105",
              "yen": 26000, "brand": "平和どぶろく 壱ノ濁・弐ノ濁・参ノ濁 720ml×3本", "accepting": True},
             {"portal": "ANA", "url": "https://furusato.ana.co.jp/donation/g/g30202-W032/",
@@ -360,6 +362,17 @@ def portals_of(slug, accepting_only=True):
     codes = {i["portal"] for i in items_of(slug)
              if i.get("accepting", True) or not accepting_only}
     return [p for p in PORTAL_ORDER if p in codes]
+
+
+# 寄附額と在庫を各ポータルのページで確かめた日。全件を見直したときだけ書き換える
+# （さとふる・ANA は自動で開けないため、さとふるの額は None＝ページでは「額はリンク先で確認」）
+CHECKED_LABEL = "2026年12月23日"
+
+
+def shown_portals(slug):
+    """ページに並べるポータル。申し込める蔵では受付中のポータルだけ、全品切れの蔵では全部。
+    （混ぜると、受付中の額の横に品切れのポータルが並んで食い違って見える。2026-12-23）"""
+    return portals_of(slug, accepting_only=is_accepting(slug))
 
 
 def best_url(slug, portal):

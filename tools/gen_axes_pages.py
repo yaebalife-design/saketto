@@ -18,7 +18,7 @@ from awards import AWARDS, WCSA_2026, WCSA_2026_SOURCE, icc_event_key, icc_match
 from urllib.parse import quote
 
 from furusato_data import (
-    FURUSATO, PORTAL_NAMES, PORTAL_ORDER, portals_of, best_url, price_range,
+    FURUSATO, PORTAL_NAMES, PORTAL_ORDER, shown_portals, CHECKED_LABEL, best_url, price_range,
     is_accepting, item_count, items_of,
 )
 from moshimo_link import rakuten_url, rakuten_search
@@ -1047,7 +1047,7 @@ def _render_furusato_entries(breweries):
         slug = b["slug"]
         data = FURUSATO[slug]
         # ポータル名は「押せる」ことが期待される要素。URLがあるものは実リンクにする。
-        urls = {p: best_url(slug, p) for p in portals_of(slug, accepting_only=False)}
+        urls = {p: best_url(slug, p) for p in shown_portals(slug)}
         # **URLで裏の取れたポータルだけを出す。**
         # 「そこで寄附できる」と書くなら、読者がそこへ行ける状態であるべき。
         # ふるなび・さとふるは検索結果がJSレンダリングで機械確認ができず、
@@ -1056,7 +1056,7 @@ def _render_furusato_entries(breweries):
         seen = [p for p in urls if urls[p]]
         portals_html = " ".join(_furusato_portal_pill(slug, p, urls) for p in seen)
         if not is_accepting(slug):
-            portals_html += '<span class="furusato-status">現在すべて品切れ</span>'
+            portals_html += '<span class="furusato-status">いまは品切れ中</span>'
         # 寄附額はポータルごと・セット内容ごとに違う。単一の数字に「〜」を付けると
         # 「ここから始まる」と読めてしまい、実際の申込画面と食い違う（12,000円と
         # 表示して19,000円だった例がある）。幅があるなら幅のまま出す。
@@ -1229,7 +1229,7 @@ def gen_furusato():
     # 扱いがあるかを知りたいので、そこだけ残せるようにする。
     _portal_count = {}
     for _b in confirmed:
-        for _p in portals_of(_b["slug"], accepting_only=False):
+        for _p in shown_portals(_b["slug"]):
             if best_url(_b["slug"], _p):
                 _portal_count[_p] = _portal_count.get(_p, 0) + 1
     # PR表記は実際にアフィリを通しているポータルだけを名指しする。
@@ -1259,7 +1259,9 @@ def gen_furusato():
     </div>
     <p class="fchips-note">いつも使っているポータルを選ぶと、そこで扱いのある蔵だけになります。<br>
       並びは<strong>寄附先の自治体</strong>の県です。蔵の所在地とは違うことがあります（返礼品が米の産地や親会社の地元から出ている場合）。<br>
-      ※{_pr_portals}のリンクはアフィリエイト広告（PR）です。寄附額に影響はありません。</p>
+      ※{_pr_portals}のリンクはアフィリエイト広告（PR）です。寄附額に影響はありません。<br>
+      寄附額と受付状況は{CHECKED_LABEL}に確認したものです（さとふる・ANAのふるさと納税の受付状況は、それ以前の確認）。<br>
+      寄附した年の税の控除に入れるには、その年の12月31日までに支払いを終える必要があります（<a href="../guide/furusato.html#s03" style="color:var(--accent)">手続きと期限</a>）。</p>
     <nav class="fchips" aria-label="ポータルで絞る">{''.join(_chips)}</nav>
     <span id="fresult">すべて表示中 {len(confirmed)} 蔵</span>
     <p class="thumb-note">ボトルの画像は、商品写真をもとに作り直したイメージです（代表の返礼品の銘柄が特定できるときだけ。線画は画像の無いもの）。</p>
