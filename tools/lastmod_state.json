@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-23",
-  "hash": "7d930309d33b309e499c7138966150c6"
+  "hash": "4418612ffd0eec9bf1b2399281d5f292"
  },
  "/about": {
   "date": "2026-12-11",
@@ -993,15 +993,19 @@
  },
  "/guide/": {
   "date": "2026-12-23",
-  "hash": "f6c7fa6694daa3c0621b9a17fcf87acd"
+  "hash": "6e6e113180bff5ae4d5ed2fbfcecd821"
+ },
+ "/guide/craft-sake-week": {
+  "date": "2026-12-23",
+  "hash": "d424273e33436b03cba41455457b41e3"
  },
  "/guide/craftsake-award": {
-  "date": "2026-12-10",
-  "hash": "4e486daa968efac7cb59eb5daa3c6629"
+  "date": "2026-12-23",
+  "hash": "95d7d79ae9290984c7d962eb0d91e862"
  },
  "/guide/craftsake-towa": {
   "date": "2026-12-23",
-  "hash": "d7395cb5caf32b7bb1166567cf93aad0"
+  "hash": "a977ad10512915f8716745c8a3d6ab87"
  },
  "/guide/doburoku": {
   "date": "2026-12-23",

@@ -107,8 +107,9 @@ ARTICLE_DATES = {
     "/guide/doburoku-dosuu.html": ("2026-12-23", "2026-12-23"),
     "/guide/doburoku-nomikata.html": ("2026-12-23", "2026-12-23"),
     "/guide/sonota-no-jozoshu.html": ("2026-12-23", "2026-12-23"),
+    "/guide/craft-sake-week.html": ("2026-12-23", "2026-12-23"),
     "/guide/makkori-amazake.html": ("2026-12-10", "2026-12-10"),
-    "/guide/craftsake-award.html": ("2026-12-10", "2026-12-10"),
+    "/guide/craftsake-award.html": ("2026-12-10", "2026-12-23"),
     "/guide/doburoku-osusume.html": ("2026-12-10", "2026-12-10"),
 }
 
@@ -564,6 +565,13 @@ ARTICLES = [
         "summary": "いちばんの違いはアルコール。マッコリは韓国の濁り酒、米麹の甘酒は1%未満でお酒ではない。酒粕の甘酒、ヌルクと米麹、甘味料、日本で「リキュール」になる理由まで、公的資料とメーカー表示で表に。",
     },
     {
+        "slug": "craft-sake-week",
+        "category": "know",
+        "eyebrow_en": "CRAFT SAKE WEEK",
+        "title": "クラフトサケウィークとは",
+        "summary": "六本木ヒルズで4月に開かれている、日本酒が中心のイベント。グラスとコインの料金、2027年の発表状況、名前の似た「クラフトサケ」との違い、クラフトサケの蔵が出た日、専門の祭典「猩猩宴」まで。",
+    },
+    {
         "slug": "craftsake-award",
         "category": "choose",
         "eyebrow_en": "WORLD CRAFT SAKE AWARD 2026",
@@ -847,7 +855,7 @@ def build_towa():
       <div class="prose">
         <h2 class="sub-h">合言葉は、<span class="accent">「自由を、醸そう。」</span></h2>
         <p>2022年6月27日、6つの醸造所——WAKAZE・木花之醸造所・haccoba・LIBROM・稲とアガベ・LAGOON BREWERY——が<strong>クラフトサケブリュワリー協会</strong>を立ち上げた。テーマに掲げたのは「自由を、醸そう。」。公式サイトは目的を「クラフトサケの醸造所を増やす」「クラフトサケの知名度を高める」「日本酒とクラフトサケが共存できる未来をつくる」の3つとしている。<strong>日本酒と競うのではなく、並んで広がっていく</strong>ことを目指す団体だ。</p>
-        <p>じつは<strong>「クラフトサケ」という名前は、株式会社モトックスの商標</strong>だ。協会の会員は同社の許諾を得てこの名前を使っていて、協会は、会員以外が名乗る「クラフトサケ」とは無関係だとしている。</p>
+        <p>じつは<strong>「クラフトサケ」という名前は、株式会社モトックスの商標</strong>だ。協会の会員は同社の許諾を得てこの名前を使っていて、協会は、会員以外が名乗る「クラフトサケ」とは無関係だとしている。六本木ヒルズで開かれている「CRAFT SAKE WEEK」も名前は似ているが、日本酒が中心のイベントだ（<a href="craft-sake-week.html">クラフトサケウィークとは</a>）。</p>
         <p>saketto は、協会の定義にあたる酒——日本酒の技術をもとに米で醸し、日本酒では使えない素材や工程を取り入れた酒——を、加盟しているかどうかにかかわらず、ひとつのジャンルとして集めている。各蔵のページには加盟・非加盟を明記した。収録蔵のうち、協会の会員一覧に載っているのは次の{len(members)}蔵だ。</p>
         {kura_row}
       </div>
@@ -4289,7 +4297,7 @@ def build_craftsake_award():
     <section class="section">
 {section_meta("01", "RESULTS / 結果")}
       <div class="prose">
-        <p class="lead">第1回クラフトサケアワード（<span class="accent">WORLD CRAFT SAKE AWARD 2026</span>）の総合グランプリは、<strong>稲とアガベ（秋田県男鹿市）の「ASIAN WISDOM SAKE」</strong>。決勝は2026年12月6日、東京・高輪で開かれた。</p>
+        <p class="lead">第1回クラフトサケアワード（<span class="accent">WORLD CRAFT SAKE AWARD 2026</span>）の総合グランプリは、<strong>稲とアガベ（秋田県男鹿市）の「ASIAN WISDOM SAKE」</strong>。決勝は2026年12月6日、東京・高輪で、クラフトサケの祭典<a href="craft-sake-week.html#shojoen">「猩猩宴」</a>にあわせて開かれた。</p>
         <p>国内外の31醸造所・72銘柄から事前選考で6銘柄にしぼり、決勝のステージで各賞を決めた。受賞は次の5つ（公式サイトの発表より）。</p>
         <ul class="answer-list">
           <li><strong>総合グランプリ</strong>　稲とアガベ「ASIAN WISDOM SAKE」</li>
@@ -5883,6 +5891,230 @@ def build_sonota():
     return html
 
 
+# クラフトサケウィーク：協会の会員の蔵が出た日（2026-12-23 に公式の日別ページで確認。調査メモ craftsakeweek.md）
+#   (日, テーマ, 蔵のslug, 蔵, 都道府県, 酒) … 酒の名前は公式の表記。リンクは蔵の名前だけに付ける（酒の一部だけに付くと下線がばらつくため）
+CSW_2026 = [
+    ("4月20日（月）", "継承と革新、SAKEムーブメントの日", "lagoon", "LAGOON BREWERY", "新潟県",
+     "翔空 HOP SAKE ほっぺ 生！、翔空 森のSAKE クロモジ 生！、SAKEマルゲリータ one week"),
+    ("4月20日（月）", "継承と革新、SAKEムーブメントの日", "librom", "LIBROM", "福岡県",
+     'あまおうのおさけ、Mint、FREROM'),
+    ("4月20日（月）", "継承と革新、SAKEムーブメントの日", "pukupuku", "ぷくぷく醸造", "福島県",
+     "#hanamoto Fresh Karahanaso ver. -生酒-、ぷくぷくホップ SuSuSu -生酒-、#tropicália Hazy Hopped Sake -生酒-"),
+    ("4月24日（金）", "今どきスタンダード、フレッシュ＆ジューシーの日", "ine-to-agave", "稲とアガベ", "秋田県",
+     '交酒 花風、火折、寵深花風'),
+    ("4月24日（金）", "今どきスタンダード、フレッシュ＆ジューシーの日", "haccoba", "haccoba", "福島県",
+     "zairai [森 forest] feat. あばれる君、haccoba LAB＿×虫秘茶/ SECRET SPRING -Barrel Aged-、haccoba LAB＿×SMITH TEAMAKER"),
+]
+
+
+def build_csw():
+    # 🔴 嘘ゼロ：2026-12-23 に公式ページで作成（調査メモ: ナレッジ/記事調査_20261223/craftsakeweek.md）
+    #   何のイベントか・歴史：https://craftsakeweek.com/about/ ・ /archives/ ／主催と2026年の概要：https://www.roppongihills.com/events/2026/04/0560.html
+    #   コイン・グラス・雨・子ども連れ：https://craftsakeweek.com/faq/ ・ /how-to-join/ ／累計125万人（2025年まで）：https://craftsakeweek.com/8106/
+    #   蔵が出た日：https://craftsakeweek.com/csw-2026/sake-lineup/day04/ ・ /day08/ 、csw-2025 day04、csw-2024 day01・day10、csw-2023 day08
+    #   協会の定義：https://craftsakebreweries.com/ ／猩猩宴：https://event.stables.jp/shoujouen-2026/ ・ https://www.atpress.ne.jp/news/8652302
+    #   🔴 書かないこと：2027年の日付（公式に発表なし。公式トップのソースに 2027-04-17 があるが画面には出ない設定値）／「クラフトサケは出ない」／
+    #     「公式の定義では」／2026年までの累計人数の足し算／金沢での開催／猩猩宴2026の来場者数／猩猩宴は毎年12月
+    BASE = "https://craftsakeweek.com/"
+    rows = "".join(
+        f'            <tr><td class="nm"><a href="../brewery/{slug}.html">{kura}</a><span class="cmp-sub">{pref}</span></td><td data-label="出た日">{day}<span class="cmp-sub">{theme}</span></td>'
+        f'<td data-label="出した酒">{sake}</td></tr>\n' for day, theme, slug, kura, pref, sake in CSW_2026)
+
+    def k(slug, name):
+        return f'<a href="../brewery/{slug}.html">{name}</a>'
+
+    past = [
+        ("2023年", "100蔵", "1蔵", k("lagoon", "LAGOON BREWERY")),
+        ("2024年", "120蔵", "2蔵", k("lagoon", "LAGOON BREWERY") + "、" + k("haccoba", "haccoba")),
+        ("2025年", "120蔵", "3蔵", k("haccoba", "haccoba") + "、" + k("ine-to-agave", "稲とアガベ") + "、" + k("librom", "LIBROM")),
+        ("2026年", "130蔵", "5蔵", "上の表の5蔵"),
+    ]
+    past_html = "".join(f'            <tr><td class="nm">{y}</td><td data-label="全体">{a}</td><td data-label="協会の蔵">{n}</td><td data-label="蔵の名前">{w}</td></tr>\n'
+                        for y, a, n, w in past)
+    assert len({s for _, _, s, _, _, _ in CSW_2026}) == 5
+
+    comp = [
+        ("飲めるお酒", "日本酒が中心。クラフトサケは一部", "クラフトサケが中心。蜂蜜酒なども"),
+        ("日程", "4月17日〜29日の13日間", "12月5日・6日の2日間"),
+        ("場所", "六本木ヒルズアリーナ", "ニュウマン高輪の MIMURE 前広場"),
+        ("規模", "130の酒蔵と20の飲食店", "20の造り手"),
+        ("入場料", "無料", "無料"),
+        ("飲み方", "酒器とコイン14枚のセットが4,800円。1杯はコイン3〜20枚", "チケット1枚660円、5枚3,000円、10枚6,000円。1杯1枚が基本"),
+        ("酒器", "その年の専用のものだけ", "持ち込み自由"),
+        ("主催", "JAPAN CRAFT SAKE COMPANY", "STABLES"),
+    ]
+    comp_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="ウィーク">{b}</td><td data-label="猩猩宴">{c}</td></tr>\n' for a, b, c in comp)
+
+    body = f"""
+<style>
+.cmp td a {{ color:var(--accent); text-decoration:none; }}
+.pick-imgnote + .prose {{ margin-top:1.4rem; }}
+@media (max-width:600px){{ .section-meta__label, .section-meta__rule {{ flex-basis:100%; }} .cmp--compare td .cmp-sub {{ text-indent:0; }} }}
+</style>
+  <div class="article">
+
+    <section class="section">
+{section_meta("01", "ANSWER / クラフトサケウィークとは")}
+      <div class="prose">
+        <p class="lead">CRAFT SAKE WEEK（クラフトサケウィーク）は、全国の酒蔵が日替わりで集まる、<span class="accent">日本酒が中心のイベント</span>。2016年に始まり、近年は毎年4月に東京の六本木ヒルズアリーナで開かれている。</p>
+        <ul class="answer-list">
+          <li><strong>誰が開いている？</strong>　元サッカー日本代表の中田英寿さんが代表を務める、JAPAN CRAFT SAKE COMPANY。</li>
+          <li><strong>次はいつ？</strong>　2027年の開催は、まだ発表されていない（2026年12月23日時点）。前回は2026年4月17日から29日まで。ここ3年は、2月下旬に<a href="#next">開催が発表されている</a>。</li>
+          <li><strong>いくらかかる？</strong>　入場は無料。日本酒を飲むには、グラスとコインのセットを買う。2026年は4,800円で、飲めるのは3〜4杯が目安だった。</li>
+          <li><strong>「クラフトサケ」のイベント？</strong>　名前は似ているが、中心は日本酒。ホップや果実を加えた新しい酒「クラフトサケ」も、一部で飲める。2026年は130蔵のうち、クラフトサケの業界団体に入っている蔵が5つ出た。</li>
+          <li><strong>クラフトサケをたくさん飲み比べたいなら？</strong>　「猩猩宴（しょうじょうえん）」という別の催しがある。直近は2026年12月に東京・高輪で開かれた。</li>
+        </ul>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="next">
+{section_meta("02", "NEXT / 2027年の開催は？")}
+      <div class="prose">
+        <h2 class="sub-h">ここ3年は、<span class="accent">2月下旬</span>に開催が発表されている。</h2>
+        <p>2027年の日程は、2026年12月23日の時点で、公式サイトにも六本木ヒルズのイベント一覧にも出ていない。日付を載せている情報サイトもあるが、公式の発表は確認できなかった。</p>
+        <p>手がかりになるのは、これまでの流れだ。</p>
+        <ul class="answer-list">
+          <li><strong>開催の発表</strong>　2024年は2月27日、2025年と2026年は2月26日。それより早い年もあり、2023年の回は前の年の9月に発表された。</li>
+          <li><strong>前売りの開始</strong>　2024年は3月12日。2025年と2026年は、開催の発表と同じ日だった。</li>
+          <li><strong>開催の時期</strong>　2023年から2026年までは、4年続けて4月。17日から21日の間に始まり、29日か30日に終わっている。</li>
+          <li><strong>場所</strong>　2023年からは毎年、六本木ヒルズアリーナ。</li>
+        </ul>
+        <p style="margin-top:1.4rem">2027年も同じとは限らない。日程は<a href="{BASE}" target="_blank" rel="noopener">公式サイト</a>か、公式のSNSで確かめてほしい。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="how">
+{section_meta("03", "PRICE / 料金とコインの使い方")}
+      <div class="prose">
+        <h2 class="sub-h">2026年は、グラスを買って<span class="accent">コインで飲む</span>しくみ。</h2>
+        <p>会場では、先に専用のコインを買い、お酒や料理と引き換える。コインは、現金のほかクレジットカードや電子マネーでも買えた。以下は、すべて2026年の内容だ。</p>
+        <ul class="answer-list">
+          <li><strong>最初に買うもの</strong>　「スターターセット」4,800円。専用のグラスと、コイン14枚が入っている。グラスは1人に1つ必要で、自分のおちょこは使えない。</li>
+          <li><strong>1杯の量と値段</strong>　約60mlで、コイン3〜20枚。買い足すときの値段で計算すると、1枚は160〜170円ほどなので、1杯はおよそ500円から3,300円になる。</li>
+          <li><strong>セットで飲める量</strong>　公式の目安は、14枚で平均3〜4杯。合わせて180〜240mlで、日本酒1合から1合半弱にあたる。</li>
+          <li><strong>買い足すコイン</strong>　12枚2,000円、25枚4,100円、45枚7,300円、100枚16,000円。</li>
+          <li><strong>料理</strong>　25枚で3〜4品が目安。料理やお茶だけなら、スターターセットは要らず、コインだけ買えばいい。</li>
+          <li><strong>時間</strong>　平日は15時から22時、土日祝は12時から21時。注文は、どちらも終わりの30分前まで。</li>
+        </ul>
+        <p style="margin-top:1.4rem">お酒を3〜4杯に、料理も3〜4品なら、スターターセットとコイン25枚で8,900円。これが1人分のひとつの目安になる。</p>
+        <p>同じ年の会期中なら、グラスも残ったコインも、別の日にまた使える。ただし、<strong>翌年には使えない</strong>。余ったコインの換金もできないので、少なめに買って、足りなければ足すのがよさそうだ。</p>
+        <p>前売りは、2月26日にネットのチケット販売サービス「PassMarket」で始まった。行く日を決めなくても買えた。会場でも買えたが、売り切れることも並ぶこともあるため、公式は前売りをすすめていた。</p>
+      </div>
+      <p class="pick-imgnote">出典：<a href="{BASE}how-to-join/" target="_blank" rel="noopener">公式の参加方法</a>、<a href="{BASE}faq/" target="_blank" rel="noopener">公式のよくある質問</a>、<a href="https://www.roppongihills.com/events/2026/04/0560.html" target="_blank" rel="noopener">六本木ヒルズ公式</a>（2026年12月23日に確認）。1枚と1杯の金額、8,900円は saketto の計算です。セットの値段は2024年が3,900円、2025年が4,200円で、年によって変わります。</p>
+    </section>
+{divider()}
+    <section class="section" id="difference">
+{section_meta("04", "DIFFERENCE / 「クラフトサケ」との違い")}
+      <div class="prose">
+        <h2 class="sub-h">同じ言葉でも、<span class="accent">指しているもの</span>が違う。</h2>
+        <p>ややこしいのは名前だ。「クラフトサケ」という言葉は、いま2つの場面で使われている。</p>
+        <ul class="answer-list">
+          <li><strong>イベント名の「CRAFT SAKE」</strong>　公式サイトは、このイベントを「世界に向けて日本酒の魅力や文化を発信するプロジェクト」と紹介している。並ぶのも、ほとんどが日本酒。</li>
+          <li><strong>お酒のジャンルの「クラフトサケ」</strong>　日本酒の造り方をもとに、ホップや果実などを加えたり、発酵させたあと、こさずに白くにごったまま仕上げたりした酒。造り手の団体「クラフトサケブリュワリー協会」が2022年から広めている呼び名で、法律では日本酒（清酒）に入らない。</li>
+        </ul>
+        <p style="margin-top:1.4rem">イベントの公式サイトも、2026年4月20日の紹介では「歴史ある酒蔵と、新しい挑戦をするクラフトサケがともに集まります」と、この2つを書き分けている。</p>
+        <p>saketto が集めているのは、ジャンルのほうの「クラフトサケ」だ。くわしくは<a href="craftsake-towa.html">クラフトサケとは</a>で説明している。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="breweries">
+{section_meta("05", "BREWERIES / クラフトサケの蔵が出た日")}
+      <div class="prose">
+        <h2 class="sub-h">2026年は、<span class="accent">2日間に5蔵</span>。</h2>
+        <p>CRAFT SAKE WEEK では、毎日10蔵ずつ、その日のテーマに合わせて蔵が入れ替わる。クラフトサケの蔵が出るのは、そのうちの限られた日だけだ。2027年に出る蔵はまだわからないので、参考に、<strong>2026年に出た協会の会員の蔵</strong>を挙げておく。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>蔵</th><th>出た日とテーマ</th><th>出した酒</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">出典：公式サイトの<a href="{BASE}csw-2026/sake-lineup/day04/" target="_blank" rel="noopener">4月20日</a>と<a href="{BASE}csw-2026/sake-lineup/day08/" target="_blank" rel="noopener">4月24日</a>のページ（2026年12月23日に確認）。蔵の名前から saketto の紹介ページへ進めます。</p>
+      <div class="prose">
+        <p>協会の会員の蔵は、2023年から毎年出ている。1蔵から少しずつ増えて、2026年は5蔵になった。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>年</th><th>全体</th><th>協会の蔵</th><th>蔵の名前</th></tr></thead>
+          <tbody>
+{past_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">公式サイトの日別ページをもとに、saketto が数えました。協会に入っていない蔵が、どぶろくなどを出すこともあります。</p>
+    </section>
+{divider()}
+    <section class="section" id="shojoen">
+{section_meta("06", "SHOJOEN / クラフトサケの祭典")}
+      <div class="prose">
+        <h2 class="sub-h">飲み比べるなら、<span class="accent">猩猩宴</span>。</h2>
+        <p>クラフトサケを目当てにするなら、知っておきたいのが「猩猩宴（しょうじょうえん）」だ。クラフトサケブリュワリー協会が中心になって2022年に秋田県男鹿市で始めた祭典で、その後は横浜や高輪でも開かれている。名前は、海に住む酒好きの妖精「猩猩」からきている。</p>
+        <p>2026年の2つのイベントを比べると、次のとおり。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>項目</th><th>CRAFT SAKE WEEK</th><th>猩猩宴</th></tr></thead>
+          <tbody>
+{comp_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">出典：CRAFT SAKE WEEK は公式サイトと六本木ヒルズ公式。猩猩宴は<a href="https://event.stables.jp/shoujouen-2026/" target="_blank" rel="noopener">公式サイト</a>と<a href="https://www.atpress.ne.jp/news/8652302" target="_blank" rel="noopener">主催者の発表</a>（2026年12月23日に確認）。</p>
+      <div class="prose">
+        <p>2026年の猩猩宴には、稲とアガベや haccoba、LIBROM のほか、ハッピー太郎醸造所、木花之醸造所、平六醸造なども参加した。2日目には、クラフトサケの賞の決勝も近くで開かれた。結果は<a href="craftsake-award.html">クラフトサケアワード2026の結果</a>にまとめた。</p>
+        <p>猩猩宴は、開かれる時期も場所も年によって違う。2027年の予定は、こちらもまだ発表されていない。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="faq">
+{section_meta("07", "FAQ / よくある質問")}
+      <div class="prose">
+        <h2 class="sub-h tight">お酒を飲まない人も楽しめますか。</h2>
+        <p>2026年は、飲まない人も入場できました。会場では水や日本茶も売っていて、コインだけを買えば、レストランの料理も食べられました。</p>
+        <h2 class="sub-h tight">飲み物や食べ物を持ち込めますか。</h2>
+        <p>ペットボトルの飲み物も含めて、持ち込みは遠慮するよう案内されていました。水は会場で買えました。</p>
+        <h2 class="sub-h tight">雨の日も開催されますか。</h2>
+        <p>会場は屋根のある屋外で、2026年は雨でも開催すると案内されていました。ただし、荒れた天気で安全が確認できないときは中止、とされていました。小雨なら屋根でしのげますが、雨や風が強いと、安全のために屋根が開くこともあるそうです。</p>
+        <h2 class="sub-h tight">混みますか。席の予約はできますか。</h2>
+        <p>曜日や時間帯によって、席の確保に時間がかかることがある、と案内されていました。混雑の様子は、公式のSNSで知らせていました。席の予約については、2026年の公式ページでは「調整中」のままでした。</p>
+        <h2 class="sub-h tight">子どもを連れて行けますか。</h2>
+        <p>2026年は、子ども連れでも入場できました。ベビーカーや車いすの人には、混みやすいアリーナではなく、専用のスペースを使うようすすめていました。お酒を飲めるのは20歳からです。</p>
+        <h2 class="sub-h tight">気に入ったお酒を会場で買えますか。</h2>
+        <p>2026年は、会場でのボトルの販売はありませんでした。公式は、一部のお酒を通販の「Sakenomy Shop」で売ると案内していました。クラフトサケの買い方は、<a href="doko-de-kaeru.html">クラフトサケはどこで買える？</a>で紹介しています。</p>
+        <h2 class="sub-h tight">イベントのない時期に、クラフトサケを飲める場所はありますか。</h2>
+        <p>あります。東京なら、浅草、日本橋兜町、東京駅の改札内、新橋に、造った酒をその場で飲める醸造所があります。営業時間や予約の要・不要は<a href="nomeru-kura.html">飲める醸造所</a>で確かめてください。</p>
+        <div class="callout">
+          <div class="callout__label">楽しむ前に</div>
+          <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
+        </div>
+        <div class="readmore">
+          <a href="osusume.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">クラフトサケのおすすめ12選</div>
+          </a>
+          <a href="doko-de-kaeru.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">クラフトサケはどこで買える？</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+"""
+    html = page_head("クラフトサケウィーク（CRAFT SAKE WEEK）とは？ 料金・日程とクラフトサケとの違い",
+                     "CRAFT SAKE WEEK は、六本木ヒルズで4月に開かれている、日本酒が中心のイベントです。グラスとコインの料金、何杯飲めるか、2027年の発表状況、名前の似た「クラフトサケ」との違い、クラフトサケの蔵が出た日、専門の祭典「猩猩宴」まで、公式情報でまとめました。",
+                     "/guide/craft-sake-week.html", "article")
+    html += masthead(article_masthead_label("craft-sake-week"), "A Field Guide")
+    html += article_crumbs("craft-sake-week")
+    html += hero(
+        article_eyebrow("craft-sake-week"),
+        'クラフトサケ<br><span class="accent">ウィーク</span>とは。',
+        "六本木ヒルズに全国の酒蔵が集まる、日本酒が中心の春のイベント。入場は無料で、2026年は4,800円のセットで3〜4杯飲めた。2027年の日程は、まだ発表されていない（2026年12月23日時点）。")
+    html += body
+    html += footer()
+    return html
+
+
 def main():
     OUT_DIR.mkdir(exist_ok=True)
     (OUT_DIR / "index.html").write_text(build_index(), encoding="utf-8")
@@ -5899,6 +6131,7 @@ def main():
     (OUT_DIR / "doburoku-nomikata.html").write_text(build_doburoku_nomikata(), encoding="utf-8")
     (OUT_DIR / "doburoku-tokku.html").write_text(build_tokku(), encoding="utf-8")
     (OUT_DIR / "sonota-no-jozoshu.html").write_text(build_sonota(), encoding="utf-8")
+    (OUT_DIR / "craft-sake-week.html").write_text(build_csw(), encoding="utf-8")
     (OUT_DIR / "makkori-amazake.html").write_text(build_makkori(), encoding="utf-8")
     (OUT_DIR / "craftsake-award.html").write_text(build_craftsake_award(), encoding="utf-8")
     (OUT_DIR / "doburoku-osusume.html").write_text(build_doburoku_osusume(), encoding="utf-8")
