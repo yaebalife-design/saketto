@@ -210,7 +210,7 @@ BREWERIES = [
         "prefecture": "新潟県",
         "city": "柏崎市宮之下集落",
         "region": "中部",
-        "founded": "2026",
+        "founded": "2024",
         "official_url": "https://iyasaka-brewery.com/",
         "philosophy": "米麹100%の「十割麹酒」で清酒規格にとらわれない新しい酒のかたちを提案。",
         "features": "2026年1月「その他の醸造酒」製造免許取得。副原料なしだが米麹のみで造るため清酒規格外。",

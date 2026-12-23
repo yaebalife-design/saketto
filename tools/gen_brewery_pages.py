@@ -727,7 +727,7 @@ def render(brewery, index, prev_brewery, next_brewery):
         if not cat:
             return name  # 「◯◯製法」等は副原料ではないのでリンクしない
         return f'<a href="../subingredients/#cat-{cat}">{name}</a>'
-    fact("主な副原料", SUBS_NOTE.get(slug) or ("・".join(_sub_link(s) for s in subs[:8]) if subs else None))
+    fact("主な副原料", SUBS_NOTE.get(slug) or (("・".join(_sub_link(s) for s in subs[:12]) + ("ほか" if len(subs) > 12 else "")) if subs else None))
 
     mtags = method_tags_for(slug)
     if mtags:
