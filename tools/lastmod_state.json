@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-23",
-  "hash": "4418612ffd0eec9bf1b2399281d5f292"
+  "hash": "967998a9d47ec18297b864fa28e110b5"
  },
  "/about": {
   "date": "2026-12-11",
@@ -1185,7 +1185,7 @@
  },
  "/guide/": {
   "date": "2026-12-23",
-  "hash": "6e6e113180bff5ae4d5ed2fbfcecd821"
+  "hash": "83739492124c890267303d5a0299cb06"
  },
  "/guide/craft-sake-week": {
   "date": "2026-12-23",
@@ -1215,9 +1215,13 @@
   "date": "2026-12-23",
   "hash": "651d57cfe366c9064b04e699383d903b"
  },
+ "/guide/doburoku-matsuri": {
+  "date": "2026-12-23",
+  "hash": "e208a0acc7d9afb9ca0210e569efd461"
+ },
  "/guide/doburoku-nomikata": {
   "date": "2026-12-23",
-  "hash": "7db6085c35ee3134f7aa7fa2f25eda3e"
+  "hash": "0c85a8f633a3471f348e426f9f6c22ab"
  },
  "/guide/doburoku-osusume": {
   "date": "2026-12-23",
@@ -1225,7 +1229,7 @@
  },
  "/guide/doburoku-tokku": {
   "date": "2026-12-23",
-  "hash": "f2d0ac13b72aaf7af6fd78ff36ab8699"
+  "hash": "9b55cd332332c01eb83b8640b84ddaca"
  },
  "/guide/doko-de-kaeru": {
   "date": "2026-12-23",

@@ -107,6 +107,7 @@ ARTICLE_DATES = {
     "/guide/doburoku-dosuu.html": ("2026-12-23", "2026-12-23"),
     "/guide/doburoku-nomikata.html": ("2026-12-23", "2026-12-23"),
     "/guide/sonota-no-jozoshu.html": ("2026-12-23", "2026-12-23"),
+    "/guide/doburoku-matsuri.html": ("2026-12-23", "2026-12-23"),
     "/guide/craft-sake-week.html": ("2026-12-23", "2026-12-23"),
     "/guide/makkori-amazake.html": ("2026-12-10", "2026-12-10"),
     "/guide/craftsake-award.html": ("2026-12-10", "2026-12-23"),
@@ -556,6 +557,13 @@ ARTICLES = [
         "eyebrow_en": "DOBUROKU ZONES",
         "title": "どぶろく特区とは・全国一覧",
         "summary": "農家民宿などを営む農家が、少しの量からどぶろくを造れる地域。国税庁の一覧から全国190件を都道府県別に並べ、造れる人の条件、特区の外でも買える理由、遠野の第1号、白川郷との違い、飲める・買える場所まで。",
+    },
+    {
+        "slug": "doburoku-matsuri",
+        "category": "know",
+        "eyebrow_en": "DOBUROKU FESTIVALS",
+        "title": "どぶろく祭りとは・全国の日程一覧",
+        "summary": "神前に供えたどぶろくを、参拝者にも振る舞う祭り。白川郷、東京、大分など、参拝者が飲める祭りを日付順の表に。2027年の曜日、盃の代金、持ち帰りのきまり、この冬に行ける催しまで。",
     },
     {
         "slug": "makkori-amazake",
@@ -5021,7 +5029,7 @@ def build_tokku():
 {section_meta("07", "SHRINES / 神社のどぶろくは別もの")}
       <div class="prose">
         <h2 class="sub-h">白川郷のどぶろくは、<span class="accent">特区の酒ではない</span>。</h2>
-        <p>どぶろくと聞いて、岐阜県白川郷の「どぶろく祭」を思い浮かべる人も多いだろう。ただ、あのどぶろくは特区の制度で造られたものではない。観光庁の解説によると、白川郷の神社は<strong>1896年</strong>に特別な醸造免許を受けていて、特区ができる100年以上前から造ってきた。国税庁の特区の一覧にも、白川村の名前はない。</p>
+        <p>どぶろくと聞いて、岐阜県白川郷の「どぶろく祭」を思い浮かべる人も多いだろう。ただ、あのどぶろくは特区の制度で造られたものではない。観光庁の解説によると、白川郷の神社は<strong>1896年</strong>に特別な醸造免許を受けていて、特区ができる100年以上前から造ってきた。国税庁の特区の一覧にも、白川村の名前はない。日程や飲み方のきまりは<a href="doburoku-matsuri.html">どぶろく祭りとは</a>にまとめた。</p>
         <p>岡山県新見市の船川八幡宮も、明治32年（1899年）に濁酒の醸造を認められたと公式サイトに書いている。神事のために古くから許されてきた酒と、農家民宿のために2003年に始まった特区の酒。同じどぶろくでも、成り立ちが違う。</p>
       </div>
     </section>
@@ -5588,7 +5596,7 @@ def build_doburoku_nomikata():
         <h2 class="sub-h tight">どぶろくは熱燗にできますか。</h2>
         <p>蔵がすすめているものなら、できます。熱燗は50℃くらいのことで、でじま芳扇堂の「芳扇 波 ピンクラベル」は48〜50度、ハッピー太郎醸造所の「ハッピーどぶろく」は60℃くらいの燗をすすめています。天領酒造の生どぶろくのように、温めるのを避けるよう書いているものもあるので、先に瓶の表示や蔵の案内を確かめてください。</p>
         <h2 class="sub-h tight">白川郷のどぶろくは、どう飲むのがおすすめですか。</h2>
-        <p>三輪酒造（岐阜県大垣市）の「白川郷」には何種類もあるので、まずラベルの名前を確かめてください。「純米にごり酒」は、もろみを網でこしたにごり酒（日本酒）で、10℃前後に冷やすか、ロックがすすめられています。こさずに造るどぶろくは「どぶろく仕込み」で、よく冷やしてか、常温で。冷凍で届いたものは、必ず栓を開けてから、流水か冷蔵庫で解かします。お湯は使いません。なお、白川村の「どぶろく祭」でふるまわれるどぶろくは、これらとは別に神社が造るものです。</p>
+        <p>三輪酒造（岐阜県大垣市）の「白川郷」には何種類もあるので、まずラベルの名前を確かめてください。「純米にごり酒」は、もろみを網でこしたにごり酒（日本酒）で、10℃前後に冷やすか、ロックがすすめられています。こさずに造るどぶろくは「どぶろく仕込み」で、よく冷やしてか、常温で。冷凍で届いたものは、必ず栓を開けてから、流水か冷蔵庫で解かします。お湯は使いません。なお、白川村の<a href="doburoku-matsuri.html#shirakawago">「どぶろく祭」</a>でふるまわれるどぶろくは、これらとは別に神社が造るものです。</p>
         <h2 class="sub-h tight">どんなグラスで飲めばいいですか。</h2>
         <p>決まりはありません。みんなのさかぐらは、香りを楽しむならワイングラスもすすめています。上代は、お気に入りのお猪口で、と案内しています。器の選び方は<a href="nomikata.html">クラフトサケの飲み方・楽しみ方</a>にまとめています。</p>
         <h2 class="sub-h tight">米の粒は食べてもいいのですか。</h2>
@@ -6115,6 +6123,256 @@ def build_csw():
     return html
 
 
+# どぶろく祭り：参拝者がどぶろくをいただけると、神社・自治体・観光協会などのページで確かめたもの（2026-12-23 確認。
+#   調査メモ matsuri_chubu_kanto.md・matsuri_tohoku_nishi.md）。日付の順に並べる
+#   (月, 月別目次の地名, 時期, 2027年の曜日を出す日付 or 補足, 祭り, 場所, 時間・きまり, 2026年, 出典URL…)
+#   固定日の祭りだけ 2027年の曜日を暦から計算して添える（開催の発表ではない）
+#   2026年の欄は「開催」（報道・報告で確かめた）「予定の案内」「確認できず」の3種類で書く
+MATSURI = [
+    (2, "愛知・大府", "2月25日か、その直前の日曜", "2027年は2月21日（日）と発表", "長草天神社 どぶろくまつり", "愛知県大府市",
+     "12時頃〜14時頃。1個500円の「梅花杯」を買い、約30mlを受ける（2027年の案内）", "2月22日に開催", "https://obu-kankou.gr.jp/info/post-2998"),
+    (4, "福島・会津若松", "4月19日", [(4, 19)], "蚕養国（こがいくに）神社 桜花祭・春季大祭", "福島県会津若松市",
+     "祭典の日に、桜の木の下で振る舞う。時間は案内に記載なし", "4月19日に開催", "https://www.kogaikuni.com/%E5%B9%B4%E9%96%93%E7%A5%AD%E5%85%B8"),
+    (5, "岐阜・高山", "5月1日・2日", [(5, 1), (5, 2)], "飛騨一宮水無（みなし）神社 例祭（宮まつり）", "岐阜県高山市",
+     "1日は20時10分頃から境内で。2日は行列が向かう御旅山で、神事のあと（2025年の案内）", "5月2日に開催", "https://minashijinjya.or.jp/notice.html"),
+    (6, "滋賀・栗東", "6月の初め", "県神社庁は6月5日。違う日とする情報も", "日吉神社（野神さん）濁酒祭り", "滋賀県栗東市",
+     "当番の家が造った酒を振る舞う。時間は案内に記載なし", "確認できず", "https://www.shiga-jinjacho.jp/ycBBS/Board.cgi/02_jinja_db/db/ycDB_02jinja-pc-detail.html?mode:view=1&view:oid=381"),
+    (10, "島根・出雲", "10月13日", [(10, 13)], "佐香神社 例祭・どぶろく祭り", "島根県出雲市",
+     "11時から。境内の外へは持ち出せない。一畑口駅から歩いて約10分", "10月13日の予定を案内", "https://izumo-kankou.gr.jp/5521"),
+    (10, "岐阜・白川郷", "10月14日〜19日", [(10, 14), (10, 19)], "白川郷 どぶろく祭", "岐阜県白川村",
+     "15時半〜17時が目安。神社の盃を受け、境内だけで飲む。平瀬地区は9月25日・26日", "10月14日から開催", "https://www.vill.shirakawa.lg.jp/2223.htm"),
+    (10, "岡山・新見", "10月14日・15日", [(10, 14), (10, 15)], "船川八幡宮 秋季大祭", "岡山県新見市",
+     "両日に振る舞う。時間は案内に記載なし", "10月15日に開催", "https://www.city.niimi.okayama.jp/kanko/event/event_detail/index/1"),
+    (10, "大阪・東大阪", "10月15日", [(10, 15)], "善根寺（ぜんこんじ）春日神社 秋祭り", "大阪府東大阪市",
+     "神事のあとに振る舞う（2016年の市の記事）。今も同じか、神社に確認を", "確認できず", "https://www.city.higashiosaka.lg.jp/0000018270.html", "https://kasugarengou.jp/list/2016/02/post-83.html"),
+    (10, "福島市", "10月中旬の土日", "2027年の日にちは未確認", "黒岩春日神社 例大祭", "福島県福島市",
+     "土曜は10時〜17時、日曜は9時〜16時（2026年）。駐車場が狭く、混み合う", "10月17日・18日に開催", "https://kuroiwakasuga.com/https-kuroiwakasuga-com-reitaisai_info_2026/"),
+    (10, "香川・三豊", "10月中旬の土日", "2027年の日にちは未確認", "宇賀神社 秋大祭", "香川県三豊市",
+     "土曜は11時〜15時、日曜は9時〜11時（2026年）", "10月17日・18日の予定を案内", "https://www.city.mitoyo.lg.jp/bunka/event/3601.html", "https://www.city.mitoyo.lg.jp/kakuka/seisaku/sangyo/14_1/4/818.html"),
+    (10, "大分・杵築", "10月17日・18日", [(10, 17), (10, 18)], "白鬚田原神社 どぶろく祭り", "大分県杵築市",
+     "9時〜17時。公式の黒い杯（1,000円）を買うよう案内がある。寄付をすれば持ち帰りもできる", "10月17日から開催", "https://kit-suki.com/pages/30/"),
+    (11, "茨城・行方", "11月23日", [(11, 23)], "青沼春日神社 どぶろく祭り", "茨城県行方市",
+     "10時頃から", "11月23日の予定を案内", "https://namekan.jp/category/whatsnew/", "https://www.city.namegata.ibaraki.jp/kankou/kankou-miru-manabu/page001333.html"),
+    (11, "三重・熊野", "11月23日", [(11, 23)], "大森神社 例大祭（どぶろく祭り）", "三重県熊野市",
+     "12時から。神事は10時から", "11月23日に開催", "https://www.kumano-kankou.info/tourism/saijiki/"),
+    (11, "東京・日本橋", "11月28日ごろ", "日にちが動く年がある", "小網神社 新嘗祭（どぶろくまつり）", "東京都中央区",
+     "9時〜17時（2026年の祭りの時間）", "11月27日に開催", "https://www.koamijinja.or.jp/event/", "https://www.gotokyo.org/jp/spot/ev142/index.html"),
+    (12, "石川・中能登", "12月5日", [(12, 5)], "天日陰比咩（あめひかげひめ）神社 新嘗祭（どぶろく祭り）", "石川県中能登町",
+     "祭典が終わったあとに振る舞う。時間は案内に記載なし", "確認できず", "https://www.hot-ishikawa.jp/spot/detail_21454.html"),
+]
+
+
+def build_matsuri():
+    # 🔴 嘘ゼロ：2026-12-23 に作成（調査メモ: ナレッジ/記事調査_20261223/matsuri_chubu_kanto.md・matsuri_tohoku_nishi.md。書くと誤りになることの一覧つき）
+    #   白川郷：https://www.vill.shirakawa.lg.jp/2223.htm ・ /1349.htm（村内5神社）・ /hidanichi/hirasedoburoku2023_02/（献燈料）／1896年の免許：https://www.mlit.go.jp/tagengo-db/R2-00124.html
+    #   神社の免許：酒税法第7条・第54条、国税庁 法令解釈通達 第8編第1章 https://www.nta.go.jp/law/tsutatsu/kihon/sake/8-01.htm 、酒類総合研究所「お酒のはなし」第9号 https://www.nrib.go.jp/sake/story/pdf/SakeNo09.pdf
+    #   直会：https://www.jinjahoncho.or.jp/omatsuri/naorai/ ／遠野：https://www.tono-furusato.jp/event/20261128-20270227_dobekko/
+    #   🔴 書かないこと：「どぶろくまつり」が遠野で10月にある／どぶろく祭の館で試飲できる（休館中との情報）／白川郷の盃の今の値段／「関東三大」／
+    #     全国に40社（2006年の数字）／神社は特区だから造れる／藤沢の自家製どぶろくコンテスト／見つからなかった県を「ない」とする／すべて新嘗祭が起源
+    import datetime
+
+    def wd(m, d):
+        return "月火水木金土日"[datetime.date(2027, m, d).weekday()]
+
+    assert (wd(2, 21), wd(10, 14), wd(10, 19)) == ("日", "木", "火")
+    rows, months = "", {}
+    for i, (mon, area, when, y27, name, place, how, last, *urls) in enumerate(MATSURI, 1):
+        if isinstance(y27, list):
+            sep = "〜" if len(y27) == 2 and y27[1][1] - y27[0][1] > 1 else "・"
+            y27 = "2027年は" + sep.join(wd(*x) for x in y27) + "曜"
+        months.setdefault(mon, []).append(f'<a href="#m{i}">{area}</a>')
+        src = "".join(f'<a href="{u.replace("&", "&amp;")}" target="_blank" rel="noopener">{"案内を見る" if k == 0 else "別の案内"}</a>' for k, u in enumerate(urls))
+        rows += (f'            <tr id="m{i}"><td class="nm">{name}<span class="cmp-sub">{place}</span></td><td data-label="時期">{when}<span class="cmp-sub">{y27}</span></td>'
+                 f'<td data-label="きまり">{how}<span class="cmp-sub ma-src">{src}</span></td><td data-label="2026年">{last}</td></tr>\n')
+    n = len(MATSURI)
+    month_html = "".join(f"          <li><strong>{m}月</strong>　{'、'.join(v)}</li>\n" for m, v in months.items())
+
+    shira = [("平瀬八幡神社", "平瀬", "9月25日・26日"), ("白川八幡神社", "荻町（合掌造り集落）", "10月14日・15日"),
+             ("鳩谷八幡神社", "鳩谷", "10月16日・17日"), ("飯島八幡神社", "飯島", "10月18日・19日")]
+    shira_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="地区">{b}</td><td data-label="日にち">{c}</td></tr>\n' for a, b, c in shira)
+
+    body = f"""
+<style>
+.cmp td a {{ color:var(--accent); text-decoration:none; }}
+.cmp tr[id] {{ scroll-margin-top:1rem; }}
+.ma-src a {{ margin-right:1.1em; white-space:nowrap; }}
+.prose + .pick-imgnote {{ margin-top:1.2rem; }}
+.pick-imgnote + .prose {{ margin-top:1.4rem; }}
+@media (max-width:600px){{ .section-meta__label, .section-meta__rule {{ flex-basis:100%; }} .cmp--compare td .cmp-sub {{ text-indent:0; }} }}
+</style>
+  <div class="article">
+
+    <section class="section">
+{section_meta("01", "ANSWER / どぶろく祭りとは")}
+      <div class="prose">
+        <p class="lead">どぶろく祭りは、神前にどぶろくを供え、<span class="accent">参拝した人にも振る舞う</span>祭り。多くは、神社が自分たちで造っている。米の収穫に感謝する秋の祭りが多く、10月に集まっている。</p>
+        <ul class="answer-list">
+          <li><strong>どこでやっている？</strong>　岐阜県の白川郷がよく知られている。ほかにも福島、東京、愛知、島根、大分など各地にあり、この記事では{n}の祭りを<a href="#list">日付の順</a>に並べた。</li>
+          <li><strong>誰でも飲める？</strong>　載せたのは、参拝者も飲めると確かめた祭りだけ。20歳未満の人と、車を運転する人は飲めない。</li>
+          <li><strong>お金はかかる？</strong>　神社による。専用の盃を買ったり、お金を納めて盃を受けたりするところがある。料金の案内がない神社も多い。</li>
+          <li><strong>持ち帰れる？</strong>　神社によって違う。白川郷と、島根県の佐香神社では持ち帰れない。大分県の白鬚田原神社は、寄付をした人なら持ち帰れる。</li>
+          <li><strong>次に行けるのは？</strong>　{n}の祭りは、2026年の分がすべて終わった。次は愛知県大府市の長草天神社で、2027年2月21日（日）。それより前に飲めるところは、<a href="#soon">この冬に行けるところ</a>で紹介している。</li>
+        </ul>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="soon">
+{section_meta("02", "THIS WINTER / この冬に行けるところ")}
+      <div class="prose">
+        <h2 class="sub-h">年末から2月に<span class="accent">どぶろくを飲める</span>ところ。</h2>
+        <p>秋まで待たなくても、この冬に行けるところがある。2026年12月23日の時点で確かめられたのは、次の3つだ。</p>
+        <ul class="answer-list">
+          <li><strong>12月〜2月　遠野どべっこ祭り</strong>　岩手県遠野市。「どべっこ」は、どぶろくのこと。古い民家で、どぶろく2合と郷土料理を味わい、昔話や神楽を楽しむ。神社の祭りではなく予約制の宴で、1人8,000円。遠野駅からの送迎もある。<br>残りは12月30日、1月16日・30日、2月13日・20日・27日。12月30日と1月16日は残りが少なく、1月30日は満席だった。申し込みは5日前の正午まで。20歳未満の人は入場できない。</li>
+          <li><strong>初詣　天日陰比咩（あめひかげひめ）神社</strong>　石川県中能登町。県の観光サイトによると、正月三が日は、初詣に来た人に神社のどぶろくが振る舞われる。例年の案内なので、行く前に神社に確かめたい。</li>
+          <li><strong>2月21日（日）　長草天神社 どぶろくまつり</strong>　愛知県大府市。振る舞いは12時頃から14時頃まで。1個500円の「梅花杯」を先に買い、約30mlを受ける。なくなると終わる。駐車場はなく、JR共和駅から無料のシャトルバスが出る。</li>
+        </ul>
+      </div>
+      <p class="pick-imgnote">出典：<a href="https://www.hot-ishikawa.jp/spot/detail_21454.html" target="_blank" rel="noopener">ほっと石川旅ねっと</a>、<a href="https://www.tono-furusato.jp/event/20261128-20270227_dobekko/" target="_blank" rel="noopener">遠野ふるさと村</a>、<a href="https://obu-kankou.gr.jp/info/post-2998" target="_blank" rel="noopener">大府市観光協会</a>（2026年12月23日に確認）。空席や振る舞いの時間は、行く前に確かめてください。</p>
+    </section>
+{divider()}
+    <section class="section" id="list">
+{section_meta("03", "CALENDAR / 全国の日程一覧")}
+      <div class="prose">
+        <h2 class="sub-h">参拝者も飲める、<span class="accent">{n}の祭り</span>。</h2>
+        <p>神社や自治体、観光協会などの案内で、参拝した人にもどぶろくが振る舞われると確かめたものを、2月から順に並べた。日付が決まっている祭りには、2027年の曜日も添えてある。2026年の分は、どれも終わっている。</p>
+        <ul class="answer-list">
+{month_html}        </ul>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>祭りと場所</th><th>時期</th><th>振る舞いの時間・きまり</th><th>2026年</th></tr></thead>
+          <tbody>
+{rows}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">2026年12月23日に確認。2027年の開催の発表を確認できたのは長草天神社だけで、ほかは例年の時期です。曜日は暦から出したもので、開催の発表ではありません。どの祭りも、車を運転する人と20歳未満の人は飲めません。中止や変更もあるので、行く前に神社や観光協会に確かめてください。ここにない祭りもあります。</p>
+      <div class="prose">
+        <p>白川郷や杵築のように、<strong>日にちが毎年同じで、平日にも開かれる</strong>祭りがある。福島市や三豊市は、ここ数年、土日に開かれている。遠くから出かけるなら、先に曜日を見ておきたい。</p>
+        <p>なお、長野県茅野市の御座石神社にも「どぶろく祭り」があるが、地元の区の人たちの祭りで、ほかから来た人も飲めるかは確認できなかった。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="shirakawago">
+{section_meta("04", "SHIRAKAWA-GO / 白川郷のどぶろく祭")}
+      <div class="prose">
+        <h2 class="sub-h">白川郷は、<span class="accent">神社ごとに日が違う</span>。</h2>
+        <p>白川郷の「どぶろく祭」は、ひとつの会場で開かれる祭りではない。村の中の神社が、日をずらして順に開く。合掌造りの集落で知られる荻町の祭りは、10月14日・15日の白川八幡神社だ。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>神社</th><th>地区</th><th>日にち</th></tr></thead>
+          <tbody>
+{shira_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">10月の3社は<a href="https://www.vill.shirakawa.lg.jp/2223.htm" target="_blank" rel="noopener">白川村の案内</a>、平瀬は2023年と2026年の日にちです。村の資料では5つの神社で行われていますが、残る木谷地区の日にちは確認できませんでした。</p>
+      <div class="prose">
+        <h3 class="sub-h tight">当日の流れ</h3>
+        <p>村の案内では、朝8時から神事、9時から地区を回る行列、15時から「どぶろくの儀」。<strong>振る舞いは15時半から17時</strong>で、夜は19時から獅子舞が奉納される。時間や内容は神社によって違う。</p>
+        <h3 class="sub-h tight">飲むときのきまり</h3>
+        <ul class="answer-list">
+          <li><strong>先に盃を受ける</strong>　境内の志納所（お金を納めるところ）で、参拝記念の盃を受ける。神社の盃でないと注いでもらえない。</li>
+          <li><strong>待っていると注いでもらえる</strong>　割烹着の女性たちが「きったて」という器を持って回り、ひとりずつ注いでくれる。</li>
+          <li><strong>境内だけで飲む</strong>　ほかの容器に移して持ち帰ることはできない。見つかると退場になる。</li>
+          <li><strong>盃の代金</strong>　2026年の金額は確認できなかった。観光庁の2020年度の資料では、白川八幡神社は400円で、何度でも注いでもらえるとある。</li>
+        </ul>
+        <h3 class="sub-h tight" style="margin-top:2.2rem">行き方</h3>
+        <p>村に鉄道の駅はない。高速バスなら、名古屋から約2時間15分、金沢から約1時間10分。車で白川八幡神社へ行くときは、まず村営せせらぎ公園駐車場へ向かい、係員の案内に従う。祭りの間は村内で交通規制があり、休む観光施設や案内所もある。運転する人は、どぶろくを飲めない。</p>
+        <p>近くの資料館「どぶろく祭の館」は、いま開いているかどうかを確認できなかった。休館中と書いているサイトもあるので、行く前に電話で確かめたい。</p>
+      </div>
+      <p class="pick-imgnote">出典：<a href="https://www.vill.shirakawa.lg.jp/2223.htm" target="_blank" rel="noopener">白川村「どぶろく祭」</a>、<a href="https://www.vill.shirakawa.lg.jp/1349.htm" target="_blank" rel="noopener">村の文化財ページ</a>、<a href="https://www.mlit.go.jp/tagengo-db/R2-00124.html" target="_blank" rel="noopener">観光庁の解説</a>、<a href="https://shirakawa-go.gr.jp/access/" target="_blank" rel="noopener">白川郷観光協会「アクセス」</a>。</p>
+    </section>
+{divider()}
+    <section class="section" id="manner">
+{section_meta("05", "MANNERS / 出かける前に")}
+      <div class="prose">
+        <h2 class="sub-h">振る舞いは、<span class="accent">御神酒</span>のおすそ分け。</h2>
+        <p>祭りのどぶろくは、神前に供えた御神酒（おみき）だ。飲み放題の催しではないので、神社のきまりに合わせたい。</p>
+        <ul class="answer-list">
+          <li><strong>量に限りがある</strong>　なくなると終わる。長草天神社は「なくなり次第終了」と案内している。</li>
+          <li><strong>強めのものがある</strong>　新見市の船川八幡宮のどぶろくは約17度。熊野市の大森神社は、2026年は18度とも約20度とも報じられた。市販のどぶろくは11〜14度が多いので、それより強い。<a href="doburoku-dosuu.html">度数の目安はこちら</a>。</li>
+          <li><strong>飲むなら車を運転しない</strong>　バスや電車で行くか、飲まない人に運転を頼む。</li>
+        </ul>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="why">
+{section_meta("06", "WHY / 神社がどぶろくを造れる理由")}
+      <div class="prose">
+        <h2 class="sub-h">神社も、<span class="accent">免許を受けて</span>造っている。</h2>
+        <p>お酒を造るには、税務署長の免許がいる。神社も例外ではなく、祭りで使うために製造免許を受けている。免許がないまま造ると、自分で飲む分でも<a href="doburoku-jikasei.html">法律違反</a>になる。</p>
+        <p>家庭でのどぶろく造りは、1899年に全国で禁じられた。いっぽうで神社には、祭りのための免許が認められてきた。観光庁の解説によると、白川郷の神社が免許を受けたのは1896年。杵築市の白鬚田原神社には1897年、三豊市の宇賀神社には1900年に認められた記録がある。</p>
+        <p>よく似た言葉に「どぶろく特区」がある。こちらは2003年に最初の地域が認定された、農家民宿などを営む農家のための制度で、神社の免許とは別のものだ。くわしくは<a href="doburoku-tokku.html">どぶろく特区とは</a>で説明している。</p>
+        <h3 class="sub-h tight">なぜ、参拝した人にも配るのか</h3>
+        <p>神社本庁によると、祭りのあとに、神前に供えた食べ物や酒を参列した人たちでいただくことを「直会（なおらい）」という。どぶろくの振る舞いも、神様に供えた酒を分け合うものだ。</p>
+        <p>秋の祭りの多くは、その年の収穫に感謝して開かれる。ただ、会津若松市は4月、栗東市は6月と、春や初夏の祭りもあり、由来は神社ごとに違う。</p>
+        <p>全国にいくつあるのか、いまの正確な数はわからなかった。酒類総合研究所は2006年に、どぶろく祭が伝わる神社を「40ヶ所以上」と書いている。中能登町観光協会は、どぶろく製造の許可を受けている神社を約30社としている。</p>
+      </div>
+      <p class="pick-imgnote">出典：<a href="https://laws.e-gov.go.jp/law/328AC0000000006" target="_blank" rel="noopener">酒税法</a>、<a href="https://www.nrib.go.jp/sake/story/pdf/SakeNo09.pdf" target="_blank" rel="noopener">酒類総合研究所「お酒のはなし」第9号</a>、<a href="https://www.jinjahoncho.or.jp/omatsuri/naorai/" target="_blank" rel="noopener">神社本庁「直会」</a>、<a href="https://www.mlit.go.jp/tagengo-db/R2-00124.html" target="_blank" rel="noopener">観光庁の解説</a>、<a href="https://www.nta.go.jp/about/organization/ntc/sozei/tokubetsu/h22shiryoukan/01.htm" target="_blank" rel="noopener">国税庁の年表</a>、<a href="https://www.city.kitsuki.lg.jp/material/files/group/38/2syou5.pdf" target="_blank" rel="noopener">杵築市の資料</a>、<a href="https://www.city.mitoyo.lg.jp/kakuka/seisaku/sangyo/14_1/4/818.html" target="_blank" rel="noopener">三豊市</a>、<a href="https://nakanotokanko.com/whats-doburoku/" target="_blank" rel="noopener">中能登町観光協会</a>。</p>
+    </section>
+{divider()}
+    <section class="section" id="events">
+{section_meta("07", "EVENTS / 神社の祭り以外の催し")}
+      <div class="prose">
+        <h2 class="sub-h">飲み比べや買い物なら、<span class="accent">神社の外の催し</span>へ。</h2>
+        <p>名前に「どぶろく」が付いていても、神社の祭りではない催しもある。飲み比べたり、買って帰ったりしたい人は、こちらも見ておきたい。</p>
+        <ul class="answer-list">
+          <li><strong>三原村どぶろく農林文化祭</strong>　高知県三原村。どぶろく特区の村の催しで、2026年は11月3日。朝9時から振る舞い酒があると案内されていた。</li>
+          <li><strong>半田運河 どぶろくまつり</strong>　愛知県半田市の「國盛 酒の文化館」。中埜酒造の有料の試飲で、2026年は12月12日・13日。約60mlの1杯が300円だった。</li>
+          <li><strong>どぶらぶフェスタ</strong>　東京都文京区。2026年は10月26日の夜に、トークと試飲があった。事前申し込みで、一般は5,000円。</li>
+          <li><strong>どぶろくの里 弥栄神楽まつり</strong>　島根県浜田市。石見神楽の公演が中心で、会場でどぶろくを売っている。2026年は2月28日だった。</li>
+        </ul>
+        <p style="margin-top:1.4rem">どれも、2027年の日程は2026年12月23日の時点で見つからなかった。</p>
+      </div>
+      <p class="pick-imgnote">出典：<a href="https://www.vill.mihara.kochi.jp/kanko/info/detail.php?hdnKey=475" target="_blank" rel="noopener">三原村</a>、<a href="https://www.nakanoshuzou.jp/museum/" target="_blank" rel="noopener">國盛 酒の文化館</a>、<a href="https://dobu-love.com/" target="_blank" rel="noopener">どぶらぶフェスタ</a>、<a href="https://town-yasaka.com/archives/1957" target="_blank" rel="noopener">浜田市弥栄町</a>。
+    </section>
+{divider()}
+    <section class="section" id="faq">
+{section_meta("08", "FAQ / どぶろく祭りについてのよくある質問")}
+      <div class="prose">
+        <h2 class="sub-h tight">東京でどぶろく祭りはありますか。</h2>
+        <p>あります。中央区日本橋の小網神社で、11月28日ごろの新嘗祭が「どぶろくまつり」として知られています。2026年は11月27日でした。年によって日が動くので、<a href="https://www.koamijinja.or.jp/event/" target="_blank" rel="noopener">神社の案内</a>で確かめてください。</p>
+        <h2 class="sub-h tight">藤沢の「どぶろく祭り」は、どんな催しですか。</h2>
+        <p>神奈川県藤沢市の<a href="https://www.shirahata-jinja.jp/blog/" target="_blank" rel="noopener">白旗神社</a>の境内で開かれる「どぶろっくフェス」のことだと思われます。実行委員会が開く、発酵をテーマにした催しで、神社の祭礼ではありません。2026年は10月17日でした。</p>
+        <h2 class="sub-h tight">運転する人や子どもは、どうすればいいですか。</h2>
+        <p>参拝や見物はできますが、どぶろくは飲めません。運転する人にお酒を出すことも、すすめることも、法律で禁じられています。白川郷の獅子舞や、水無神社の神事芸能など、飲まなくても楽しめる祭りがあります。</p>
+        <h2 class="sub-h tight">祭りのどぶろくを買うことはできますか。</h2>
+        <p>神社のどぶろくは、祭りのために特別に造られるもので、ふつうは売られていません。家で飲みたいときは、酒蔵や特区の農家が造るものが買えます。<a href="doburoku-osusume.html">どぶろくのおすすめ12選</a>で、通販で買えるものを紹介しています。</p>
+        <h2 class="sub-h tight">菩提酛清酒祭も、どぶろくの祭りですか。</h2>
+        <p>いいえ。奈良市の<a href="https://shoryakuji.jp/" target="_blank" rel="noopener">正暦寺</a>で1月に開かれる、日本酒（清酒）の行事です。2027年は1月9日です。昔ながらの方法で日本酒のもと（酒母）を仕込み、日本酒の有料試飲や販売があります。</p>
+        <div class="callout">
+          <div class="callout__label">楽しむ前に</div>
+          <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
+        </div>
+        <div class="readmore">
+          <a href="doburoku-nomikata.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">どぶろくの飲み方</div>
+          </a>
+          <a href="nomeru-kura.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">どぶろくが飲める醸造所</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+"""
+    html = page_head("どぶろく祭りとは？ 全国の日程一覧と、参拝者が飲める神社【2026-2027年】",
+                     f"どぶろく祭りは、神前に供えたどぶろくを参拝者にも振る舞う、神社の祭りです。白川郷・東京・大分など参拝者が飲める{n}の祭りを日付順の表に。2027年の曜日、盃の代金、持ち帰りのきまり、この冬に行ける催し、神社がどぶろくを造れる理由まで。",
+                     "/guide/doburoku-matsuri.html", "article")
+    html += masthead(article_masthead_label("doburoku-matsuri"), "A Field Guide")
+    html += article_crumbs("doburoku-matsuri")
+    html += hero(
+        article_eyebrow("doburoku-matsuri"),
+        '<span class="accent">どぶろく祭り</span><br>とは。',
+        f"神前に供えたどぶろくを、参拝した人にも振る舞う祭り。10月の白川郷がよく知られ、東京や大分など各地にある。2026年の分は終わり、次は2027年2月の愛知県大府市だ。参拝者が飲める{n}の祭りを、日付の順に並べた。")
+    html += body
+    html += footer()
+    return html
+
+
 def main():
     OUT_DIR.mkdir(exist_ok=True)
     (OUT_DIR / "index.html").write_text(build_index(), encoding="utf-8")
@@ -6132,6 +6390,7 @@ def main():
     (OUT_DIR / "doburoku-tokku.html").write_text(build_tokku(), encoding="utf-8")
     (OUT_DIR / "sonota-no-jozoshu.html").write_text(build_sonota(), encoding="utf-8")
     (OUT_DIR / "craft-sake-week.html").write_text(build_csw(), encoding="utf-8")
+    (OUT_DIR / "doburoku-matsuri.html").write_text(build_matsuri(), encoding="utf-8")
     (OUT_DIR / "makkori-amazake.html").write_text(build_makkori(), encoding="utf-8")
     (OUT_DIR / "craftsake-award.html").write_text(build_craftsake_award(), encoding="utf-8")
     (OUT_DIR / "doburoku-osusume.html").write_text(build_doburoku_osusume(), encoding="utf-8")

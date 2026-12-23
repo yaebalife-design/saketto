@@ -39,6 +39,7 @@ RELATED = {
     "doburoku-nomikata": [("doburoku-osusume", "どぶろくのおすすめ12選"), ("doburoku-dosuu", "度数は何度？"), ("doburoku", "どぶろくとは")],
     "sonota-no-jozoshu": [("craftsake-towa", "クラフトサケとは"), ("doburoku", "どぶろくとは"), ("osusume", "おすすめ12選")],
     "craft-sake-week": [("craftsake-towa", "クラフトサケとは"), ("craftsake-award", "アワード2026の結果"), ("nomeru-kura", "飲める醸造所")],
+    "doburoku-matsuri": [("doburoku", "どぶろくとは"), ("doburoku-tokku", "どぶろく特区とは"), ("doburoku-osusume", "どぶろくのおすすめ12選")],
     "makkori-amazake": [("doburoku", "どぶろくとは"), ("doburoku-hozon", "開け方・保存・賞味期限"), ("doburoku-jikasei", "家で作ると違法？")],
 }
 
