@@ -26,18 +26,19 @@
       "tasting_finish": "短い余韻でクリーンに",
       "tasting_source_name": "SAKENOVA公式オンラインストア",
       "tasting_source_url": "https://sakenovabrewery.jp/products/brewnote001",
-      "story": "佐渡島で2年以上準備したSAKENOVA初の自社醸造酒。Crafted Series第一弾。槽搾り後のおりを絡ませた霞色のおりがらみ生酒。2025年12月21日販売開始",
+      "story": "佐渡島で2年以上準備したSAKENOVA初の自社醸造酒。Crafted Series第一弾。槽搾り後のおりを絡ませた霞色のおりがらみ生酒。",
       "story_source_url": "https://sakenovabrewery.jp/products/brewnote001",
       "awards": [],
-      "flavor_basis": "おりがらみ(微濁)・ライト〜ミディアム・日本酒度-7.4・酸度1.6。吟醸香/蜂蜜/米の旨味/酸/クリーン/生酒",
-      "tasting_source_type": "公式"
+      "flavor_basis": "おりがらみ(微濁)・ライト〜ミディアム・日本酒度-7.4。吟醸香/蜂蜜/米の旨味/酸/クリーン/生酒",
+      "tasting_source_type": "公式",
+      "_check_20261223": "12/23 429再確認: 公式ストア（brewnote001）でテイスティング・5℃前後・霞色のおりがらみ・0.2%・¥3,300・14%・日本酒度-7.4・精米60%・901・720ml（売り切れ）を確認。酸度1.6と「2025年12月21日販売開始」は公式ページに無く削除（BRANDS noteの日付も）"
     },
     "Brew Note 002 APPLE & MIKAN": {
       "abv": 12.5,
       "volume_ml": 720,
       "price": 3300,
       "price_note": "税込・公式。かねせ商店税込3,300円。売り切れ",
-      "sub_ingredients_detail": "佐渡産りんご・佐渡産みかん(完熟手摘み)。りんご・みかんとも、果汁100%と皮をもろみ後期に投入",
+      "sub_ingredients_detail": "佐渡産りんご・佐渡産みかん(完熟手摘み)。りんご・みかんとも、果汁100%と皮をもろみ後期に投入（蔵元コメント・取扱店 かねせ商店掲載）",
       "rice_variety": "麹米山田錦/掛米こしいぶき(かねせ商店)",
       "rice_polish": 60,
       "shubo": null,
@@ -56,15 +57,15 @@
       ],
       "tasting_nose": "吟醸香にりんごの花・柑橘の皮を思わせる香り",
       "tasting_palate": "フレッシュな果実のアタック、りんごの甘みとみかんの酸が調和",
-      "tasting_finish": "クリーンでキレのある後口、中盤に複雑味",
+      "tasting_finish": "クリーンでキレのある後口",
       "tasting_source_name": "SAKENOVA公式/かねせ商店",
       "tasting_source_url": "https://sakenovabrewery.jp/products/bn002",
       "story": "佐渡島が寒冷地りんご(南限)と温暖地みかん(北限)を一島で生む気候を表現。Crafted Series第二弾。2026年3月26日販売開始",
       "story_source_url": "https://sakenovabrewery.jp/products/bn002",
       "awards": [],
-      "flavor_basis": "おりがらみ・ライトボディ中盤に複雑味・日本酒度-8.57・酸度1.9。吟醸香/りんご/みかん/柑橘の酸/フレッシュ/クリーン/生酒",
+      "flavor_basis": "おりがらみ・ライトボディ・日本酒度-8.54。吟醸香/りんご/みかん/柑橘の酸/フレッシュ/クリーン/生酒",
       "tasting_source_type": "公式＋販売店",
-      "_check_20261223": "日本酒度をかねせ商店・noteと同じ-8.57に。かねせ商店掲載の蔵元コメントは「もろみ後期にりんごとみかんを投入…同時にりんごとみかんの皮も醪へ」なので副原料の説明を直した。公式ショップは429で未確認（audit_D）"
+      "_check_20261223": "日本酒度をかねせ商店・noteと同じ-8.57に。かねせ商店掲載の蔵元コメントは「もろみ後期にりんごとみかんを投入…同時にりんごとみかんの皮も醪へ」なので副原料の説明を直した。公式ショップは429で未確認（audit_D） ／ 12/23 429再確認: 公式ストア（bn002）は「日本酒度 -8.54」のため公式の値に戻した（かねせ商店・noteは-8.57。BRANDS noteも）。テイスティング・¥3,300・3月26日販売開始・12.5%・精米60%・901・720mlは公式で確認。酸度1.9と「中盤に複雑味」は公式に無く削除。公式は「完熟のりんごとみかんを、発酵後期の醪に投入」までで、果汁100%と皮の投入はかねせ商店掲載の蔵元コメントが出典なのでそう明記"
     },
     "Brew Note 006 Strawberry": {
       "abv": 12.5,
