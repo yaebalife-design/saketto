@@ -126,7 +126,8 @@ def buy_stats():
     import glob
     import os
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    files = glob.glob(os.path.join(root, "brand", "*.html"))
+    files = [f for f in glob.glob(os.path.join(root, "brand", "*.html"))
+             if os.path.basename(f) != "index.html"]   # 一覧ページは銘柄ではない
     if not files:
         return None
     slug_of = {}

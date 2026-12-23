@@ -359,6 +359,7 @@ def masthead(label, right_text=""):
       <span>{label}</span>
     </div>
     <nav class="masthead-nav" aria-label="ナビ">
+      <a href="../brand/">銘柄</a>
       <a href="../subingredients/">副原料</a>
       <a href="../brewery/">蔵</a>
       <a href="../region/">地域</a>

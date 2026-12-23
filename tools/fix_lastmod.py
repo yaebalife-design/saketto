@@ -8,7 +8,14 @@ import json, re, subprocess
 def git(*a):
     return subprocess.run(["git", *a], capture_output=True, encoding="utf-8").stdout
 
-changed = {x for x in git("diff", "HEAD", "--name-only").split("\n") if x.endswith(".html")}
+NAV = re.compile(r'<nav class="masthead-nav".*?</nav>', re.S)
+
+def body(s):
+    """比べる中身。全ページ共通のメニューや検索JSの版だけが変わったページは、更新とみなさない。"""
+    return re.sub(r"/assets/search\.v\d+\.js", "", NAV.sub("", s.replace("\r\n", "\n")))
+
+changed = {x for x in git("diff", "HEAD", "--name-only", "--diff-filter=d").split("\n") if x.endswith(".html")
+           and body(git("show", "HEAD:" + x)) != body(open(x, encoding="utf-8").read())}
 old = dict(re.findall(r"<loc>https://saketto.com(/[^<]*)</loc>.*?<lastmod>([^<]*)", git("show", "HEAD:sitemap.xml")))
 state = json.load(open("tools/lastmod_state.json", encoding="utf-8"))
 back, kept = [], []

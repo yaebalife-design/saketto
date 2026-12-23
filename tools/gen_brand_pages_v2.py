@@ -1115,6 +1115,7 @@ def build_html(brand, detail, brewery, idx):
   <div class="masthead">
     <div class="left"><a class="brand-link" href="../index.html"><span class="accent-dot"></span>SAKETTO</a><a href="../brewery/{slug}.html">← {brewery['name']}</a></div>
     <nav class="masthead-nav" aria-label="ナビ">
+      <a href="../brand/">銘柄</a>
       <a href="../subingredients/">副原料</a>
       <a href="../brewery/">蔵</a>
       <a href="../region/">地域</a>

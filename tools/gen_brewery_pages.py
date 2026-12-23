@@ -977,8 +977,8 @@ def render(brewery, index, prev_brewery, next_brewery):
   </section>"""
 
     _visit_label = (f"。「訪ねる」は{int(_vc[0])}年{int(_vc[1])}月" if visit_section_num else "")
-    # 2026-12-10 に銘柄を追加・再確認した蔵は確認時期の幅を出す（追加分は12月、既存分は8月）
-    _brand_chk = "2026年8月〜12月" if any("_check_20261210" in d for d in _DETAILS.get(slug, [])) else "2026年8月"
+    # 2026-12-10・12-23 に銘柄を追加・再確認した蔵は確認時期の幅を出す（追加分は12月、既存分は8月）
+    _brand_chk = "2026年8月〜12月" if any("_check_20261210" in d or "_check_20261223" in d for d in _DETAILS.get(slug, [])) else "2026年8月"
     _faq_label = (f"。よくある質問と蔵の紹介は{int(_fc[0])}年{int(_fc[1])}月に確認" if faq_section_num else "")
     sources_section = f"""
   <section class="section">
@@ -1026,6 +1026,7 @@ def render(brewery, index, prev_brewery, next_brewery):
       <span>BREWERY No. {n:02d} / {total}</span>
     </div>
     <nav class="masthead-nav" aria-label="ナビ">
+      <a href="../brand/">銘柄</a>
       <a href="../subingredients/">副原料</a>
       <a href="../brewery/">蔵</a>
       <a href="../region/">地域</a>

@@ -344,7 +344,7 @@ def categorize_ingredient(ing):
         return None
     if "醸造アルコール" in s:  # 酒税法上の原料で、香りや味を足す副原料ではない
         return None
-    if "ホップ" in s:
+    if "ホップ" in s or "唐花草" in s:   # 唐花草（カラハナソウ）は日本に自生するホップの仲間。ジャンル「ホップサケ」とも揃える
         return "hop"
     if (any(k in s for k in ["リンゴ", "りんご", "ブドウ", "ぶどう", "洋梨", "洋ナシ",
                              "ル・レクチェ", "ル レクチエ", "メロン", "イチゴ",
@@ -352,12 +352,21 @@ def categorize_ingredient(ing):
                              "パイン", "シークワーサー", "シークヮーサー", "アセロラ", "ミカン",
                              "黒イチジク", "レモン", "カボス", "果汁", "果物",
                              "柚子", "ゆず", "すだち", "いちご", "苺", "八朔", "ブルーベリー",
-                             "マスカット", "スイカ", "すいか", "西瓜"])
+                             "マスカット", "スイカ", "すいか", "西瓜",
+                             "チェリー", "ライム", "ネクタリン", "キウイ", "いちじく",
+                             "ラズベリー", "カシス", "クランベリー", "アサイー", "バナナ",
+                             "パッションフルーツ", "みかん", "モモ", "ライチ"])
             and "レモングラス" not in s and "レモネード" not in s):  # レモングラス/レモネードは茶ハーブ
         return "fruit"
     if "茶" in s and "焼酎" not in s:
         return "tea-herb"
-    if any(k in s for k in ["山椒", "黒文字", "ハーブ", "ボタニカル",
+    if s == "梅":            # 「梅干し」は果実の香りではなく出汁の仲間なので special のまま
+        return "fruit"
+    if any(k in s for k in ["山椒", "黒文字", "クロモジ", "ハーブ", "ボタニカル",
+                            "ジャスミン", "紫蘇", "ラベンダー", "ハイビスカス",
+                            "エルダーフラワー", "ローズ", "ハッカ", "生姜", "しょうが",
+                            "ジンジャー", "唐辛子", "馬告", "カルダモン", "ペッパー",
+                            "青文字", "榧", "花蓬", "アオノクマタケラン",
                             "在来", "バジル", "ミント", "レモングラス",
                             "レモネード", "花酛", "ローズマリー"]):
         return "tea-herb"
@@ -398,65 +407,24 @@ BRAND_DETAILS = _load_brand_details()
 
 
 def get_brewery_genres(brewery):
-    """蔵を複数のジャンルに分類（重複OK）"""
-    slug = brewery["slug"]
-    brands = BRANDS.get(slug, [])
-    features = brewery.get("features", "") + brewery.get("philosophy", "")
-    genres = set()
-    _details = BRAND_DETAILS.get(slug, [])
+    """蔵のジャンル（重複OK）。該当する銘柄が1本でもあるジャンルだけを返す。
 
-    for _i, b in enumerate(brands):
-        if is_alias(slug, _i):
-            continue
-        ings = b.get("sub_ingredients") or []
-        name = b.get("name", "")
-        note = b.get("note", "")
-        # brand_data の製法情報（発酵容器・酒母・麹）も判定材料に含める。
-        # 例：やまね酒造は銘柄名にもnoteにも「木桶」が出ないが vessel は木桶。
-        _d = _details[_i] if _i < len(_details) else {}
-        _method = " ".join(str(_d.get(k) or "") for k in ("vessel", "shubo", "koji"))
-        all_text = " ".join(ings) + " " + name + " " + note + " " + _method
+    以前は蔵単位で別の判定を持っていて、清酒だけの蔵が「米のみ」を理由に
+    古典どぶろくへ入るなど、銘柄の一覧と食い違っていた（2026-12-24 に一本化）。
+    """
+    return {g[0] for g in GENRES if brands_in_genre(brewery, g[0])}
 
-        if "ホップ" in all_text:
-            genres.add("hop-sake")
-        if (any(k in all_text for k in ["リンゴ", "ブドウ", "洋梨", "メロン", "イチゴ",
-                                        "あまおう", "桃", "マンゴー", "パイナップル",
-                                        "シークワーサー", "シークヮーサー", "アセロラ", "黒イチジク",
-                                        "レモン", "カボス", "果汁", "果物", "ル・レクチェ",
-                                        "ル レクチエ", "ぶどう", "りんご", "八朔",
-                                        "ブルーベリー", "ミカン"])
-                and "レモングラス" not in all_text and "レモネード" not in all_text):
-            genres.add("fruit-sake")
-        if "どぶろく" in name or "ドブロク" in name or "ドブロク" in note:
-            # 古典どぶろく＝副原料を使わない（米と麹のみ）もののみ。果実・ホップ入りは各ジャンルへ
-            _subs = b.get("sub_ingredients") or []
-            if not any(x and x != "米のみ" and "米" not in x for x in _subs):
-                genres.add("doburoku")
-        if "全麹" in all_text or "全糀" in all_text or "米麹100%" in all_text or "十割麹" in name:
-            genres.add("full-koji")
-        if "木桶" in all_text:
-            genres.add("kioke")
-        if "茶" in all_text or "山椒" in all_text or "黒文字" in all_text or \
-           "在来" in all_text or "バジル" in all_text or "ハーブ" in all_text:
-            genres.add("tea-herb-sake")
 
-    # 特殊：LINNÉ は異素材麹
-    if any(k in features for k in ["大麦麹", "蕎麦", "芋麹", "米以外の麹"]):
-        genres.add("foreign-koji")
-    if any("大麦" in (b.get("sub_ingredients") or [None])[0] or "" or "" for b in brands if b.get("sub_ingredients")):
-        genres.add("foreign-koji")
-    for b in brands:
-        for ing in (b.get("sub_ingredients") or []):
-            if "大麦" in ing or "蕎麦" in ing or "芋麹" in ing:
-                genres.add("foreign-koji")
+_DOBUROKU_RE = re.compile(r"(?:どぶろく|ドブロク)(?!では?な|と違)|^(?:[^。・]{0,6}の)?濁酒(?!より)")
 
-    # 純米のみ（米のみ系）→ どぶろく系として補足
-    for b in brands:
-        for ing in (b.get("sub_ingredients") or []):
-            if "米のみ" in ing and "全麹" not in ing and "100%" not in ing:
-                genres.add("doburoku")
 
-    return genres
+def is_doburoku(slug, idx, brand):
+    """どぶろくと言える銘柄か。銘柄名か、酒質の記述（flavor_basis）だけを根拠にする。"""
+    if re.search(r"どぶろく|ドブロク|濁酒|doburoku", brand.get("name", ""), re.I):
+        return True
+    dets = BRAND_DETAILS.get(slug, [])
+    d = dets[idx] if idx < len(dets) else {}
+    return bool(_DOBUROKU_RE.search(str(d.get("flavor_basis") or "")))
 
 
 # ────────────── HTML テンプレート ──────────────
@@ -507,6 +475,7 @@ def masthead(label, right_text=""):
       <span>{label}</span>
     </div>
     <nav class="masthead-nav" aria-label="ナビ">
+      <a href="../brand/">銘柄</a>
       <a href="../subingredients/">副原料</a>
       <a href="../brewery/">蔵</a>
       <a href="../region/">地域</a>
@@ -694,7 +663,7 @@ def brand_picks(brewery, limit=3):
 
 def brands_in_genre(brewery, genre_key):
     """その蔵の銘柄のうち、指定ジャンルに該当するものを [(名前, パス), ...] で返す。
-    判定は get_brewery_genres と同じ材料（副原料・銘柄名・note・brand_dataの製法）を使う。"""
+    材料は副原料・銘柄名・note・brand_data の製法。蔵のジャンル（get_brewery_genres）もこの結果で決まる。"""
     slug = brewery["slug"]
     dets = BRAND_DETAILS.get(slug, [])
     out = []
@@ -709,18 +678,18 @@ def brands_in_genre(brewery, genre_key):
         if genre_key == "hop-sake":
             hit = "ホップ" in t or "唐花草" in t
         elif genre_key == "fruit-sake":
-            hit = any(k in t for k in ["リンゴ", "りんご", "ブドウ", "ぶどう", "洋梨", "洋ナシ", "メロン",
-                                       "イチゴ", "いちご", "あまおう", "越後姫", "桃", "マンゴー",
-                                       "パイナップル", "八朔", "レモン", "カボス", "ライチ", "果汁",
-                                       "ブルーベリー", "ミカン", "みかん", "トマト"])
+            # 副原料だけで判定する。note には「メロンを思わせる香り」のような味の例えがあり、
+            # 果物を使わない酒まで入っていた（2026-12-24）
+            hit = any(x and (categorize_ingredient(x) == "fruit" or "トマト" in x) for x in ings)
         elif genre_key == "doburoku":
-            hit = ("どぶろく" in t or "ドブロク" in t) and not [x for x in ings if x and "米" not in x]
+            hit = ("どぶろく" in t or "ドブロク" in t or is_doburoku(slug, i, b)) \
+                and not [x for x in ings if x and "米" not in x]
         elif genre_key == "full-koji":
             hit = "全麹" in t or "全糀" in t or "十割麹" in t or "米麹100%" in t
         elif genre_key == "kioke":
             hit = "木桶" in t
         elif genre_key == "foreign-koji":
-            hit = any(k in t for k in ["大麦", "蕎麦", "そば", "芋麹", "黒米"])
+            hit = any(k in t for k in ["大麦", "蕎麦", "そば", "芋麹", "栗麹", "稗"])
         elif genre_key == "tea-herb-sake":
             hit = any(k in t for k in ["茶", "山椒", "黒文字", "在来", "バジル", "ハーブ",
                                        "ミント", "ハッカ", "薄荷", "紫蘇", "エルダーフラワー"])
