@@ -101,10 +101,11 @@ ARTICLE_DATES = {
     "/guide/new-breweries.html": ("2026-08-10", "2026-08-10"),
     "/guide/nomeru-kura.html": ("2026-10-28", "2026-12-10"),  # 10-28 夜に解説型へ全面改稿・12-10 天郷の蔵開きを過去形に
     "/guide/hanamoto.html": ("2026-05-31", "2026-12-10"),  # 12-10 一次資料で全面改稿
-    "/guide/doburoku-hozon.html": ("2026-12-10", "2026-12-10"),
+    "/guide/doburoku-hozon.html": ("2026-12-10", "2026-12-23"),  # 12-23 開封後の日数に上代の目安を追加
     "/guide/doburoku-jikasei.html": ("2026-12-10", "2026-12-23"),  # 12-23 特区の製造場数を令和6年度末に更新
     "/guide/doburoku-tokku.html": ("2026-12-23", "2026-12-23"),
     "/guide/doburoku-dosuu.html": ("2026-12-23", "2026-12-23"),
+    "/guide/doburoku-nomikata.html": ("2026-12-23", "2026-12-23"),
     "/guide/makkori-amazake.html": ("2026-12-10", "2026-12-10"),
     "/guide/craftsake-award.html": ("2026-12-10", "2026-12-10"),
     "/guide/doburoku-osusume.html": ("2026-12-10", "2026-12-10"),
@@ -525,6 +526,13 @@ ARTICLES = [
         "eyebrow_en": "HOMEBREWING & THE LAW",
         "title": "どぶろくを家で作ると違法？",
         "summary": "自分で飲むだけでも、少しだけでも、免許なしのどぶろく造りは酒税法違反。梅酒は作れてどぶろくはだめな理由、甘酒、どぶろく特区、最高裁の判決、合法に楽しむ方法まで、条文と国税庁資料で。",
+    },
+    {
+        "slug": "doburoku-nomikata",
+        "category": "know",
+        "eyebrow_en": "HOW TO DRINK DOBUROKU",
+        "title": "どぶろくの飲み方",
+        "summary": "まずは冷やしてそのまま。噴き出さない開け方と混ぜ方、上澄みの楽しみ方、燗の温度と手順、炭酸水・ビール・牛乳で割る割合、合うつまみまで。造り手や産地がすすめる飲み方の一覧つき。",
     },
     {
         "slug": "doburoku-dosuu",
@@ -1041,7 +1049,7 @@ def build_nomikata():
         <h2 class="sub-h">ロックも、<span class="accent">ソーダ割り</span>も。</h2>
         <p>クラフトサケは、自由な酒。味のしっかりした銘柄なら、ストレートだけでなくアレンジも楽しい。<strong>ソーダ割り</strong>は、まず<strong>酒1：炭酸1</strong>を基準に、好みで炭酸を増やして軽やかに。よく冷やして、冷えたグラスでつくるのがコツだ。</p>
         <p>度数の高い原酒は<strong>ロック</strong>で、冷やしながらゆっくりと。寒い日には<strong>お湯割り</strong>で、米の甘みをふっくらと。柑橘やミント、ジンジャーを添えれば、カクテルのようにも遊べる。低アルコールのタイプは、お酒に飲み慣れていない人の入り口にもなる。</p>
-        <p>もっとも、どんな飲み方が合うかは、銘柄ごとに蔵がおすすめを示していることも多い。収録銘柄では、<a href="../brand/heiwa-kabutocho-3.html">平和どぶろく ホップ</a>が「しっかり冷やしてそのまま、またはロック」、ハッピー太郎醸造所の<a href="../brand/happy-taro-12.html">やまのかみさん 大原の赤紫蘇</a>が「ロック・ソーダ割りも可」、ぷくぷく醸造の<a href="../brand/pukupuku-2.html">KiKiKi Hopped Sour</a>が「キンキンに冷やして。ロックも可」と、蔵自身がアレンジを勧めている。割って楽しんでほしい酒、そのまま味わってほしい酒——迷ったら、<strong>蔵の推奨に従う</strong>のがいちばんだ。</p>
+        <p>もっとも、どんな飲み方が合うかは、銘柄ごとに蔵がおすすめを示していることも多い。収録銘柄では、<a href="../brand/dejima-hosendo-4.html">芳扇 雷雲</a>が「冷酒・ロック・ソーダ割り・燗酒」、ハッピー太郎醸造所の<a href="../brand/happy-taro-12.html">やまのかみさん 大原の赤紫蘇</a>が「ロック・ソーダ割りも可」、ぷくぷく醸造の<a href="../brand/pukupuku-2.html">KiKiKi Hopped Sour</a>が「キンキンに冷やして。ロックも可」と、蔵自身がアレンジを勧めている。割って楽しんでほしい酒、そのまま味わってほしい酒——迷ったら、<strong>蔵の推奨に従う</strong>のがいちばんだ。</p>
       </div>
     </section>
 {divider()}
@@ -1063,7 +1071,7 @@ def build_nomikata():
         <h2 class="sub-h">一年を、<span class="accent">四つの顔</span>で。</h2>
         <p>クラフトサケは季節限定の銘柄が多い（その理由は<a href="doko-de-kaeru.html">どこで買える？</a>で扱っている）。ここで見たいのは、季節ごとにどう<strong>飲む</strong>かだ。</p>
         <p><strong>春</strong>は苺や柑橘を使った果実サケが並ぶ時期。搾りたての生酒も出まわる。よく冷やして、ワイングラスで香りごと楽しみたい。<strong>夏</strong>は炭酸の効いた活性タイプやホップサケの季節。キンと冷やしてソーダで割れば、ビールのような感覚で飲める。低アルコールのタイプも夏向きだ。</p>
-        <p><strong>秋</strong>は新米の季節。その年に穫れた米で仕込んだ酒が出はじめ、ひやおろしのように少し落ち着いた味わいが楽しめる。ぶどうや梨を使った果実サケもこの時期だ。<strong>冬</strong>は燗が似合う。どぶろくをぬるめに温めれば甘みがふくらみ、<a href="zenkoji.html">全麹酒</a>のような濃密なタイプは体を温める一杯になる。柑橘の季節でもあるので、八朔やレモンを使った銘柄も出てくる。</p>
+        <p><strong>秋</strong>は新米の季節。その年に穫れた米で仕込んだ酒が出はじめ、ひやおろしのように少し落ち着いた味わいが楽しめる。ぶどうや梨を使った果実サケもこの時期だ。<strong>冬</strong>は燗が似合う。蔵が燗をすすめているどぶろくなら、ぬるめに温めて甘みを楽しめる。<a href="zenkoji.html">全麹酒</a>のような濃密なタイプは体を温める一杯になる。柑橘の季節でもあるので、八朔やレモンを使った銘柄も出てくる。</p>
         <p><strong>同じ蔵の酒を季節ごとに追う</strong>のは、クラフトサケならではの楽しみ方だ。造り手が何を考え、どこへ向かっているのかが、一年の流れのなかに見えてくる。</p>
       </div>
     </section>
@@ -1075,7 +1083,7 @@ def build_nomikata():
         <p>四合瓶（720ml）を一度で飲み切るのは、なかなか難しい。だがクラフトサケの場合、<strong>残すことが必ずしもマイナスではない</strong>。とくに生タイプは、日が経つにつれて味が動いていく。</p>
         <p>保管の基本は前の節のとおりだが、飲み残しでとくに効くのは<strong>栓をしっかり閉めて、立てたまま冷蔵庫へ</strong>という一点だ。横に寝かせると、キャップの内側から風味が抜けやすくなる。</p>
         <p>おもしろいのは<strong>味の変化</strong>だ。開けた直後はガスが強く尖って感じられた酒が、二日目には落ち着いて甘みが出てくる。三日目には酸が前に出る——そんなふうに表情が変わっていく。<strong>「変わってしまった」ではなく「変わっていく」と捉える</strong>と、一本を数日かけて飲む楽しみが生まれる。</p>
-        <p>それでも余ってしまったら、料理に使う手もある。米と麹の甘みは、煮物やドレッシング、肉を漬け込む下ごしらえによく合う。加熱すればアルコールは飛ぶ。<strong>捨てるくらいなら、台所へ</strong>。もともと米からできた調味料のような存在なのだから、相性が悪いはずがない。</p>
+        <p>それでも余ってしまったら、料理に使う手もある。米と麹の甘みは、煮物やドレッシング、肉を漬け込む下ごしらえによく合う。加熱してもアルコールが残ることはあるので、飲めない人や子どもには出さないこと。<strong>捨てるくらいなら、台所へ</strong>。もともと米からできた調味料のような存在なのだから、相性が悪いはずがない。</p>
         <p>もうひとつ、<strong>凍らせる</strong>という手もある。度数が低めのものなら、製氷皿に注いで凍らせておけば、次に同じ酒を飲むときの氷になる。溶けても薄まらないので、ロックで飲むときに重宝する。シャーベット状にしてデザート代わりにするのも、度数の低いにごりタイプなら楽しい。<strong>一本を最後まで使い切る工夫は、そのまま楽しみ方の幅になる</strong>。</p>
         <p>ただし、どの方法にも共通する前提がひとつ。<strong>その酒がいま「おいしい」かどうかは、自分の舌で確かめる</strong>ということだ。目安の日数を過ぎていても良い状態のこともあれば、その逆もある。香りに違和感があれば無理をしない——それだけ守れば、あとは自由に楽しんでいい。</p>
       </div>
@@ -1098,7 +1106,7 @@ def build_nomikata():
         <h2 class="sub-h tight">グラスは<span class="accent">何を</span>使えばいいですか？</h2>
         <p>迷ったらワイングラスです。口が広く上がすぼまった形は香りをまとめてくれるので、果実サケやホップサケの華やかさがよく出ます。冷酒や燗を少しずつ飲むならおちょこ、温度の移ろいまで味わうならぐい呑み——器を替えるだけで同じ酒が違う顔を見せます。詳しくは本文の「器」の節をご覧ください。</p>
         <h2 class="sub-h tight">どぶろくを<span class="accent">温めても</span>いいですか？</h2>
-        <p>問題ありません。ぬるめ（40度前後）に温めると甘みがふくらみ、冷やしたときとは別の表情になります。ただし急激に高温にすると香りが飛びやすいので、湯煎でゆっくり温めるのがおすすめです。活性タイプは加熱で吹きこぼれることがあるため、ガスが落ち着いてからにしてください。</p>
+        <p>銘柄によります。40〜60度ほどの燗をすすめる蔵がある一方で、発泡する生のどぶろくには、温めるのを避けるよう案内している蔵もあります。瓶の表示や蔵の案内で燗をすすめているものを、ぬるめ（40度前後）から試すのがおすすめです。温める手順や、蔵ごとのすすめ方は<a href="doburoku-nomikata.html">どぶろくの飲み方</a>にまとめています。</p>
         <h2 class="sub-h tight">開けたら<span class="accent">吹き出して</span>しまいました。</h2>
         <p>瓶内で発酵が続く活性タイプによくあることです。次回は<strong>しっかり冷やし、瓶を立てたまま、栓を少し開けてはガスを逃がす</strong>のを数回くり返してください。シンクの上で、ボウルにグラスを置いて開けると安心です。振ってしまった場合は、半日ほど冷蔵庫で落ち着かせてから開けます。</p>
         <h2 class="sub-h tight">お酒が<span class="accent">強くない</span>のですが、楽しめますか？</h2>
@@ -2268,7 +2276,7 @@ def build_doburoku():
         <p>どぶろくを選ぶときに見ておきたいのは、3つの表示だ。<strong>ひとつめは「要冷蔵」</strong>。要冷蔵の表示があるものは、生タイプなど味が動きやすいものが多く、買ったらすぐ冷蔵庫へ入れる。<strong>ふたつめは「活性」「発泡」「開栓注意」</strong>といった表示。瓶の中でガスが生きているので、開け方に気をつけたい。<strong>みっつめは度数</strong>。どぶろくは{abv_lo}度ほどの軽いものから、日本酒並みの度数のものまである。</p>
         <p>米と麹だけの味を知りたいなら、副原料を使わない<a href="../genre/">「古典どぶろく」</a>から。慣れてきたら、ホップや果実を使ったものに進むと、違いがよくわかる。いま通販で買える銘柄は<a href="doburoku-osusume.html">どぶろくのおすすめ12選</a>にまとめた。</p>
         <h3 class="sub-h tight">飲む前に、<span class="accent">そっと混ぜる</span></h3>
-        <p>どぶろくは、瓶の底に米や麹の粒が沈んでいることが多い。飲む前に<strong>瓶をゆっくり回すように傾けて</strong>、全体をなじませる。上澄みだけをまず飲んで、あとから混ぜて味の変化を楽しむ人もいる。活性タイプは振ると噴き出すので、混ぜるときもやさしく。よく冷やして飲むのが基本だが、ぬる燗にすると甘みがふくらむものもある。</p>
+        <p>どぶろくは、瓶の底に米や麹の粒が沈んでいることが多い。飲む前に<strong>瓶をゆっくり回すように傾けて</strong>、全体をなじませる。上澄みだけをまず飲んで、あとから混ぜて味の変化を楽しむ人もいる。活性タイプは振ると噴き出すので、混ぜるときもやさしく。よく冷やして飲むのが基本だが、ぬる燗にすると甘みがふくらむものもある。温め方や割る割合、合うつまみは<a href="doburoku-nomikata.html">どぶろくの飲み方</a>へ。</p>
         <h3 class="sub-h tight">保存は、<span class="accent">冷蔵・立てて・早めに</span></h3>
         <p>生タイプは冷蔵庫で、瓶を立てて保存する。開けたあとも冷蔵し、なるべく早く飲みきりたい。ボトルの表示や蔵の案内があれば、それがいちばんのガイドになる。温度や器の選び方、保存のコツは<a href="nomikata.html">飲み方・楽しみ方</a>にくわしく書いた。</p>
       </div>
@@ -3656,7 +3664,7 @@ def build_hozon():
         <h3 class="sub-h tight">期限切れのどぶろくは<span class="accent">飲める</span>？</h3>
         <p>酒類総合研究所は、古くなったお酒が原因で健康上の問題が起きることはないが、酒質は変化していると説明しています（清酒などについての一般的な説明）。味や香りは変わっているので、見た目やにおいがおかしいと感じたら飲まないでください。</p>
         <h3 class="sub-h tight">開けたあと、<span class="accent">何日</span>もつ？</h3>
-        <p>どぶろくについて日数を示した公的な資料はなく、案内がある蔵も「お早めに」です。栓をしっかり閉め、立てて冷蔵庫に入れ、早めに飲み切ってください。</p>
+        <p>どぶろくについて日数を示した公的な資料は見当たりません。「お早めに」とする蔵が多く、鳥取県の上代は約1週間を目安にしています。栓をしっかり閉め、立てて冷蔵庫に入れ、早めに飲み切ってください。</p>
         <h3 class="sub-h tight">常温で保存できる？</h3>
         <p>生のどぶろくはできません。常温では発酵が進み、噴き出しや瓶が割れるおそれがあります。火入れの酒には「常温保存可」とするものもあるので、ラベルの「要冷蔵」の有無で判断してください。</p>
         <h3 class="sub-h tight">冷凍できる？</h3>
@@ -3670,7 +3678,7 @@ def build_hozon():
         <h3 class="sub-h tight">上澄みだけ飲んでもいい？</h3>
         <p>かまいません。上澄みはすっきり、混ぜればとろりと、一本で違う味が楽しめます。混ぜるときは、ガスを抜いてから瓶をゆっくり上下に返してください。</p>
         <h3 class="sub-h tight">温めて飲んでもいい？</h3>
-        <p>銘柄によります。nondo は火入れのどぶろくを「冬はお燗にして」とすすめています。生や活性のものは、温めるとガスが出やすくなるので、まず冷えた状態でガスを抜いておくと安心です。飲み方は<a href="nomikata.html">クラフトサケの飲み方</a>にまとめています。</p>
+        <p>銘柄によります。nondo は火入れのどぶろくを「冬はお燗にして」とすすめています。生や活性のものは、温めるとガスが出やすくなるので、まず冷えた状態でガスを抜いておくと安心です。温め方は<a href="doburoku-nomikata.html">どぶろくの飲み方</a>にまとめています。</p>
       </div>
     </section>
 {divider()}
@@ -4736,7 +4744,7 @@ def build_doburoku_osusume():
         <h2 class="sub-h tight">通販で買うとき、気をつけることは？</h2>
         <p>生のどぶろくは要冷蔵で、クール便で届くことが多いので、受け取ったらすぐ冷蔵庫へ。発泡するものは、開けるときに吹き出すことがあります。よく冷やして、振らずにゆっくり開けてください。くわしくは<a href="doburoku-hozon.html">開け方・保存・賞味期限</a>へ。</p>
         <h2 class="sub-h tight">どぶろくは、どう飲むのがいいですか。</h2>
-        <p>まずはよく冷やして、そのままで。燗をすすめる蔵もあり、でじま芳扇堂は桜雲を40〜45度のぬる燗でも、波 目黒米雄町を冷酒から燗までと案内しています。瓶の底に米や麹が沈んでいたら、ゆっくり傾けてなじませてから注ぎます。発泡するものは振らないでください。温度や器のコツは<a href="nomikata.html">飲み方・楽しみ方</a>にまとめています。</p>
+        <p>まずはよく冷やして、そのままで。燗をすすめる蔵もあり、でじま芳扇堂は桜雲を40〜45度のぬる燗でも、波 目黒米雄町を冷酒から燗までと案内しています。瓶の底に米や麹が沈んでいたら、ゆっくり傾けてなじませてから注ぎます。発泡するものは振らないでください。温め方や割り方は<a href="doburoku-nomikata.html">どぶろくの飲み方</a>にまとめています。</p>
         <h2 class="sub-h tight">どぶろくは家で造れますか。</h2>
         <p>酒類の製造免許を持たずにどぶろくを造ることは、酒税法で禁じられています。詳しくは<a href="doburoku-jikasei.html">どぶろくを家で作ると違法？</a>で解説しています。</p>
         <div class="callout">
@@ -5178,7 +5186,7 @@ def build_dosuu():
 .ds .nm {{ font-family:'Shippori Mincho',serif; color:var(--ink); }}
 .ds .ab {{ font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:700; color:var(--accent); word-break:keep-all; }}
 .ds .pf {{ display:inline-block; margin-left:.5em; color:var(--ink-mute); white-space:nowrap; }}
-.ds .mk {{ font-size:.82rem; color:var(--ink-soft); }}
+.ds .mk {{ font-size:.82rem; color:var(--ink-soft); }} .ds .mk a {{ border-bottom:0; }}
 .ds a {{ color:inherit; text-decoration:none; border-bottom:1px solid var(--line-soft); }}
 .ds a:hover {{ color:var(--accent); }}
 .ds-h {{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.12rem; max-width:820px; margin:1.8rem 0 .5rem; }}
@@ -5266,7 +5274,7 @@ def build_dosuu():
           <li><strong>食事と一緒に</strong>　13〜14度。日本酒と同じ感覚で料理に合わせられる。</li>
           <li><strong>寒い夜に、ゆっくり</strong>　15度以上。小さな器で。燗をすすめる蔵もある。</li>
         </ul>
-        <p style="margin-top:1.4rem">強いと感じたら、氷を入れたり、炭酸水で割ったりしてもいい。12度のどぶろくを同じ量の炭酸水で割れば、6度ほどになる。飲む温度や器のことは<a href="nomikata.html">飲み方・楽しみ方</a>に、いま通販で買えるものは<a href="doburoku-osusume.html">どぶろくのおすすめ12選</a>にまとめている。</p>
+        <p style="margin-top:1.4rem">強いと感じたら、氷を入れたり、炭酸水で割ったりしてもいい。12度のどぶろくを同じ量の炭酸水で割れば、6度ほどになる。割る割合や温め方は<a href="doburoku-nomikata.html">どぶろくの飲み方</a>に、いま通販で買えるものは<a href="doburoku-osusume.html">どぶろくのおすすめ12選</a>にまとめている。</p>
         <h3 class="sub-h tight">量の目安は、<span class="accent">純アルコール</span>で考える</h3>
         <p>厚生労働省の飲酒ガイドラインは、生活習慣病のリスクを高める量を、1日の純アルコールで男性40g以上、女性20g以上としている。14度のどぶろくなら、180mlで約20g。女性は、コップ1杯でこの量に届く。ただしガイドラインは、これが一人ひとりの許容量ではないこと、飲む量が少ないほどリスクは低くなるという報告もあることを、あわせて書いている。体質や体調に合わせて、少なめに楽しみたい。</p>
       </div>
@@ -5320,6 +5328,290 @@ def build_dosuu():
     return html
 
 
+# どぶろくの飲み方：造り手がすすめる飲み方（公式ページの原文で 2026-12-23 に確認。調査メモ nomikata_kura.md・nomikata_others.md）
+#   (名前, 造り手, 県, 社内リンク, 公式URL, すすめる飲み方)
+_DJ = "https://shop.djm-hosendo.co.jp/products/detail/"
+_MG = "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid="
+NOMI_COLD = [
+    ("國盛 純米どぶろく", "中埜酒造", "愛知県", "", "https://www.nakanoshuzou.jp/feature/doburoku/", "5〜10℃に冷やして、よく振ってから。大きめの氷でロックにも。炭酸水やサイダー割りも紹介"),
+    ("黒松仙醸 どぶろく", "仙醸", "長野県", "", "https://shop-senjo.jp/SHOP/senjo057.html", "泡のある酒だが、よく冷やしてから軽く振って、と案内。常温と燗には「×」の印"),
+    ("十二六 甘酸泡楽", "武重本家酒造", "長野県", "", "https://takeshige-honke.jp/doburoku/doburoku-products/", "飲む直前に冷蔵庫から出す。瓶は振らない。<a href=\"https://takeshige-honke.jp/doburoku-1/\" target=\"_blank\" rel=\"noopener\">牛乳やトマトジュースで割る</a>飲み方も紹介"),
+    ("当主が仕込む 生どぶろく", "天領酒造", "岐阜県", "", "https://www.tenryou.co.jp/product/282", "十分に冷やして、そのままかロックで。発泡するので、加温は避ける"),
+    ("どぶろく つぶつぶ", "みんなのさかぐら", "岩手県", "brand/mingura-0", _MG + "TSUBUTSUBU202604", "よく冷やして、デザート感覚で"),
+    ("いちごヨーグル", "みんなのさかぐら", "岩手県", "brand/mingura-8", _MG + "ICHIGO202605", "微発泡だが、よく冷やし、開ける前に軽く上下に混ぜるよう案内。ワイングラスで香りを楽しむのも"),
+    ("上代のどぶろく", "上代", "鳥取県", "", "https://kamidai.co.jp/pages/faq", "冷やして、もろみと上澄みを混ぜて。混ぜる前に、上澄みの味見も"),
+    ("白川郷 どぶろく仕込み", "三輪酒造", "岐阜県", "", "https://miwashuzo.co.jp/item/doburoku/", "冷やしてか、常温で。ロックも。冷凍のものは、栓を開けてから流水か冷蔵庫で解かす（お湯は使わない）"),
+    ("Sankeinishiki NAGANO", "Cultiva糸島醸造所", "福岡県", "brand/cultiva-0", "https://cultiva-sake.com/item/sankeinishiki-nagano-2025by/", "麹の割合が40%のものは、飲むときは常温で。ただし保管は冷蔵庫（4℃以下）。よく冷えた状態で、振らずに開ける"),
+]
+NOMI_WARM = [
+    ("ハッピーどぶろく", "ハッピー太郎醸造所", "滋賀県", "brewery/happy-taro", "https://happytaro.jp/doburoku/lineup/happy/", "冷やしてもよいが、おすすめは燗。思い切って60℃くらいまで"),
+    ("芳扇 桜雲", "でじま芳扇堂", "長崎県", "brand/dejima-hosendo-3", _DJ + "164", "冷酒か、40〜45度のぬるめの燗"),
+    ("芳扇 波 ピンクラベル", "でじま芳扇堂", "長崎県", "brand/dejima-hosendo-12", _DJ + "168", "冷酒、ソーダ割り、48〜50度の燗"),
+    ("芳扇 紫雲", "でじま芳扇堂", "長崎県", "brand/dejima-hosendo-1", _DJ + "28", "常温の15度から、42度ほどの燗まで"),
+    ("三原村のどぶろく", "三原村商工会", "高知県", "", "https://www.kochi-shokokai.jp/mihara/doc/doburoku/howto.html", "まずは生のままで。舌にピリッとくるのが気になる人は、40℃くらいの燗に。好みで砂糖も"),
+    ("純米大吟醸どぶろく", "にほんしゅ ほたる", "東京都", "", "http://sake-hotaru.com/doburoku/", "店では「冷や」で出し、ぬる燗もすすめる。味がまとまり、まろやかになる"),
+]
+NOMI_MIX = [
+    ("うぶ仕込み", "新橋クラフトサケ醸造所ubu", "東京都", "brand/ubu-0", "https://shinbashi-sake-ubu.com/", "そのままのほか、ビールと1:1でレモンをひとしぼり。炭酸水と1:1で、氷とレモン"),
+    ("うきうきホップ", "ハッピー太郎醸造所", "滋賀県", "brand/happy-taro-3", "https://happytaro.thebase.in/items/85440425", "トニックウォーターで割る"),
+    ("芳扇 雷雲", "でじま芳扇堂", "長崎県", "brand/dejima-hosendo-4", _DJ + "138", "冷酒、ロック、ソーダ割り、燗のどれでも"),
+    ("十二六 ライト", "武重本家酒造", "長野県", "", "https://takeshige-honke.jp/doburoku-2/", "炭酸水、牛乳、トマトジュース、ビールなどで割る"),
+    ("天領 どぶろく", "天領酒造", "岐阜県", "", "https://www.tenryou.co.jp/product/29", "ビールで割る。米の甘みに、ビールの苦みと炭酸が重なる"),
+    ("太郎右衛門", "中能登町のレシピ集", "石川県", "", "https://www.town.nakanoto.ishikawa.jp/material/files/group/4/resipi.pdf", "120mlに、おろし生姜8gとはちみつ15gを混ぜて、氷を入れる"),
+]
+
+
+def build_doburoku_nomikata():
+    # 🔴 嘘ゼロ：2026-12-23 に一次資料で作成（調査メモ: ナレッジ/記事調査_20261223/nomikata_kura.md・nomikata_others.md・nomikata_konkyo.md）
+    #   発泡する生は加温しない：天領酒造 https://www.tenryou.co.jp/product/282 ／一度開けて閉めてから混ぜる：武重・平和酒造(Makuake)・ぷくぷく醸造(PR TIMES 107087-2)
+    #   燗の時間（清酒・一合徳利）：大関 https://www.ozeki.co.jp/join/kanzake/ ・白鶴 https://www.e-hakutsuru.com/blogs/column/atsukan-renzi （瓶のまま湯せんは「大変危険」も同ページ）
+    #   突沸：NITE https://www.nite.go.jp/jiko/chuikanki/kyouzai/renji.html ／燗は酔いが早い：月桂冠 drink03・菊水 kanzake
+    #   割合：仙醸 https://www.senjyo.co.jp/dobucol/ ・UBU 公式・中央会「にごり酒ミルク」https://japansake.or.jp/sake/enjoy-sake/how-to-drink-sake/ ・菊水 https://kikusui-tsushin.com/20191207-568-recipe/
+    #   牛乳は酸で固まる：日本乳業協会 https://nyukyou.jp/dairyqa/2107_050_285/ ／直前の混和：酒税法43条10項・施行令50条13項、漬け込みは20度以上：国税庁 https://www.nta.go.jp/taxes/sake/qa/06/32.htm
+    #   🔴 書かないこと：「必ずよく振る」「絶対に振らない」／「生は燗NG」「どぶろくは燗もOK」の一般化／燗の時間をどぶろくの公式の目安として／牛乳で必ず固まる／健康効果／煮ればアルコールが飛ぶ／
+    #     木花ストロベリーショコラの熱燗・nondo の割り水燗・土浦のソーダ割り（いずれも原文未確認）／平和酒造のロック・ハッピー太郎のビール1:1（取扱店の文）／中能登の「2〜3倍に薄める」（甘酒の話）／舞桜（あら漉し）／どむろく（清酒）
+    def _rows(items):
+        out = ""
+        for nm, maker, pref, link, url, how in items:
+            kura = f'<a href="../{link}.html">{"蔵" if link.startswith("brewery") else "銘柄"}ページ</a>' if link else ""
+            out += (f'            <tr><td class="nm">{nm}<span class="cmp-sub"><span class="mr">{maker}</span><span class="pf">{pref}</span></span></td>'
+                    f'<td class="hw">{how}<span class="src"><a href="{url.replace("&", "&amp;")}" target="_blank" rel="noopener">公式</a>{kura}</span></td></tr>\n')
+        return out
+
+    n = len(NOMI_COLD) + len(NOMI_WARM) + len(NOMI_MIX)
+    tables = ""
+    for lab, desc, items in (("冷やして・常温で", "いちばん多いすすめ方。まずはここから", NOMI_COLD),
+                             ("温めて", "燗をすすめたり、案内したりしているもの", NOMI_WARM),
+                             ("割って", "割り方まで書いているもの", NOMI_MIX)):
+        tables += f"""      <h3 class="ds-h">{lab}<span>{desc}</span></h3>
+      <table class="ds">
+        <thead><tr><th>銘柄</th><th>すすめている飲み方</th></tr></thead>
+        <tbody>
+{_rows(items)}        </tbody>
+      </table>
+"""
+
+    def _mix(a, b, other=0):  # 12度のどぶろくを a:b で割ったときの度数
+        return (12 * a + other * b) / (a + b)
+
+    assert round(_mix(1, 1)) == 6 and round(_mix(8, 2)) == 10 and round(_mix(7, 3)) == 8 and _mix(1, 1, 5) == 8.5
+
+    body = f"""
+<style>
+.ds {{ width:100%; max-width:820px; border-collapse:collapse; font-size:.9rem; margin:0 0 1.6rem; table-layout:fixed; }}
+.ds th {{ font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:700; font-size:.72rem; letter-spacing:.06em; text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); color:var(--ink); }}
+.ds td {{ padding:.7rem .5rem; border-bottom:1px solid var(--line-soft); vertical-align:top; line-height:1.7; }}
+.ds th:nth-child(1) {{ width:36%; }}
+.ds .nm {{ font-family:'Shippori Mincho',serif; color:var(--ink); }}
+.ds .hw {{ color:var(--ink-soft); }}
+.ds a {{ color:inherit; text-decoration:none; border-bottom:1px solid var(--line-soft); }}
+.ds a:hover {{ color:var(--accent); }}
+.ds .src {{ display:block; margin-top:.2rem; font-size:.78rem; }}
+.ds .src a {{ color:var(--accent); margin-right:1.1em; white-space:nowrap; }}
+.ds .mr {{ margin-right:.5em; }} .ds .pf {{ display:inline-block; white-space:nowrap; }}
+.ds-h {{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.12rem; max-width:820px; margin:1.8rem 0 .5rem; }}
+.ds-h span {{ display:block; font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:400; font-size:.82rem; color:var(--ink-mute); margin-top:.2rem; }}
+@media (max-width:600px){{ .ds {{ font-size:.86rem; }} .ds th:nth-child(1) {{ width:40%; }} .ds td, .ds th {{ padding-left:.25rem; padding-right:.25rem; }} .section-meta__rule {{ flex-basis:100%; }} }}
+</style>
+  <div class="article">
+
+    <section class="section">
+{section_meta("01", "ANSWER / どぶろくの飲み方")}
+      <div class="prose">
+        <p class="lead">どぶろくは、まず<span class="accent">よく冷やして、そのまま</span>。味を知ってから、混ぜ方を変える、温める、割る、と広げていくのがいい。</p>
+        <ul class="answer-list">
+          <li><strong>はじめの一杯</strong>　冷蔵庫でよく冷やし（5〜10℃くらい）、小さめの器で。</li>
+          <li><strong>混ぜる？</strong>　振らずに開けて、ガスを抜き、閉め直してからゆっくり逆さに。混ぜるととろりと濃く、上澄みだけならすっきり。</li>
+          <li><strong>温める？</strong>　蔵が燗（かん。温めて飲むこと）をすすめているものだけ。40℃くらいのぬる燗から。</li>
+          <li><strong>割る？</strong>　炭酸水、ビール、牛乳は、どぶろくと1:1から。割るのは飲む直前に。</li>
+          <li><strong>つまみは？</strong>　揚げ物、甘辛い肉、チーズ、スパイスのきいた料理。</li>
+        </ul>
+        <p style="margin-top:1.4rem">ただし、同じどぶろくでも、蔵によってすすめ方は正反対のことがある。<strong>「燗がおすすめ」という蔵もあれば、「加温は避けて」という蔵もある</strong>。最後に従うのは、手元の瓶の表示だ。造り手ごとのすすめ方は、下の<a href="#list">一覧</a>にまとめた。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="mix">
+{section_meta("02", "HOW TO MIX / 混ぜ方と上澄み")}
+      <div class="prose">
+        <h2 class="sub-h">振る前に、<span class="accent">発泡するか</span>を確かめる。</h2>
+        <p>瓶を立てておくと、米や麹が底に沈み、上には澄んだ部分ができる。どぶろくは、これを混ぜて飲むことが多い。ただ、瓶の中でガスが生きているものを振ると、開けたときに噴き出す。</p>
+        <p>「活性」「発泡」「開栓注意」「生」といった表示があれば、発泡するつもりで扱う。火入れ（加熱）をしたものでも、発泡することがある。<strong>もらいもので表示を見てもわからないときは、発泡するものとして開ければ安心だ</strong>。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th></th><th>発泡するもの</th><th>発泡しないもの</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">開ける前</td><td data-label="発泡する">よく冷やして、立てておく。振らない</td><td data-label="発泡しない">冷やしておく</td></tr>
+            <tr><td class="nm">混ぜ方</td><td data-label="発泡する">栓を少しずつ緩めてガスを抜き、閉め直してから、ゆっくり逆さにする</td><td data-label="発泡しない">瓶を傾けるか、振って混ぜる</td></tr>
+            <tr><td class="nm">温める</td><td data-label="発泡する">蔵が燗をすすめているものだけ。先にガスを抜く</td><td data-label="発泡しない">蔵が燗をすすめているものを、ぬる燗から</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">武重本家酒造・平和酒造・ぷくぷく醸造・天領酒造・中埜酒造などの公式の案内をもとに saketto がまとめたもの。</p>
+      <div class="prose" style="margin-top:1.8rem">
+        <p>例外もある。仙醸のどぶろくや、みんなのさかぐらの微発泡「いちごヨーグル」は、泡のある酒だが、軽く振る、上下に混ぜる、と案内している。<strong>瓶に手順が書いてあれば、それがいちばん確か</strong>だ。</p>
+        <h3 class="sub-h tight">噴き出さない<span class="accent">開け方</span></h3>
+        <ul class="answer-list">
+          <li><strong>1．冷やす</strong>　冷蔵庫に立てて、よく冷やす。開けるのは流しの上で。ボウルとふきんがあると安心だ。</li>
+          <li><strong>2．少しだけ緩める</strong>　泡が上がってきたら、すぐ閉める。落ち着くまで待つ。</li>
+          <li><strong>3．繰り返す</strong>　泡が上がらなくなるまで、緩めては閉める。20分以上かかることもある。</li>
+          <li><strong>4．混ぜる</strong>　栓を閉め、ゆっくり逆さにして戻す。もう一度、少しずつ開けて注ぐ。</li>
+        </ul>
+        <p style="margin-top:1.4rem">栓にガス抜きの穴が開いている瓶もある。逆さにするときは、穴を指でふさぐ。</p>
+        <h3 class="sub-h tight">上澄みは、<span class="accent">混ぜる前の一口</span>で</h3>
+        <p>一本で味の違いを楽しむなら、順番がある。</p>
+        <ul class="answer-list">
+          <li><strong>1．上澄みだけ</strong>　混ぜずに、少しだけ静かに注ぐ。さらりとして、すっきりした味。</li>
+          <li><strong>2．混ぜて</strong>　底の米をなじませてから注ぐ。とろみが出て、米の甘みが前に出る。</li>
+          <li><strong>3．好みの濃さで</strong>　二杯目からは、気に入った濃さで飲む。</li>
+        </ul>
+        <p style="margin-top:1.4rem">鳥取県の造り手、上代（かみだい）も、混ぜる前に上澄みをおちょこに少し取って味見することをすすめている。粒の舌ざわりが気になる人も、混ぜずに上澄みから飲むといい。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="warm">
+{section_meta("03", "HOW TO WARM / 温め方と温度")}
+      <div class="prose">
+        <h2 class="sub-h">温めるなら、<span class="accent">40℃くらい</span>から。</h2>
+        <p>燗をすすめる蔵の温度は、40℃くらいから60℃くらいまでと幅がある。はじめてなら低いほうから試して、好みで上げていく。瓶を開けるときは、必ず冷えた状態で。ガスを抜いてから器に移して温める。東京・神田の「にほんしゅ ほたる」は、自分の店のどぶろくについて、少し熱を加えると味がまとまり、まろやかになると書いている。</p>
+        <h3 class="sub-h tight">湯せんの<span class="accent">手順</span></h3>
+        <ul class="answer-list">
+          <li><strong>1．器に移す</strong>　徳利や、耐熱のマグカップへ。瓶のまま湯につけない。温まるとふくらむので、口いっぱいまで入れない。</li>
+          <li><strong>2．湯を沸かして、火を止める</strong>　火にかけたまま温めない。</li>
+          <li><strong>3．酒の高さまで湯につける</strong>　一合（180ml）で、ぬる燗なら2分半、熱めなら3分ほどが目安。</li>
+          <li><strong>4．混ぜて、温度を見る</strong>　箸などで底から混ぜる。40℃は、ぬるめのお風呂くらい。</li>
+        </ul>
+        <p style="margin-top:1.4rem">時間は、大関や白鶴が日本酒について示している目安だ。どぶろくの時間を公式に示した資料は見つからなかった。時間はあくまで目安にして、温度計か、器を触った感じで確かめる。</p>
+        <h3 class="sub-h tight">電子レンジは、<span class="accent">短く、混ぜながら</span></h3>
+        <p>レンジで温めるなら、レンジ対応の、口の広いカップに移して、先に混ぜておく。日本酒一合の目安は、500Wで1分以内（大関）。20秒ほどで一度取り出して混ぜ（菊水酒造）、足りなければ様子を見ながら短く足す。</p>
+        <p>製品評価技術基盤機構（NITE）は、<strong>酒やとろみのあるものは、急に沸騰して飛び散りやすい</strong>と注意を呼びかけている。どぶろくは、その両方にあてはまる。熱くしすぎたときは、2分以上おいてから取り出す。</p>
+        <h3 class="sub-h tight">温めないほうが<span class="accent">いいもの</span></h3>
+        <p>天領酒造は、発泡する生どぶろくについて「常温放置や加温は避けてください」と書いている。温度が上がると発酵が進み、容器の中の圧力が高まるとも説明している。一方で高知県の三原村は、同じ生酒でも、舌にピリッとくるのが気になる人には40℃くらいの燗を案内している。<strong>生か火入れかだけでは決められないので、蔵が燗をすすめているかを見る</strong>。書いていなければ、冷やして飲むのが安心だ。</p>
+        <p>もうひとつ、日本酒では、人肌くらいに温めると酔いが早めに回るとされている（月桂冠）。冷たいときより、ゆっくり飲む。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="wari">
+{section_meta("04", "HOW TO SPLIT / 割り方と割合")}
+      <div class="prose">
+        <h2 class="sub-h">迷ったら、<span class="accent">1:1</span>。</h2>
+        <p>1:1は、同じ量ずつということ。どぶろく60mlなら、炭酸水も60ml。造り手や酒造組合が公表している割合を並べた。濃いと感じたら、割り材を少しずつ足せばいい。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>割り材</th><th>割合</th><th>できあがり</th><th>出どころ</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">炭酸水</td><td data-label="割合">どぶろく1：炭酸水1</td><td data-label="できあがり">12度なら約6度に</td><td data-label="出どころ">仙醸、新橋のubu。氷やレモンを添えて</td></tr>
+            <tr><td class="nm">ビール</td><td data-label="割合">どぶろく1：ビール1</td><td data-label="できあがり">12度なら約8〜9度に</td><td data-label="出どころ">新橋のubu。レモンをひとしぼり</td></tr>
+            <tr><td class="nm">牛乳</td><td data-label="割合">どぶろく1：牛乳1</td><td data-label="できあがり">12度なら約6度に</td><td data-label="出どころ">日本酒造組合中央会（にごり酒のレシピ）。氷を入れて</td></tr>
+            <tr><td class="nm">飲むヨーグルト</td><td data-label="割合">どぶろく1：ヨーグルト1</td><td data-label="できあがり">12度なら約6度に</td><td data-label="出どころ">菊水酒造（にごり酒のレシピ）</td></tr>
+            <tr><td class="nm">フルーツジュース</td><td data-label="割合">どぶろく7：ジュース3</td><td data-label="できあがり">12度なら約8度に</td><td data-label="出どころ">仙醸。グレープフルーツやパイナップルなど</td></tr>
+            <tr><td class="nm">カルピスの原液</td><td data-label="割合">どぶろく8：原液2</td><td data-label="できあがり">12度なら約10度に</td><td data-label="出どころ">仙醸。氷を入れて</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">できあがりの度数は saketto の計算（ビールは5度として）。仙醸のどぶろくは6度なので、同じ割合でもさらに軽くなります。にごり酒は、もろみ（米と麹を発酵させたもの）を粗くこした日本酒です。</p>
+      <div class="prose" style="margin-top:1.8rem">
+        <p>割合は書かれていないが、トニックウォーター（ハッピー太郎醸造所）、サイダー（中埜酒造）、トマトジュース（武重本家酒造）をすすめる造り手もいる。お湯割りと豆乳割りは、今回確かめた範囲では、どぶろくの造り手のすすめが見つからなかった。温かく飲みたいなら、燗をすすめている銘柄を選ぶのが確かだ。</p>
+        <h3 class="sub-h tight">牛乳で割ると、<span class="accent">とろみ</span>が出ることがある</h3>
+        <p>牛乳のたんぱく質には、酸性になると固まる性質がある（日本乳業協会）。どぶろくにも酸味があるので、混ぜるととろみや小さなかたまりが出ることがあると考えられる。よく冷やしたものどうしを飲む直前に混ぜて、早めに飲みきる。</p>
+        <h3 class="sub-h tight">割るのは<span class="accent">飲む直前</span>。漬け込みはしない</h3>
+        <p>自分で飲むために、飲む直前に割るのは、酒税法でも認められている。気をつけたいのは、<strong>どぶろくに果物を漬けて置いておくこと</strong>。家庭で梅酒のような漬け込みができるのは、アルコール分20度以上の酒に限られる（国税庁）。どぶろくは20度に届かないので、果物はグラスに注いでから入れる。くわしくは<a href="doburoku-jikasei.html">どぶろくを家で作ると違法？</a>へ。</p>
+        <p>割ると飲みやすくなるが、入っているアルコールの量は減らない。何杯飲んだかではなく、使ったどぶろくの量で数える。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="list">
+{section_meta("05", "LIST / 蔵と産地がすすめる飲み方")}
+      <div class="prose">
+        <h2 class="sub-h">蔵と産地がすすめる、<span class="accent">{n}の飲み方</span>。</h2>
+        <p>造り手や産地が、公式ページで自分たちのどぶろくについて書いている飲み方だけを集めた。同じ「どぶろく」でも、これだけ違う。</p>
+        <p>常温や燗をすすめる酒も、<strong>瓶を開けるときはよく冷やしておく</strong>。温度を上げるのは、器に注いでから。</p>
+      </div>
+{tables}      <p class="pick-imgnote">2026年12月23日に各公式ページで確認し、saketto が要約しました。売り切れや季節限定のものも含みます。「銘柄ページ」「蔵ページ」は saketto の紹介ページです。</p>
+    </section>
+{divider()}
+    <section class="section" id="food">
+{section_meta("06", "FOOD / 合うつまみと料理")}
+      <div class="prose">
+        <h2 class="sub-h">味の濃い料理が、<span class="accent">よく合う</span>。</h2>
+        <p>造り手がすすめる料理を並べると、味のしっかりしたものが多い。かっこの中は、すすめている造り手だ。</p>
+        <ul class="answer-list">
+          <li><strong>揚げ物</strong>　鶏の唐揚げ、海老の天ぷら（天領酒造）。とんかつ（<a href="../brand/cultiva-1.html">Cultiva糸島醸造所</a>）。平和酒造は、揚げ物にソースのように合わせる楽しみ方を紹介している。</li>
+          <li><strong>甘辛い肉</strong>　焼肉（ハッピー太郎醸造所、仙醸）、豚の生姜焼き（天領酒造）。</li>
+          <li><strong>チーズ・生ハム</strong>　チーズ、シチュー（中埜酒造）。生ハム、ソーセージ（三輪酒造）。</li>
+          <li><strong>スパイス</strong>　スパイスカレー（ハッピー太郎醸造所の<a href="../brand/happy-taro-7.html">オリエンタルホエイ</a>）、麻婆豆腐（<a href="../brand/cultiva-2.html">Cultiva糸島醸造所</a>）。</li>
+          <li><strong>いつもの和食</strong>　おでん、蕎麦、魚料理（上代）。味噌田楽、漬け物、焼き魚（武重本家酒造）。</li>
+          <li><strong>食後に</strong>　甘いどぶろくは、それだけでデザートになる。八朔を使ったどぶろくに、チョコレートやチーズケーキをすすめる蔵もある（ハッピー太郎醸造所）。</li>
+        </ul>
+        <p style="margin-top:1.4rem">買ってきたもので手軽に済ませるなら、唐揚げかクリームチーズあたりから試すのがおすすめだ。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="nokori">
+{section_meta("07", "TIPS / 飲みにくいとき・余ったとき")}
+      <div class="prose">
+        <h2 class="sub-h">苦手だと思ったら、<span class="accent">上澄み、氷、割る</span>。</h2>
+        <ul class="answer-list">
+          <li><strong>どろっとして重い、粒が気になる</strong>　混ぜずに、上澄みを静かに注ぐ。大きめの氷を入れてロックにしても、すっきりする。</li>
+          <li><strong>酸っぱい</strong>　はちみつやジュースで甘みを足す。</li>
+          <li><strong>甘すぎる</strong>　炭酸水で割って、レモンをしぼる。</li>
+          <li><strong>アルコールが強い</strong>　炭酸水か牛乳で割る。はじめから<a href="doburoku-dosuu.html">度数の低いどぶろく</a>を選ぶ手もある。</li>
+        </ul>
+        <h3 class="sub-h tight">余ったら、冷蔵庫へ。<span class="accent">料理</span>にも</h3>
+        <p>飲み残しは、栓の裏についた米を取り、栓を閉めて冷蔵庫に立てておく。ガス抜きの穴がある栓は、穴が詰まっていないかも見る。開けたあとの日数は蔵によって違うが、上代は約1週間を目安に飲みきるようすすめている。</p>
+        <p>それでも飲みきれないときは、料理に使える。石川県中能登町の公式ページには、味噌汁やキムチ鍋、豚のステーキに使っておいしくなった、というモニターの声が載っている。武重本家酒造は、寒天で固めてデザートにする食べ方を紹介している。加熱してもアルコールが残ることがあるので、お酒を飲めない人や子ども、運転する人には出さないでほしい。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="faq">
+{section_meta("08", "FAQ / 飲み方についてのよくある質問")}
+      <div class="prose">
+        <h2 class="sub-h tight">どぶろくは振ってから飲むのですか。</h2>
+        <p>銘柄によります。「國盛 純米どぶろく」のように、よく振ってから、と案内するものもあります。発泡するものは、振ると噴き出すおそれがあるので、瓶に「振って」と書いていなければ、振らずに開けてください。ガスを抜き、栓を閉めてから、ゆっくり逆さにして混ぜます。</p>
+        <h2 class="sub-h tight">どぶろくは熱燗にできますか。</h2>
+        <p>蔵がすすめているものなら、できます。熱燗は50℃くらいのことで、でじま芳扇堂の「芳扇 波 ピンクラベル」は48〜50度、ハッピー太郎醸造所の「ハッピーどぶろく」は60℃くらいの燗をすすめています。天領酒造の生どぶろくのように、温めるのを避けるよう書いているものもあるので、先に瓶の表示や蔵の案内を確かめてください。</p>
+        <h2 class="sub-h tight">白川郷のどぶろくは、どう飲むのがおすすめですか。</h2>
+        <p>三輪酒造（岐阜県大垣市）の「白川郷」には何種類もあるので、まずラベルの名前を確かめてください。「純米にごり酒」は、もろみを網でこしたにごり酒（日本酒）で、10℃前後に冷やすか、ロックがすすめられています。こさずに造るどぶろくは「どぶろく仕込み」で、よく冷やしてか、常温で。冷凍で届いたものは、必ず栓を開けてから、流水か冷蔵庫で解かします。お湯は使いません。なお、白川村の「どぶろく祭」でふるまわれるどぶろくは、これらとは別に神社が造るものです。</p>
+        <h2 class="sub-h tight">どんなグラスで飲めばいいですか。</h2>
+        <p>決まりはありません。みんなのさかぐらは、香りを楽しむならワイングラスもすすめています。上代は、お気に入りのお猪口で、と案内しています。器の選び方は<a href="nomikata.html">クラフトサケの飲み方・楽しみ方</a>にまとめています。</p>
+        <h2 class="sub-h tight">米の粒は食べてもいいのですか。</h2>
+        <p>はい。どぶろくは、もろみ（米と麹を発酵させたもの）をこさない酒なので、米や麹の粒が入っています。粒ごと味わうのがどぶろくらしさです。</p>
+        <h2 class="sub-h tight">どれくらいの量を飲むのがいいですか。</h2>
+        <p>度数は11〜14度が多く、日本酒より少し軽いくらいです。14度なら、180mlで純アルコールは約20g。厚生労働省は、生活習慣病のリスクを高める量を、1日に男性40g以上、女性20g以上としています。小さめの器で、水を飲みながらゆっくりどうぞ。銘柄ごとの度数は<a href="doburoku-dosuu.html">どぶろくの度数は何度？</a>で紹介しています。</p>
+        <div class="callout">
+          <div class="callout__label">楽しむ前に</div>
+          <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
+        </div>
+        <div class="readmore">
+          <a href="doburoku-osusume.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">どぶろくのおすすめ12選</div>
+          </a>
+          <a href="nomikata.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">クラフトサケの飲み方・楽しみ方</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+"""
+    html = page_head("どぶろくの飲み方 混ぜ方・温め方・割る割合と、合うつまみ",
+                     f"どぶろくは、まずよく冷やしてそのまま。噴き出さない開け方と混ぜ方、上澄みの楽しみ方、湯せんとレンジの温め方、炭酸水・ビール・牛乳で割る割合、合うつまみまで。造り手や産地が公式にすすめる{n}の飲み方の一覧つきです。",
+                     "/guide/doburoku-nomikata.html", "article")
+    html += masthead(article_masthead_label("doburoku-nomikata"), "A Field Guide")
+    html += article_crumbs("doburoku-nomikata")
+    html += hero(
+        article_eyebrow("doburoku-nomikata"),
+        'どぶろくの、<br><span class="accent">飲み方</span>。',
+        f"まずはよく冷やして、そのまま。混ぜ方と上澄み、温め方、割る割合、合うつまみを、造り手や産地がすすめる{n}の飲み方とあわせてまとめた。")
+    html += body
+    html += footer()
+    return html
+
+
 def main():
     OUT_DIR.mkdir(exist_ok=True)
     (OUT_DIR / "index.html").write_text(build_index(), encoding="utf-8")
@@ -5333,6 +5625,7 @@ def main():
     (OUT_DIR / "doburoku-hozon.html").write_text(build_hozon(), encoding="utf-8")
     (OUT_DIR / "doburoku-jikasei.html").write_text(build_jikasei(), encoding="utf-8")
     (OUT_DIR / "doburoku-dosuu.html").write_text(build_dosuu(), encoding="utf-8")
+    (OUT_DIR / "doburoku-nomikata.html").write_text(build_doburoku_nomikata(), encoding="utf-8")
     (OUT_DIR / "doburoku-tokku.html").write_text(build_tokku(), encoding="utf-8")
     (OUT_DIR / "makkori-amazake.html").write_text(build_makkori(), encoding="utf-8")
     (OUT_DIR / "craftsake-award.html").write_text(build_craftsake_award(), encoding="utf-8")

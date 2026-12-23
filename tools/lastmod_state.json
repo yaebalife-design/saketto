@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-23",
-  "hash": "e35a629410ad097bfa150358836f285a"
+  "hash": "8957cb2278c3b3fafc9d8d3bf87b1188"
  },
  "/about": {
   "date": "2026-12-11",
@@ -993,7 +993,7 @@
  },
  "/guide/": {
   "date": "2026-12-23",
-  "hash": "4d47ec8cc945d7d711d748fa097afdb0"
+  "hash": "76f7b8474213d17e45336f6dfe0c4218"
  },
  "/guide/craftsake-award": {
   "date": "2026-12-10",
@@ -1005,23 +1005,27 @@
  },
  "/guide/doburoku": {
   "date": "2026-12-23",
-  "hash": "88cb8b007959fbc50b86e64343d4b68f"
+  "hash": "74d84e69d82ef9cd2e6aa46b84463e43"
  },
  "/guide/doburoku-dosuu": {
   "date": "2026-12-23",
-  "hash": "ae883deac673eb851f334097c253e719"
+  "hash": "08655344aba706d38622e788b6cd8fd6"
  },
  "/guide/doburoku-hozon": {
-  "date": "2026-12-10",
-  "hash": "f1c46f8c3bfbe541e1f1bc12b6b1901b"
+  "date": "2026-12-23",
+  "hash": "69e708c9c9e5a3832e3ef2fd8bce39bc"
  },
  "/guide/doburoku-jikasei": {
   "date": "2026-12-23",
   "hash": "651d57cfe366c9064b04e699383d903b"
  },
+ "/guide/doburoku-nomikata": {
+  "date": "2026-12-23",
+  "hash": "7db6085c35ee3134f7aa7fa2f25eda3e"
+ },
  "/guide/doburoku-osusume": {
   "date": "2026-12-23",
-  "hash": "ddf17cb4dc35986b742db9c3ae7c9c7c"
+  "hash": "443d596d13d56b4d1f66809787bf4a87"
  },
  "/guide/doburoku-tokku": {
   "date": "2026-12-23",
@@ -1060,8 +1064,8 @@
   "hash": "900a823c3347783b15b7abf710ed8ea5"
  },
  "/guide/nomikata": {
-  "date": "2026-12-10",
-  "hash": "e72d80d51cf9fcd361e53005bdccbea1"
+  "date": "2026-12-23",
+  "hash": "f10c5c7176963d796d0694c31dd4f077"
  },
  "/guide/osusume": {
   "date": "2026-12-10",
