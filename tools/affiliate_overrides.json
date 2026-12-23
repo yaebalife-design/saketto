@@ -905,6 +905,150 @@
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
   },
+  "sakenova:3": {
+    "name": "Brew Note 003 APPLE&TOBISHIMA KANZO",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "sakenova:4": {
+    "name": "Brew Note 004 ROSEMARY",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "sakenova:5": {
+    "name": "Brew Note 005 HONEY#2",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "sakenova:6": {
+    "name": "Brew Note 007 Tobishima kanzo & HONEY",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "sakenova:7": {
+    "name": "Brew Note 008 WATERMELON",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "sakenova:8": {
+    "name": "新山 生酒",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "sakenova:9": {
+    "name": "粒彩 RYUSAI",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "sakenova:10": {
+    "name": "双果 SOUKA",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
+  },
   "linne:0": {
     "name": "800 大麦",
     "amazon": {
@@ -973,6 +1117,96 @@
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
+  },
+  "linne:3": {
+    "name": "800 米〈心拍〉",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "linne:4": {
+    "name": "800 薩摩芋",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "linne:5": {
+    "name": "800 栗 -2025-",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "linne:6": {
+    "name": "800 大麦 樽熟成",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "linne:7": {
+    "name": "800 栗 Underground",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
   },
   "amanosato:0": {
     "name": "在る 緒奏（しょそう）720ml",
@@ -1471,6 +1705,78 @@
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
   },
+  "dejima-hosendo:13": {
+    "name": "芳扇 叢雲 2025BY（無農薬雄町）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は出ず。楽天は検索が503で未確認、Amazonは未確認"
+  },
+  "dejima-hosendo:14": {
+    "name": "芳扇 峰雲 2025BY（無農薬山田錦）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
+  },
+  "dejima-hosendo:15": {
+    "name": "芳扇 波 内田亀の尾",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
+  },
+  "dejima-hosendo:16": {
+    "name": "芳扇 波 二夏越熟成（レイホウ）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
+  },
   "cultiva:0": {
     "name": "Sankeinishiki NAGANO 2025BY",
     "amazon": {
@@ -1539,6 +1845,78 @@
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
+  },
+  "cultiva:3": {
+    "name": "Sankeinishiki NAGANO 2025BY -Koji Ratio 20-",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
+  },
+  "cultiva:4": {
+    "name": "Omachi NAGANO 2025BY",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は出ず。楽天は検索が503で未確認、Amazonは未確認"
+  },
+  "cultiva:5": {
+    "name": "Omachi HOPPED DOBUROKU ホップ雄町",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は出ず。楽天は検索が503で未確認、Amazonは未確認"
+  },
+  "cultiva:6": {
+    "name": "BATON TOUCH No.16 AKEBONO DOBUROKU（アケボノどぶろく）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
   },
   "ine-to-agave:0": {
     "name": "稲とアガベ CRAFT series",
@@ -2208,6 +2586,94 @@
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
   },
+  "heiroku:6": {
+    "name": "Re:vive 無涯",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "Re:vive 無涯"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": {
+      "rakuten": "2026-12-23 「Re:vive 無涯」の上位1位に「【岩手県紫波・平六醸造】Re:vive 無涯（むがい) 720ml」（酒のみずさと屋）。商品ページをheadlessで開き720ml・購入手続きボタンを確認",
+      "yahoo": "2026-12-23 「Re:vive 無涯」で0件",
+      "amazon": "未確認（2026-12-23 は楽天・Yahoo!のみ検索）"
+    }
+  },
+  "heiroku:7": {
+    "name": "Re:vive 空我",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "Re:vive 空我"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": {
+      "rakuten": "2026-12-23 「Re:vive 空我」の上位1位に「【岩手県紫波・平六醸造】【クラフトサケ】Re:vive 空我（くうが) 720ml」（酒のみずさと屋）。商品ページをheadlessで開き720ml・購入手続きボタンを確認",
+      "yahoo": "2026-12-23 「Re:vive 空我」で0件",
+      "amazon": "未確認（2026-12-23 は楽天・Yahoo!のみ検索）"
+    }
+  },
+  "heiroku:8": {
+    "name": "layer モモ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "平六醸造 layer モモ"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": {
+      "rakuten": "2026-12-23 「平六醸造 layer モモ」の上位1位に「【岩手県紫波・平六醸造】【クラフトサケ】「layer レイヤー モモ」 720ml」（酒のみずさと屋）。商品ページをheadlessで開き720ml・購入手続きボタンを確認",
+      "yahoo": "2026-12-23 「平六醸造 layer モモ」で該当なし",
+      "amazon": "未確認（2026-12-23 は楽天・Yahoo!のみ検索）"
+    }
+  },
+  "heiroku:9": {
+    "name": "layer キウイ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "平六醸造 layer キウイ"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "平六醸造 layer キウイ",
+      "product_url": null
+    },
+    "_check_20261223": {
+      "rakuten": "2026-12-23 「平六醸造 layer キウイ」の上位1位に「平六醸造 layer レイヤー キウイ 生酒 クラフトサケ 720ml」（地酒の三重 sake-mie）。商品ページをheadlessで開き購入手続きボタンを確認",
+      "yahoo": "2026-12-23 「平六醸造 layer キウイ」の上位1位に同名商品（jizake-mie・2,530円・InStock）。商品ページをheadlessで開き720ml・カートに入れるボタンを確認",
+      "amazon": "未確認（2026-12-23 は楽天・Yahoo!のみ検索）"
+    }
+  },
   "pukupuku:0": {
     "name": "#plot 酵母無添加 ホップサケ",
     "amazon": {
@@ -2587,6 +3053,24 @@
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（「とおの どぶろく」は別の蔵（宮守川上流生産組合）の遠野どぶろくのセット品と書籍だけ。「火入れ」付きは0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
+  },
+  "nondo:9": {
+    "name": "権化 PEAT",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
   },
   "yamane:0": {
     "name": "やまねのみのり（茶Ver.）",
@@ -2983,6 +3467,294 @@
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
+  },
+  "hakutsuru-sakecraft:9": {
+    "name": "HAKUTSURU SAKE CRAFT No.8",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:10": {
+    "name": "HAKUTSURU SAKE CRAFT No.9",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:11": {
+    "name": "HAKUTSURU SAKE CRAFT No.10",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:12": {
+    "name": "HAKUTSURU SAKE CRAFT No.11",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:13": {
+    "name": "HAKUTSURU SAKE CRAFT No.12",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:14": {
+    "name": "HAKUTSURU SAKE CRAFT No.13",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:15": {
+    "name": "HAKUTSURU SAKE CRAFT No.14",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:16": {
+    "name": "HAKUTSURU SAKE CRAFT No.16",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:17": {
+    "name": "HAKUTSURU SAKE CRAFT No.17",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:18": {
+    "name": "HAKUTSURU SAKE CRAFT No.18",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:19": {
+    "name": "HAKUTSURU SAKE CRAFT No.19",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:20": {
+    "name": "HAKUTSURU SAKE CRAFT No.20",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:21": {
+    "name": "HAKUTSURU SAKE CRAFT No.21",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:22": {
+    "name": "HAKUTSURU SAKE CRAFT No.22",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:23": {
+    "name": "HAKUTSURU SAKE CRAFT No.23",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
+  },
+  "hakutsuru-sakecraft:24": {
+    "name": "HAKUTSURU SAKE CRAFT No.24",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 新規追加。マーケットの出品は未確認（蔵直販・限定品）"
   },
   "ine-to-agave:8": {
     "name": "交酒 花風",
@@ -3532,6 +4304,24 @@
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
   },
+  "happy-taro:14": {
+    "name": "something happy たぶん、恋。",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
+  },
   "lagoon:8": {
     "name": "翔空 森のSAKE クロモジ",
     "amazon": {
@@ -3629,6 +4419,82 @@
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（出たのは「酔いどれイチゴ 槽絞り生」で、未搾りのドブロク版とは別商品）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
+  },
+  "lagoon:12": {
+    "name": "翔空 酔いどれブドウ2026 槽搾り生",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
+  },
+  "lagoon:13": {
+    "name": "翔空 酔いどれブドウ2026 ドブロク",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
+  },
+  "lagoon:14": {
+    "name": "翔空 HOP SAKE ほっぺ てっぺん 創業５周年記念酒",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "翔空 ほっぺ てっぺん",
+      "product_url": null
+    },
+    "_check_20261223": {
+      "rakuten": "2026-12-23 「翔空 HOP SAKE ほっぺ てっぺん」で通常の『HOP SAKE ほっぺ』だけが出て、てっぺんは出ず",
+      "yahoo": "2026-12-23 「翔空 ほっぺ てっぺん」の上位1位に「LAGOON BREWERY創業5周年記念酒 翔空 HOP SAKE ほっぺ てっぺん 720ml」（kojimaya-jizake・4,290円・InStock）。商品ページをheadlessで開き720ml・カートに入れるボタンを確認",
+      "amazon": "未確認（2026-12-23 は楽天・Yahoo!のみ検索）"
+    }
+  },
+  "lagoon:15": {
+    "name": "翔空 SAKEマルゲリータ Amber",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
   },
   "konohanano:4": {
     "name": "HAZY SAKE",
@@ -3821,6 +4687,24 @@
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
     }
+  },
+  "amanosato:7": {
+    "name": "在る 秋暁（しゅうぎょう）500ml",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
   },
   "konohanano:9": {
     "name": "Daiginjo Method",

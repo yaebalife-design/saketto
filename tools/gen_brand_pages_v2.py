@@ -107,7 +107,9 @@ def structural_signals(detail, brand):
         dbody -= 0.08
         why.append(f"精米歩合{polish:.0f}%（よく磨いた淡麗方向）")
     # 燗を勧める酒は、冷やして飲む酒より厚みのある設計であることが多い
-    if any(k in temp for k in ("燗", "熱燗", "ぬる燗")):
+    # 「燗 ×」「燗×」は勧めていない（LINNÉ 800 大麦 樽熟成）
+    _temp_ok = re.sub(r"(?:熱燗|ぬる燗|燗)\s*[：:]?\s*[×✕✖]", "", temp)
+    if any(k in _temp_ok for k in ("燗", "熱燗", "ぬる燗")):
         dbody += 0.10
         why.append("燗を勧める設計")
     # 果実の副原料は甘さと華やかさに寄る
@@ -214,6 +216,8 @@ PURCHASE_WHERE = {
     "iyasaka": "公式オンラインストアのほか、新潟県内外の酒販店で扱いがあります（蔵の取扱店一覧）。",
     "mingura": "大船渡の醸造所の店頭、魚の駅、公式オンラインショップで販売しています。",
     "hajimari": "公式オンラインショップのほか、紫波町・盛岡・仙台・東京の取扱店で販売しています（蔵の取扱店一覧）。",
+    "linne": "LINNÉは自社の醸造所を持たず、ほかの蔵で醸造しています（2027年春に京都・清水五条坂に自社醸造所を開く予定と公式が発表）。購入は公式の案内や取扱店でご確認ください。",
+    "hakutsuru-sakecraft": "できた酒は基本的に白鶴酒造資料館で販売しています（THE PREMIUM 2026 は公式オンラインショップでも販売）。各回本数限定です。",
 }
 
 CATEGORY_OVERRIDE = {
@@ -230,6 +234,16 @@ CATEGORY_OVERRIDE = {
     ("hakutsuru-sakecraft", 4): "清酒",  # No.5 公式「特定名称酒 大吟醸」（2026-12-23 確認）
     ("hakutsuru-sakecraft", 6): "清酒",  # No.7 公式「特定名称酒 純米大吟醸」（同上）
     ("hakutsuru-sakecraft", 8): "清酒",
+    # No.8/10/12/14/16/18/20/21/23 は公式リリースが特定名称（純米大吟醸・純米酒・大吟醸）または品目「日本酒」と表記（2026-12-23 確認）
+    ("hakutsuru-sakecraft", 9): "清酒",   # No.8 特定名称酒 純米大吟醸
+    ("hakutsuru-sakecraft", 11): "清酒",  # No.10 特定名称酒 純米大吟醸
+    ("hakutsuru-sakecraft", 13): "清酒",  # No.12 特定名称酒 純米酒
+    ("hakutsuru-sakecraft", 15): "清酒",  # No.14 特定名称 大吟醸
+    ("hakutsuru-sakecraft", 16): "清酒",  # No.16 品目 日本酒・純米大吟醸
+    ("hakutsuru-sakecraft", 18): "清酒",  # No.18 品目 日本酒・純米大吟醸
+    ("hakutsuru-sakecraft", 20): "清酒",  # No.20 品目 日本酒・純米大吟醸
+    ("hakutsuru-sakecraft", 21): "清酒",  # No.21 品目 日本酒・純米大吟醸
+    ("hakutsuru-sakecraft", 23): "清酒",  # No.23 品目 日本酒・純米大吟醸
     ("ine-to-agave", 14): "清酒",        # 土田酒造で醸造。副原料なし（酒母は年ごとに変わり現行ロットは未確認）
     ("adachi-noujo", 0): "清酒",         # 公式表記「清酒(純米)」
     ("adachi-noujo", 1): "清酒",         # 公式表記「清酒・生原酒(直汲み)」
@@ -246,9 +260,9 @@ CATEGORY_OVERRIDE = {
 # 公式の商品ページ・ラベル画像・公式リリースに「その他の醸造酒」とある銘柄（2026-12-23 時点）
 _OTHER = "その他の醸造酒"
 _CONFIRMED_OTHER = {
-    "haccoba": (0, 2, 3, 4), "lagoon": (0, 2, 3, 4, 5, 6, 8, 9, 11), "happy-taro": (10, 13),
-    "nondo": (1, 2, 4), "fermenteria": (3, 4, 5, 6, 7, 8), "cultiva": (0, 1, 2),
-    "iyasaka": (1, 2, 3, 4, 5, 6), "nomu": (0, 2), "hakutsuru-sakecraft": (3, 5, 7),
+    "haccoba": (0, 2, 3, 4), "lagoon": (0, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15), "happy-taro": (10, 13, 14),
+    "nondo": (1, 2, 4, 9), "fermenteria": (3, 4, 5, 6, 7, 8), "cultiva": (0, 1, 2, 3, 4, 5, 6),
+    "iyasaka": (1, 2, 3, 4, 5, 6), "nomu": (0, 2), "hakutsuru-sakecraft": (3, 5, 7, 10, 12, 14, 17, 19, 22, 24),
     "mingura": tuple(range(9)), "ubu": (0, 1, 2, 3), "hajimari": tuple(range(9)),
 }
 # 公式の表示が「濁酒」のもの（米・米麹・水だけで、こさない「その他の醸造酒」に認められた表示）
@@ -348,6 +362,7 @@ def derive_flavor(detail, brand):
     text = re.sub(r"(?:醸造用)?乳酸(?:菌)?(?:は|も)?(?:無添加|不使用|を?添加せず|を?使わず|を?加えず|を?入れず|を?添加しない|を?使用しない)", "", text)
     text = text.replace("醸造用乳酸", "")
     text = re.sub(r"(?:自然の|天然の?|蔵付きの?|蔵付の?)乳酸菌", "", text)
+    text = re.sub(r"(?:自然界の)?乳酸菌を(?:育て|増や|利用|働かせ)", "", text)
     text = re.sub(r"乳酸[^。、）)]{0,6}?(?:無添加|添加せず|添加しない|使わず|加えず)", "", text)
     # 「ドライホップ」「ドライジンジャー」「ラベンダーはドライ」は原料・製法の語で、辛口の意味ではない
     text = re.sub(r"(?:ダブル)?ドライホッ(?:プ|ピング)|ドライジンジャー|ドライフルーツ|ドライハーブ|はドライ(?=[)）])", "", text)
@@ -493,9 +508,19 @@ def derive_flavor(detail, brand):
              "メロン", "白桃", "パイナップル", "いちご", "イチゴ", "八朔", "ゆず", "柚子", "レモン", "オレンジ",
              "蜂蜜", "ハチミツ", "ヨーグルト", "乳酸", "ミント", "ハーブ", "トロピカル", "バニラ", "シェリー",
              "緑茶", "ジャスミン", "ホップ", "クリーミー", "ミルキー", "香ばし", "ドライ", "甘酸っぱ"]
+    # タグは**この酒自身の味の記述**から拾う。story と note には「No.6はイチゴ」のように
+    # 別の酒の話や、「リンゴ酸」のような成分名が入るため、タグの元にしない（白鶴 No.17・No.19 で実際に起きていた）。
+    _tag_text = " ".join(p for p in (detail.get("flavor_basis"), detail.get("tasting_nose"),
+                                     detail.get("tasting_palate"), detail.get("tasting_finish"),
+                                     detail.get("sub_ingredients_detail")) if p)
+    _tag_text = re.sub(r"(?:醸造用)?乳酸(?:菌)?(?:は|も)?(?:無添加|不使用|を?添加せず|を?使わず|を?加えず|を?入れず|を?添加しない|を?使用しない)", "", _tag_text)
+    _tag_text = re.sub(r"醸造用乳酸|(?:自然の|天然の?|蔵付きの?|蔵付の?)乳酸菌|(?:自然界の)?乳酸菌を(?:育て|増や|利用|働かせ)", "", _tag_text)
+    _tag_text = re.sub(r"乳酸[^。、）)]{0,6}?(?:無添加|添加せず|添加しない|使わず|加えず)", "", _tag_text)
+    _tag_text = re.sub(r"(?:ダブル)?ドライホッ(?:プ|ピング)|ドライジンジャー|ドライフルーツ|ドライハーブ|はドライ(?=[)）])", "", _tag_text)
+    _tag_text = re.sub(r"リンゴ酸|りんご酸", "", _tag_text)
     seen = []
     for w in VOCAB:
-        if w in text and w not in seen:
+        if w in _tag_text and w not in seen:
             seen.append(w)
         if len(seen) >= 6:
             break
@@ -634,7 +659,7 @@ def build_html(brand, detail, brewery, idx):
                     f'<div class="recipe-row__value">{"・".join(_linked)}{_sub_html}</div></div>')
     elif subs:  # 米のみ系のみ
         rows.append('<div class="recipe-row"><div class="recipe-row__label">原料</div>'
-                    f'<div class="recipe-row__value">{"米麹のみ" if any("米麹100%" in s for s in subs) else "米・米麹のみ"}'
+                    f'<div class="recipe-row__value">{"米麹のみ" if any("米麹100%" in s for s in subs) else ("米・米麹・米糠" if any("米糠" in s for s in subs) else "米・米麹のみ")}'
                     '<small><a href="../subingredients/#cat-rice-koji">同じ「米と麹だけ」の酒を見る →</a></small>'
                     '</div></div>')
     elif sub_detail:
@@ -668,6 +693,9 @@ def build_html(brand, detail, brewery, idx):
   </section>"""
 
     # ── HOW TO ENJOY（取れたものだけ）──
+    # ペアリングの出典表示。味わいと同じページから取ることが多いので、その種類に合わせる
+    _pst = (d.get("tasting_source_type") or "").strip()
+    _pair_src = "公式より" if _pst == "公式" else ("取扱店の説明より" if _pst == "販売店" else "公式・取扱店などの記載より")
     enjoy_cells = []
     if d.get("serving_temp"):
         enjoy_cells.append(f'<div class="enjoy-cell"><div class="enjoy-cell__label">— TEMPERATURE</div><div class="enjoy-cell__value">{esc(d["serving_temp"])}</div></div>')
@@ -678,7 +706,7 @@ def build_html(brand, detail, brewery, idx):
     pairing = d.get("pairing")
     if pairing:
         chips = "".join(f'<span class="pairing-chip">{esc(p)}</span>' for p in pairing)
-        enjoy_cells.append(f'<div class="enjoy-cell"><div class="enjoy-cell__label">— PAIRING</div><div class="enjoy-cell__value">公式・取扱店より<div class="pairing-list">{chips}</div></div></div>')
+        enjoy_cells.append(f'<div class="enjoy-cell"><div class="enjoy-cell__label">— PAIRING</div><div class="enjoy-cell__value">{_pair_src}<div class="pairing-list">{chips}</div></div></div>')
     enjoy_section = ""
     if enjoy_cells:
         enjoy_section = f"""
@@ -969,8 +997,10 @@ def build_html(brand, detail, brewery, idx):
             f'</figure>')
 
     # ── meta description（蔵・銘柄・note・副原料を常に合成。noteだけだと10字前後になりCTRを落とすため）──
-    _subs = [s for s in (b.get('sub_ingredients') or []) if s and s != "米のみ"]
-    _sub_txt = ("副原料に" + "・".join(_subs) + "を使った") if _subs else "米と米麹で醸す"
+    _subs = [s for s in (b.get('sub_ingredients') or []) if s and not s.startswith("米のみ")]
+    _rice_only = [s for s in (b.get('sub_ingredients') or []) if s and s.startswith("米のみ")]
+    _sub_txt = (("副原料に" + "・".join(_subs) + "を使った") if _subs
+                else ("米と米麹に米糠を加えて醸す" if any("米糠" in s for s in _rice_only) else "米と米麹で醸す"))
     _note = esc(b.get('note', '')).strip()
     if _note and not _note.endswith("。"):
         _note += "。"
