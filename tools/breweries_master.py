@@ -16,7 +16,7 @@ BREWERIES = [
         "region": "東北",
         "founded": "2021",
         "official_url": "https://inetoagave.com/",
-        "philosophy": "男鹿の風土を醸す。米と米麹をフルーツやハーブと一緒に発酵させた新ジャンルのクラフトサケ。全量無肥料無農薬の自然栽培米、精米歩合90%統一。",
+        "philosophy": "男鹿の風土を醸す。米と米麹をフルーツやハーブと一緒に発酵させた新ジャンルのクラフトサケ。原料米はほとんどすべてが無肥料無農薬の自然栽培米で、精米歩合は基本的に90%（公式）。",
         "features": "アガベシロップを副原料に使う代表格。クラフトサケジャンル創設者格。",
         "association": True,
     },
@@ -237,7 +237,7 @@ BREWERIES = [
         "city": "京都市（活動拠点）／群馬県渋川市（法人登記）",
         "region": "関西",
         "founded": "2024",
-        "official_url": "https://sakeworld.jp/sakebrewery/kyoto-linne/",
+        "official_url": "https://linne-co.jp/",
         "philosophy": "元WAKAZE杜氏・今井翔也創業。米以外の麹（大麦麹・蕎麦・芋麹）でつくる「800（ヤオ）」シリーズ。",
         "features": "haccoba・阿部酒造・LIBROMで委託醸造のファントムブリュワリー。2027年春に京都・清水五条坂エリアへ自社醸造所とレストランを開く予定（公式ニュース 2026年9月25日）。",
         "association": True,  # 協会公式「会員一覧」に掲載（2026-10-29 確認）

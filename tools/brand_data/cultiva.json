@@ -17,7 +17,7 @@
       "vessel": "木桶(木桶仕込み)",
       "pasteurized": true,
       "draft": null,
-      "serving_temp": null,
+      "serving_temp": "常温（公式のおすすめ。米の旨味や酸味が引き立つ）",
       "glass": null,
       "preservation": "要冷蔵(4℃以下)。ゆっくり開栓",
       "pairing": [
@@ -33,9 +33,17 @@
       "tasting_source_url": "https://cultiva-sake.com/item/sankeinishiki-nagano-2025by/",
       "story": "長野県伊那市の農家・谷口修(Lagopus)が無農薬・化成肥料不使用で栽培した山恵錦を使用。ミネラル豊富な伊那の水と土・農家の想いをどぶろくで表現",
       "story_source_url": "https://cultiva-sake.com/item/sankeinishiki-nagano-2025by/",
-      "awards": [],
+      "awards": [
+        {
+          "year": 2026,
+          "title": "銀賞",
+          "where": "Tokyo Sake Challenge 2026",
+          "source": "https://cultiva-sake.com/item/sankeinishiki-nagano-2025by/"
+        }
+      ],
       "flavor_basis": "にごり(どぶろく)・瓶内わずかに発酵継続・テロワール表現・90%精米で旨味残す・瓶燗火入れ+生酛の酸。麹歩合40%",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "公式の今の商品名は「Sankeinishiki NAGANO 2025BY -Koji Ratio 40-」（銘柄名はキーなので変えずnoteに書いた）。麹歩合20%・14度の「Koji Ratio 20」は別商品で未掲載。公式に載っているTokyo Sake Challenge 2026銀賞と、常温のおすすめを追加（audit_D）"
     },
     "Hinohikari FUKUOKA 2025BY": {
       "abv": 13,
@@ -69,7 +77,8 @@
       "story_source_url": "https://cultiva-sake.com/item/hinohikari-fukuoka-2025by/",
       "awards": [],
       "flavor_basis": "どぶろく。生酛・木桶仕込み。酸度が高くすっきり、後味に苦味と木桶の渋味。精米歩合90%",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "ストーリーの「精米しない酒」は出典に無く実際は精米歩合90%なので、公式の「米の違いを、酒の違いに」に直した（audit_D）"
     },
     "Yamadanishiki FUKUOKA 2025BY": {
       "abv": 13,
@@ -105,7 +114,8 @@
       "story_source_url": "https://cultiva-sake.com/item/yamadanishiki-fukuoka-2025by/",
       "awards": [],
       "flavor_basis": "どぶろく。生酛・木桶仕込み。濃い甘味ととろみのある濃醇な質感に、生酛の酸と木桶の渋味。精米歩合90%",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "公式の商品名に【完売 / SOLD OUT】・蔵元完売とあるためnoteに明記（audit_D）"
     }
   },
   "confidence_notes": "公式site各商品ページ(一次)から。3銘柄共通どぶろく・米のみ・500ml3,080円・生酛・木桶・瓶燗火入れ・90%精米。酵母・水・麹菌・グラス・温度は非公開null。麹歩合は山恵錦のみ40%。受賞なし(2025夏新蔵)。"

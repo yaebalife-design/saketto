@@ -5,14 +5,14 @@
     "HAKUTSURU SAKE CRAFT No.1": {
       "abv": 15,
       "volume_ml": 720,
-      "price": 4000,
-      "price_note": "税別・資料館限定",
+      "price": 4400,
+      "price_note": "公式ニュースリリースの小売価格4,000円（消費税別）を税込に換算（2026/12/23確認）・資料館限定",
       "sub_ingredients_detail": null,
       "rice_variety": "白鶴錦",
       "rice_polish": 50,
       "shubo": null,
       "koji": null,
-      "yeast": "470種超から未使用株(株番号非開示)",
+      "yeast": null,
       "water": null,
       "vessel": null,
       "pasteurized": null,
@@ -26,11 +26,12 @@
       "tasting_finish": "すっきりとした後味",
       "tasting_source_name": "白鶴酒造 公式ニュースリリース",
       "tasting_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20240927120955.html",
-      "story": "白鶴酒造が2024年9月開設のマイクロブルワリーで初醸造の第1弾。未使用酵母に挑戦。純米大吟醸",
+      "story": "白鶴酒造が2024年9月開設のマイクロブルワリーで初醸造の第1弾。純米大吟醸",
       "story_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20240927120955.html",
       "awards": [],
       "flavor_basis": "白鶴錦を50%まで磨いた澄んだ酒。とろみのある甘味だが後味はすっきり",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "価格を税込4,400円に（公式は4,000円・消費税別）。リリースの「これまで使用していない酵母」は今後の計画の話でNo.1に使ったとは書いていないため、yeastとstoryの未使用酵母を削除（audit_D）"
     },
     "HAKUTSURU SAKE CRAFT No.2": {
       "abv": 15,
@@ -53,14 +54,15 @@
       "pairing": null,
       "tasting_nose": "パイナップル香にフレッシュなメロン様の清らかな香り",
       "tasting_palate": "ほどよい甘味",
-      "tasting_finish": "キリッとした酸味",
+      "tasting_finish": "スッキリとした酸味",
       "tasting_source_name": "白鶴酒造 公式ニュースリリース",
       "tasting_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20241107145221.html",
       "story": "第2弾。2024年11月9日から資料館で数量限定。純米大吟醸",
       "story_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20241107145221.html",
       "awards": [],
       "flavor_basis": "純米大吟醸・清澄・甘味と酸味のバランス・パイナップル/メロン",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "余韻を公式リリースの言葉「スッキリとした酸味」に戻した。note の「酵母2種ブレンド」はリリースに無いため削除（audit_D）"
     },
     "HAKUTSURU SAKE CRAFT No.3": {
       "abv": 17,
@@ -86,11 +88,12 @@
       "tasting_finish": "小雪のように消える後味",
       "tasting_source_name": "白鶴酒造 公式ニュースリリース",
       "tasting_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20241217151344.html",
-      "story": "春の鑑評会を見据えた第3弾。『現代大吟醸の到達点』。醸造アルコール含む大吟醸。総米90kg。2024年12月18日",
+      "story": "翌春のコンテストで最上位を狙った第3弾。『現代大吟醸の到達点』。醸造アルコール含む大吟醸。総米90kg。2024年12月18日",
       "story_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20241217151344.html",
       "awards": [],
-      "flavor_basis": "純米大吟醸（搾った澄んだ酒）。全国新酒鑑評会の出品を前提に仕込んだ。精米歩合38%",
-      "tasting_source_type": "公式"
+      "flavor_basis": "大吟醸（醸造アルコールを含む、搾った澄んだ酒）。翌春のコンテストで最上位を狙って仕込んだ。精米歩合38%",
+      "tasting_source_type": "公式",
+      "_check_20261223": "公式は原材料に醸造アルコール・特定名称酒 大吟醸で、純米ではない。リリースは「来春のコンテストで最上位に入ることを目指して」で、全国新酒鑑評会という名前は無いため、flavor_basis・story・note・ストーリーを直した（audit_D）"
     },
     "HAKUTSURU SAKE CRAFT No.4": {
       "abv": 14,
@@ -110,17 +113,21 @@
       "serving_temp": null,
       "glass": null,
       "preservation": null,
-      "pairing": null,
-      "tasting_nose": "シトラス系ホップの香り",
-      "tasting_palate": "メロンのような甘味にホップのアロマ、ほのかな苦味",
-      "tasting_finish": "ほのかな苦味",
+      "pairing": [
+        "和洋折衷の創作料理",
+        "マイルドな西洋料理"
+      ],
+      "tasting_nose": "デリシャスメロンのような香りに鮮やかなシトラス系ホップの香り",
+      "tasting_palate": "甘みとほのかに感じるホップ由来の苦味",
+      "tasting_finish": null,
       "tasting_source_name": "白鶴酒造 公式ニュースリリース",
       "tasting_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20250114160850.html",
       "story": "白鶴が初めて米以外も使ったSAKE。純米大吟醸もろみに柑橘系ホップを加え搾った『その他の醸造酒』。ホップポリフェノール由来のロゼ色。2025年1月25日",
       "story_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20250114160850.html",
       "awards": [],
       "flavor_basis": "ホップを使った澄んだ酒。ホップのポリフェノール由来でロゼ色に。甘味とホップの苦味",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "公式リリースではメロンは香りの話。香り・味わいをリリースの文に揃え、リリースに余韻の記述は無いので余韻（味わいの苦味の重複）を削除。杜氏コメントのペアリングを追加（audit_D）"
     },
     "HAKUTSURU SAKE CRAFT No.5": {
       "abv": 16,
@@ -141,16 +148,17 @@
       "glass": null,
       "preservation": null,
       "pairing": null,
-      "tasting_nose": "りんご様の甘くおだやかな香り(上品で洗練)",
-      "tasting_palate": "優雅に広がる甘味",
-      "tasting_finish": "雪の結晶のように消えていく",
+      "tasting_nose": "リンゴのように甘い穏やかな香り",
+      "tasting_palate": "エレガントにふくらむ甘味",
+      "tasting_finish": "雪の結晶のように消える後味",
       "tasting_source_name": "白鶴酒造 公式ニュースリリース",
       "tasting_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20250213112836.html",
       "story": "上品な香りのスタイルを追求した第5弾。厳冬期初仕込み。醸造アルコール含む大吟醸。総米90kg。2025年2月18日",
       "story_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20250213112836.html",
       "awards": [],
-      "flavor_basis": "大吟醸・清澄・上品で優雅な甘味・りんご",
-      "tasting_source_type": "公式"
+      "flavor_basis": "大吟醸・清澄・エレガントにふくらむ甘味・リンゴ",
+      "tasting_source_type": "公式",
+      "_check_20261223": "香り・味わい・余韻を公式リリースの文どおりに（「上品で洗練」はリリースに無い）（audit_D）"
     },
     "HAKUTSURU SAKE CRAFT No.6": {
       "abv": 12,
@@ -172,7 +180,7 @@
       "preservation": null,
       "pairing": null,
       "tasting_nose": "摘みたてのような新鮮ないちごの香り",
-      "tasting_palate": "口いっぱいに広がりやさしく消えていく甘味",
+      "tasting_palate": "口に広がってすっと消える甘味",
       "tasting_finish": null,
       "tasting_source_name": "白鶴酒造 公式ニュースリリース",
       "tasting_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20250311145223.html",
@@ -180,7 +188,8 @@
       "story_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20250311145223.html",
       "awards": [],
       "flavor_basis": "その他の醸造酒・桜色・やさしい甘味・いちご/スイーツ",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "味わいを公式リリースの文どおりに。ストーリーの「杜氏長年の課題」は、リリースでは日本酒が何十年も抱えてきたテーマとして語られているため直した（audit_D）"
     },
     "HAKUTSURU SAKE CRAFT No.7": {
       "abv": 12,
@@ -206,11 +215,12 @@
       "tasting_finish": null,
       "tasting_source_name": "白鶴酒造 公式ニュースリリース",
       "tasting_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20250408105856.html",
-      "story": "海外試飲会の嗜好を踏まえジューシーでボリュームある味を狙った第7弾。吟醸酵母で香り、白麹で酸味、四段仕込みで甘味。純米大吟醸。総米100kg。2025年4月12日",
+      "story": "外国人留学生へのテイスティング調査で人気だったフルボディでジューシーな酒を狙った第7弾。吟醸酵母で香り、白麹で酸味、四段仕込みで甘味。純米大吟醸。総米100kg。2025年4月12日",
       "story_source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20250408105856.html",
       "awards": [],
       "flavor_basis": "純米大吟醸・清澄・白麹・ジューシーで旨味のある甘味+酸味・オレンジジュース/レモン/米の旨味",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "リリースは海外の試飲会ではなく外国人留学生へのテイスティング調査（audit_D）"
     },
     "HAKUTSURU SAKE CRAFT No.15": {
       "abv": 11,
@@ -236,11 +246,12 @@
       "tasting_finish": "味わいが虹のように変わる",
       "tasting_source_name": "白鶴酒造 公式プレスリリース(PR TIMES)",
       "tasting_source_url": "https://prtimes.jp/main/html/rd/p/000000411.000013868.html",
-      "story": "醸造CO2を回収濃縮し隣接ファームでバジル栽培する循環型ものづくり。米以外も使う『その他の醸造酒』第6弾。ペールオレンジ。総米100kg。2026年1月17日",
+      "story": "醸造所から回収した発酵由来のCO2を使って隣の室内栽培装置で育てたバジルを、純米大吟醸のもろみにホップとともに加えて醸した循環型のものづくり。HAKUTSURU SAKE CRAFTが米以外の原料も使う「その他の醸造酒」として出す第6弾で、色はペールオレンジ。総米100kg、2026年1月17日に白鶴酒造資料館で発売。",
       "story_source_url": "https://prtimes.jp/main/html/rd/p/000000411.000013868.html",
       "awards": [],
       "flavor_basis": "その他の醸造酒・ペールオレンジ・甘味+柔らかな苦味・吟醸香/ホップ/バジル",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "副原料をPR TIMESの公式リリースの原材料名（ホップ、バジル）に合わせて breweries_brands.py を「ホップ」「バジル」に（audit_D） / 12/23ページQC: 「第6弾」はNo.15が第6弾の商品という意味ではなく、PR（000000411.000013868）の「米以外の原料も使う“その他の醸造酒”規格のSAKEの第6弾」。story_overridesとstoryをその意味が分かる文に"
     },
     "HAKUTSURU SAKE CRAFT THE PREMIUM 2026": {
       "abv": 14,
@@ -253,7 +264,7 @@
       "shubo": null,
       "koji": "箱麹",
       "yeast": "Hi-EtCap380",
-      "water": "六甲山系の伏流水(煮沸により硬度調整)",
+      "water": "六甲山系の水（湯せんでミネラル濃度を高めたもの）",
       "vessel": null,
       "pasteurized": null,
       "draft": null,
@@ -270,7 +281,8 @@
       "story_source_url": "https://www.e-hakutsuru.com/products/19445",
       "awards": [],
       "flavor_basis": "精米歩合38%の澄んだ酒。豊潤な甘味としっかりした酸味。64本限定",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "公式リリースPDFは「時間をかけてミネラル濃度を高めた六甲山系の水」「湯せん」。伏流水・煮沸とは書いていない。箱麹・槽搾り・1人2本までは白鶴オンラインショップが429で未確認のため据え置き（audit_D）"
     }
   },
   "confidence_notes": "全9銘柄を白鶴公式ニュースリリース/公式オンラインから確認(高信頼)。No.15は『ホップ&バジル』(副原料2種)。No.3/No.5は醸造アルコール含む大吟醸。No.4/No.6/No.15はその他の醸造酒。酒母・容器・火入れ・原酒加水・温度・グラスは非公開null。awardsは公式記載なく空。価格はNo.1のみ税別。"

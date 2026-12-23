@@ -28,15 +28,16 @@
       "story": "1940年代アメリカ発祥のカクテル「モスコミュール」に着想。ウォッカの役割をジンジャーの辛味が担い、SAKEがやさしいベースとなりつつ、生姜の効いた「ミュールのキック」のキレを表現。",
       "story_source_url": "https://librom.jp/collections/all/products/librom-moscowmule",
       "awards": [],
-      "flavor_basis": "米（福岡県産）使用、精米歩合92%。副原料に生姜・唐辛子で辛口・スパイシー方向、ライムで柑橘の酸。蔵全体として乳酸多めの造りで柑橘のクエン酸と好相性（SAKE Street取材）。にごり/清澄・成分値は非公開。",
-      "tasting_source_type": "公式"
+      "flavor_basis": "米（福岡県産）使用、精米歩合92%。副原料に生姜・唐辛子で辛口・スパイシー方向、ライムで柑橘の酸。成分値は非公開。",
+      "tasting_source_type": "公式",
+      "_check_20261223": "audit_B L6: flavor_basisの「にごり/清澄・成分値は非公開」の語に反応して「搾らない造り」と読み取られていたため、にごり・清澄の語を外した（公式ににごりの記述は無い） / 12/23ページQC: SAKE Streetの「乳酸が多く出る造り方」は蔵全体の取材記事（https://sakestreet.com/ja/media/sakagura-librom-fukuoka）で、この銘柄の出典欄には出ないためflavor_basisから削除"
     },
     "博多美人": {
-      "abv": 11,
+      "abv": 12,
       "volume_ml": 500,
       "price": 2860,
       "price_note": "公式EC価格(librom.jp)、税込",
-      "sub_ingredients_detail": "木酢（きず／福岡・夜須高原の幻の柑橘。爽やかな香りと果皮の苦み、強い酸味）、ラベンダー",
+      "sub_ingredients_detail": "ライム、ラベンダー（福岡県小郡市 RUSH FARM 産。ラベンダーはドライ）",
       "rice_variety": null,
       "rice_polish": 92,
       "shubo": null,
@@ -51,15 +52,16 @@
       "preservation": null,
       "pairing": null,
       "tasting_nose": "口の中いっぱいに広がるラベンダーの香り",
-      "tasting_palate": "涼しげで芯のある味わいの中に、上品で華やかな癒しの香りが広がる。木酢の爽やかな酸味が重なる",
-      "tasting_finish": "キレのいい酸味が芯の強さを表現する。フレッシュな余韻",
+      "tasting_palate": "涼しげで芯のある味わいの中に、上品で華やかな癒しの香りが広がる。ライムの爽やかな酸味が重なる",
+      "tasting_finish": "フレッシュな余韻広がる華やかな味わい",
       "tasting_source_name": "LIBROM 公式オンラインストア",
       "tasting_source_url": "https://librom.jp/products/hakata-bijin",
       "story": null,
-      "story_source_url": null,
+      "story_source_url": "https://librom.jp/products/hakata-bijin",
       "awards": [],
-      "flavor_basis": "木酢の強い酸味とラベンダーの華やかな香り。キレのいい酸が特徴。アルコール11%・精米歩合92%。公式に甘辛の記述はない",
-      "tasting_source_type": "公式"
+      "flavor_basis": "ライムの酸味とラベンダーの華やかな香り。アルコール12%・精米歩合92%。公式に甘辛の記述はない",
+      "tasting_source_type": "公式",
+      "_check_20261223": "audit_B L1-L2: 公式の現行ページは「アルコール：12％」「柑橘はフレッシュなライムを使用」「原材料名：米（福岡県産）米麹、ライム、ラベンダー」。度数を12に、木酢をライムに直し、今のページに無い「キレのいい酸味が芯の強さを表現」を削除 / 12/23ページQC: story_overridesのCITADELコラボの文は公式商品ページ（2026/12/23 Playwrightで確認：「福岡の大人気クラフトカクテルバー「CITADEL」さんとのコラボ酒」「3年前にコラボさせていただき大変好評いただいた…ブラッシュアップして新しく醸造」）が出典のため、story_source_urlに設定"
     },
     "TOMATO": {
       "abv": 12,
@@ -88,8 +90,9 @@
       "story": "宗像市のトマト農家「とまとのまつおさん」のトマトを使用。早朝に摘んだ旨みを活かすため副原料のトマト量を前年より増やして仕込んだ。",
       "story_source_url": "https://librom.jp/collections/all/products/tomax2026",
       "awards": [],
-      "flavor_basis": "米（福岡県産）使用、精米歩合92%。副原料トマトで「濃厚な甘み＋爽やかさ」、旨味系。蔵全体として乳酸多めの造り。成分値・にごり清澄は非公開。",
-      "tasting_source_type": "公式"
+      "flavor_basis": "米（福岡県産）使用、精米歩合92%。副原料トマトで「濃厚な甘み＋爽やかさ」、旨味系。成分値は非公開。",
+      "tasting_source_type": "公式",
+      "_check_20261223": "audit_B L6: 「成分値・にごり清澄は非公開」の語で「搾らない造り」と読み取られていたため、にごり・清澄の語を外した。蔵全体の造りは出典（SAKE Street取材）を明記 / 12/23ページQC: SAKE Streetの蔵全体の取材記事の話（乳酸が多く出る造り方）は出典欄に出ないためflavor_basisから削除"
     },
     "あまおうのおさけ": {
       "abv": 4,
@@ -125,8 +128,9 @@
           "source": "https://event.stables.jp/worldcraftsakeaward2026/"
         }
       ],
-      "flavor_basis": "米（福岡県産）使用、精米歩合92%。低アルコール(4%)のPulcinoシリーズ。あまおう苺で甘酸っぱさ＝甘味＋酸の方向、フレッシュ・軽快なボディ。蔵全体として乳酸多めの造り。成分値・にごり清澄は非公開。",
-      "tasting_source_type": "公式"
+      "flavor_basis": "米（福岡県産）使用、精米歩合92%。低アルコール(4%)のPulcinoシリーズ。あまおう苺で甘酸っぱさ＝甘味＋酸の方向、フレッシュ・軽快なボディ。成分値は非公開。",
+      "tasting_source_type": "公式",
+      "_check_20261223": "audit_B L6: 「成分値・にごり清澄は非公開」の語で「搾らない造り」と読み取られていたため、にごり・清澄の語を外した。蔵全体の造りは出典（SAKE Street取材）を明記 / 12/23ページQC: SAKE Streetの蔵全体の取材記事の話（乳酸が多く出る造り方）は出典欄に出ないためflavor_basisから削除"
     },
     "FREROM Hallertau Blanc": {
       "abv": 5,
@@ -147,16 +151,17 @@
       "glass": null,
       "preservation": null,
       "pairing": null,
-      "tasting_nose": "白ぶどうのような華やかでフルーティな香り。やわらかなにごりを湛え、淡い黄色",
-      "tasting_palate": "ハラタウ・ブランの華やかな香りが米本来のやさしい甘みと調和する。ほんのり甘く、爽やかでフルーティー。微かな炭酸がほどけるやわらかな口当たり",
-      "tasting_finish": "甘さが静かにほどけ、酸が余韻に涼を漂わせる。白ぶどうの果皮を想わせる渋を伴った苦み",
-      "tasting_source_name": "LIBROM 公式／尾崎商店",
+      "tasting_nose": "白ぶどうや白ワインのような華やかなホップの香り",
+      "tasting_palate": "ハラタウ・ブランの華やかな香りがお米本来のやさしい甘みと調和。ほんのり甘く、爽やかでフルーティー",
+      "tasting_finish": "香り高い余韻が心地よく広がる",
+      "tasting_source_name": "LIBROM 公式オンラインストア",
       "tasting_source_url": "https://librom.jp/products/frerom",
       "story": "杜氏が若い頃にドイツで過ごした3年間に着想を得た新シリーズ。ドイツのビール文化への感謝と「FREROM＝freedom＋ロマン」の想いを込めた。",
       "story_source_url": "https://librom.jp/collections/all/products/frerom",
       "awards": [],
-      "flavor_basis": "うすにごり。アルコール5%と低く軽快。ほんのり甘く爽やかで、余韻に酸と白ぶどうの果皮のような渋み。精米歩合92%",
-      "tasting_source_type": "公式"
+      "flavor_basis": "アルコール5%と低く軽快。ほんのり甘く、爽やかでフルーティー（公式）。精米歩合92%",
+      "tasting_source_type": "公式",
+      "_check_20261223": "audit_B L5-L6: にごり・淡い黄色・微かな炭酸・酸・渋みのある苦みは公式に無く、取扱店（尾崎商店）の文も未確認のため削除し、香り・味・余韻を公式文だけに。flavor_basisの「うすにごり」が「搾らない造り」の読み取りの元になっていたのも消える"
     },
     "サワーコーラ": {
       "abv": 10,
@@ -185,8 +190,9 @@
       "story": "少量生産で挑戦的な醸造コンセプトを探求する「prova」シリーズの一つ。人気のホップとコーラを掛け合わせ、飲むたびに新たな表情を感じられる一杯。",
       "story_source_url": "https://librom.jp/collections/all/products/sour-cola",
       "awards": [],
-      "flavor_basis": "ホップとコーラシロップを掛け合わせた少量仕込み。奥行きのある複雑な味わいで余韻が長い。アルコール10%・精米歩合92%。商品名の「サワー」は掛け合わせを指すもので、公式に酸味の記述はない",
-      "tasting_source_type": "公式"
+      "flavor_basis": "ホップとコーラシロップを掛け合わせた少量仕込み。奥行きのある複雑な味わいで余韻が長い。アルコール10%・精米歩合92%。商品名の「サワー」の意味は公式に説明がなく、酸味の記述もない",
+      "tasting_source_type": "公式",
+      "_check_20261223": "audit_B L3-L4: 「サワー」が掛け合わせを指すという説明は公式に無いため、意味の説明がないことだけを書く形に。副原料（ホップ・コーラシロップ）は公式の原材料名にあるためBRANDS側に登録"
     }
   },
   "confidence_notes": "全6銘柄ともLIBROM公式オンラインショップ(librom.jp)で確認。製法詳細(酒母・麹菌・酵母等)は非公開でnull。SAKE Street取材より蔵全体の製法(掛米92%/麹米68%、発酵段階で副原料添加、乳酸多めの造り)を確認。"

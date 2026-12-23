@@ -46,7 +46,7 @@ TASTING = {
             "notes": "綺麗なホップの香り、Nelson Sauvinによるシトラス＆マスカット様。爽やかでライトな米の味が長く続く清らかな味わい。最後はふわりと緑茶の風味、すっきりとした辛口。",
             "temp": None,
             "pairing": "和食にも合う辛口仕上げ",
-            "source_name": "酒泉洞堀一 商品説明",
+            "source_name": "ワダヤ／酒泉洞堀一（取扱店の説明）",
             "source_url": "https://www.syusendo-horiichi.co.jp/SHOP/21300.html",
         },
     ],
@@ -56,7 +56,7 @@ TASTING = {
             "brand": "800 大麦〈天盃〉",
             "notes": "スミレやラズベリーを思わせる、エレガントで透明感のある甘さと清涼感をもつほのかな上立ち香。白麹がもたらすクリアな酸味と、繊細な甘味が美しく調和。中盤からは大麦の芳醇なうまみと穀物感が混ざり合い、深い満足感の余韻。",
             "temp": None,
-            "pairing": "6皿×6酒のペアリングコース展開あり（京食材活用）",
+            "pairing": "キャロットラペ、ブリーチーズ蜂蜜がけ、クリームシチュー、スイートポテト（公式商品ページ）",
             "source_name": "SAKETIMES「Linnéが『800 大麦〈天盃〉』の一般販売を12/11(木)より開始」",
             "source_url": "https://jp.sake-times.com/special/press/p_202512_linne-800oomugi-tenpai",
         },
@@ -72,9 +72,9 @@ TASTING = {
             "source_url": "https://jp.sake-times.com/special/press/p_dejima-housendo_shiun",
         },
         {
-            "brand": "芳扇 雲 ★Tokyo酒チャレンジ2025金賞（吟雲）",
-            "notes": "ウリっぽい香りと、米麴の香り。粒感は控えめでかなりトロっとしたテクスチャ。芳扇シリーズ3種（波・友・雲）の中で一番甘口。低温型・精米歩合92%・ABV 13度。",
-            "source_name": "メ酒'23所感 #9（でじま芳扇堂）",
+            "brand": "芳扇 雲",
+            "notes": "一番甘口とされる雲はウリっぽい香りと、米麴の香り。果実味もあるが基本的にドライな酒質設計。粒感は控えめで、かなりトロっとしたテクスチャ（個人の酒評ブログ）。",
+            "source_name": "メ酒core「メ酒'23所感 #9（でじま芳扇堂）」（note・個人の酒評）",
             "source_url": "https://note.com/meshucore/n/nb6633683d82d",
         },
     ],
@@ -82,7 +82,7 @@ TASTING = {
     "lagoon": [
         {
             "brand": "翔空 HOP SAKE ほっぺ",
-            "notes": "シトラホップの柑橘系アロマが広がり、フルーティーで爽やか。黄麹×白麹のハイブリッドで酸を付加、シトラホップ由来のジューシー、ホップ由来のほろ苦さと甘さが調和。無濾過ゆえのおりとホップポリフェノール由来の薄いピンク色。",
+            "notes": "シトラホップの柑橘系アロマが広がる、フルーティーで爽やかなクラフトSAKE。日本酒をベースにしながら、ホップのほろ苦さと甘さが絶妙に調和。無濾過ならではのピンクがかった色合いも印象的です。",
             "temp": None,
             "source_name": "kurapetit 商品説明",
             "source_url": "https://shop.kurapetit.jp/products/detail/2006",
@@ -101,9 +101,9 @@ TASTING = {
     "konohanano": [
         {
             "brand": "ハナグモリ（定番）",
-            "notes": "穏やかな甘さと優しい酸、ソフトな口当たり。爽やかな酸、滑らかな口当たりに、酸と微弱な炭酸でキレのよい甘旨味のあるどぶろく。三段仕込み、玄米を活かして栄養価高く。",
-            "source_name": "Sakeai ハナグモリ解説",
-            "source_url": "https://www.sakeai.com/brand/3785",
+            "notes": "優しい甘さとほのかな酸味。磨かないそのままのお米を使用したどぶろく（公式）。",
+            "source_name": "木花之醸造所 公式サイト LINE UP",
+            "source_url": "https://konohanano-brewery.com/lineup",
         },
         {
             "brand": "ハナグモリ THE酸",
@@ -144,7 +144,7 @@ TASTING = {
         },
         {
             "brand": "HAKUTSURU SAKE CRAFT No.4 ホップ",
-            "notes": "シトラス系ホップの香り、ロゼ色。メロンのような甘味、ホップアロマ、ほのかな苦味。ホップポリフェノール由来のロゼ色が特徴。208本限定。",
+            "notes": "デリシャスメロンのような香りに鮮やかなシトラス系ホップの香り。甘みとほのかに感じるホップ由来の苦味。ホップポリフェノール由来のロゼ色が特徴。208本限定。",
             "source_name": "白鶴酒造 公式ニュースリリース",
             "source_url": "https://www.hakutsuru.co.jp/corporate/news/detail/20250114160850.html",
         },

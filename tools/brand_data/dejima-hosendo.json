@@ -1,6 +1,6 @@
 {
   "brewery": "dejima-hosendo",
-  "_note": "長崎。全13銘柄どぶろく(にごり)。三段仕込み・低温長期発酵・全量手仕事の手造り麹が共通。『雲』=ムース状甘旨、『波』=辛口ドライ、『友』=甘旨/吟醸型。雲1st/波1stは廃番でfilament(third-party)依拠",
+  "_note": "長崎。全13銘柄どぶろく(にごり)。三段仕込み・低温長期発酵・全量手仕事の手造り麹が共通。『雲』=ムース状甘旨、『波』=辛口ドライ、『友』=旨口/吟醸型。雲1st/波1stは廃番でfilament(third-party)依拠",
   "brands": {
     "芳扇 雲 1st": {
       "abv": 13,
@@ -10,8 +10,8 @@
       "sub_ingredients_detail": "米こうじ(国産)。副原料なし(米のみ)",
       "rice_variety": "朝日(長崎雲仙市・竹田かたつむり農園の自然栽培)※ロットでレイホウ等の記載も",
       "rice_polish": 92,
-      "shubo": "白麹で酛立て",
-      "koji": "白麹で酛立て",
+      "shubo": "白麹で酛立て（取扱店 filament の説明）",
+      "koji": "米こうじ・国産米（取扱店 filament の原材料表示）",
       "yeast": null,
       "water": null,
       "vessel": null,
@@ -24,19 +24,20 @@
       "tasting_nose": null,
       "tasting_palate": "米粒をすり潰した、とろとろでなめらかな舌触り。甘旨タイプのムースのようなどぶろく",
       "tasting_finish": null,
-      "tasting_source_name": "filament(third-party DB)",
+      "tasting_source_name": "filament（取扱店）",
       "tasting_source_url": "https://filament-jp.net/sake/dejima-hosendo/hosen_kumo/hosen_kumo_1st.html",
-      "story": "浅草で初醸造の芳扇『雲』をリニューアル。三段仕込み約25日発酵。米粒すり潰したムース状テクスチャ",
+      "story": "浅草時代に1ロット仕込んだ芳扇『雲』のリニューアル（取扱店 filament）。三段仕込み約25日発酵。米粒すり潰したムース状テクスチャ",
       "story_source_url": "https://filament-jp.net/sake/dejima-hosendo/hosen_kumo/hosen_kumo_1st.html",
       "awards": [],
-      "flavor_basis": "どぶろく・濃醇甘口。もろみ末期にミキサーにかけてとろとろのムース状に仕上げる。白麹で酛立て・3段仕込み・瓶燗1回火入れ。精米歩合92%。蔵はこの雲シリーズを低温型・濃醇甘口／とろとろとした口当たりの系列と位置づけている。",
-      "tasting_source_type": "メディア"
+      "flavor_basis": "どぶろく・濃醇甘口。もろみ末期にミキサーにかけてとろとろのムース状に仕上げる。白麹で酛立て・3段仕込み・瓶燗1回火入れ。精米歩合92%。取扱店 filament の比較表（2023年7月時点・参考）では、雲は低温型・甘口・とろとろ。",
+      "tasting_source_type": "販売店",
+      "_check_20261223": "filament は取扱店（商品を売る店）なので tasting_source_type をメディア→販売店、名前を「filament（取扱店）」に / story の「浅草で初醸造」は出典に無く「浅草時代に1ロット仕込んだ」が正 / flavor_basis の「蔵はこの〇〇シリーズを…と位置づけている」は取扱店 filament の比較表（2023.7・参考）が出典で公式にない分類のため、主語を取扱店にして書き直し（監査C） / 12/23ページQC: 酒母と麹が両方「白麹で酛立て」だった。filament（2026/12/23確認）は「白麹で酛立し、3段仕込み」「原材料 米(国産)、米こうじ(国産米)」。酒母に酛立ての説明、麹に原材料表示を入れた"
     },
     "芳扇 紫雲": {
       "abv": 13,
       "volume_ml": 720,
-      "price": 6600,
-      "price_note": "公式shop税込。発売時(2023/12/22)4,400円250本限定",
+      "price": 8800,
+      "price_note": "公式ショップ税込（2024BY・オンラインショップ12月限定販売、2026/12/23確認）。2023年の初回発売は4,400円・250本限定",
       "sub_ingredients_detail": "米麹(長崎県産)、黒米(長崎県産・古代米)",
       "rice_variety": "朝日(自然栽培・球形90%精米)、サヨムラサキ(自然栽培・玄米)。雲仙市竹田かたつむり農園",
       "rice_polish": 90,
@@ -62,7 +63,8 @@
       "story_source_url": "https://jp.sake-times.com/special/press/p_dejima-housendo_shiun",
       "awards": [],
       "flavor_basis": "黒米の濁酒。古代米「黒米」由来の紫色。約2年の熟成で深みを増し、抜栓後も時間とともに味わいに深みが出る。発酵由来の自然な発泡感あり。濃醇甘口",
-      "tasting_source_type": "メディア＋プレスリリース"
+      "tasting_source_type": "メディア＋プレスリリース",
+      "_check_20261223": "公式ショップの今の価格は「芳扇 紫雲 2024BY（自然栽培黒米）」¥8,800税込（detail/28）。旧 6,600円は古い値"
     },
     "芳扇 吟雲": {
       "abv": 13,
@@ -115,7 +117,7 @@
       "rice_variety": "愛山(ひまわり農産)",
       "rice_polish": null,
       "shubo": null,
-      "koji": "白麹(味わい説明に白麹由来の引き締まった酸)",
+      "koji": "白麹（公式ショップの味わい説明より）",
       "yeast": null,
       "water": null,
       "vessel": null,
@@ -139,7 +141,8 @@
       "story_source_url": "https://shop.djm-hosendo.co.jp/products/detail/164",
       "awards": [],
       "flavor_basis": "にごり(どぶろく)・華やか蜜香・リッチ+白麹酸・自然発泡感。どぶろく。",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "12/23ページQC: 麹欄の「(味わい説明に白麹由来の引き締まった酸)」というメモを、公式ショップ由来と分かる表記に"
     },
     "芳扇 雷雲": {
       "abv": 12,
@@ -149,7 +152,7 @@
       "sub_ingredients_detail": "米こうじ。副原料なし(米のみ)",
       "rice_variety": "雄町100%(目黒・自然栽培)",
       "rice_polish": null,
-      "shubo": "菩提酛×白麹",
+      "shubo": "菩提酛",
       "koji": "白麹",
       "yeast": null,
       "water": null,
@@ -171,7 +174,8 @@
       "story_source_url": "https://shop.djm-hosendo.co.jp/products/detail/138",
       "awards": [],
       "flavor_basis": "にごり(どぶろく)・サワースタイル・膨らみある旨み+瑞々しい酸(菩提酛×白麹)。どぶろく。",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "12/23ページQC: 酒母「菩提酛×白麹」と麹「白麹」で白麹が重複して表示されていたため、酒母は菩提酛だけに（麹欄は白麹のまま）"
     },
     "芳扇 波 1st": {
       "abv": 15,
@@ -195,13 +199,14 @@
       "tasting_nose": null,
       "tasting_palate": "テクスチャは友と雲の中間でさらり、米由来の酸も骨格として存在",
       "tasting_finish": null,
-      "tasting_source_name": "filament(third-party DB)",
+      "tasting_source_name": "filament（取扱店）",
       "tasting_source_url": "https://filament-jp.net/sake/dejima-hosendo/hosen_nami/hosen_nami_1st.html",
-      "story": "純米型・辛口どぶろく。米由来の酸を骨格にしたドライな波シリーズ初期ロット",
+      "story": "純米型・辛口どぶろく。米由来の酸を骨格にしたドライな波シリーズ初期ロット（取扱店 filament の説明より）",
       "story_source_url": "https://filament-jp.net/sake/dejima-hosendo/hosen_nami/hosen_nami_1st.html",
       "awards": [],
-      "flavor_basis": "にごり(どぶろく)・純米型辛口・さらりとした中間テクスチャ+米由来の酸。third-party依拠。どぶろく。蔵はこの波シリーズを純米型・辛口／さらさらとした口当たりの系列と位置づけている。",
-      "tasting_source_type": "メディア"
+      "flavor_basis": "にごり(どぶろく)・純米型辛口・さらりとした中間テクスチャ+米由来の酸。取扱店 filament の説明による。どぶろく。取扱店 filament の比較表（2023年7月時点・参考）では、波は純米型・辛口・さらさら。",
+      "tasting_source_type": "販売店",
+      "_check_20261223": "filament は取扱店なので出典種別を販売店に。story・flavor_basis も取扱店の説明と明示 / flavor_basis の「蔵はこの〇〇シリーズを…と位置づけている」は取扱店 filament の比較表（2023.7・参考）が出典で公式にない分類のため、主語を取扱店にして書き直し（監査C）"
     },
     "芳扇 友 内田米レイホウ 菩提酛仕込": {
       "abv": 13,
@@ -229,15 +234,16 @@
         "エスニック料理"
       ],
       "tasting_nose": null,
-      "tasting_palate": "ほのかな酸味・豊かな米の旨み・やわらかくも芯のある味わい",
+      "tasting_palate": "お米の一粒一粒が口中でじわりと溶け、お米由来の旨味を強く感じるローカルテイスト",
       "tasting_finish": null,
       "tasting_source_name": "でじま芳扇堂 公式オンラインショップ",
       "tasting_source_url": "https://shop.djm-hosendo.co.jp/products/detail/23",
       "story": "シングルオリジン原料米を全量手仕事の伝統的酒造法で醸したニュークラシックどぶろく",
       "story_source_url": "https://shop.djm-hosendo.co.jp/products/detail/23",
       "awards": [],
-      "flavor_basis": "にごり(どぶろく)友=甘旨/吟醸型・扁平70%精米・菩提酛・ほのかな酸+豊かな米の旨み。どぶろく。蔵はこの友シリーズを吟醸型・旨口／つぶつぶした口当たりの系列と位置づけている。",
-      "tasting_source_type": "公式"
+      "flavor_basis": "にごり(どぶろく)友=旨口/吟醸型・扁平70%精米・菩提酛・米が口中でじわりと溶ける旨味。どぶろく。取扱店 filament の比較表（2023年7月時点・参考）では、友は吟醸型・旨口・つぶつぶ。",
+      "tasting_source_type": "公式",
+      "_check_20261223": "旧 tasting_palate は detail/23 の「※菩提酛とは」欄（菩提酛一般の説明）で、この酒の味ではないため同ページ本文の味の説明に差し替え / 「友=甘旨」はどの出典にも無い（公式は旨味を強く感じるローカルテイスト、filament 表は旨口）→旨口 / flavor_basis の「蔵はこの〇〇シリーズを…と位置づけている」は取扱店 filament の比較表（2023.7・参考）が出典で公式にない分類のため、主語を取扱店にして書き直し（監査C）"
     },
     "芳扇 友 内田米美山錦": {
       "abv": 14,
@@ -273,8 +279,9 @@
       "story": "醸造家・日向勇人。内田農場美山錦(中吟規格60%精米)",
       "story_source_url": "https://shop.djm-hosendo.co.jp/products/detail/146",
       "awards": [],
-      "flavor_basis": "にごり(どぶろく)・中吟規格精米60・透明感ある上品な甘酸味+膨らみ。どぶろく。蔵はこの友シリーズを吟醸型・旨口／つぶつぶした口当たりの系列と位置づけている。",
-      "tasting_source_type": "公式"
+      "flavor_basis": "にごり(どぶろく)・中吟規格精米60・透明感ある上品な甘酸味+膨らみ。どぶろく。取扱店 filament の比較表（2023年7月時点・参考）では、友は吟醸型・旨口・つぶつぶ。",
+      "tasting_source_type": "公式",
+      "_check_20261223": "flavor_basis の「蔵はこの〇〇シリーズを…と位置づけている」は取扱店 filament の比較表（2023.7・参考）が出典で公式にない分類のため、主語を取扱店にして書き直し（監査C）"
     },
     "芳扇 友 目黒米雄町": {
       "abv": 13,
@@ -308,8 +315,9 @@
       "story": "まめ農園の雄町使用の限定品",
       "story_source_url": "https://shop.djm-hosendo.co.jp/products/detail/147",
       "awards": [],
-      "flavor_basis": "にごり(どぶろく)・菩提酛精米80・骨格ある酸+ミネラル+膨らみ+キレ。どぶろく。蔵はこの友シリーズを吟醸型・旨口／つぶつぶした口当たりの系列と位置づけている。",
-      "tasting_source_type": "公式"
+      "flavor_basis": "にごり(どぶろく)・菩提酛精米80・骨格ある酸+ミネラル+膨らみ+キレ。どぶろく。取扱店 filament の比較表（2023年7月時点・参考）では、友は吟醸型・旨口・つぶつぶ。",
+      "tasting_source_type": "公式",
+      "_check_20261223": "flavor_basis の「蔵はこの〇〇シリーズを…と位置づけている」は取扱店 filament の比較表（2023.7・参考）が出典で公式にない分類のため、主語を取扱店にして書き直し（監査C）"
     },
     "芳扇 波 内田米レイホウ 菩提酛仕込": {
       "abv": 14,
@@ -337,21 +345,22 @@
         "エスニック料理"
       ],
       "tasting_nose": null,
-      "tasting_palate": "さらりとしたテクスチャでキレ味重視のドライ、ほのかな酸味と豊かな米の旨み",
+      "tasting_palate": "お米を麹の力でしっかりと溶かし切り、さらりとしたテクスチャでキレ味を重視したドライテイスト",
       "tasting_finish": "キレ味重視のドライ",
       "tasting_source_name": "でじま芳扇堂 公式オンラインショップ",
       "tasting_source_url": "https://shop.djm-hosendo.co.jp/products/detail/111",
       "story": "九州ゆかりの食用米を使い地元料理とのペアリングを志向(波=辛口/ドライ系)",
       "story_source_url": "https://shop.djm-hosendo.co.jp/products/detail/111",
       "awards": [],
-      "flavor_basis": "にごり(どぶろく)波=辛口/ドライ・扁平70%精米・菩提酛・さらりキレ味+米の旨み。どぶろく。蔵はこの波シリーズを純米型・辛口／さらさらとした口当たりの系列と位置づけている。",
-      "tasting_source_type": "公式"
+      "flavor_basis": "にごり(どぶろく)波=辛口/ドライ・扁平70%精米・菩提酛・さらりとしたキレ味重視のドライ。どぶろく。取扱店 filament の比較表（2023年7月時点・参考）では、波は純米型・辛口・さらさら。",
+      "tasting_source_type": "公式",
+      "_check_20261223": "「ほのかな酸味と豊かな米の旨み」は detail/111 の「※菩提酛とは」欄（菩提酛一般）由来のため削除し、本文の説明だけに / flavor_basis の「蔵はこの〇〇シリーズを…と位置づけている」は取扱店 filament の比較表（2023.7・参考）が出典で公式にない分類のため、主語を取扱店にして書き直し（監査C）"
     },
     "芳扇 波 内田米美山錦": {
       "abv": 14,
-      "volume_ml": 720,
-      "price": 3520,
-      "price_note": "公式shop税込",
+      "volume_ml": 500,
+      "price": 3000,
+      "price_note": "公式ショップ税込（今の商品名「芳扇 波 グリーンラベル（美山錦）」500ml、2026/12/23確認）",
       "sub_ingredients_detail": "米麹(熊本県産)。副原料なし(米のみ)",
       "rice_variety": "美山錦(減農薬無施肥・球形60%精米。熊本阿蘇市・内田農場)",
       "rice_polish": 60,
@@ -375,12 +384,13 @@
       "tasting_palate": "さらりとしたテクスチャでキレ味重視のドライ",
       "tasting_finish": "キレ味重視のドライ",
       "tasting_source_name": "でじま芳扇堂 公式オンラインショップ",
-      "tasting_source_url": "https://shop.djm-hosendo.co.jp/products/detail/162",
+      "tasting_source_url": "https://shop.djm-hosendo.co.jp/products/detail/181",
       "story": "内田農場の美山錦使用の波(ドライ系)",
-      "story_source_url": "https://shop.djm-hosendo.co.jp/products/detail/162",
+      "story_source_url": "https://shop.djm-hosendo.co.jp/products/detail/181",
       "awards": [],
-      "flavor_basis": "にごり(どぶろく)波=辛口/ドライ・精米60・穏やかな吟香+さらりキレ味。どぶろく。蔵はこの波シリーズを純米型・辛口／さらさらとした口当たりの系列と位置づけている。",
-      "tasting_source_type": "公式"
+      "flavor_basis": "にごり(どぶろく)波=辛口/ドライ・精米60・穏やかな吟香+さらりキレ味。どぶろく。取扱店 filament の比較表（2023年7月時点・参考）では、波は純米型・辛口・さらさら。",
+      "tasting_source_type": "公式",
+      "_check_20261223": "detail/162 は404。同じ説明文の後継「芳扇 波 グリーンラベル（美山錦）」（detail/181）が14%・500ml・¥3,000税込。銘柄名はキーのため変えず BRANDS note に今の商品名を記載 / flavor_basis の「蔵はこの〇〇シリーズを…と位置づけている」は取扱店 filament の比較表（2023.7・参考）が出典で公式にない分類のため、主語を取扱店にして書き直し（監査C）"
     },
     "芳扇 波 目黒米雄町": {
       "abv": 17,
@@ -413,8 +423,9 @@
       "story": "日本最古の水稲品種・雄町100%使用。波シリーズで最もドライ",
       "story_source_url": "https://shop.djm-hosendo.co.jp/products/detail/148",
       "awards": [],
-      "flavor_basis": "にごり(どぶろく)波=最辛口/原酒17%・菩提酛精米80・最もドライでキレ。どぶろく。蔵はこの波シリーズを純米型・辛口／さらさらとした口当たりの系列と位置づけている。",
-      "tasting_source_type": "公式"
+      "flavor_basis": "にごり(どぶろく)波=最辛口/原酒17%・菩提酛精米80・最もドライでキレ。どぶろく。取扱店 filament の比較表（2023年7月時点・参考）では、波は純米型・辛口・さらさら。",
+      "tasting_source_type": "公式",
+      "_check_20261223": "flavor_basis の「蔵はこの〇〇シリーズを…と位置づけている」は取扱店 filament の比較表（2023.7・参考）が出典で公式にない分類のため、主語を取扱店にして書き直し（監査C）"
     },
     "芳扇 波 ピンクラベル": {
       "abv": 12,
@@ -447,8 +458,9 @@
       "story": "シングルオリジン原料米を杜氏一名の全量手仕事で醸したニュークラシックどぶろく",
       "story_source_url": "https://shop.djm-hosendo.co.jp/products/detail/168",
       "awards": [],
-      "flavor_basis": "にごり(どぶろく)・500ml瓶・愛山・洋梨白桃の香り+リッチな甘み+柔らかな酸+後切れ。どぶろく。蔵はこの波シリーズを純米型・辛口／さらさらとした口当たりの系列と位置づけている。",
-      "tasting_source_type": "公式"
+      "flavor_basis": "にごり(どぶろく)・500ml瓶・愛山・洋梨白桃の香り+リッチな甘み+柔らかな酸+後切れ。どぶろく。取扱店 filament の比較表（2023年7月時点・参考）では、波は純米型・辛口・さらさら。",
+      "tasting_source_type": "公式",
+      "_check_20261223": "flavor_basis の「蔵はこの〇〇シリーズを…と位置づけている」は取扱店 filament の比較表（2023.7・参考）が出典で公式にない分類のため、主語を取扱店にして書き直し（監査C）"
     }
   },
   "confidence_notes": "11銘柄は公式shop(djm-hosendo.co.jp)から直接。紫雲はSAKETIMES公式PRで補強。雲1st/波1stは廃番でfilament(third-party)依拠。全どぶろく。酵母・水・容器は非公開null。火入れは波目黒米雄町のみ原酒明記、filament系は瓶燗1回=火入れ。精米は球形/扁平○%の独自表記。受賞は吟雲(Tokyo酒チャレンジ2025金賞)のみ。"

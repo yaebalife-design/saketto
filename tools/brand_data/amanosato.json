@@ -20,28 +20,25 @@
       "serving_temp": null,
       "glass": null,
       "preservation": null,
-      "pairing": [
-        "白身魚の刺身",
-        "カルパッチョ",
-        "シンプルな料理"
-      ],
-      "tasting_nose": "和梨や白桃を思わせる穏やかな香り、ほんのりミントの清涼感、クリアな質感",
-      "tasting_palate": "甘みを抑えた透明感のある味わい、清涼な気品ある一杯",
-      "tasting_finish": "後味にアーシーな風味、キレ",
-      "tasting_source_name": "天郷醸造所 公式オンラインショップ",
-      "tasting_source_url": "https://shop.amanosato-sake.com/pages/sake-guide",
-      "story": "代表・中山雄介が生まれ故郷の福岡県福智町でゼロから酒蔵を新設。コカ・コーラ/Amazon/楽天を経て、故郷のクラフトサケ醸造者募集記事を見て起業。『在る宵』は夜＝酒の時間と『酔い』の二重の意味",
+      "pairing": null,
+      "tasting_nose": null,
+      "tasting_palate": null,
+      "tasting_finish": null,
+      "tasting_source_name": null,
+      "tasting_source_url": null,
+      "story": "代表の中山雄介は、コカ・コーラ、Amazon、楽天を経て、生まれ故郷の福岡県福智町がクラフトサケの醸造者を募集する記事を見て起業し、ゼロから酒蔵を新設した。ブランド名『在る宵』には、夜＝酒の時間という意味と『酔い』を掛けた二重の意味が込められている。",
       "story_source_url": "https://sakestreet.com/ja/media/pr-amanosato-brewery-fukuoka",
       "awards": [],
-      "flavor_basis": "清澄(火入れ)・ライトボディ寄り・甘味抑制。和梨/白桃/ミントの清涼感/アーシー/キレ。おりがらみ生原酒版はにごり・ジューシー",
-      "tasting_source_type": "公式"
+      "flavor_basis": "火入れ版と無濾過生原酒版がある（公式の酒ガイド）。原料米は福岡県産山田錦100%、副原料にミント",
+      "tasting_source_type": null,
+      "_check_20261223": "出典の公式お酒選びガイドから味の記述が消え「掲載を休止」とだけある。元の文が残る公式ページを確認できないため、テイスティング・ペアリングと、それを要約したflavor_basisの味の部分を削除。flavor_basisの「おりがらみ」で「搾らない造り」と自動判定されていたのもこれで消える（audit_D） / 12/23ページQC: storyが断片の羅列だったため、同じ事実のまま文章に直した"
     },
     "在る 小暖（こはる）500ml": {
       "abv": null,
       "volume_ml": 500,
-      "price": 3850,
-      "price_note": "公式500ml税込3,850円。春限定。寒夜とのセット(¥7,590)もあり",
-      "sub_ingredients_detail": "福智町産あまおう苺使用。米(福岡産)・米麹・あまおう苺。『その他の醸造酒』。春限定の果実サケ",
+      "price": null,
+      "price_note": "以前は公式オンラインショップで500ml税込3,850円。2026/12/23時点で公式ショップの商品一覧・お酒選びガイドに通常版の掲載はなく、Premium版（4,950円）のみ",
+      "sub_ingredients_detail": "福智町産あまおう苺使用。米(福岡産)・米麹・あまおう苺。『その他の醸造酒』。春の果実サケ",
       "rice_variety": "福岡県産米",
       "rice_polish": null,
       "shubo": null,
@@ -55,7 +52,7 @@
       "glass": null,
       "preservation": "要冷蔵",
       "pairing": [],
-      "tasting_nose": "苺由来の淡く美しいピンク色",
+      "tasting_nose": "完熟した「あまおう」の甘やかなトップノート、奥にパッションフルーツを思わせるニュアンス",
       "tasting_palate": "非常にシルキーでとろっとした舌触り。上品な甘味と米由来のふくよかな旨味が調和し、中盤からは一転してシャープな酸が味わいの骨格を鮮明にする",
       "tasting_finish": "最後はドライに潔くキレ上がる",
       "tasting_source_name": "後藤商店",
@@ -64,13 +61,14 @@
       "story_source_url": "https://sakestreet.com/ja/media/pr-amanosato-brewery-fukuoka",
       "awards": [],
       "flavor_basis": "おりがらみ。苺由来の淡いピンク色。シルキーでとろっとした濃醇な口当たりからシャープな酸で締まり、ドライにキレる",
-      "tasting_source_type": "販売店"
+      "tasting_source_type": "販売店",
+      "_check_20261223": "香りの欄に色の話が入っていたので後藤商店の香りの記述に差し替え（ピンク色はflavor_basisに残す）。テイスティングは後藤商店（取扱店）由来で、ページの出典行に「取扱店の商品説明」と出る。「春限定」はどの出典にも無いため「春の」に。後藤商店の度数16度は取扱店表記なのでabvには入れていない（audit_D） / 12/23ページQC: 公式ショップ（2026/12/23 Playwrightで商品一覧とお酒選びガイドを確認）に通常版の小暖が無く、Premium版だけが載っている。「公式500ml税込3,850円」を現行価格として出していたためpriceをnullにし、noteに公式ショップでの扱いを記載（amanosato-6のprice_noteと揃えた）"
     },
     "在る 寒夜（かんや）500ml": {
       "abv": 16,
       "volume_ml": 500,
       "price": 2860,
-      "price_note": "公式500ml税込2,860円〜。生酒/おりがらみ生原酒の2種",
+      "price_note": "公式500ml税込2,860円〜。生酒/おりがらみ生原酒の2種。2026/12/23時点の公式「お酒選びガイド」では無濾過生原酒500ml・税込2,970円",
       "sub_ingredients_detail": "米(福岡産)・米麹(福岡産)・レモン(福智町産)。福智町産無農薬レモン。『その他の醸造酒』",
       "rice_variety": "福岡県産山田錦100%",
       "rice_polish": null,
@@ -94,7 +92,8 @@
       "story_source_url": "https://sakestreet.com/ja/media/pr-amanosato-brewery-fukuoka",
       "awards": [],
       "flavor_basis": "日本酒度+3（おりがらみ生ロット）。レモンの酸が主役で甘みは控えめ。精米歩合70%。火入れ／おりがらみ生／無濾過生原酒の複数版があり、濁りと濃さは版による",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "公式お酒選びガイドの無濾過生原酒2,970円をprice_noteに追記。2,860円の版がまだ売られているか、日本酒度+3・精米70%・燗・山田錦は商品ページが429で未確認のため据え置き（audit_D）"
     },
     "在る 陽香（ひのか）500ml": {
       "abv": 15,
@@ -190,7 +189,7 @@
       "abv": 13,
       "volume_ml": 500,
       "price": 4950,
-      "price_note": "公式オンラインショップ(Shopify)の税込価格。2026/08/31時点で在庫あり。同日時点で通常版「在る 小暖 500ml」の掲載は公式ショップにない",
+      "price_note": "公式オンラインショップ(Shopify)の税込価格。2026/12/23時点で公式ショップは売り切れ。2026/08/31時点で通常版「在る 小暖 500ml」の掲載は公式ショップにない（12/23の公式お酒選びガイドも同様）",
       "sub_ingredients_detail": "いちご（あまおう／福岡県産）",
       "rice_variety": "福智町産無農薬 夢一献",
       "rice_polish": "非公開（公式表記）",
@@ -204,7 +203,12 @@
       "serving_temp": null,
       "glass": null,
       "preservation": "強い微発泡のため立てて冷蔵保存し、少しずつガスを抜いて開栓する",
-      "pairing": [],
+      "pairing": [
+        "フルーツ",
+        "チーズケーキ",
+        "白身魚のサラダ",
+        "フレッシュチーズ料理"
+      ],
       "tasting_nose": "完熟した「あまおう」の甘やかなトップノート。奥にパッションフルーツを思わせるニュアンス",
       "tasting_palate": "シルキーでとろっとした舌触り。上品な甘味と米の旨味が調和し、中盤からシャープな酸が骨格を出す",
       "tasting_finish": "ドライに潔くキレ上がり、フレッシュハーブのような青みが残る",
@@ -214,7 +218,8 @@
       "story_source_url": "https://shop.amanosato-sake.com/products/koharu_premium-500ml",
       "awards": [],
       "flavor_basis": "微発泡・とろみのある質感。あまおうの甘い香りに対して酸でドライに締める",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261223": "在庫状況を12/23の売り切れに更新。公式ページ内に13度と13.8度の両方の表記があるためnoteに明記（abvは13のまま）。公式のペアリングを追加（audit_D）"
     }
   },
   "confidence_notes": "2026-05-31公式オンラインショップで再確認し確定。3商品(緒奏=ミント/小暖=あまおう苺/寒夜=レモン)。いずれも『その他の醸造酒』で副原料あり(旧『米のみ』は誤りと確定)。精米歩合・酒母・麹・酵母・水は非公開null。受賞なし。フラッグシップ(天郷1st序/2nd 720ml)はABV・原材料・テイスティング未確認のため非掲載"

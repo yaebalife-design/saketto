@@ -946,7 +946,7 @@ def render(brewery, index, prev_brewery, next_brewery):
       <h2 class="section-meta__label" style="margin:0">TASTING NOTES / {len(brewery_tasting)} 銘柄</h2>
       <span class="section-meta__rule"></span>
     </div>
-    <p class="brands-note">造り手・メディアが公開している記述を出典付きで引用しています。当サイトの感想ではありません。</p>
+    <p class="brands-note">造り手・取扱店・媒体などが公開している記述を、出典付きで引用しています。当サイトの感想ではありません。</p>
     {tasting_html_block}
   </section>""" if tasting_section_num else ''
 

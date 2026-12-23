@@ -24,13 +24,14 @@
       "tasting_nose": null,
       "tasting_palate": "米の甘さや香り、ぴちぴちした口当たりと酸味。三段仕込みでまろやか",
       "tasting_finish": null,
-      "tasting_source_name": "はせがわ酒店 公式発売リリース(2020-08-28)",
+      "tasting_source_name": "はせがわ酒店の発売リリース(2020-08-28)",
       "tasting_source_url": "https://www.hasegawasaketen.com/images/news/tokyostationsakebrewery_firstdoburoku.pdf",
       "story": "はせがわ酒店が小売店初の酒類製造免許を取得、東京駅構内でエキナカ醸造。初醸造品が本どぶろく(2020/09/01)。もろみを濾さず『その他の醸造酒』",
       "story_source_url": "https://www.hasegawasaketen.com/images/news/tokyostationsakebrewery_firstdoburoku.pdf",
       "awards": [],
       "flavor_basis": "無濾過・白濁どぶろく・活性(瓶内発酵)。米の甘み旨み酸味・ぴちぴち発泡・精米60",
-      "tasting_source_type": "公式＋販売店"
+      "tasting_source_type": "販売店",
+      "_check_20261223": "出典ははせがわ酒店のPDFのみなので種類を販売店に"
     },
     "季節のフルーツどぶろく マンゴー": {
       "abv": 5,

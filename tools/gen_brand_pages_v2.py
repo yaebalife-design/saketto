@@ -120,10 +120,29 @@ def structural_signals(detail, brand):
     # ここを根拠にすると搾った酒まで濁りと判定してしまう（実際、
     # story を含めていたときは172銘柄の中央値が最大値0.93に張り付いた）。
     own = brand.get("name", "") + " " + str(d.get("flavor_basis") or "")
-    if _has(own, "どぶろく", "ドブロク", "濁酒", "にごり", "ニゴリ", "おりがらみ", "薄にごり"):
+    # おりがらみ・うすにごりは搾ったあとに滓を残した酒で、どぶろく（搾らない）ではない（監査C S4）。
+    _lees = _has(own, "おりがらみ", "うすにごり", "薄にごり", "うす濁り", "薄濁り")
+    _own2 = own
+    for _w in ("おりがらみ", "うすにごり", "薄にごり", "うす濁り", "薄濁り"):
+        _own2 = _own2.replace(_w, "")
+    _name = brand.get("name", "")
+    _name2 = _name
+    for _w in ("おりがらみ", "うすにごり", "薄にごり", "うす濁り", "薄濁り"):
+        _name2 = _name2.replace(_w, "")
+    # 「搾った後ににごりを加えた」「同じ仕込みを搾った澄酒版」のように、搾ったと明記した酒は搾らない造りにしない
+    _pressed_said = _has(own, "澄み酒", "澄酒", "搾った後", "搾ったあと", "を搾った")
+    if _has(_name2, "どぶろく", "ドブロク", "濁酒") or (
+            not _pressed_said and not _lees and _has(_own2, "どぶろく", "ドブロク", "濁酒", "にごり", "ニゴリ")):
         dclar += 0.22
         dbody += 0.08
         why.append("搾らない造り（どぶろく・濁酒）")
+    elif _has(own, "澄み酒", "澄酒"):
+        # 「おりがらみ版は別SKU…この酒は澄み酒」のように、別の版の話が混ざることがある（平六 刹那）
+        dclar -= 0.18
+        why.append("搾った酒（槽搾り・袋吊り等）")
+    elif _lees or (_pressed_said and _has(_own2, "にごり", "ニゴリ")):
+        dclar += 0.08
+        why.append("搾ったあとに滓を残した酒（おりがらみ・うすにごり）")
     elif _has(own, "澄み酒", "槽搾り", "槽絞り", "袋吊り", "清澄", "上槽"):
         dclar -= 0.18
         why.append("搾った酒（槽搾り・袋吊り等）")
@@ -136,6 +155,57 @@ def structural_signals(detail, brand):
 # 推測はせず、**公式・蔵の記述で品目が確認できた銘柄だけ**をここに置く。
 # 未確認の銘柄は品目の行を出さない（2026-12-23 社長了承。以前は「その他の醸造酒」を既定値にしていて、
 # 雑酒・発泡酒・清酒の銘柄まで誤って表示していた）。販売店の転記だけのものは確認済みに入れない。
+# 銘柄の背景の出典を、どんな発信元かで書き分ける（2026-12-23 監査C S1）。
+# 以前は一律「記事・公式リリース」と出していて、取扱店の商品ページまで蔵の発表に見えていた。
+_RETAILER_HOSTS = ("imadeya.co.jp", "sake-kagiya.com", "store.sakestreet.com", "wakamatsuyasaketen.com", "filament-jp.net",
+                   "syusendo-horiichi.co.jp", "jizake-mie.jp", "sake-wadaya.com", "hamadaya-saketen.com",
+                   "hasegawasaketen.com", "reika-sake.com")
+_MEDIA_HOSTS = ("sakestreet.com", "sake-times.com", "sakeworld.jp", "industry-co-creation.com",
+                "marukome.co.jp")
+_PRESS_HOSTS = ("prtimes.jp",)
+_PORTAL_SRC_HOSTS = ("furusato-tax.jp", "furunavi.jp", "satofull.jp", "furusato.ana.co.jp", "furusato.wowma.jp")
+
+
+# 蔵・運営会社の自前のショップで、公式サイトとドメインが違うもの
+_BREWERY_OWN_HOSTS = ("happytaro.thebase.in", "lagoonbrew.official.ec", "salmonbre.official.ec",
+                      "e-hakutsuru.com", "heiwashuzou.co.jp")
+
+
+def _host_core(host):
+    parts = [x for x in host.lower().split(".") if x]
+    while parts and parts[0] in ("www", "shop", "store", "eshop", "en", "jp"):
+        parts = parts[1:]
+    if len(parts) >= 3 and parts[-2] in ("co", "or", "ne", "ac", "go"):
+        return parts[-3]
+    return parts[-2] if len(parts) >= 2 else (parts[0] if parts else "")
+
+
+def _story_src_label(url, brewery):
+    if not url:
+        return ""
+    host = url.split("//")[-1].split("/")[0]
+    path = url.split("//")[-1][len(host):]
+    if "imadeya.co.jp" in host and path.startswith("/blogs/"):
+        return "この銘柄の背景（取扱店の記事）"
+    if ("sake-times.com" in host and "/press/" in path) or ("sakestreet.com" in host and "/media/pr-" in path):
+        return "この銘柄の背景（プレスリリース）"
+    if any(h in host for h in _RETAILER_HOSTS):
+        return "この銘柄の背景（取扱店の商品説明）"
+    if any(h in host for h in _PRESS_HOSTS):
+        return "この銘柄の背景（プレスリリース）"
+    if any(h in host for h in _MEDIA_HOSTS):
+        return "この銘柄の背景（媒体の記事）"
+    if any(h in host for h in _PORTAL_SRC_HOSTS):
+        return "この銘柄の背景（ふるさと納税の返礼品ページ）"
+    if host.endswith("note.com"):
+        return "この銘柄の背景（note の記事）"
+    off = (brewery or {}).get("official_url") or ""
+    off_host = off.split("//")[-1].split("/")[0]
+    if any(h in host for h in _BREWERY_OWN_HOSTS) or (off_host and _host_core(host) == _host_core(off_host)):
+        return "この銘柄の背景（蔵・運営会社の発表）"
+    return "この銘柄の背景の出典"
+
+
 # 購入欄の「どこで売っているか」を蔵ごとに。定型文が実態と合わない蔵だけ書く（2026-12-10 公式で確認）
 PURCHASE_WHERE = {
     "salmon-brewery": "鮭酒造には訪ねられる醸造所や店舗はなく、公式ネットショップと、道の駅 多古 あじさい館などの取扱店で販売しています。多古町のふるさと納税の返礼品にもなっています。",
@@ -160,7 +230,7 @@ CATEGORY_OVERRIDE = {
     ("hakutsuru-sakecraft", 4): "清酒",  # No.5 公式「特定名称酒 大吟醸」（2026-12-23 確認）
     ("hakutsuru-sakecraft", 6): "清酒",  # No.7 公式「特定名称酒 純米大吟醸」（同上）
     ("hakutsuru-sakecraft", 8): "清酒",
-    ("ine-to-agave", 14): "清酒",        # 土田酒造での生酛・純米。副原料なし
+    ("ine-to-agave", 14): "清酒",        # 土田酒造で醸造。副原料なし（酒母は年ごとに変わり現行ロットは未確認）
     ("adachi-noujo", 0): "清酒",         # 公式表記「清酒(純米)」
     ("adachi-noujo", 1): "清酒",         # 公式表記「清酒・生原酒(直汲み)」
     ("salmon-brewery", 0): "清酒",       # 公式「90％精米の生酛造り純米酒」（純米酒＝清酒）
@@ -269,6 +339,14 @@ def derive_flavor(detail, brand):
              # 「うすにごり」「搾った」と明記されている酒まで判定不能になっていた。
              brand.get("note")]
     text = " ".join(p for p in parts if p)
+    # 「乳酸無添加」「醸造用乳酸を使わず」は造りの説明で、味や香りの記述ではない。
+    # 残すと香りタグ「乳酸」と酸味の判定が造りの語から付いてしまう（nondo・fermenteria で実際に起きていた）。
+    text = re.sub(r"(?:醸造用)?乳酸(?:菌)?(?:は|も)?(?:無添加|不使用|を?添加せず|を?使わず|を?加えず|を?入れず|を?添加しない|を?使用しない)", "", text)
+    text = text.replace("醸造用乳酸", "")
+    text = re.sub(r"(?:自然の|天然の?|蔵付きの?|蔵付の?)乳酸菌", "", text)
+    text = re.sub(r"乳酸[^。、）)]{0,6}?(?:無添加|添加せず|添加しない|使わず|加えず)", "", text)
+    # 「ドライホップ」「ドライジンジャー」「ラベンダーはドライ」は原料・製法の語で、辛口の意味ではない
+    text = re.sub(r"(?:ダブル)?ドライホッ(?:プ|ピング)|ドライジンジャー|ドライフルーツ|ドライハーブ|はドライ(?=[)）])", "", text)
 
     abv = detail.get("abv") if isinstance(detail.get("abv"), (int, float)) else brand.get("abv")
 
@@ -313,7 +391,6 @@ def derive_flavor(detail, brand):
         sweet = 0.5 if "sweet" in decided else 0.35
         decided.add("sweet")
     # 日本酒度の数値があれば優先（-で甘、+で辛）
-    import re
     m = re.search(r"日本酒度[-−]?\s*([+\-]?\d+(?:\.\d+)?)", text)
     if m:
         try:
@@ -418,7 +495,9 @@ def derive_flavor(detail, brand):
             seen.append(w)
         if len(seen) >= 6:
             break
-    tags = seen
+    # 語幹で拾った語は、表示では言い切りの形にする（「甘酸っぱ」で切れて見えていた）
+    _TAG_DISPLAY = {"甘酸っぱ": "甘酸っぱい", "香ばし": "香ばしい"}
+    tags = [_TAG_DISPLAY.get(w, w) for w in seen]
     return scale4, radar6, tags, decided
 
 
@@ -613,6 +692,29 @@ def build_html(brand, detail, brewery, idx):
     if d.get("tasting_finish"):
         t_rows.append(f'<div class="tasting-row"><div class="tasting-row__label">— FINISH　<strong>余韻</strong></div><div class="tasting-row__text">{esc(d["tasting_finish"])}</div></div>')
     tasting_section = ""
+    # この欄の出典の性質を、欄のすぐ下に書く（取扱店・口コミ由来の記述が公式に見えないように）
+    _SRC_LABEL = (("公式", "蔵の公式の説明"), ("運営会社", "運営会社の発表"), ("プレスリリース", "プレスリリース"),
+                  ("販売店", "取扱店の商品説明"), ("メディア", "媒体の記事"),
+                  ("口コミ", "飲んだ人の感想"), ("ブログ", "飲んだ人の感想"))
+    _st_raw = d.get("tasting_source_type") or ""
+    _src_kinds = []
+    # 出典名の並びと種類の並びを揃えるため、データに書いた順に読む（「販売店＋公式」なら取扱店→公式）
+    for _part in re.split(r"[＋+]", _st_raw):
+        for _k, _lbl in _SRC_LABEL:
+            if _k in _part and _lbl not in _src_kinds:
+                _src_kinds.append(_lbl)
+                break
+    _src_name = clean_note(d.get("tasting_source_name")) or ""
+    # 出典名がすでに種類を言っているなら（「〇〇（運営会社）の発表」）重ねて書かない
+    _KIND_WORDS = {"蔵の公式の説明": ("公式",), "運営会社の発表": ("運営会社",), "プレスリリース": ("リリース",),
+                   "取扱店の商品説明": ("取扱店", "販売店"), "媒体の記事": ("媒体", "記事", "主催者"),
+                   "飲んだ人の感想": ("ブログ", "感想", "口コミ")}
+    if _src_kinds and all(any(w in _src_name for w in _KIND_WORDS.get(k, ())) for k in _src_kinds):
+        _src_kinds = []
+    _src_line = ""
+    if _src_kinds or _src_name:
+        _src_line = ('<p class="tasting-src" style="margin:.9rem 0 0;font-size:.82rem;color:var(--ink-soft);line-height:1.6">'
+                     f'この欄の出典：{esc(_src_name)}' + (f'（{"・".join(_src_kinds)}）' if _src_kinds else "") + '</p>')
     if t_rows:
         _t_parts = [lbl for lbl, ok in (("香り", d.get("tasting_nose")),
                                          ("味わい", d.get("tasting_palate")),
@@ -620,7 +722,7 @@ def build_html(brand, detail, brewery, idx):
         tasting_section = f"""
   <section class="section">
     <div class="section-meta"><span class="section-meta__num">§NUM§</span><h2 class="section-meta__label">TASTING NOTES / {'・'.join(_t_parts)}</h2><span class="section-meta__rule"></span></div>
-    <div class="tasting-3">{''.join(t_rows)}</div>
+    <div class="tasting-3">{''.join(t_rows)}</div>{_src_line}
   </section>"""
 
     # ── FLAVOR PROFILE（根拠＝公式テイスティング記述 or 成分値/製法情報がある銘柄のみ。
@@ -773,14 +875,15 @@ def build_html(brand, detail, brewery, idx):
         if url and url not in _seen_url:
             _seen_url.add(url)
             host = url.split("//")[-1].split("/")[0]
+            _h = "" if host in label else f"（{host}）"
             if any(h in host for h in _PORTAL_HOSTS):
-                _src.append(f'<li><span class="src-plain">{label}（{host}）</span></li>')
+                _src.append(f'<li><span class="src-plain">{label}{_h}</span></li>')
             else:
-                _src.append(f'<li><a href="{url}" target="_blank" rel="noopener">{label}（{host}）→</a></li>')
+                _src.append(f'<li><a href="{url}" target="_blank" rel="noopener">{label}{_h}→</a></li>')
 
     if official_url_ := brewery.get("official_url", ""):
         _add_src(official_url_, f'{brewery["name"]} 公式サイト')
-    _add_src(d.get("story_source_url"), "この銘柄の背景（記事・公式リリース）")
+    _add_src(d.get("story_source_url"), _story_src_label(d.get("story_source_url"), brewery))
     _add_src(d.get("tasting_source_url"), clean_note(d.get("tasting_source_name")) or "テイスティング記述の出典")
     for _aw in (d.get("awards") or []):
         if isinstance(_aw, dict):
@@ -799,7 +902,7 @@ def build_html(brand, detail, brewery, idx):
     <div class="sources">
       <h4>SOURCES ／ 出典</h4>
       <ul>{"".join(_src)}</ul>
-      <p class="sources__note">掲載内容は上記の一次ソースで確認しています。価格・在庫・度数はロットや時期で変わるため、購入時は各販売ページで最新の情報をご確認ください。</p>
+      <p class="sources__note">掲載内容は上記の出典で確認しています。蔵の公式以外（取扱店・媒体・飲んだ人の感想）に基づく記述は、その欄に出典の種類を書いています。価格・在庫・度数はロットや時期で変わるため、購入時は各販売ページで最新の情報をご確認ください。</p>
     </div>
   </section>"""
 
