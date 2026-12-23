@@ -93,14 +93,14 @@ ARTICLE_MODIFIED = "2026-06-03"
 # 全記事で同じ日付を配信すると、新しい記事も旧日付で公開されたとGoogleに伝わるため。
 ARTICLE_DATES = {
     "/guide/furusato.html": ("2026-09-02", "2026-12-23"),  # 12-23 期限の説明を追加・寄附額を更新
-    "/guide/craftsake-towa.html": ("2026-05-31", "2026-12-23"),  # 12-23 品目の記事へのリンクを追加
+    "/guide/craftsake-towa.html": ("2026-05-31", "2026-12-24"),  # 12-24 用語「花酛」の説明を訂正
     "/guide/doburoku.html": ("2026-08-10", "2026-12-23"),  # 12-10 税関の事前教示を差し替え・マッコリ記事へのリンク
     "/guide/doko-de-kaeru.html": ("2026-08-10", "2026-08-10"),
     "/guide/zenkoji.html": ("2026-08-10", "2026-10-29"),
     "/guide/kioke.html": ("2026-05-31", "2026-10-29"),
     "/guide/new-breweries.html": ("2026-08-10", "2026-08-10"),
     "/guide/nomeru-kura.html": ("2026-10-28", "2026-12-10"),  # 10-28 夜に解説型へ全面改稿・12-10 天郷の蔵開きを過去形に
-    "/guide/hanamoto.html": ("2026-05-31", "2026-12-10"),  # 12-10 一次資料で全面改稿
+    "/guide/hanamoto.html": ("2026-05-31", "2026-12-24"),  # 12-24 「花酛は haccoba だけ」の誤りを訂正（ぷくぷく醸造・WAKAZE）
     "/guide/doburoku-hozon.html": ("2026-12-10", "2026-12-23"),  # 12-23 開封後の日数に上代の目安を追加
     "/guide/doburoku-jikasei.html": ("2026-12-10", "2026-12-23"),  # 12-23 特区の製造場数を令和6年度末に更新
     "/guide/doburoku-tokku.html": ("2026-12-23", "2026-12-23"),
@@ -507,7 +507,7 @@ ARTICLES = [
         "category": "deep",
         "eyebrow_en": "HANAMOTO",
         "title": "花酛（はなもと）とは",
-        "summary": "唐花草（カラハナソウ）を使う、東北に伝わるとされるどぶろくの製法。唐花草はホップと同じ種の変種。『諸国ドブロク宝典』に残った記録、haccobaの復刻、いま飲める花酛の酒まで、一次資料で。",
+        "summary": "唐花草（カラハナソウ）を使う、東北に伝わるとされるどぶろくの製法。唐花草はホップと同じ種の変種。『諸国ドブロク宝典』に残った記録、haccobaやぷくぷく醸造の花酛の酒まで、資料をたどって。",
     },
     {
         "slug": "sonota-no-jozoshu",
@@ -768,7 +768,7 @@ def build_towa():
 
     terms = term_grid([
         ("酒母（しゅぼ）", "SHUBO", "酵母を増やすための、いわば酒の種。乳酸を加えて造る速醸のほか、生酛・山廃・水もと（菩提酛）・花酛など、自然の乳酸菌や植物の力を借りる古い造りがある。"),
-        ("花酛（はなもと）", "HANAMOTO", "ホップと同じ仲間のカラハナソウ（唐花草）の煎じ汁を使う、東北に伝わったどぶろくの酒母。haccoba が現代に再現した。"),
+        ("花酛（はなもと）", "HANAMOTO", "ホップと同じ仲間のカラハナソウ（唐花草）の煎じ汁を使う、東北に伝わったどぶろくの酒母。haccoba やぷくぷく醸造が現代の酒に生かしている。"),
         ("水もと・菩提酛", "MIZUMOTO", "生米を水に漬けて乳酸発酵させた「そやし水」を仕込みに使う酒母。室町時代に奈良の正暦寺で生まれたとされる。"),
         ("生酛（きもと）", "KIMOTO", "自然界の乳酸菌を取り込んで乳酸をつくらせる、伝統的な酒母の造り方。手間と日数がかかる。"),
         ("白麹", "SHIRO-KOJI", "主に焼酎づくりに使われる麹。クエン酸を多くつくるので、酒にレモンのような酸味が出る。"),
@@ -1930,7 +1930,14 @@ def build_hanamoto():
     #   ホップの抗菌：ビール酒造組合 https://brewers.or.jp/contents/koyo/koyo04.html ／生物工学 88(11) 鈴木康司（耐性を持つ乳酸菌）
     #   野生ホップのビール試験：北海道立食品加工研究センター報告 No.2（1996）https://www.hro.or.jp/upload/43514/0220.pdf
     #   稲とアガベ 花風：公式EC（原材料 米・米麹・ホップ）／「海と」2024-02-21 n0cb560c18f23・2026-05-12 ncbca8525ea34（寵深花風は唐花草）
-    #   🔴 書かないこと：唐花草の煎じ汁・唐花草自体の抗菌作用・花酛で唐花草を使った理由（資料なし）／唐花草を「別種」「近縁種」と書く（同じ種の変種）／
+    #   【2026-12-24 訂正】読者の指摘（12/16）で「花酛を名乗るのは haccoba だけ」が誤りと判明。ぷくぷく醸造と WAKAZE を追加
+    #   ぷくぷく醸造: PR TIMES 2022-09 000000001.000107087（花酛を現代的に解き直した酒）／SAKETIMES NEWS 2025-01-20 p_202501_pukupukubrewing-the-first-from-odaka
+    #     （水酛×花酛・酵母と乳酸は無添加・原料に唐花草）／ICC news/115481（VaVaVa は花酛をアレンジ）／Sakenomy TST0000051171・TST0000051328（#hanamoto。副原料は唐花草だけ・7%）／
+    #     ワダヤ https://ameblo.jp/sakewadaya/entry-12968635933.html （ホップを使う全てのどぶろくで花酛がベース）・https://sake-wadaya.com/18165/ （#plot）
+    #     立川氏が haccoba の醸造長だったこと: ダイヤモンド・オンライン https://diamond.jp/articles/-/316638
+    #   WAKAZE: 今井翔也氏 2019-07-23 https://medium.com/@shoya.imai/ 「世界酒に向けた技術的道筋」（FONIA SALT prototype 〜花酛〜。宝典の製法＝毬花を煮出した汁を仕込水に。唐花草が手に入らずホップで代用）
+    #   🔴 「この蔵だけ」「初めて」は書かない（同じ誤りをくり返さない。酵母無添加の花酛はぷくぷくだけ、という指摘も裏付けなし）
+    #   🔴 書かないこと：唐花草自体の抗菌作用・花酛で唐花草を使った理由（資料なし）／唐花草を「別種」「近縁種」と書く（同じ種の変種）／
     #     ホップの和名＝セイヨウカラハナソウ（標準和名は「ホップ」で、これは別名）／「華もと」表記／ホップサケ全体が花酛から始まったという因果／
     #     「水を編む」が花酛の名を冠している（花酛の名を冠したのは zairai [花酛 hanamoto]）／『諸国ドブロク宝典』の本文の中身（未読。書誌と目次のみ）
     import re as _re, collections as _col
@@ -1960,7 +1967,7 @@ def build_hanamoto():
         ("使う植物", "唐花草（カラハナソウ）。ビールに使うホップと<strong>同じ種の変種</strong>で、日本に自生する"),
         ("伝わる地域", "haccoba は「東北に伝わる」「東北の一部地域に伝わる」と説明。県名は書いていない"),
         ("記録", "『諸国ドブロク宝典』（貝原浩ほか、農山漁村文化協会、1989年）。haccoba によれば、この本に載っているレシピのひとつ"),
-        ("いま造っている蔵", "haccoba（福島県）。「はなうたホップス」「水を編む」などで花酛の製法を使っている"),
+        ("いま造っている蔵", "haccoba（福島県）の「はなうたホップス」「水を編む」など。ぷくぷく醸造（福島県）の「#hanamoto」やホップどぶろく"),
     ]
     facts_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="内容">{b}</td></tr>\n' for a, b in facts)
 
@@ -1968,7 +1975,7 @@ def build_hanamoto():
         ("学名", "<i>Humulus lupulus</i> var. <i>cordifolius</i>", "<i>Humulus lupulus</i> var. <i>lupulus</i>"),
         ("和名", "カラハナソウ（唐花草）", "ホップ（別名 セイヨウカラハナソウ）"),
         ("生えている場所", "国内では北海道・本州中部以北に自生", "日本では栽培されるもの"),
-        ("酒との関わり", "花酛で使われる。haccoba・稲とアガベの一部の酒で使用", "ビールの苦味・香り。クラフトサケの副原料としても多い"),
+        ("酒との関わり", "花酛で使われる。haccoba・ぷくぷく醸造・稲とアガベの一部の酒で使用", "ビールの苦味・香り。クラフトサケの副原料としても多い"),
     ]
     plants_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="唐花草">{b}</td><td data-label="ホップ">{c}</td></tr>\n' for a, b, c in plants)
 
@@ -1985,7 +1992,7 @@ def build_hanamoto():
     <section class="section">
 {section_meta("01", "WHAT IS / 花酛とは")}
       <div class="prose">
-        <p class="lead">花酛（はなもと）とは、<span class="accent">唐花草（からはなそう）</span>という植物を使う、どぶろくの製法。唐花草は、ビールに使うホップと同じ種の変種で、日本に自生している。福島の蔵 <a href="../brewery/haccoba.html">haccoba</a> が「東北に伝わる幻のどぶろく製法」として掘り起こし、看板の酒に使っている。</p>
+        <p class="lead">花酛（はなもと）とは、<span class="accent">唐花草（からはなそう）</span>という植物を使う、どぶろくの製法。唐花草は、ビールに使うホップと同じ種の変種で、日本に自生している。福島の蔵 <a href="../brewery/haccoba.html">haccoba</a> が「東北に伝わる幻のどぶろく製法」と紹介し、看板の酒に使っている。同じ南相馬市小高の<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>も、花酛をもとにしたどぶろくを造る。</p>
         <p>クラフトサケには、ホップを使った酒が多い。ビールの原料を米の酒に入れるのは新しい発想に見えるが、haccoba は公式サイトで「一見新しいつくり方にも見えますが、じつは東北の一部地域に伝わるドブロク製法「花酛（はなもと）」に基づいたもの」と書いている。haccoba の説明に従えば、<strong>米の酒とホップの仲間の植物は、日本の古いどぶろくの中で、すでに出会っていた</strong>ことになる。</p>
         <p>先に要点を3つ書いておく。</p>
         <ul class="answer-list">
@@ -2000,7 +2007,7 @@ def build_hanamoto():
 {section_meta("02", "FACTS / 花酛の基本")}
       <div class="prose">
         <h2 class="sub-h">花酛を、<span class="accent">表</span>で整理する。</h2>
-        <p>花酛について、確かめられることは多くない。いま花酛を名乗って造っている蔵は、saketto が調べた範囲では haccoba だけだ。ここでは、haccoba の公式情報と、国立国会図書館で確かめられる書誌情報をもとに、言えることだけを並べた。</p>
+        <p>花酛について、確かめられることは多くない。ここでは、花酛の酒を造る蔵の発表と、国立国会図書館で確かめられる書誌情報をもとに、言えることだけを並べた。</p>
       </div>
       <div class="cmp-wrap">
         <table class="cmp cmp--compare">
@@ -2009,7 +2016,7 @@ def build_hanamoto():
 {facts_html}          </tbody>
         </table>
       </div>
-      <p class="pick-imgnote">出典：haccoba 公式サイト・公式 note、国立国会図書館サーチ（『諸国ドブロク宝典』1989年版・2020年合本の書誌と目次）。</p>
+      <p class="pick-imgnote">出典：haccoba 公式サイト・公式 note、ぷくぷく醸造の発表（PR TIMES・SAKETIMES）、Sakenomy の商品ページ、取扱店ワダヤの紹介、国立国会図書館サーチ（『諸国ドブロク宝典』1989年版・2020年合本の書誌と目次）。</p>
       {hana_terms}
     </section>
 {divider()}
@@ -2032,7 +2039,7 @@ def build_hanamoto():
       <div class="prose">
         <h3 class="sub-h tight">ホップの<span class="accent">抗菌作用</span>は、唐花草にもある？</h3>
         <p>ビールでは、ホップに「雑菌の繁殖を抑え、ビールの保存性を高める働き」があるとされる（ビール酒造組合）。ただし、ホップの成分に強い耐性を持つ乳酸菌もいて、すべての菌を抑えるわけではない（生物工学会誌の解説）。</p>
-        <p>では、昔の人は保存のために唐花草を入れたのか。<strong>唐花草そのものの働きや、花酛で唐花草を使った理由を示す資料は、saketto では確認できなかった</strong>。同じ種の変種なので似た成分を持つと考えたくなるが、ここでは推測にとどめておく。</p>
+        <p>では、昔の人は保存のために唐花草を入れたのか。<strong>唐花草そのものの働きや、花酛で唐花草を使った理由を示す資料は、saketto では確認できなかった</strong>。取扱店のワダヤは「唐花草の抗菌性を活用したと考えられる技法」と紹介しているが、これも推測として読んでおきたい。</p>
       </div>
     </section>
 {divider()}
@@ -2048,7 +2055,7 @@ def build_hanamoto():
         <p>いまの日本では、家でどぶろくを造ることは、自分で飲むためでも酒税法で禁じられている。家庭のどぶろくに伝わってきた製法は、法律の上で受け継ぐ場所を失ったことになる。この法律がどういう仕組みなのかは、<a href="doburoku-jikasei.html">どぶろくを家で作ると違法？</a>で詳しく書いた。</p>
         <div class="callout">
           <div class="callout__label">編集部より</div>
-          <p>saketto が確かめたのは『諸国ドブロク宝典』の書誌と目次までで、本文は読めていません（国立国会図書館のデジタル版は館内での閲覧に限られます）。昔の花酛の具体的な造り方は書かず、haccoba の公式情報と、佐藤氏のインタビューで確かめられることだけを紹介しています。</p>
+          <p>saketto が確かめたのは『諸国ドブロク宝典』の書誌と目次までで、本文は読めていません（国立国会図書館のデジタル版は館内での閲覧に限られます）。本に載る造り方については、同書を手元に置いて酒を造った今井翔也氏の説明を、<a href="#others">ほかの蔵と花酛</a>で紹介しています。</p>
         </div>
       </div>
     </section>
@@ -2057,7 +2064,7 @@ def build_hanamoto():
 {section_meta("05", "REVIVAL / haccoba の花酛")}
       <div class="prose">
         <h2 class="sub-h">小高と浪江で、<span class="accent">もう一度</span>。</h2>
-        <p>花酛をいまの酒にしたのが <a href="../brewery/haccoba.html">haccoba</a> だ。2021年2月、福島県南相馬市小高区で酒づくりを始め、2023年には隣の浪江町に2つ目の醸造所をつくった（公式 note）。日本酒の免許ではなく「その他の醸造酒」の製造免許で、ホップや在来植物を使った酒を造っている。</p>
+        <p>花酛を看板の酒に育てたのが <a href="../brewery/haccoba.html">haccoba</a> だ。2021年2月、福島県南相馬市小高区で酒づくりを始め、2023年には隣の浪江町に2つ目の醸造所をつくった（公式 note）。日本酒の免許ではなく「その他の醸造酒」の製造免許で、ホップや在来植物を使った酒を造っている。</p>
         <p>haccoba は、花酛を「唐花草を発酵初期に使用する製法」と説明し、いまも<strong>唐花草を使って酒母をつくるところから</strong>仕込む酒がある。花酛の製法を使う主な酒は、次のとおり。</p>
         <ul class="answer-list">
           <li><a href="../brand/haccoba-0.html"><strong>はなうたホップス</strong></a>　創業当初からの看板銘柄。公式の説明は「日本在来のホップ “唐花草” による東北秘伝のドブロク製法「花酛」」に、ビールの技法ドライホップを掛け合わせたもの。</li>
@@ -2070,13 +2077,24 @@ def build_hanamoto():
       </div>
     </section>
 {divider()}
-    <section class="section">
+    <section class="section" id="others">
 {section_meta("06", "ELSEWHERE / ほかの蔵と花酛")}
       <div class="prose">
-        <h2 class="sub-h">秋田でも、<span class="accent">伝承</span>されてきた。</h2>
+        <h2 class="sub-h">小高の、<span class="accent">もうひとつ</span>の花酛。</h2>
+        <p>haccoba と同じ福島県南相馬市小高に、花酛を造りの土台にしている蔵がもうひとつある。<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>だ。代表の立川哲之氏は、独立する前に haccoba の醸造長を務め、花酛造りをヒントにホップを使った酒を商品にした（ダイヤモンド・オンライン）。</p>
+        <p>2022年9月、最初の「ホップサケ」の発表で、蔵はこの酒を「東北に伝わる東洋のホップ（唐花草）を用いたどぶろく製法"花酛"を現代的に解き直したお酒」と説明している。取扱店ワダヤによれば、いまは<strong>ホップを使うすべてのどぶろくで、花酛をベースにしている</strong>という。</p>
+        <ul class="answer-list">
+          <li><strong>#hanamoto Fresh Karahanaso ver.</strong>　生の唐花草を使った花酛のどぶろく。原材料は米・米麹・唐花草で、7度（Sakenomy）。掲載の商品は完売している（2026年12月確認）。</li>
+          <li><strong>ホップどぶろく The First from Odaka</strong>　2024年12月に出た、自社の蔵での最初の酒。「水酛」と花酛を組み合わせ、酵母も乳酸も加えずに醸した（SAKETIMES 掲載の蔵の発表）。</li>
+          <li><a href="../brand/pukupuku-0.html"><strong>#plot 酵母無添加 ホップサケ</strong></a>　水酛と花酛を合わせた酒母に、ビールの設備でつくった米の汁を掛け合わせた一本（ワダヤ）。</li>
+          <li><a href="../brand/pukupuku-1.html"><strong>VaVaVa</strong></a>　花酛を現代的にアレンジし、ダブルドライホップの技術も使うどぶろく（ICC SAKE AWARD 2025年の紹介文）。</li>
+        </ul>
+        <h3 class="sub-h tight">2019年、<span class="accent">三軒茶屋</span>でも</h3>
+        <p>haccoba が酒づくりを始める前の2019年には、東京・三軒茶屋の WAKAZE が「FONIA SALT prototype 〜花酛〜」という酒を造っている。設計した今井翔也氏は、『諸国ドブロク宝典』にある花酛を、<strong>唐花草の毬花（まりばな）を煮出し、その煮汁を仕込み水に使う</strong>製法だと説明する。ただし唐花草は手に入りにくく、このときはビール用のホップで代用したという（今井氏の Medium、2019年7月）。</p>
+        <h3 class="sub-h tight">秋田でも、<span class="accent">伝承</span>されてきた</h3>
         <p>花酛の名前は、秋田の<a href="../brewery/ine-to-agave.html">稲とアガベ</a>の話にも出てくる。定番酒「交酒 花風」の名前について、代表の岡住修兵氏は、同社の WEB メディアで「「花」は、ホップの和名である「西洋唐花草」から来ています」と話し、続けて「古くから、唐花草を使用したどぶろくは「花酛（はなもと）」と呼ばれていて、秋田の農村でも伝承されてきました」と語っている。</p>
         <p>ただし、ふつうの「交酒 花風」の原材料は「米・米麹・ホップ」（公式ショップ）で、使っているのはホップだ。同社の WEB メディアによれば、唐花草を使っているのは花風の中でも最も高級なラインの「寵深花風（ちょうしんかふう）」だという。</p>
-        <p>saketto が調べた範囲では、花酛の製法そのものを名乗って酒を造っているのは haccoba だけだった。伝わる地域についても、haccoba は「東北」、本の目次は「岩手」、岡住氏は「秋田の農村でも」と、語る人によって少しずつ違う。<strong>確かなのは「東北に伝わるとされる」というところまで</strong>だ。</p>
+        <p>伝わる地域については、haccoba は「東北」、本の目次は「岩手」、岡住氏は「秋田の農村でも」と、語る人によって少しずつ違う。<strong>確かなのは「東北に伝わるとされる」というところまで</strong>だ。</p>
       </div>
     </section>
 {divider()}
@@ -2094,12 +2112,13 @@ def build_hanamoto():
 {section_meta("08", "IN SAKETTO / ホップの酒を探す")}
       <div class="prose">
         <h2 class="sub-h">花酛から、<span class="accent">いまの一本</span>へ。</h2>
-        <p>花酛の酒を飲むなら、まずは <a href="../brewery/haccoba.html">haccoba</a> の<a href="../brand/haccoba-0.html">はなうたホップス</a>と<a href="../brand/haccoba-4.html">水を編む</a>。副原料が唐花草だけの「水を編む」と、西洋ホップも重ねた「はなうたホップス」を飲み比べると、花酛の土台と、そこに足したものの違いがわかりやすい。</p>
-        <p>ホップを使うクラフトサケは、ほかの蔵にも多い。新潟・福島潟のほとりの <a href="../brewery/lagoon.html">LAGOON BREWERY</a>、福岡の <a href="../brewery/librom.html">LIBROM</a>、福島・小高の<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>、滋賀の糀屋が営む<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>、そしてホップの「交酒 花風」を定番にする秋田の<a href="../brewery/ine-to-agave.html">稲とアガベ</a>。副原料やジャンルから、まとめてたどれる。</p>
+        <p>花酛の酒を飲むなら、まずは <a href="../brewery/haccoba.html">haccoba</a> の<a href="../brand/haccoba-0.html">はなうたホップス</a>と<a href="../brand/haccoba-4.html">水を編む</a>。副原料が唐花草だけの「水を編む」と、西洋ホップも重ねた「はなうたホップス」を飲み比べると、花酛の土台と、そこに足したものの違いがわかりやすい。酵母を加えない花酛なら、<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>の<a href="../brand/pukupuku-0.html">#plot 酵母無添加 ホップサケ</a>がある。</p>
+        <p>ホップを使うクラフトサケは、ほかの蔵にも多い。新潟・福島潟のほとりの <a href="../brewery/lagoon.html">LAGOON BREWERY</a>、福岡の <a href="../brewery/librom.html">LIBROM</a>、滋賀の糀屋が営む<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>、そしてホップの「交酒 花風」を定番にする秋田の<a href="../brewery/ine-to-agave.html">稲とアガベ</a>。副原料やジャンルから、まとめてたどれる。</p>
         <div class="pill-links">
           <a href="../subingredients/">副原料「ホップ」から<span class="arr">→</span></a>
           <a href="../genre/">ジャンル「ホップサケ」から<span class="arr">→</span></a>
           <a href="../brewery/haccoba.html">haccoba の銘柄<span class="arr">→</span></a>
+          <a href="../brewery/pukupuku.html">ぷくぷく醸造の銘柄<span class="arr">→</span></a>
         </div>
       </div>
     </section>
@@ -2114,7 +2133,7 @@ def build_hanamoto():
         <h3 class="sub-h tight">唐花草は、どこに<span class="accent">生えて</span>いる？</h3>
         <p>国内では北海道と本州の中部より北に分布します。石川県レッドデータブック（2010）では、準絶滅危惧とされています。</p>
         <h3 class="sub-h tight">花酛のお酒は、どんな<span class="accent">味</span>？</h3>
-        <p>酒によって違います。haccoba の公式の説明では、はなうたドロップスは「唐花草の軽やかな苦味」で「お米と麹のやさしい味わい」を際立たせたどぶろく、「水を編む」は唐花草が「通常の日本酒より少しだけフルーティーさやハーバルなニュアンス」を添える酒です。はなうたホップスは、そこに西洋のアロマホップの香りが加わります。</p>
+        <p>酒によって違います。haccoba の公式の説明では、はなうたドロップスは「唐花草の軽やかな苦味」で「お米と麹のやさしい味わい」を際立たせたどぶろく、「水を編む」は唐花草が「通常の日本酒より少しだけフルーティーさやハーバルなニュアンス」を添える酒です。はなうたホップスは、そこに西洋のアロマホップの香りが加わります。ぷくぷく醸造の「#hanamoto」は、「柑橘やライチを思わせるホップ香」と米の甘み、酸味が重なる酒と紹介されています（Sakenomy）。</p>
         <h3 class="sub-h tight">なぜ「<span class="accent">幻</span>」と呼ばれる？</h3>
         <p>『諸国ドブロク宝典』の目次に「幻のはなモト」という章があり、haccoba も「幻のどぶろく製法」と紹介しています。くわしくは<a href="#record">『諸国ドブロク宝典』と「幻」</a>へ。</p>
         <h3 class="sub-h tight">花酛は、日本酒の<span class="accent">製法</span>？</h3>
@@ -2122,7 +2141,7 @@ def build_hanamoto():
         <h3 class="sub-h tight">花酛のどぶろくを、<span class="accent">家で造って</span>もいい？</h3>
         <p>いいえ。製造免許を受けずにアルコール分1度以上の酒を造ることは、自分で飲むためでも酒税法で禁じられています。くわしくは<a href="doburoku-jikasei.html">どぶろくを家で作ると違法？</a>へ。</p>
         <h3 class="sub-h tight">花酛のお酒は、<span class="accent">どこで買える</span>？</h3>
-        <p>haccoba の公式オンラインショップや取扱店で買えます。売り切れや入れ替わりがあるので、最新の在庫は公式ショップで確かめてください。saketto の<a href="../brewery/haccoba.html">haccoba のページ</a>に、収録している銘柄と買える場所をまとめています。</p>
+        <p>haccoba の酒は公式オンラインショップや取扱店で、ぷくぷく醸造の酒は特約店で買えます。売り切れや入れ替わりがあるので、最新の在庫は販売店で確かめてください。<a href="../brewery/haccoba.html">haccoba</a>と<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>のページに、収録している銘柄と買える場所をまとめています。</p>
       </div>
     </section>
 {divider()}
@@ -2154,14 +2173,14 @@ def build_hanamoto():
   </div>
 """
     html = page_head("花酛（はなもと）とは — 唐花草で醸す“幻”のどぶろく製法とhaccoba",
-                     "花酛（はなもと）とは、ホップと同じ種の変種「唐花草（カラハナソウ）」を使うどぶろくの製法。『諸国ドブロク宝典』に残り、haccobaが「東北に伝わる幻のどぶろく製法」として復刻した。唐花草とホップの違い、記録、いま飲める酒を一次資料で解説します。",
+                     "花酛（はなもと）とは、ホップと同じ種の変種「唐花草（カラハナソウ）」を使うどぶろくの製法。『諸国ドブロク宝典』に残り、いまはhaccobaやぷくぷく醸造が酒に生かしている。唐花草とホップの違い、記録、花酛の酒を資料をたどって解説します。",
                      "/guide/hanamoto.html", "article")
     html += masthead(article_masthead_label("hanamoto"), "A Field Guide")
     html += article_crumbs("hanamoto")
     html += hero(
         article_eyebrow("hanamoto"),
         '花酛とは。<br>米とホップの、<span class="accent">古い出会い</span>。',
-        "唐花草を使う、東北に伝わるとされるどぶろくの製法。本に記された「はなモト」を、福島の蔵が今の酒にした。")
+        "唐花草を使う、東北に伝わるとされるどぶろくの製法。本に記された「はなモト」を、福島の蔵などが今の酒にした。")
     html += body
     html += footer()
     return html
