@@ -134,7 +134,8 @@ def structural_signals(detail, brand):
 # 全銘柄を「その他の醸造酒」と決め打ちしていたが、実際は違う酒がある。
 # 副原料を使わず搾った酒は「清酒」、発泡性を付けたものは「発泡酒」など。
 # 推測はせず、**公式・蔵の記述で品目が確認できた銘柄だけ**をここに置く。
-# 未確認の銘柄はクラフトサケの大半が該当する「その他の醸造酒」を既定値にする。
+# 未確認の銘柄は品目の行を出さない（2026-12-23 社長了承。以前は「その他の醸造酒」を既定値にしていて、
+# 雑酒・発泡酒・清酒の銘柄まで誤って表示していた）。販売店の転記だけのものは確認済みに入れない。
 # 購入欄の「どこで売っているか」を蔵ごとに。定型文が実態と合わない蔵だけ書く（2026-12-10 公式で確認）
 PURCHASE_WHERE = {
     "salmon-brewery": "鮭酒造には訪ねられる醸造所や店舗はなく、公式ネットショップと、道の駅 多古 あじさい館などの取扱店で販売しています。多古町のふるさと納税の返礼品にもなっています。",
@@ -148,7 +149,7 @@ PURCHASE_WHERE = {
 CATEGORY_OVERRIDE = {
     # 公式が品目を明記
     ("lagoon", 7): "発泡酒",            # 「蔵初の品目【発泡酒】製品」
-    ("konohanano", 0): "濁酒",          # 「品目は『濁酒』」
+    ("konohanano", 0): "濁酒（その他の醸造酒）",          # 「品目は『濁酒』」
     ("happy-taro", 3): "発泡酒",        # 公式ショップ「[品目] 発泡酒」（2026-12-23 確認）
     ("linne", 1): "雑酒",               # 公式リリース「品目：雑酒」（SAKETIMES 2025年4月）
     ("linne", 2): "清酒",               # 同「品目：清酒」
@@ -170,6 +171,23 @@ CATEGORY_OVERRIDE = {
     ("salmon-brewery", 2): None,         # 柚子・甘酒入りだが品目の記載なし
     **{("tsuchiura", i): None for i in range(11)},   # 公式ニュースに品目の記載なし
 }
+
+
+# 公式の商品ページ・ラベル画像・公式リリースに「その他の醸造酒」とある銘柄（2026-12-23 時点）
+_OTHER = "その他の醸造酒"
+_CONFIRMED_OTHER = {
+    "haccoba": (0, 2, 3, 4), "lagoon": (0, 2, 3, 4, 5, 6, 8, 9, 11), "happy-taro": (10, 13),
+    "nondo": (1, 2, 4), "fermenteria": (3, 4, 5, 6, 7, 8), "cultiva": (0, 1, 2),
+    "iyasaka": (1, 2, 3, 4, 5, 6), "nomu": (0, 2), "hakutsuru-sakecraft": (3, 5, 7),
+    "mingura": tuple(range(9)), "ubu": (0, 1, 2, 3), "hajimari": tuple(range(9)),
+}
+# 公式の表示が「濁酒」のもの（米・米麹・水だけで、こさない「その他の醸造酒」に認められた表示）
+_CONFIRMED_DAKUSHU = {"nondo": (5, 6, 7, 8), "nomu": (3,)}
+for _dic, _val in ((_CONFIRMED_OTHER, _OTHER), (_CONFIRMED_DAKUSHU, "濁酒（その他の醸造酒）")):
+    for _s, _ix in _dic.items():
+        for _i in _ix:
+            assert (_s, _i) not in CATEGORY_OVERRIDE, (_s, _i)
+            CATEGORY_OVERRIDE[(_s, _i)] = _val
 
 
 # ────────────── GLOSSARY（そのページに出てくる用語だけ出す） ──────────────
@@ -465,7 +483,7 @@ def build_html(brand, detail, brewery, idx):
     price_note = clean_note(d.get("price_note")) or ("参考価格・確認日 2026/05/31" if price else "")
     subs = b.get("sub_ingredients") or []
     sub_detail = clean_note(d.get("sub_ingredients_detail"))
-    category = CATEGORY_OVERRIDE.get((slug, idx), "その他の醸造酒")
+    category = CATEGORY_OVERRIDE.get((slug, idx))  # 未確認は None（行を出さない）
 
     scale4, radar6, tags, _decided = derive_flavor(d, b)
 
@@ -887,7 +905,7 @@ def build_html(brand, detail, brewery, idx):
     _product = {"@context": "https://schema.org/", "@type": "Product", "name": name,
                 "brand": {"@type": "Brand", "name": brewery["name"]},
                 "manufacturer": {"@id": SITE_URL + f"/brewery/{slug}.html#brewery"},
-                "category": ("日本酒（清酒）" if category == "清酒" else f"クラフトサケ（{category}）" if category else "クラフトサケ"), "description": meta_desc,
+                "category": ("日本酒（清酒）" if category == "清酒" else f"クラフトサケ（{category.split("（")[0]}）" if category else "クラフトサケ"), "description": meta_desc,
                 "image": _img,
                 "url": SITE_URL + _path}
     if price not in (None, ""):
