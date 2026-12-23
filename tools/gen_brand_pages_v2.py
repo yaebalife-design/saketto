@@ -149,16 +149,23 @@ CATEGORY_OVERRIDE = {
     # 公式が品目を明記
     ("lagoon", 7): "発泡酒",            # 「蔵初の品目【発泡酒】製品」
     ("konohanano", 0): "濁酒",          # 「品目は『濁酒』」
+    ("happy-taro", 3): "発泡酒",        # 公式ショップ「[品目] 発泡酒」（2026-12-23 確認）
+    ("linne", 1): "雑酒",               # 公式リリース「品目：雑酒」（SAKETIMES 2025年4月）
+    ("linne", 2): "清酒",               # 同「品目：清酒」
     # 副原料を使わず搾った純米酒＝清酒（公式が純米大吟醸／純米と表記）
     ("hakutsuru-sakecraft", 0): "清酒",
     ("hakutsuru-sakecraft", 1): "清酒",
     ("hakutsuru-sakecraft", 2): "清酒",
+    ("hakutsuru-sakecraft", 4): "清酒",  # No.5 公式「特定名称酒 大吟醸」（2026-12-23 確認）
+    ("hakutsuru-sakecraft", 6): "清酒",  # No.7 公式「特定名称酒 純米大吟醸」（同上）
     ("hakutsuru-sakecraft", 8): "清酒",
     ("ine-to-agave", 14): "清酒",        # 土田酒造での生酛・純米。副原料なし
     ("adachi-noujo", 0): "清酒",         # 公式表記「清酒(純米)」
     ("adachi-noujo", 1): "清酒",         # 公式表記「清酒・生原酒(直汲み)」
     ("salmon-brewery", 0): "清酒",       # 公式「90％精米の生酛造り純米酒」（純米酒＝清酒）
     # 公式に品目の記載がないものは None ＝ 品目の行を出さない（推測で「その他の醸造酒」と書かない）
+    ("nomu", 1): None,                   # ノンアルコールの甘酒。酒税法の品目はない
+    ("happy-taro", 2): None,             # 同じ蔵のホップの酒に「発泡酒」があり、この銘柄は品目の記載を確認できず
     ("salmon-brewery", 1): None,         # 「にごり純米酒」とも「辛口のドブロク」とも書かれ、品目の記載なし
     ("salmon-brewery", 2): None,         # 柚子・甘酒入りだが品目の記載なし
     **{("tsuchiura", i): None for i in range(11)},   # 公式ニュースに品目の記載なし
@@ -173,7 +180,7 @@ GLOSSARY_TERMS = [
     # (見出し語, 本文でこれが出たら拾う語, 解説, 読みもの記事)
     ("その他の醸造酒", ("その他の醸造酒",),
      "酒税法上の区分。米に副原料を加えて醸すと「清酒」を名乗れず、この区分になる。クラフトサケの多くがここに入る。",
-     "../guide/craftsake-towa"),
+     "../guide/sonota-no-jozoshu"),
     ("どぶろく（濁酒）", ("どぶろく", "ドブロク", "濁酒", "DOBUROKU", "Doburoku"),
      "もろみを搾らずにそのまま瓶詰めした酒。米の粒や澱が残り、とろりとした口当たりになる。",
      "../guide/doburoku"),
@@ -880,7 +887,7 @@ def build_html(brand, detail, brewery, idx):
     _product = {"@context": "https://schema.org/", "@type": "Product", "name": name,
                 "brand": {"@type": "Brand", "name": brewery["name"]},
                 "manufacturer": {"@id": SITE_URL + f"/brewery/{slug}.html#brewery"},
-                "category": "クラフトサケ（その他の醸造酒）", "description": meta_desc,
+                "category": ("日本酒（清酒）" if category == "清酒" else f"クラフトサケ（{category}）" if category else "クラフトサケ"), "description": meta_desc,
                 "image": _img,
                 "url": SITE_URL + _path}
     if price not in (None, ""):

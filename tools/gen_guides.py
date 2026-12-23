@@ -93,7 +93,7 @@ ARTICLE_MODIFIED = "2026-06-03"
 # 全記事で同じ日付を配信すると、新しい記事も旧日付で公開されたとGoogleに伝わるため。
 ARTICLE_DATES = {
     "/guide/furusato.html": ("2026-09-02", "2026-12-23"),  # 12-23 期限の説明を追加・寄附額を更新
-    "/guide/craftsake-towa.html": ("2026-05-31", "2026-10-29"),
+    "/guide/craftsake-towa.html": ("2026-05-31", "2026-12-23"),  # 12-23 品目の記事へのリンクを追加
     "/guide/doburoku.html": ("2026-08-10", "2026-12-23"),  # 12-10 税関の事前教示を差し替え・マッコリ記事へのリンク
     "/guide/doko-de-kaeru.html": ("2026-08-10", "2026-08-10"),
     "/guide/zenkoji.html": ("2026-08-10", "2026-10-29"),
@@ -106,6 +106,7 @@ ARTICLE_DATES = {
     "/guide/doburoku-tokku.html": ("2026-12-23", "2026-12-23"),
     "/guide/doburoku-dosuu.html": ("2026-12-23", "2026-12-23"),
     "/guide/doburoku-nomikata.html": ("2026-12-23", "2026-12-23"),
+    "/guide/sonota-no-jozoshu.html": ("2026-12-23", "2026-12-23"),
     "/guide/makkori-amazake.html": ("2026-12-10", "2026-12-10"),
     "/guide/craftsake-award.html": ("2026-12-10", "2026-12-10"),
     "/guide/doburoku-osusume.html": ("2026-12-10", "2026-12-10"),
@@ -507,6 +508,13 @@ ARTICLES = [
         "summary": "唐花草（カラハナソウ）を使う、東北に伝わるとされるどぶろくの製法。唐花草はホップと同じ種の変種。『諸国ドブロク宝典』に残った記録、haccobaの復刻、いま飲める花酛の酒まで、一次資料で。",
     },
     {
+        "slug": "sonota-no-jozoshu",
+        "category": "know",
+        "eyebrow_en": "OTHER BREWED LIQUOR",
+        "title": "その他の醸造酒とは",
+        "summary": "ラベルで見かける「その他の醸造酒」は、どぶろくや紹興酒、クラフトサケなどが入るお酒の区分。公式表示で確かめた商品の例、日本酒・リキュール・発泡酒との境目、第三のビールとの関係、2026年10月からの税率まで。",
+    },
+    {
         "slug": "doburoku",
         "category": "know",
         "eyebrow_en": "WHAT IS DOBUROKU",
@@ -796,7 +804,7 @@ def build_towa():
         <p>お酒のラベルには、酒税法の区分である<strong>「品目」</strong>を書くことが法律で義務づけられている（酒類業組合法 第86条の5）。見た目では区別しにくくても、ここを見ればどの区分の酒かがわかる。</p>
         <ul class="answer-list">
           <li><strong>清酒・日本酒</strong>　日本酒。国税庁の説明では、「日本酒」と書けるのは、地理的表示「日本酒」の条件を満たした清酒だけだ。</li>
-          <li><strong>その他の醸造酒</strong>　クラフトサケの多くはここ。どぶろくもこの品目になる。</li>
+          <li><strong>その他の醸造酒</strong>　クラフトサケの多くはここ。どぶろくもこの品目になる。紹興酒なども入る区分で、くわしくは<a href="sonota-no-jozoshu.html">その他の醸造酒とは</a>で説明している。</li>
           <li><strong>リキュール・発泡酒・雑酒 など</strong>　副原料の使い方や発泡性などによっては、別の品目になる。LINNÉ の「800 蕎麦」は、公式発表で品目が「雑酒」だ。</li>
         </ul>
         <p>店頭やネットでは「クラフト日本酒」という言葉も見かけるが、協会や国税庁、日本酒造組合中央会に、この言葉の定義は見当たらない。<strong>品目が「清酒」なら日本酒、「その他の醸造酒」ならクラフトサケやどぶろくの仲間</strong>と覚えておくと迷わない。</p>
@@ -2223,7 +2231,7 @@ def build_doburoku():
         <p>ここで知っておきたいのは、法律でいう「こす」の範囲がとても広いことだ。国税庁の通達は、「こす」を「その方法のいかんを問わず酒類のもろみを液状部分とかす部分とに分離する全ての行為」としている。どぶろく特区の手引には、<strong>上澄みを別の容器に取り分けるだけでも「こす」にあたる</strong>とまで書かれている。どぶろくは、もろみを少しも分けずに、まるごと瓶に詰めた酒なのだ。</p>
         <p>だから口当たりも違ってくる。どぶろくは、溶け残った米粒のざらりとした感触や、もったりとした重さを楽しめるものが多い。にごり酒は布を通したぶん、どぶろくよりさらりとしたものが多い。もっとも、どちらも造り方しだいで幅がある。</p>
         <h3 class="sub-h tight">見分けるなら、ラベルの<span class="accent">「品目」</span></h3>
-        <p>店頭で迷ったら、ラベルの<strong>品目</strong>を見るのが確実だ。白く濁った米の酒で、<strong>品目が「清酒」ならにごり酒</strong>（粗くこした日本酒）、<strong>「その他の醸造酒」ならどぶろく</strong>か、副原料を使ったクラフトサケである。「にごり」という言葉は、国税庁の清酒の表示基準で定められた用語ではないので、商品名よりも品目のほうが頼りになる。</p>
+        <p>店頭で迷ったら、ラベルの<strong>品目</strong>を見るのが確実だ。白く濁った米の酒で、<strong>品目が「清酒」ならにごり酒</strong>（粗くこした日本酒）、<strong>「その他の醸造酒」ならどぶろく</strong>か、副原料を使ったクラフトサケである。「にごり」という言葉は、国税庁の清酒の表示基準で定められた用語ではないので、商品名よりも品目のほうが頼りになる。どぶろく以外にどんな酒が入るかは、<a href="sonota-no-jozoshu.html">その他の醸造酒とは</a>にまとめた。</p>
         <h3 class="sub-h tight">活性にごり・おりがらみとは</h3>
         <p><strong>活性にごり</strong>（活性清酒）は、清酒のもろみを粗くこした濁ったままの酒で、微弱な発酵が続いてガスを含むことからこの名が付いた。ただし、酒質を安定させるために火入れしたものが多い（日本酒造組合中央会）。火入れをせず、瓶の中で酵母が生きているものもある。<strong>おりがらみ</strong>には公的な定義がなく、搾った酒に沈む白い滓（おり）を少し絡ませて出すものを、蔵ごとにそう呼んでいる。どちらも、品目が「清酒」なら日本酒の側の酒だ。</p>
       </div>
@@ -5612,6 +5620,269 @@ def build_doburoku_nomikata():
     return html
 
 
+# その他の醸造酒とは：公式に品目の表示がある実例（2026-12-23 に各公式ページで確認。調査メモ sonota_shouhin.md）
+#   (種類, 商品, 造り手, 社内リンク, 公式URL, 公式の品目表示, 度数)
+_LG = "https://lagoonbrew.official.ec/items/"
+SONOTA_EX = [
+    ("どぶろく", "黒松仙醸 どぶろく", "仙醸・長野県", "", "https://www.senjyo.co.jp/prd_post/doburoku_new/", "その他の醸造酒", "6度"),
+    ("どぶろく", "十二六 ライト", "武重本家酒造・長野県", "", "https://takeshige-honke.jp/doburoku/doburoku-products/", "濁酒（その他の醸造酒）", "4度"),
+    ("紹興酒", "紹興酒「塔牌」花彫〈陳五年〉", "中国産・宝酒造が販売", "", "https://www.takarashuzo.co.jp/tkr-shohin/cmn_p_detail.php?p_prodid=3636", "その他の醸造酒", "16度"),
+    ("ホップを使った酒", "翔空 HOP SAKE ほっぺ", "LAGOON BREWERY・新潟県", "brand/lagoon-0", _LG + "88023337", "その他の醸造酒", "15度"),
+    ("果実を使った酒", "翔空 酔いどれイチゴ2026 ドブロク", "LAGOON BREWERY・新潟県", "brand/lagoon-11", _LG + "78443967", "その他の醸造酒", "14度"),
+    ("はちみつを使った酒", "空知蜜酒（ソラチミツザケ）", "haccoba・福島県", "brewery/haccoba", "https://haccoba.com/products/sorachihoney", "その他の醸造酒", "14度"),
+    ("米麹だけの酒", "ITTEKI 十割麹酒 穂芳", "弥栄醸造・新潟県", "brand/iyasaka-1", "https://iyasaka-brewery.com/products/itteki%E4%B8%80%E6%93%B2-%E5%8D%81%E5%89%B2%E9%BA%B9%E9%85%92-%E7%A9%82%E8%8A%B3%E3%81%99%E3%81%84%E3%81%BB%E3%81%86", "その他の醸造酒", "15度"),
+]
+
+
+def build_sonota():
+    # 🔴 嘘ゼロ：2026-12-23 に一次資料で作成（調査メモ: ナレッジ/記事調査_20261223/sonota_houritsu.md・sonota_shouhin.md）
+    #   定義・分類・税率・最低製造数量：酒税法 第3条第3号〜第23号・第7条第2項・第23条、施行令 第8条 https://laws.e-gov.go.jp/law/328AC0000000006
+    #   品目の一覧と定義の概要・税率一覧・課税数量：国税庁「酒のしおり」令和8年7月 p23・p32・p42 https://www.nta.go.jp/taxes/sake/shiori-gaikyo/shiori/2026/index.htm
+    #   「どぶろくや中国の紹興酒の一部」「善醸酒・香雪酒は雑酒」：国税庁 酒類販売管理研修モデルテキスト（令和8年7月） https://www.nta.go.jp/taxes/sake/hambai/moderutekisuto/pdf/r08_07_07.pdf
+    #   品目の表示・「濁酒」の例外表示・税率適用区分の表示が不要に：国税庁「酒類の表示に関する説明事項」 https://www.nta.go.jp/taxes/sake/qa/11/pdf/012.pdf
+    #   のどごし〈生〉の表示：キリン 2020-04-30 リリース ／新ジャンルの品目変更：ビール酒造組合 2023-09-29 https://www.brewers.or.jp/pdf/20230929_newgenre.pdf
+    #   需給調整の対象外：法令解釈通達 第10条第11号関係 https://www.nta.go.jp/law/tsutatsu/kihon/sake/2-08.htm
+    #   🔴 書かないこと：紹興酒は「すべて」その他の醸造酒／果実入り＝必ずこの品目（仙醸のどぶといちごはリキュール）／ミードの商品名（公式の品目表示を確認できず）／
+    #     協会がこの品目で定義している／「競合は古い」／LINNÉ 800 蕎麦が雑酒になる理由（公式に説明なし）
+    def yen(per_kl, ml):  # 1kLあたりの税額 → その容量の税額
+        return per_kl * ml / 1_000_000
+
+    assert yen(100_000, 720) == 72 and round(yen(80_000, 720)) == 58 and round(yen(155_000, 720)) == 112
+    assert round(yen(120_000, 720)) == 86
+    assert round(6_000_000 / 720, -2) == 8300 and round(60_000_000 / 720, -2) == 83300
+
+    ex = ""
+    for kind, nm, maker, link, url, hin, abv in SONOTA_EX:
+        inner = (f'<a href="../{link}.html">{"蔵" if link.startswith("brewery") else "銘柄"}ページ</a>' if link else "")
+        ex += (f'            <tr><td class="nm">{kind}</td><td data-label="商品の例">{nm}<span class="cmp-sub">{maker}</span>'
+               f'<span class="so-src"><a href="{url.replace("&", "&amp;")}" target="_blank" rel="noopener">公式</a>{inner}</span></td>'
+               f'<td data-label="品目の表示">{hin}</td><td data-label="度数">{abv}</td></tr>\n')
+
+    hin_rows = [
+        ("清酒（日本酒）", "米・米麹・水などを発酵させて、<strong>こす</strong>", "純米酒、にごり酒"),
+        ("果実酒", "<strong>果実</strong>を発酵させる", "ワイン"),
+        ("ビール", "<strong>麦芽とホップ</strong>を主に使って発酵させる", "ビール"),
+        ("発泡酒", "麦や<strong>ホップ</strong>などを使い、<strong>泡がある</strong>", "麦芽の少ないビール系飲料、泡のあるホップサケ"),
+        ("その他の醸造酒", "米や麦、糖類などを発酵させたもので、<strong>上のどれにも入らない</strong>", "どぶろく、紹興酒、クラフトサケ"),
+        ("リキュール", "<strong>できあがった酒に</strong>、果汁や糖類などを混ぜる", "梅酒、できあがったどぶろくに果汁を足したもの"),
+        ("雑酒", "ほかの<strong>どの品目にも入らない</strong>", "赤酒（熊本）、紹興酒のうち、酒を原料に加えて造るもの（善醸酒など）"),
+    ]
+    hin_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="どう造る酒か">{b}</td><td data-label="代表的なもの">{c}</td></tr>\n'
+                       for a, b, c in hin_rows)
+
+    pair_rows = [
+        ("泡があるか", "LAGOON BREWERY（新潟県）",
+         f'<a href="../brand/lagoon-0.html">翔空 HOP SAKE ほっぺ</a><br>泡なし。米・米麹・ホップ', "その他の醸造酒",
+         f'<a href="../brand/lagoon-7.html">翔空 微発泡の HOP SAKE ほっぺ</a><br>泡あり。米・米麹・ホップ', "発泡酒"),
+        ("果汁をあとから足すか", "仙醸（長野県）",
+         '<a href="https://www.senjyo.co.jp/prd_post/doburoku_new/" target="_blank" rel="noopener">黒松仙醸 どぶろく</a><br>果汁なし', "その他の醸造酒",
+         '<a href="https://www.senjyo.co.jp/prd_post/dobutostrawberry/" target="_blank" rel="noopener">黒松仙醸 どぶといちご</a><br>できあがったどぶろくに、いちごピューレを足す', "リキュール"),
+        ("ほかの素材を加えるか", "白鶴 SAKE CRAFT（兵庫県）",
+         '<a href="../brand/hakutsuru-sakecraft-1.html">No.2</a><br>米と米麹だけ', "清酒",
+         '<a href="../brand/hakutsuru-sakecraft-5.html">No.6</a><br>搾る前のもろみに、いちごを加える', "その他の醸造酒"),
+    ]
+    pair_html = "".join(
+        f'            <tr><td class="nm">{k}<span class="cmp-sub">{m}</span></td><td data-label="1本目">{a}<span class="so-hin">{ah}</span></td>'
+        f'<td data-label="2本目">{b}<span class="so-hin">{bh}</span></td></tr>\n' for k, m, a, ah, b, bh in pair_rows)
+
+    qty = [("2022年度", "25万2,032"), ("2023年度", "13万4,721"), ("2024年度", "<strong>2,779</strong>")]
+    qty_html = "".join(f"            <tr><td>{y}</td><td>{q}kL</td></tr>\n" for y, q in qty)
+
+    tax_rows = [
+        ("<strong>その他の醸造酒</strong>・日本酒・ワイン", "10万円", "72円"),
+        ("リキュール（11度未満）", "10万円", "72円"),
+        ("リキュール（12度）", "12万円", "約86円"),
+        ("ビール・発泡酒", "15万5,000円", "約112円"),
+    ]
+    tax_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="1kLあたり">{b}</td><td data-label="720mlあたり">{c}</td></tr>\n' for a, b, c in tax_rows)
+
+    body = f"""
+<style>
+.so-src {{ display:block; margin-top:.25rem; font-size:.78rem; }}
+.so-src a {{ margin-right:1.1em; white-space:nowrap; }}
+.cmp .so-src a, .cmp td a {{ color:var(--accent); text-decoration:none; }}
+.so-hin {{ display:block; margin-top:.35rem; font-weight:700; color:var(--ink); }}
+.so-qty {{ width:100%; max-width:420px; border-collapse:collapse; margin:0 0 1rem; font-size:.95rem; }}
+.so-qty th {{ font-family:'Zen Kaku Gothic Antique',sans-serif; font-size:.74rem; letter-spacing:.06em; text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line-soft); }}
+.so-qty td {{ padding:.6rem .5rem; border-bottom:1px solid var(--line-soft); }}
+.so-qty th:last-child, .so-qty td:last-child {{ text-align:right; }}
+.pick-imgnote + .prose {{ margin-top:1.4rem; }}
+@media (max-width:600px){{ .section-meta__rule {{ flex-basis:100%; }} .cmp--compare td .so-src, .cmp--compare td .cmp-sub, .cmp--compare td .so-hin {{ text-indent:0; }} }}
+</style>
+  <div class="article">
+
+    <section class="section">
+{section_meta("01", "ANSWER / その他の醸造酒とは")}
+      <div class="prose">
+        <p class="lead">「その他の醸造酒」は、酒税法で決められた<span class="accent">お酒の区分（品目）</span>のひとつ。米や麦などを発酵させて造る酒のうち、日本酒やワイン、ビールといった区分に入らないものが、ここに入る。</p>
+        <ul class="answer-list">
+          <li><strong>どんなお酒？</strong>　どぶろく、紹興酒、それにクラフトサケ（日本酒の造り方をもとに、ホップや果実などを加えた新しい酒）の多く。</li>
+          <li><strong>どんな味？</strong>　種類によってまったく違う。どぶろくは米の甘みがあって、とろりと濃い。ホップを使ったものは、柑橘やハーブを思わせる香りがする。</li>
+          <li><strong>日本酒とどう違う？</strong>　日本酒は、米・米麹（こめこうじ）・水を発酵させて「こした」酒。こさない酒や、ホップや果実を加えた酒は日本酒とは名乗れず、多くが「その他の醸造酒」になる。</li>
+          <li><strong>リキュールとどう違う？</strong>　原料を発酵させて造るのが「その他の醸造酒」。できあがった酒に、果汁や砂糖などを混ぜるのが「リキュール」。</li>
+          <li><strong>「その他」は格下なの？</strong>　品質の順位ではない。原料と造り方で分けたときの、区分の名前だ。</li>
+          <li><strong>度数と税金は？</strong>　度数は20度未満と、法律で決まっている。税金は日本酒やワインと同じで、720mlあたり72円。</li>
+        </ul>
+        <p style="margin-top:1.4rem">ラベルの「品目」は、書くことが法律で義務づけられている表示だ。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="example">
+{section_meta("02", "EXAMPLES / どんなお酒が入る？")}
+      <div class="prose">
+        <h2 class="sub-h">どぶろくから<span class="accent">紹興酒</span>まで。</h2>
+        <p>造り手や販売元が、公式ページで品目を「その他の醸造酒」と示しているお酒を集めた。味も度数もばらばらで、共通しているのは「発酵させて造った」ことくらいだ。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>種類</th><th>商品の例</th><th>品目の表示</th><th>度数</th></tr></thead>
+          <tbody>
+{ex}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">2026年12月23日に各公式ページで確認。売り切れや季節限定のものも含みます。「銘柄ページ」「蔵ページ」は saketto の紹介ページです。</p>
+      <div class="prose">
+        <p>国税庁の研修用テキストも、この品目の例に「どぶろくや中国の紹興酒の一部」を挙げ、「近年では、米、米麹、水に果実等のフレーバーを加えた商品が増えてきています」と書いている。果実やホップを加えたこの新しい酒が、<a href="craftsake-towa.html">クラフトサケ</a>と呼ばれているものだ。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="compare">
+{section_meta("03", "COMPARE / ほかの品目との違い")}
+      <div class="prose">
+        <h2 class="sub-h">日本酒、リキュール、発泡酒との<span class="accent">境目</span>。</h2>
+        <p>酒税法は、お酒を17の品目に分けている。迷いやすいものだけを並べると、こうなる。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>品目</th><th>どう造る酒か</th><th>代表的なもの</th></tr></thead>
+          <tbody>
+{hin_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">酒税法 第3条と、国税庁の資料をもとに要点だけをまとめました。実際には、度数や原料の割合などの細かい条件があります。</p>
+      <div class="prose">
+        <p>どぶろくとよく似た「にごり酒」は、粗くこして白さを残した日本酒で、品目は清酒。まったくこさないのが、どぶろくだ。くわしくは<a href="doburoku.html">どぶろくとは</a>で説明している。</p>
+        <h3 class="sub-h tight">同じ蔵の似た酒でも、<span class="accent">品目は変わる</span></h3>
+        <p>境目がいちばんよくわかるのは、同じ蔵の2本を比べたときだ。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>分かれ目</th><th>1本目</th><th>2本目</th></tr></thead>
+          <tbody>
+{pair_html}          </tbody>
+        </table>
+      </div>
+      <div class="prose">
+        <p>「ほっぺ」の2本は、原材料の表示が同じだ。片方は瓶の中で発酵を続けさせて、泡を持たせている。<strong>麦を使っていなくても、ホップを使って泡があれば「発泡酒」になる</strong>。だから、原材料が同じでも品目が違う。</p>
+        <p>仙醸と白鶴は、どちらもいちごを使うが、入れる時期が違う。白鶴は、もろみ（発酵の途中の、どろっとした状態）にいちごを加えてから搾るので「その他の醸造酒」。仙醸は、できあがったどぶろくにいちごのピューレを混ぜるので「リキュール」。<strong>果物入りのどぶろくがどちらの品目かは、ラベルを見ないとわからない</strong>。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="label">
+{section_meta("04", "LABEL / ラベルの読み方")}
+      <div class="prose">
+        <h2 class="sub-h"><span class="accent">「濁酒」「（発泡性）」「①②」</span>の意味。</h2>
+        <ul class="answer-list">
+          <li><strong>濁酒</strong>　米・米麹・水を発酵させて、こさずに仕上げた「その他の醸造酒」は、品目を「濁酒」と書いてもよいことになっている。どぶろくのラベルにこの2文字があれば、同じ区分のお酒だ。</li>
+          <li><strong>（発泡性）</strong>　泡のある、11度未満のお酒に付く表示。「炭酸ガス入り」などと書かれることもある。開けるときに噴き出すことがあるので、よく冷やして、振らずに。</li>
+          <li><strong>①や②の数字</strong>　税率の区分を示す番号。2026年10月に税率がそろい、発泡酒や発泡性の酒には、この番号を書かなくてよくなった。前からの商品には、しばらく残ることがある。</li>
+        </ul>
+        <p style="margin-top:1.4rem">品目だけでは、味も中身もわからない。<strong>何が入っているかは「原材料名」、強さは「アルコール分」を見る</strong>。甘いか辛いかは、裏ラベルの説明や造り手のページで確かめるといい。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="tax">
+{section_meta("05", "TAX / 税率")}
+      <div class="prose">
+        <h2 class="sub-h">税金は、日本酒やワインと<span class="accent">同じ</span>。</h2>
+        <p>その他の醸造酒の酒税は、1キロリットルあたり10万円。720mlの瓶なら72円、500mlなら50円だ。2026年10月からの税率を、ほかのお酒と並べてみる。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>お酒</th><th>1kLあたり</th><th>720mlあたり</th></tr></thead>
+          <tbody>
+{tax_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">酒税法 第23条と租税特別措置法 第87条の2（国税庁「酒のしおり」令和8年7月）をもとに、saketto が計算しました。消費税は含みません。小さな造り手には軽減の制度があり、実際の税額はこれより低いことがあります。</p>
+      <div class="prose">
+        <p>泡のあるどぶろくなど、10度未満で発泡性の酒は、2026年9月まで1キロリットルあたり8万円（720mlで約58円）と、少し軽かった。10月からは、泡のない酒と同じ10万円になっている。ただし、ホップを使った泡のある酒は「発泡酒」なので、ビールと同じ税率になる。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="beer">
+{section_meta("06", "HISTORY / 「第三のビール」との関係")}
+      <div class="prose">
+        <h2 class="sub-h">以前は、<span class="accent">第三のビール</span>にも書かれていた。</h2>
+        <p>「その他の醸造酒」と聞いて、缶のビール系飲料を思い出す人もいるだろう。たとえばキリンの「のどごし〈生〉」は、2020年のリニューアルの発表で、酒税法上の区分を「その他の醸造酒（発泡性）①」と書いていた。同じ第三のビールでも、「リキュール（発泡性）」と書かれたものもあった。</p>
+        <p>それが変わったのは2023年10月だ。法律の改正で、ホップを使った泡のある酒は「発泡酒」に入ることになり、第三のビール（新ジャンル）はまとめてそちらへ移った。ビール酒造組合によると、缶の表示は2027年9月末の出荷分までに順次切り替わる。</p>
+        <p>その変化は、酒税がかかった量の統計にはっきり出ている。</p>
+        <table class="so-qty">
+          <thead><tr><th>年度</th><th>その他の醸造酒などの量</th></tr></thead>
+          <tbody>
+{qty_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">国税庁「酒のしおり」（令和8年7月）の「課税数量」（国税局分）。粉末酒と雑酒を含みます。年度は4月から翌年3月まで。</p>
+      <div class="prose">
+        <p>2022年度に約25万キロリットルあった量は、2024年度には約2,800キロリットルになった。<strong>大量に造られていた第三のビールが、発泡酒へ移ったためだ</strong>。この減り方は、どぶろくやクラフトサケの売れ行きを表すものではない。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="license">
+{section_meta("07", "LICENSE / 製造免許")}
+      <div class="prose">
+        <h2 class="sub-h">小さな蔵が選ぶ、<span class="accent">始めやすい免許</span>。</h2>
+        <p>お酒の製造免許は、品目ごとに取る。国内向けの日本酒を造る免許は、新しくはほとんど認められていない。その他の醸造酒なら、条件を満たせば新しく取ることができる。</p>
+        <p>1年に造らなければならない量も違う。日本酒は60キロリットル（720mlで約8万3,000本）、その他の醸造酒は6キロリットル（約8,300本）。10分の1でよい。<a href="doburoku-tokku.html">どぶろく特区</a>で農家民宿などを営む農家なら、この6キロリットルの条件もない。</p>
+        <p>近年、街なかや駅の中に小さな醸造所が増えている背景には、この免許がある。くわしくは<a href="new-breweries.html">いま生まれている、新しい蔵</a>で紹介している。なお、免許がないまま家庭で造ることは、自分で飲む分でも<a href="doburoku-jikasei.html">法律で禁じられている</a>。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="faq">
+{section_meta("08", "FAQ / その他の醸造酒についてのよくある質問")}
+      <div class="prose">
+        <h2 class="sub-h tight">その他の醸造酒は、体に悪いのですか。</h2>
+        <p>品目は原料と造り方による分け方で、体への影響や品質を表すものではありません。気をつけることは、ほかのお酒と同じく飲む量です。度数は、この記事で挙げた商品だけでも4度から16度まで幅があるので、ラベルのアルコール分を見て調整してください。</p>
+        <h2 class="sub-h tight">ビールも醸造酒なのに、なぜ品目が違うのですか。</h2>
+        <p>ビールは、麦芽やホップを使う酒として、法律に専用の品目があるからです。一般にいう「醸造酒」は、日本酒、ワイン、ビールなど、発酵させて造る酒全体を指します。そこから専用の品目がある酒を除いた残りの多くが、「その他の醸造酒」です。</p>
+        <h2 class="sub-h tight">マッコリは、その他の醸造酒ですか。</h2>
+        <p>品目が「リキュール」のものが多く、「その他の醸造酒」のものもあります。発酵させたあとに甘味料などを加えると、リキュールになることがあるためです。くわしくは<a href="makkori-amazake.html">マッコリと甘酒の違い</a>にまとめています。</p>
+        <h2 class="sub-h tight">はじめて飲むなら、どれがいいですか。</h2>
+        <p>米の甘みを味わいたいならどぶろく、ビールやワインが好きなら、ホップや果実を使ったクラフトサケから試すのがおすすめです。<a href="osusume.html">クラフトサケのおすすめ12選</a>と<a href="doburoku-osusume.html">どぶろくのおすすめ12選</a>で、買いやすいものを紹介しています。</p>
+        <div class="callout">
+          <div class="callout__label">楽しむ前に</div>
+          <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
+        </div>
+        <div class="readmore">
+          <a href="makkori-amazake.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">マッコリと甘酒の違い</div>
+          </a>
+          <a href="doburoku-tokku.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">どぶろく特区とは</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+"""
+    html = page_head("その他の醸造酒とは？ どんなお酒か、日本酒・リキュールとの違いと税率",
+                     "「その他の醸造酒」は、どぶろくや紹興酒、クラフトサケなどが入る、酒税法のお酒の区分（品目）です。公式の表示で確かめた商品の例、日本酒・リキュール・発泡酒との境目、「濁酒」「（発泡性）」の意味、2026年10月からの税率まで、表でまとめました。",
+                     "/guide/sonota-no-jozoshu.html", "article")
+    html += masthead(article_masthead_label("sonota-no-jozoshu"), "A Field Guide")
+    html += article_crumbs("sonota-no-jozoshu")
+    html += hero(
+        article_eyebrow("sonota-no-jozoshu"),
+        '<span class="accent">その他の醸造酒</span><br>とは。',
+        "米や麦などを発酵させた酒のうち、日本酒にもワインにもビールにも当てはまらないもの。どぶろくや紹興酒、クラフトサケの多くが、ここに入る。日本酒やリキュールとの違いと、税率もまとめた。")
+    html += body
+    html += footer()
+    return html
+
+
 def main():
     OUT_DIR.mkdir(exist_ok=True)
     (OUT_DIR / "index.html").write_text(build_index(), encoding="utf-8")
@@ -5627,6 +5898,7 @@ def main():
     (OUT_DIR / "doburoku-dosuu.html").write_text(build_dosuu(), encoding="utf-8")
     (OUT_DIR / "doburoku-nomikata.html").write_text(build_doburoku_nomikata(), encoding="utf-8")
     (OUT_DIR / "doburoku-tokku.html").write_text(build_tokku(), encoding="utf-8")
+    (OUT_DIR / "sonota-no-jozoshu.html").write_text(build_sonota(), encoding="utf-8")
     (OUT_DIR / "makkori-amazake.html").write_text(build_makkori(), encoding="utf-8")
     (OUT_DIR / "craftsake-award.html").write_text(build_craftsake_award(), encoding="utf-8")
     (OUT_DIR / "doburoku-osusume.html").write_text(build_doburoku_osusume(), encoding="utf-8")
