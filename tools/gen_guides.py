@@ -94,7 +94,7 @@ ARTICLE_MODIFIED = "2026-06-03"
 ARTICLE_DATES = {
     "/guide/furusato.html": ("2026-09-02", "2026-12-23"),  # 12-23 期限の説明を追加・寄附額を更新
     "/guide/craftsake-towa.html": ("2026-05-31", "2026-10-29"),
-    "/guide/doburoku.html": ("2026-08-10", "2026-12-10"),  # 12-10 税関の事前教示を差し替え・マッコリ記事へのリンク
+    "/guide/doburoku.html": ("2026-08-10", "2026-12-23"),  # 12-10 税関の事前教示を差し替え・マッコリ記事へのリンク
     "/guide/doko-de-kaeru.html": ("2026-08-10", "2026-08-10"),
     "/guide/zenkoji.html": ("2026-08-10", "2026-10-29"),
     "/guide/kioke.html": ("2026-05-31", "2026-10-29"),
@@ -102,7 +102,9 @@ ARTICLE_DATES = {
     "/guide/nomeru-kura.html": ("2026-10-28", "2026-12-10"),  # 10-28 夜に解説型へ全面改稿・12-10 天郷の蔵開きを過去形に
     "/guide/hanamoto.html": ("2026-05-31", "2026-12-10"),  # 12-10 一次資料で全面改稿
     "/guide/doburoku-hozon.html": ("2026-12-10", "2026-12-10"),
-    "/guide/doburoku-jikasei.html": ("2026-12-10", "2026-12-10"),
+    "/guide/doburoku-jikasei.html": ("2026-12-10", "2026-12-23"),  # 12-23 特区の製造場数を令和6年度末に更新
+    "/guide/doburoku-tokku.html": ("2026-12-23", "2026-12-23"),
+    "/guide/doburoku-dosuu.html": ("2026-12-23", "2026-12-23"),
     "/guide/makkori-amazake.html": ("2026-12-10", "2026-12-10"),
     "/guide/craftsake-award.html": ("2026-12-10", "2026-12-10"),
     "/guide/doburoku-osusume.html": ("2026-12-10", "2026-12-10"),
@@ -523,6 +525,20 @@ ARTICLES = [
         "eyebrow_en": "HOMEBREWING & THE LAW",
         "title": "どぶろくを家で作ると違法？",
         "summary": "自分で飲むだけでも、少しだけでも、免許なしのどぶろく造りは酒税法違反。梅酒は作れてどぶろくはだめな理由、甘酒、どぶろく特区、最高裁の判決、合法に楽しむ方法まで、条文と国税庁資料で。",
+    },
+    {
+        "slug": "doburoku-dosuu",
+        "category": "know",
+        "eyebrow_en": "HOW STRONG",
+        "title": "どぶろくの度数は何度？",
+        "summary": "どぶろくの度数は4度から17度台、多いのは11〜14度。公式の表示で確かめた銘柄を低い順に一覧に。幅がある理由、度数別のカロリーの目安、甘さの見分け方、場面別の選び方まで。",
+    },
+    {
+        "slug": "doburoku-tokku",
+        "category": "know",
+        "eyebrow_en": "DOBUROKU ZONES",
+        "title": "どぶろく特区とは・全国一覧",
+        "summary": "農家民宿などを営む農家が、少しの量からどぶろくを造れる地域。国税庁の一覧から全国190件を都道府県別に並べ、造れる人の条件、特区の外でも買える理由、遠野の第1号、白川郷との違い、飲める・買える場所まで。",
     },
     {
         "slug": "makkori-amazake",
@@ -2141,13 +2157,11 @@ def build_doburoku():
     #   名前に入っていないが公式が「どぶろく」と書く銘柄は個別に足す（芳扇 桜雲・波 目黒米雄町＝
     #   公式「ニュークラシックなどぶろく」 https://shop.djm-hosendo.co.jp/products/detail/164 ・/148 2026-12-10確認）
     _named_doburoku = {("dejima-hosendo", 3), ("dejima-hosendo", 11)}
+    #   東京駅のフルーツどぶろく（5度）は原材料が「清酒、果汁」なので数えない（2026-12-23・度数記事とそろえた）
     _abv = sorted(b["abv"] for s, bs in _BR.items() for i, b in enumerate(bs)
-                  if not _is_alias(s, i) and isinstance(b.get("abv"), (int, float))
+                  if not _is_alias(s, i) and not (s == "tokyo-station" and "フルーツ" in b["name"]) and isinstance(b.get("abv"), (int, float))
                   and (_re.search("どぶろく|ドブロク|濁酒|DOBUROKU", b["name"]) or (s, i) in _named_doburoku))
     abv_lo, abv_hi = _abv[0], _abv[-1]
-    n_under10 = sum(1 for a in _abv if a < 10)
-    _tenths = round(n_under10 / len(_abv) * 10)  # 統計は曖昧化して書く（○割ほど）
-    under10_ja = "およそ半数" if _tenths == 5 else f"{_tenths}割ほど"
 
     cmp_rows = [
         ("どぶろく", "米・米麹・水", "<strong>こさない</strong>", f"あり（saketto 収録の銘柄で{abv_lo}〜{abv_hi}度ほど）", "その他の醸造酒"),
@@ -2300,13 +2314,13 @@ def build_doburoku():
         <h3 class="sub-h tight">どぶろくとマッコリは、<span class="accent">同じ</span>？</h3>
         <p>似ていますが、同じではありません。マッコリは韓国の濁り酒で、麹（ヌルクなど）の種類、もろみを粗くこして水で割る造り、日本での区分（リキュールとして売られるものがある）が、どぶろくと違います。くわしくは<a href="#makgeolli">マッコリとの違い</a>へ。</p>
         <h3 class="sub-h tight">どぶろくは、日本酒より<span class="accent">強い</span>？</h3>
-        <p>商品によります。saketto に収録しているどぶろくでは、{under10_ja}が10度未満の軽めのもの。日本酒に近い度数のものもあり、いちばん高いもので{abv_hi}度です。なお「その他の醸造酒」は、酒税法上アルコール分20度未満と決められています。</p>
+        <p>商品によります。多いのは11〜14度で、日本酒より少し軽めです。7〜9度の軽いものもあり、saketto に収録しているどぶろくでいちばん高いものは{abv_hi}度です。なお「その他の醸造酒」は、酒税法上アルコール分20度未満と決められています。銘柄ごとの度数は<a href="doburoku-dosuu.html">どぶろくの度数は何度？</a>に低い順で並べています。</p>
         <h3 class="sub-h tight">どんな<span class="accent">味</span>がする？</h3>
         <p>甘酒のような甘口から、ヨーグルトのような酸味のあるもの、発泡するものまでさまざまです。米粒が残る、とろりとした口当たりが共通点です。くわしくは上の「味わいと造り」へ。</p>
         <h3 class="sub-h tight">どぶろくを<span class="accent">家で造って</span>もいい？</h3>
         <p>いいえ。家庭で造ることは法律で禁じられています。製造免許を受けずに、アルコール分1度以上の酒や、酒母・もろみを造ると、酒税法違反になります（10年以下の拘禁刑または100万円以下の罰金）。梅酒づくりのような例外は、自分で飲むために、課税済みのアルコール分20度以上の酒に梅などを漬ける場合に限られます。米・麦などの穀類やそのこうじ、ぶどうなどは混ぜられず、漬けたあとに発酵させることも、販売することもできません（国税庁）。くわしくは<a href="doburoku-jikasei.html">どぶろくを家で作ると違法？</a>へ。</p>
         <h3 class="sub-h tight">どぶろく特区とは？</h3>
-        <p>構造改革特別区域法の特例です。国の認定を受けた特区の中で、農家民宿などを営む農業者が、自ら生産した米（これに準ずるものを含む）でこさない濁酒を自分の製造場で造る場合に、年6キロリットルの最低製造数量が適用されません。製造免許は必要です。</p>
+        <p>構造改革特別区域法の特例です。国の認定を受けた特区の中で、農家民宿などを営む農業者が、自ら生産した米（これに準ずるものを含む）でこさない濁酒を自分の製造場で造る場合に、年6キロリットルの最低製造数量が適用されません。製造免許は必要です。全国の一覧は<a href="doburoku-tokku.html">どぶろく特区とは</a>へ。</p>
         <h3 class="sub-h tight">開けるときに<span class="accent">吹きこぼれ</span>ませんか？</h3>
         <p>生タイプや活性タイプは瓶内で発酵が続いていることがあり、勢いよく噴き出すことがあります。<strong>よく冷やし、瓶を立てたまま、栓を少しずつ開けてはガスを逃がす</strong>——これを数回くり返すのが基本です。シンクの上で開けると安心です。商品に開け方の案内があれば、それに従ってください。くわしくは<a href="doburoku-hozon.html">どぶろくの開け方・保存方法・賞味期限</a>へ。</p>
         <h3 class="sub-h tight">どこで<span class="accent">買え</span>ますか？</h3>
@@ -3716,7 +3730,7 @@ def build_jikasei():
     #   最高裁 平成元年12月14日 第一小法廷判決 昭和61(あ)1226 刑集43巻13号841頁 https://www.courts.go.jp/hanrei/50336/detail2/index.html
     #   福岡高裁 昭和33年2月18日判決（自家用の意図でも処罰）https://www.courts.go.jp/assets/hanrei/hanrei-pdf-23684.pdf
     #   構造改革特別区域法 第25条（どぶろく特区）・第27条（清酒の製造体験）https://laws.e-gov.go.jp/law/414AC0000000189
-    #   国税庁 特区の手引 menkyo2.pdf ／酒のしおり（令和7年7月）付表3・付表8（令和5年度末 濁酒175場・清酒製造体験 承認4件）
+    #   国税庁 特区の手引 menkyo2.pdf ／酒のしおり（令和8年7月）付表3・付表8（令和6年度末 濁酒164場・清酒製造体験 承認4件）14-1.pdf・14-3.pdf 2026-12-23確認
     #   内閣府 特区マニュアル 712（清酒の製造体験の定義）https://www.chisou.go.jp/tiiki/kouzou2/manual/05_kouzou_zaimusyo.pdf
     #   農林水産省 甘酒・白酒 https://www.maff.go.jp/j/heya/sodan/1201/a02.html （米麹甘酒は1%未満・白酒は家庭でつくることは禁止）
     #   1899年の自家醸造禁止：国税庁 https://www.nta.go.jp/taxes/sake/koujikin/pdf/0021012-102_01.pdf （build_doburoku と同じ書き方）
@@ -3854,7 +3868,7 @@ def build_jikasei():
         <h2 class="sub-h">特区でも、<span class="accent">免許</span>は要る。</h2>
         <p>「どぶろく特区なら造れる」と聞いたことがあるかもしれない。これは構造改革特別区域法の特例で、正確には次のような制度だ。</p>
         <p>国の認定を受けた特区の中で、<strong>農家民宿や農園レストランなど、お酒を自分の店で出す商売をしている農業者</strong>が、自分で作った米（これに準ずるものを含む）を使って、こさない濁酒を、特区内の自分の製造場で造る場合に、年6キロリットルの最低製造数量が適用されない（特区法第25条）。外れるのは量の条件だけで、<strong>製造免許そのものは必要</strong>だ。ほかの免許の要件は審査される。</p>
-        <p>つまり、特区に住んでいれば誰でも家で造れる、という制度ではない。国税庁「酒のしおり（令和7年7月）」付表によれば、この特例でどぶろくの製造免許を受けた製造場は、<strong>令和5年度末（2024年3月31日）時点で175</strong>ある。特区のどぶろくは、農家民宿や農園レストランで、その土地の米の酒として味わえる。</p>
+        <p>つまり、特区に住んでいれば誰でも家で造れる、という制度ではない。国税庁「酒のしおり（令和8年7月）」付表によれば、この特例でどぶろくの製造免許を受けた製造場は、<strong>令和6年度末（2025年3月31日）時点で164</strong>ある。特区のどぶろくは、農家民宿や農園レストランで、その土地の米の酒として味わえる。全国の特区の名前と、飲める・買える場所は<a href="doburoku-tokku.html">どぶろく特区とは</a>に一覧でまとめた。</p>
       </div>
     </section>
 {divider()}
@@ -3868,7 +3882,7 @@ def build_jikasei():
           <li><a href="../brewery/mingura.html"><strong>みんなのさかぐら（岩手・大船渡）</strong></a>　{mingura.get("tour", "")}</li>
         </ul>
         <p>見学なら、もっと身近だ。茨城の<a href="../brewery/tsuchiura.html">土浦醸造</a>は醸造工程の見学から試飲までのプログラムを、滋賀の<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>や新潟の<a href="../brewery/lagoon.html">LAGOON BREWERY</a>は予約制の見学を案内している。東京駅や仙台駅のエキナカの蔵のように、ガラス越しにタンクが見える蔵もある。訪ねられる蔵は<a href="nomeru-kura.html">クラフトサケ・どぶろくが飲める醸造所</a>にまとめた。</p>
-        <p>法律の上にも、体験のための制度がある。構造改革特区の「清酒の製造体験」の特例（特区法第27条）で、清酒の製造免許を持つ蔵が、特区内の施設に体験用の製造場を設けられる。内閣府のマニュアルは、この体験を「認定計画特定清酒製造者の指導の下」で「清酒の製造工程（例えば、もろみの仕込み等）に自ら携わること」と説明している。対象は清酒（こした酒）で、令和5年度末の承認件数は4件と、まだ少ない（酒のしおり 付表8）。</p>
+        <p>法律の上にも、体験のための制度がある。構造改革特区の「清酒の製造体験」の特例（特区法第27条）で、清酒の製造免許を持つ蔵が、特区内の施設に体験用の製造場を設けられる。内閣府のマニュアルは、この体験を「認定計画特定清酒製造者の指導の下」で「清酒の製造工程（例えば、もろみの仕込み等）に自ら携わること」と説明している。対象は清酒（こした酒）で、令和6年度末の承認件数は4件と、まだ少ない（酒のしおり 付表8）。</p>
         <div class="callout">
           <div class="callout__label">参加する前に</div>
           <p>体験の内容・日程・年齢の条件は蔵ごとに違い、酒造りの状況で受け付けられないこともあります。申し込む前に、各蔵の公式の案内を確かめてください。</p>
@@ -4760,6 +4774,551 @@ def build_doburoku_osusume():
 
 
 
+# ────────────── 記事：どぶろく特区とは・全国一覧（KNOW） ──────────────
+
+def build_tokku():
+    # 🔴 嘘ゼロ：2026-12-23 に一次資料で作成（調査メモ: ナレッジ/記事調査_20261223/tokku.md。出典URL46本）
+    #   一覧190件：国税庁「酒税法の特例措置の認定状況一覧（令和８年８月認定分まで）」https://www.nta.go.jp/taxes/sake/qa/30/03/01.pdf → tools/tokku_data.py
+    #   製造場数・認定計画数：国税庁 酒のしおり（令和8年7月）付表3 https://www.nta.go.jp/taxes/sake/shiori-gaikyo/shiori/2026/pdf/14-1.pdf
+    #   制度：構造改革特別区域法 第25条 https://laws.e-gov.go.jp/law/414AC0000000189 ／内閣府マニュアル707 https://www.chisou.go.jp/tiiki/kouzou2/manual/05_kouzou_zaimusyo.pdf
+    #   販売・登録免許税・製造場の条件：国税庁 特区の手引（平成28年4月）menkyo2.pdf p.2・12・14・27・38（「特区の区域外にも販売可能」）
+    #   酒税 10万円/kL：国税庁 酒税率一覧表（令和8年10月1日〜）https://www.nta.go.jp/taxes/sake/qa/01/03.pdf （手引の14万円は古い税率）
+    #   遠野「第1号」：規制改革会議TF 2007-09-04・衆院内閣委 2005-06-08・2008-04-02／352リットル：2007年議事概要
+    #   由利本荘市「現在1社」（2022-12-14更新）／三原村 7軒→1軒＋合同会社（2025-06-11更新）
+    #   全国どぶろく研究大会：中能登町公式 https://www.town.nakanoto.ishikawa.jp/soshiki/kikaku/4/1/7955.html （第18回中止・第19回未定）
+    #   神社：白川郷 1896年 観光庁 https://www.mlit.go.jp/tagengo-db/R2-00124.html ／船川八幡宮 明治32年 https://funakawa-shrine.jp/doburoku/ ／約30箇所 中能登町
+    #   🔴 書かないこと：特区の外では売れない／免許なしで造れる／遠野だけが最初／「民宿とおの」が第1号／三原村が日本初／遠野・三原の造り手全員が特区の免許／
+    #     どべっこ祭りで特区のどぶろくが飲める／次の研究大会の開催年／白川郷は特区／神社の数の断定／自社通販の免許の要否／美容・健康
+    import tokku_data as T
+    n = len(T.TOKKU)
+    prefs = {p: T.by_pref(p) for _, ps in T.REGIONS for p in ps}
+    n_pref = sum(1 for v in prefs.values() if v)
+    zero = [p for p, v in prefs.items() if not v]
+    assert n == 190 and n_pref == 41 and zero == ["東京都", "福井県", "滋賀県", "福岡県", "鹿児島県", "沖縄県"]  # 本文と一致
+    top = sorted(((len(v), p) for p, v in prefs.items()), key=lambda x: -x[0])
+    assert [(c, p) for c, p in top[:6]] == [(14, "高知県"), (13, "秋田県"), (13, "長野県"), (11, "福島県"), (11, "新潟県"), (10, "山形県")]
+    peak = max(T.SEIZOUJOU, key=lambda y: T.SEIZOUJOU[y][0])
+    last = max(T.SEIZOUJOU)
+    assert peak == 2020 and last == 2024 and T.SEIZOUJOU[peak][0] == 204 and T.SEIZOUJOU[last] == (164, 188)
+
+    # 一覧（地方ごとに開閉）。下で紹介する7地域には、その節へのリンクを付ける
+    NOMU_A = '<a href="#nomu">飲める・買える場所へ</a>'
+    _intro = {22, 39, 2, 140, 127, 241, 263}
+    blocks = ""
+    for region, ps in T.REGIONS:
+        have = [p for p in ps if prefs[p]]
+        cnt = sum(len(prefs[p]) for p in have)
+        inner = ""
+        for p in have:
+            rows = "".join(
+                f'<li><span class="tk-m">{t[5]}</span><span class="tk-n">{t[6]}{NOMU_A if t[0] in _intro else ""}</span><span class="tk-y">{t[2]}年{t[3]}月</span></li>'
+                for t in sorted(prefs[p], key=lambda t: (t[2], t[3], t[0])))
+            inner += f'<h3 class="tk-p">{p}<span>{len(prefs[p])}件</span></h3><ul class="tk-l">{rows}</ul>'
+        none = [p for p in ps if not prefs[p]]
+        if none:
+            inner += f'<p class="tk-0">{"・".join(none)}は、国税庁の一覧にどぶろくの特区がありません（{T.LIST_LABEL}）。</p>'
+        lead = "・".join(f"{p if p == '北海道' else p[:-1]}{len(prefs[p])}" for p in have)
+        blocks += (f'      <details class="tk"><summary><span class="tk-r">{region}</span><span class="tk-c">{cnt}件</span>'
+                   f'<span class="tk-s">{lead}</span></summary><div class="tk-b">{inner}</div></details>\n')
+
+    hist = "".join(
+        f'            <tr><td class="nm">{lab}</td><td data-label="特区の数">{T.SEIZOUJOU[y][1]}</td><td data-label="造る場所">{T.SEIZOUJOU[y][0]}</td></tr>\n'
+        for y, lab in [(2003, "2003年度"), (2008, "2008年度"), (2013, "2013年度"),
+                       (2018, "2018年度"), (2020, "2020年度"), (2022, "2022年度"),
+                       (2024, "2024年度")])
+
+    cmp_rows = [
+        ("最低製造数量", "<strong>なし</strong>（少量でもよい）", "年6キロリットル（720mlの瓶で約8,300本）"),
+        ("造れる人", "特区内で農家民宿・農園レストランなどを営む<strong>農業者</strong>（自治体の特区計画に、造り手として入っている人）", "農業者に限らない"),
+        ("造る場所", "特区の中にある自分の製造場", "特区の外でもよい"),
+        ("使う米", "<strong>自分で作った米</strong>（家族が作った米など、準ずるものを含む）", "自作でなくてもよい"),
+        ("造れる酒", "こさない濁酒（米・米麹・水など）", "その他の醸造酒。副原料を使った酒も"),
+        ("製造免許", "<strong>必要</strong>（税務署に申請）", "必要（税務署に申請）"),
+        ("酒税", "納める", "納める"),
+    ]
+    cmp_html = "".join(f'            <tr><td class="nm">{a}</td><td data-label="特区の免許">{b}</td><td data-label="一般の免許">{c}</td></tr>\n' for a, b, c in cmp_rows)
+
+    places = [
+        ("岩手県遠野市", "2003年11月に認定された、最初の特区のひとつ", "どぶろくの里として知られ、市の観光情報サイトが、市内でどぶろくを買える店を11か所案内している。道の駅「遠野風の丘」や、遠野駅の「とおの結屋」など、旅の途中に寄りやすい店もある。",
+         [("買う", "酒店、道の駅、駅の売店など11か所"), ("注意", "市内には造り手が複数いて、すべてが特区の免許とは限らない")],
+         ("遠野時間「どぶろくが買える店」", "https://tonojikan.jp/buy-doburoku/")),
+        ("秋田県北秋田市", "阿仁マタギ特区・2005年3月認定", "マタギの里にある打当（うっとう）温泉「マタギの湯」が、どぶろく「マタギの夢」を造っている。売店で買えるほか、宿泊客には火入れ前の生のどぶろくも出している。",
+         [("飲む", "打当温泉マタギの湯（宿泊者は生も）"), ("買う", "同じ施設の売店")],
+         ("打当温泉マタギの湯", "http://www.mataginoyu.com/doburoku.php")),
+        ("北海道新篠津村", "しんしのつどぶろく特区・2009年3月認定", "村の「新しのつのどぶろく」が、道の駅の温泉施設や産直市場に並ぶ。",
+         [("買う", "道の駅しんしのつ「たっぷの湯」、しんしのつ産直市場、ホクレンショップ新しのつ店")],
+         ("JAPAN 47 GO（日本観光振興協会）", "https://www.japan47go.travel/ja/detail/25654585-10dd-4256-a6d1-ed8ec967a8b6")),
+        ("長野県木祖村", "木曽地域どぶろく特区・2006年11月認定", "木曽川の源流の村。民宿りんどうと旅館高原荘が、どぶろく特区の認定事業者として観光協会のサイトに載っている。村の公式サイトによると、りんどうには「自家製どぶろく」がある。",
+         [("飲む", "民宿りんどう、旅館高原荘（予約のときに、どぶろくがあるか確かめたい）")],
+         ("木祖村観光協会", "https://kisotourism.com/event/stay/")),
+        ("石川県中能登町", "中能登町どぶろく特区・2014年11月認定", "町内2軒の生産者が「太郎右衛門」「さえさ」を造る。オンラインでも買え、ふるさと納税の返礼品にもなっている。どぶろくの醸造を認められた神社も3社ある。",
+         [("買う", "道の駅、オンライン、ふるさと納税")],
+         ("中能登町公式サイト", "https://www.town.nakanoto.ishikawa.jp/soshiki/kikaku/3/2/1/9111.html")),
+        ("広島県庄原市", "しょうばら どぶろく特区・2015年11月認定", "2018年6月に免許を取った髙原酒造が「油木のしずく」を造る。直売所のほか道の駅にも卸していて、島根県の道の駅でも買える。",
+         [("買う", "直売所（行く前に電話を）、道の駅など")],
+         ("髙原酒造", "https://takaharashuzou.com/")),
+        ("高知県三原村", "三原村濁酒特区・2004年12月認定", "村の案内によると、多いときは7軒の農家がどぶろくを造っていた。いまは農家食堂「つの」の「川平郷（かわひらごう）」が特区のどぶろくとして紹介されている。ほかの農家5軒は力を合わせて「土佐三原どぶろく合同会社」をつくり、辛口と甘口のどぶろくを全国に発送している。",
+         [("飲む", "農家食堂"), ("買う", "合同会社の通販。蔵の見学もある")],
+         ("三原村公式サイト", "https://www.vill.mihara.kochi.jp/life/detail.php?hdnKey=298"), ("土佐三原どぶろく合同会社", "http://mihara-doburoku.com/")),
+    ]
+    cards = ""
+    for name, sub, story, dl, *links in places:
+        lk = "".join(f'<a href="{u}" target="_blank" rel="noopener">{lab}</a>' for lab, u in links)
+        dls = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in dl)
+        cards += f"""      <div class="vcard">
+        <div class="vcard__head"><h3 class="vcard__h"><span class="vcard__name">{name}</span></h3><span class="vcard__pref">{sub}</span></div>
+        <div class="vcard__story"><p>{story}</p></div>
+        <dl>{dls}</dl>
+        <div class="vcard__links">{lk}</div>
+      </div>
+"""
+
+    body = f"""
+<style>
+.tk {{ max-width:860px; border-top:1px solid var(--line); }}
+.tk:last-of-type {{ border-bottom:1px solid var(--line); }}
+.tk summary {{ display:grid; grid-template-columns:9.5em 4em 1fr 1.2em; gap:.2rem 1rem; align-items:baseline; padding:1rem .4rem; cursor:pointer; list-style:none; }}
+.tk summary::-webkit-details-marker {{ display:none; }}
+.tk summary::after {{ content:"＋"; grid-column:4; grid-row:1; color:var(--accent); font-size:.95rem; }}
+.tk[open] summary::after {{ content:"－"; }}
+.tk summary:hover .tk-r {{ color:var(--accent); }}
+.tk-r {{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.1rem; }}
+.tk-c {{ font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:700; color:var(--accent); font-size:.95rem; }}
+.tk-s {{ font-size:.84rem; color:var(--ink-mute); }}
+.tk-b {{ padding:0 .4rem 1.6rem; }}
+.tk-p {{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.02rem; margin:1.1rem 0 .3rem; }}
+.tk-p span {{ font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:500; font-size:.8rem; color:var(--accent); margin-left:.6rem; }}
+.tk-l {{ list-style:none; padding:0; margin:0; }}
+.tk-l li {{ display:grid; grid-template-columns:13em 1fr 6.5em; gap:.1rem 1rem; padding:.45rem 0; border-top:1px solid var(--line-soft); font-size:.88rem; line-height:1.65; }}
+.tk-m {{ color:var(--ink); font-weight:600; }}
+.tk-n {{ color:var(--ink-soft); }}
+.tk-n a {{ color:var(--accent); text-decoration:none; border-bottom:1px solid var(--line-soft); margin-left:.8rem; white-space:nowrap; }}
+.tk-y {{ color:var(--ink-mute); font-size:.8rem; text-align:right; white-space:nowrap; }}
+.tk-0 {{ font-size:.86rem; color:var(--ink-mute); margin:1.1rem 0 0; line-height:1.8; }}
+@media (max-width:640px){{ .tk summary {{ grid-template-columns:1fr auto 1.2em; }} .tk summary::after {{ grid-column:3; }} .tk-s {{ grid-column:1/-1; }}
+  .tk-l li {{ grid-template-columns:1fr auto; }} .tk-n {{ grid-column:1/-1; grid-row:2; }} }}
+</style>
+  <div class="article">
+
+    <section class="section">
+{section_meta("01", "WHAT IS / どぶろく特区とは")}
+      <div class="prose">
+        <p class="lead">どぶろく特区とは、農家民宿や農園レストランを営む農家が、自分で作った米で<span class="accent">少しの量からどぶろくを造れる</span>ように、国が条件をゆるめた地域のこと。ふつうは年6キロリットル（720mlの瓶で約8,300本）以上を造る見込みがないと免許が下りないが、特区ではこの下限がなくなる。</p>
+        <p>正式には、構造改革特別区域法という法律の特例だ。自治体が計画を立てて国に申請し、内閣総理大臣の認定を受けると、その区域が特区になる。「どぶろく特区」は通称で、計画の名前に「どぶろく」が入っていない特区も多い。</p>
+        <ul class="answer-list">
+          <li><strong>いくつある？</strong>　全国に{n}件。{n_pref}の道府県にある（国税庁の一覧・{T.LIST_LABEL}）。</li>
+          <li><strong>多いのは？</strong>　高知県の14件。秋田県と長野県が13件で続く。</li>
+          <li><strong>免許は？</strong>　特区でも必要。住民なら誰でも家で造れる、という制度ではない。</li>
+          <li><strong>買える？</strong>　買える。特区の外の店や、通販で売られているものもある。</li>
+        </ul>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="list">
+{section_meta("02", "LIST / 都道府県別の一覧")}
+      <div class="prose">
+        <h2 class="sub-h">全国{n}件を、<span class="accent">地方ごと</span>に。</h2>
+        <p>国税庁の一覧から、どぶろくを造れる特区を抜き出し、都道府県ごとに並べた。名前に「ワイン」や「果実酒」とある特区も、どぶろくが対象に入っているものは載せている。地方の名前を押すと開く。年月は、その計画が認定された時期だ。</p>
+      </div>
+{blocks}      <p class="pick-imgnote" style="margin-top:1rem">出典：国税庁「構造改革特別区域法による酒税法の特例措置の認定状況一覧（令和8年8月認定分まで）」をもとに saketto が作成（2026年12月23日確認）。市町村名と特区の名前は一覧の表記のままで、合併などで今の名前と違うものがあります。市町村の数が多い一部の特区は、名前を省略しました。</p>
+      <div class="prose" style="margin-top:1.8rem">
+        <p>見てほしいのは、<strong>特区があることと、いまどぶろくを造っている人がいることは別</strong>だという点だ。この一覧は「計画が認定された地域」の表で、造り手の名簿ではない。飲みに行くなら、自治体や観光協会の案内で、いまの造り手を確かめてからにしたい。下の<a href="#nomu">飲める・買える場所</a>には、公式の案内が見つかった地域を挙げた。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="nomu">
+{section_meta("03", "WHERE / 飲める・買える場所")}
+      <div class="prose">
+        <h2 class="sub-h">特区のある町で、<span class="accent">どぶろくに会う</span>。</h2>
+        <p>自治体・観光協会・造り手の公式の案内で、いまのどぶろくの様子がわかった7つの地域を挙げる。造る量が少なく、季節や年によって売り切れることもある。出かける前に、リンク先か電話で確かめてほしい。</p>
+      </div>
+{cards}      <p class="pick-imgnote">2026年12月23日に各ページで確認。営業日・価格・在庫は変わることがあります。</p>
+      <div class="prose" style="margin-top:1.8rem">
+        <p>九州にも新しい動きがある。宮崎県椎葉村は2023年1月に特区の認定を受け、地元の報道によると、2026年1月に民宿「富どの亭」がどぶろく「みつめて」を売り出した（UMKテレビ宮崎、2026年7月）。2026年3月には、長崎県波佐見町も認定されている。</p>
+        <h3 class="sub-h tight">全国の味が集まる、<span class="accent">どぶろく研究大会</span></h3>
+        <p>各地の造り手が集まる「全国どぶろく研究大会」では、コンテストも開かれてきた。直近の第17回は2026年1月16日に石川県中能登町で開かれ、淡麗と濃芳醇の両部門で、愛媛県東温市の農家レストラン「由紀っ娘」の「どぶろく由紀っ娘物語」が最優秀賞を受けた。次の第18回は開催地の候補が出ず中止、第19回の開催地はまだ決まっていない（中能登町公式、2026年12月23日確認）。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("04", "NUMBERS / 数字で見る特区")}
+      <div class="prose">
+        <h2 class="sub-h">特区は増え、<span class="accent">造る場所は減っている</span>。</h2>
+        <p>特区の数は、2003年度の11件から少しずつ増えてきた。いっぽう、特区の免許でどぶろくを造る場所の数は、<strong>2020年度の204か所をピークに、4年続けて減っている</strong>。2024年度末（2025年3月）は164か所。特区の数（188件）のほうが、造る場所の数より多くなった。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>年度末</th><th>特区（認定計画）の数</th><th>特区の免許でどぶろくを造る場所の数</th></tr></thead>
+          <tbody>
+{hist}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">出典：国税庁「酒のしおり（令和8年7月）」付表3 濁酒製造免許場（者）数の推移。各年度末（3月31日）の数。</p>
+      <div class="prose" style="margin-top:1.8rem">
+        <p>なぜ減っているのか、国の統計に理由は書かれていない。ただ、自治体のページには現場の声が残っている。秋田県由利本荘市は、市内で造るのは1社だけで、「製造免許取得に関わるハードルが高いために、その後の申請が行われておりません」と書いている（2022年12月更新のページ）。高知県三原村も、多いときの7軒から、農家1軒と、5軒でつくる合同会社という形に変わった。</p>
+        <p>特区の免許でどぶろくを造る場所は、全国でも164か所。旅先で出会えたら、めずらしい一杯だ。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="shikumi">
+{section_meta("05", "HOW IT WORKS / 制度のしくみ")}
+      <div class="prose">
+        <h2 class="sub-h">外れるのは、<span class="accent">量の下限だけ</span>。</h2>
+        <p>どぶろくは、酒税法では「その他の醸造酒」にあたる。この免許を取るには、ふつう年6キロリットル以上を造る見込みが要る。小さな民宿が、泊まり客に出すために造る量ではない。</p>
+        <p>そこで特区では、条件に合う農家に限って、この下限をなくした。ゆるむのは量だけだ。そのかわり、農家であること、自分で作った米を使うことなど、特区ならではの条件がつく。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th></th><th>どぶろく特区の免許</th><th>一般の「その他の醸造酒」の免許</th></tr></thead>
+          <tbody>
+{cmp_html}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">出典：構造改革特別区域法 第25条、酒税法 第3条・第7条、国税庁「構造改革特区における製造免許の手引（②特定農業者による濁酒製造用）」、内閣府 特例措置のマニュアル（番号707）。本数は saketto の計算。</p>
+      <div class="prose" style="margin-top:1.8rem">
+        <h3 class="sub-h tight">よくある<span class="accent">3つの誤解</span></h3>
+        <p><strong>「特区に住めば、誰でも家で造れる」</strong>　造れない。内閣府のマニュアルも、免許なしで造れるという誤認で違反が起きないよう、特区の自治体に制度の広報を求めている。免許なしで造ると、特区の中でも酒税法違反になる（10年以下の拘禁刑または100万円以下の罰金）。くわしくは<a href="doburoku-jikasei.html">どぶろくを家で作ると違法？</a>へ。</p>
+        <p><strong>「特区のどぶろくは、特区の中でしか売れない」</strong>　これも違う。売り方が限られるのは、同じ特例で造る<strong>果実酒</strong>のほうだ。どぶろくにはその制限がなく、国税庁の手引の図にも「特区の区域外にも販売可能」とある。造った場所で売るなら販売の免許もいらない。別の場所の売店で売るときは、その売店ごとに販売の免許が要る。</p>
+        <p><strong>「特区の酒には税金がかからない」</strong>　かかる。どぶろくの酒税は1キロリットルあたり10万円（2026年12月現在）で、720mlなら72円ほど。小さな造り手には、承認を受けると税が軽くなるしくみもある。免許を受けるときには、登録免許税15万円も納める。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("06", "ORIGIN / はじまりは2003年")}
+      <div class="prose">
+        <h2 class="sub-h">第1号は、遠野の<span class="accent">352リットル</span>。</h2>
+        <p>最初に認定されたのは2003年11月。国税庁の一覧では、岩手県の遠野市・浄法寺町（いまの二戸市）・安代町（いまの八幡平市）と、長野県飯田市の計画が、同じ回に並ぶ。</p>
+        <p>なかでも遠野は、免許を最初に取った場所として知られる。遠野市長は2005年の国会で、製造免許の第1号は「民宿の江川さんという開拓農家の方」で、書類を80枚ほど用意したと話している。最初の製造量は352リットルだった（2007年の政府の会議での市長の説明）。720mlの瓶なら、500本に届かない量だ。</p>
+        <p>道のりは平らではなかった。2002年夏の最初の提案への国の答えは「対応は不可能」。翌年1月に提案し直して、ようやく条件つきで道が開いた。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("07", "SHRINES / 神社のどぶろくは別もの")}
+      <div class="prose">
+        <h2 class="sub-h">白川郷のどぶろくは、<span class="accent">特区の酒ではない</span>。</h2>
+        <p>どぶろくと聞いて、岐阜県白川郷の「どぶろく祭」を思い浮かべる人も多いだろう。ただ、あのどぶろくは特区の制度で造られたものではない。観光庁の解説によると、白川郷の神社は<strong>1896年</strong>に特別な醸造免許を受けていて、特区ができる100年以上前から造ってきた。国税庁の特区の一覧にも、白川村の名前はない。</p>
+        <p>岡山県新見市の船川八幡宮も、明治32年（1899年）に濁酒の醸造を認められたと公式サイトに書いている。神事のために古くから許されてきた酒と、農家民宿のために2003年に始まった特区の酒。同じどぶろくでも、成り立ちが違う。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("08", "CRAFT SAKE / 特区と、クラフトサケの蔵")}
+      <div class="prose">
+        <h2 class="sub-h">特区のない街でも、<span class="accent">どぶろくは生まれる</span>。</h2>
+        <p>一覧をもう一度見ると、どぶろくの特区が1件もない都県が6つある。東京都・福井県・滋賀県・福岡県・鹿児島県・沖縄県だ。それでも東京には<a href="../brewery/konohanano.html">木花之醸造所</a>や<a href="../brewery/tokyo-station.html">東京駅酒造場</a>が、滋賀には<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>が、福岡には<a href="../brewery/cultiva.html">Cultiva糸島醸造所</a>があり、どぶろくを造っている。</p>
+        <p>特区でなくても、「その他の醸造酒」の製造免許を取れば、どぶろくは造れる。年6キロリットルの下限はかかるが、農家でなくてもよく、米を自分で作る決まりもない。副原料にホップや果物を使うこともできる。saketto が紹介しているクラフトサケの蔵の多くは、こうした小さな醸造所だ。</p>
+        <p><strong>田んぼのある宿で飲む、特区のどぶろく。街の醸造所が仕込む、クラフトサケのどぶろく。</strong>入口は違っても、どちらも、こさない米の酒だ。通販で飲み比べるなら、<a href="doburoku-osusume.html">どぶろくのおすすめ12選</a>が手がかりになる。</p>
+        <div class="pill-links">
+          <a href="../genre/">ジャンル「古典どぶろく」から<span class="arr">→</span></a>
+          <a href="../region/">地域から蔵を探す<span class="arr">→</span></a>
+          <a href="nomeru-kura.html">飲める醸造所を見る<span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="faq">
+{section_meta("09", "FAQ / 特区についてのよくある質問")}
+      <div class="prose">
+        <h2 class="sub-h tight">どぶろく特区は全国にいくつありますか。</h2>
+        <p>国税庁の一覧（令和8年8月認定分まで）では190件で、41の道府県にあります。いちばん多いのは高知県の14件、次が秋田県と長野県の13件です。市町村ごとの名前は、上の<a href="#list">一覧</a>で確かめられます。</p>
+        <h2 class="sub-h tight">九州にどぶろく特区はありますか。</h2>
+        <p>あります。宮崎県6件、長崎県5件、熊本県と大分県が3件ずつ、佐賀県が2件で、合わせて19件です。福岡県・鹿児島県・沖縄県には、国税庁の一覧でどぶろくの特区がありません。</p>
+        <h2 class="sub-h tight">特区に引っ越せば、どぶろくを造れますか。</h2>
+        <p>住むだけでは造れません。特区の中で農家民宿や農園レストランなどを営む農業者で、自治体の特区計画に造り手として入っている人が、自分で作った米などを使い、税務署から製造免許を受けて造ります。</p>
+        <h2 class="sub-h tight">特区のどぶろくは通販で買えますか。</h2>
+        <p>買えるものがあります。石川県中能登町のどぶろくはオンラインでも買え、高知県三原村の合同会社は全国に発送しています。生のどぶろくは冷蔵で届くことが多いので、届いたらすぐ冷蔵庫に入れてください。</p>
+        <h2 class="sub-h tight">自分の町を特区にするには、どうすればいいですか。</h2>
+        <p>特区の申請をするのは、個人ではなく自治体です。自治体が計画をつくり、内閣府を通じて内閣総理大臣の認定を受けます。造りたい農家の方は、まず市町村の窓口に相談するのが入口です。認定のあとに、造る人が税務署へ製造免許を申請します。</p>
+        <h2 class="sub-h tight">特区のどぶろくと、ふつうのどぶろくは味が違いますか。</h2>
+        <p>特区かどうかで味は決まりません。どちらも、もろみをこさない米の酒です。特区のどぶろくは、農家が自分の米で少しずつ造るので、その家ごとの味の違いを楽しめます。どぶろくの味や種類は<a href="doburoku.html">どぶろくとは</a>にまとめています。</p>
+        <div class="callout">
+          <div class="callout__label">楽しむ前に</div>
+          <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。車で訪ねるときは、泊まるか、持ち帰りにしてください。妊娠中・授乳期の飲酒はお控えください。</p>
+        </div>
+        <div class="readmore">
+          <a href="doburoku.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">どぶろくとは？</div>
+          </a>
+          <a href="doko-de-kaeru.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">クラフトサケはどこで買える？</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+"""
+    html = page_head("どぶろく特区とは？ 全国190件の一覧と制度のしくみ、飲める・買える場所",
+                     "どぶろく特区は、農家民宿などを営む農家が少量からどぶろくを造れる地域。国税庁の一覧をもとに、全国190件（41道府県・2026年8月認定分まで）を都道府県別に掲載。造れる人の条件、特区の外でも買える理由、遠野の第1号、白川郷との違いまで解説します。",
+                     "/guide/doburoku-tokku.html", "article")
+    html += masthead(article_masthead_label("doburoku-tokku"), "A Field Guide")
+    html += article_crumbs("doburoku-tokku")
+    html += hero(
+        article_eyebrow("doburoku-tokku"),
+        'どぶろく特区、<br><span class="accent">全国190件</span>。',
+        f"農家が自分の米で、少ない量からどぶろくを造れるように、国が条件をゆるめた地域のこと。全国に{n}件、{n_pref}の道府県にある。県ごとの一覧と、飲める・買える場所をまとめた。")
+    html += body
+    html += footer()
+    return html
+
+
+# ────────────── 記事：どぶろくの度数（KNOW） ──────────────
+
+# 🔴 度数の一覧に載せる収録銘柄（公式の表示で度数を確かめ、公式が「どぶろく・濁酒」と呼ぶ、またはこさないと書くものだけ）
+#   照合メモ: ナレッジ/記事調査_20261223/abv_check.md（2026-12-23。haccoba・nondo・NOMU は 12-10 の確認を採用）
+#   外したもの: 水を編む・澄酒ver.（搾っている）／ミードブロク・passionfruit（品目不明）／東京駅のフルーツどぶろく（原材料が清酒・果汁。本文で別に触れる）／
+#     取扱店の表記でしか確かめられないもの（穂の恵み・大原の赤紫蘇・HAZY SAKE・雲1st・波1st ほか）／度数を再確認できないもの
+#     鮭 童豊露（公式の仕様欄は「にごり純米酒」・説明文は「辛口のドブロク」で品目の記載なし）
+#   (slug, 番号, 名前の後ろに付ける補足)
+DOSUU_KURA = [
+    ("tokyo-station", 0, ""), ("happy-taro", 8, "公式サイトは5〜8%。2026年の仕込みは7%"), ("happy-taro", 3, "公式サイトは6〜8%。公式通販は8%"), ("happy-taro", 13, ""),
+    ("nondo", 5, ""), ("nondo", 6, ""), ("nondo", 7, ""), ("nondo", 8, ""),
+    ("heiwa-namba", 0, "壱ノ濁"), ("heiwa-namba", 4, "弐ノ濁（白麹）"), ("heiwa-namba", 3, "参ノ濁（ホップ）"),
+    ("mingura", 0, ""), ("mingura", 1, ""), ("mingura", 3, ""), ("mingura", 5, ""), ("mingura", 7, ""), ("mingura", 8, ""),
+    ("lagoon", 3, ""), ("lagoon", 5, ""), ("lagoon", 11, ""), ("lagoon", 6, "公式は「ほぼほぼ日本酒」とも説明"),
+    ("konohanano", 0, ""), ("ubu", 1, ""), ("ubu", 2, ""),
+    ("dejima-hosendo", 3, ""), ("dejima-hosendo", 4, ""), ("dejima-hosendo", 12, ""), ("dejima-hosendo", 1, ""), ("dejima-hosendo", 2, ""),
+    ("dejima-hosendo", 6, ""), ("dejima-hosendo", 8, ""), ("dejima-hosendo", 7, ""), ("dejima-hosendo", 9, ""), ("dejima-hosendo", 11, ""),
+    ("cultiva", 1, ""), ("cultiva", 2, ""), ("cultiva", 0, "麹歩合40%の版"),
+    ("nomu", 3, ""),
+]
+# 収録していない、日本酒の蔵などのどぶろく（公式ページで 2026-12-23 に度数を確認。調査メモ dosuu.md 2章）
+DOSUU_OTHERS = [
+    ("十二六 ライト", "武重本家酒造・長野県", "4", "https://takeshige-honke.jp/doburoku/doburoku-products/"),
+    ("十二六 甘酸泡楽", "武重本家酒造・長野県", "6", "https://takeshige-honke.jp/doburoku/doburoku-products/"),
+    ("黒松仙醸 どぶろく", "仙醸・長野県", "6", "https://www.senjyo.co.jp/prd_post/doburoku_new/"),
+    ("鶯印のどぶろく", "山口酒造場・福岡県", "6", "https://niwanouguisu.com/products/"),
+    ("ピンどぶ", "酒田醗酵・山形県", "7", "https://sakatahakko.com/products/dobu"),
+    ("天領 どぶろく", "天領酒造・岐阜県", "9〜10", "https://www.tenryou.co.jp/product/29"),
+    ("白どぶ", "酒田醗酵・山形県", "10", "https://sakatahakko.com/products/dobu"),
+    ("黒どぶ", "酒田醗酵・山形県", "12", "https://sakatahakko.com/products/dobu"),
+    ("黄桜 どぶろく", "黄桜・京都府", "12", "https://kizakura.co.jp/ja/product_introduction/info.php?type=items4&id=IC000181"),
+    ("生どぶろく 一六八九", "糀屋 雨風・大阪府", "13", "https://amekaze.jp/d01-0500/"),
+    ("国盛 純米どぶろく", "中埜酒造・愛知県", "14", "https://www.nakanoshuzou.jp/product/detail.html?post=135"),
+    ("百楽門 どぶろく 生原酒", "葛城酒造・奈良県", "14", "https://www.hyakurakumon-sake.com/products_19.html"),
+    ("舞桜 純米どぶろく", "守屋酒造・千葉県", "17.5", "https://store.shopping.yahoo.co.jp/moriyasyuzo/117295.html"),
+]
+
+
+def build_dosuu():
+    # 🔴 嘘ゼロ：2026-12-23 に一次資料で作成（調査メモ: ナレッジ/記事調査_20261223/dosuu.md・abv_check.md）
+    #   その他の醸造酒＝20度未満・清酒＝22度未満：酒税法 第3条第7号・第19号
+    #   並行複発酵で20％超（清酒のもろみの話）：酒類総合研究所 https://www.nrib.go.jp/data/kouen/pdf/41kou05.pdf ／市販酒15度前後：https://www.nrib.go.jp/sake/sakefaq02.html
+    #   表示の幅 ±1度：国税庁 法令解釈通達（酒類業組合法 第86条の5）https://www.nta.go.jp/law/tsutatsu/kihon/sake/8-08.htm
+    #   成分表にどぶろくの項目なし（16001〜16064 を全件確認）・純米酒102kcal/100g：日本食品標準成分表（八訂）増補2023／アルコールの換算係数 7kcal/g：同 第1章 表2
+    #   純アルコール量の式・40g/20g・「許容量を示したものではありません」：厚労省 健康に配慮した飲酒に関するガイドライン https://www.mhlw.go.jp/content/12200000/001211974.pdf
+    #   にごり酒（清酒）：月桂冠 https://www.gekkeikan.co.jp/products/ingredient/ （推定値）
+    #   どぶろくの度数の一般論：中埜酒造FAQ https://www.nakanoshuzou.jp/faq/ ／瓶詰め後の発酵で度数が上がる：三原村商工会 https://www.kochi-shokokai.jp/mihara/doc/doburoku/howto.html
+    #   オリエンタルホエイ：公式サイト5〜7%（12-23）・2026年8月に確認したロットの裏ラベル8%
+    #   🔴 書かないこと：どぶろくのカロリー・糖質の数値（公式値なし）／純米酒102kcalをどぶろくの値として／母袋工房101kcal（甘酒と同じ表示）／
+    #     「どぶろくは20度まで上がる」／「酒税法で±1度の誤差」／「男性40g・女性20gまでなら飲んでよい」／マッコリのカロリー／健康効果
+    import re as _re
+    from breweries_brands import BRANDS as _BR
+
+    def _mid(a):
+        xs = [float(x) for x in _re.findall(r"\d+(?:\.\d+)?", str(a))]
+        return sum(xs) / len(xs)
+
+    rows = []
+    for s, i, extra in DOSUU_KURA:
+        b, k = _BR[s][i], by_slug(s)
+        subs = b.get("sub_ingredients") or []
+        plain = bool(subs) and all(x.startswith(("米のみ", "白麹", "雲仙市産黒米")) for x in subs)
+        # 平和どぶろくは「瓶詰め品」の度数（醸造所で造る酒の度数は公式に無い）。瓶の名前で出す
+        name = f'平和どぶろく {extra}' if s == "heiwa-namba" else b["name"]
+        extra = "" if s == "heiwa-namba" else extra
+        kura = f'<a href="../brewery/{s}.html">{"平和酒造" if s == "heiwa-namba" else k["name"]}</a><span class="pf">{"和歌山県" if s == "heiwa-namba" else k["prefecture"]}</span>'
+        raw = None if plain or s == "dejima-hosendo" else "＋" + "・".join(_re.sub(r"（.*?）", "", x) for x in subs[:2])
+        note = f'<span class="cmp-sub">{extra}</span>' if extra else ""
+        rows.append((_mid(b["abv"]), str(b["abv"]), f'<a href="../brand/{s}-{i}.html">{name}</a>{note}', kura, raw))
+    for nm, maker, abv, url in DOSUU_OTHERS:
+        rows.append((_mid(abv), abv, f'<a href="{url}" target="_blank" rel="noopener">{nm}</a>', '{}<span class="pf">{}</span>'.format(*maker.split("・")), None))
+    rows.sort(key=lambda r: r[0])
+    n = len(rows)
+    lo, hi = rows[0][1], rows[-1][1]
+    bands = [("7度まで", "ビールと同じくらいか、少し強いくらい。軽く飲みたい日に", 0, 7.5),
+             ("8〜10度", "軽さと飲みごたえの中間", 7.5, 10.5),
+             ("11〜12度", "ワインに近い濃さ。どぶろくの真ん中あたり", 10.5, 12.5),
+             ("13〜14度", "日本酒に近い濃さ。食事に合わせやすい", 12.5, 14.5),
+             ("15度以上", "日本酒と同じか、それ以上。少しずつ、ゆっくり", 14.5, 99)]
+    cnt = [sum(1 for r in rows if a <= r[0] < z) for *_, a, z in bands]
+    assert sum(cnt) == n and lo == "4" and hi == "17.5" and n >= 50, (n, cnt, lo, hi)
+    assert 0.56 <= (cnt[2] + cnt[3]) / n <= 0.64, cnt  # 本文「約6割」
+
+    tables = ""
+    for (lab, desc, a, z), c in zip(bands, cnt):
+        trs = "".join(
+            f'            <tr><td class="nm">{r[2]}</td><td class="ab">{r[1].replace("〜", "〜<wbr>")}度</td><td class="mk">{r[3]}{"<span class=cmp-sub>" + r[4] + "</span>" if r[4] else ""}</td></tr>\n'
+            for r in rows if a <= r[0] < z)
+        tables += f"""      <h3 class="ds-h">{lab}<span>{desc}</span></h3>
+      <table class="ds">
+        <thead><tr><th>銘柄</th><th>度数</th><th>造り手</th></tr></thead>
+        <tbody>
+{trs}        </tbody>
+      </table>
+"""
+
+    def _alc(d, ml):
+        return d / 100 * ml * 0.8
+
+    kcal_rows = "".join(
+        f'            <tr><td class="nm">{d}度</td><td data-label="純アルコール">約{_alc(d, 180):.0f}g</td><td data-label="カロリー">約{_alc(d, 180) * 7:.0f}kcal＋糖質などの分</td></tr>\n'
+        for d in (6, 9, 12, 14, 17))
+
+    body = f"""
+<style>
+.ds {{ width:100%; max-width:820px; border-collapse:collapse; font-size:.9rem; margin:0 0 1.6rem; table-layout:fixed; }}
+.ds th {{ font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:700; font-size:.72rem; letter-spacing:.06em; text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--line); color:var(--ink); }}
+.ds td {{ padding:.6rem .5rem; border-bottom:1px solid var(--line-soft); vertical-align:top; line-height:1.6; }}
+.ds th:nth-child(1) {{ width:46%; }} .ds th:nth-child(2) {{ width:5.6em; }}
+.ds .nm {{ font-family:'Shippori Mincho',serif; color:var(--ink); }}
+.ds .ab {{ font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:700; color:var(--accent); word-break:keep-all; }}
+.ds .pf {{ display:inline-block; margin-left:.5em; color:var(--ink-mute); white-space:nowrap; }}
+.ds .mk {{ font-size:.82rem; color:var(--ink-soft); }}
+.ds a {{ color:inherit; text-decoration:none; border-bottom:1px solid var(--line-soft); }}
+.ds a:hover {{ color:var(--accent); }}
+.ds-h {{ font-family:'Shippori Mincho',serif; font-weight:700; font-size:1.12rem; max-width:820px; margin:1.8rem 0 .5rem; }}
+.ds-h span {{ display:block; font-family:'Zen Kaku Gothic Antique',sans-serif; font-weight:400; font-size:.82rem; color:var(--ink-mute); margin-top:.2rem; }}
+@media (max-width:600px){{ .ds {{ font-size:.86rem; }} .ds th:nth-child(1) {{ width:45%; }} .ds th:nth-child(2) {{ width:4.6em; }} .ds td, .ds th {{ padding-left:.25rem; padding-right:.25rem; }} .ds .mk {{ font-size:.76rem; }} }}
+</style>
+  <div class="article">
+
+    <section class="section">
+{section_meta("01", "ANSWER / どぶろくは何度？")}
+      <div class="prose">
+        <p class="lead">どぶろくのアルコール度数は、<span class="accent">4度から17度台</span>まで。いちばん多いのは11〜14度で、日本酒よりやや軽いくらいだ。</p>
+        <p>これは、造り手の公式の表示で度数を確かめた{n}本を数えた結果で、11〜14度が約6割を占める。同じ蔵の銘柄が何本も入っているので、おおよその傾向として見てほしい。日本酒の多くは15度前後（酒類総合研究所）なので、それより少し軽いものが多い。ただし幅が広く、ビールに近い軽さのものから、日本酒の原酒のような強さのものまである。</p>
+        <ul class="answer-list">
+          <li><strong>軽いどぶろく</strong>　4〜7度。ビール（5度ほど）やマッコリ（6度ほど）に近い。</li>
+          <li><strong>やや軽いどぶろく</strong>　8〜10度。ビールより強く、ワインより軽い。</li>
+          <li><strong>ふつうのどぶろく</strong>　11〜14度。ワインや日本酒に近い。</li>
+          <li><strong>強いどぶろく</strong>　15〜17度台。日本酒と同じか、それ以上。</li>
+          <li><strong>上限</strong>　20度未満。どぶろくの多くは酒税法の「その他の醸造酒」で、ホップ入りで発泡するものは「発泡酒」になることもあるが、どちらも20度未満と決まっている。</li>
+        </ul>
+        <p style="margin-top:1.4rem">甘くてとろりとしていると、つい軽い酒だと思ってしまう。<strong>口当たりの甘さと度数は別</strong>なので、飲む前にラベルの「アルコール分」を見ておきたい。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="list">
+{section_meta("02", "LIST / 度数の一覧・低い順")}
+      <div class="prose">
+        <h2 class="sub-h">どぶろく{n}本を、<span class="accent">低い順</span>に。</h2>
+        <p>saketto が収録するクラフトサケの蔵のどぶろくと、日本酒の蔵などが造るよく知られたどぶろくを、いっしょに並べた。どちらも公式の表示で度数を確かめたものだけだ。銘柄の名前から、収録銘柄はくわしいページへ、ほかは造り手のページへ進める。「＋」は、米と米麹のほかに使っている副原料だ。</p>
+        <p>名前にある「生酛（きもと）」「速醸（そくじょう）」「水もと」「菩提酛（ぼだいもと）」は、酵母を育てる最初の仕込みの方法の違い、「BY」は造った年度を表す。</p>
+      </div>
+{tables}      <p class="pick-imgnote">2026年12月23日確認（nondo と NOMU醸造所は12月10日）。度数は仕込みごとに変わることがあり、売り切れや季節限定のものも含みます。舞桜は蔵の名義の通販ページ、平和どぶろくは蔵が出品するふるさと納税のページ、うぶの2本は運営会社の発表の表示です。</p>
+      <div class="prose" style="margin-top:1.8rem">
+        <p>この表に入れなかったものもある。<a href="../brewery/tokyo-station.html">東京駅酒造場</a>の「フルーツどぶろく」は5度だが、原材料の表示が「清酒、果汁」で、米と麹から直接仕込んだどぶろくとは区別した。ハッピー太郎醸造所の「オリエンタルホエイ」は、下で書くように表示が仕込みごとに違うので外している。粗くこした「にごり酒」も、法律上は清酒なので外している。違いは<a href="doburoku.html#nigori">にごり酒との違い</a>へ。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("03", "WHY / なぜこんなに幅があるのか")}
+      <div class="prose">
+        <h2 class="sub-h">度数を決めるのは、<span class="accent">発酵をどこで止めるか</span>。</h2>
+        <p>どぶろくも日本酒も、麹が米のでんぷんを糖に変え、その糖を酵母がアルコールに変える。この2つが同じタンクの中で同時に進む。糖が少しずつ供給されるので酵母が長く働け、清酒のもろみでは20度を超えることもある（酒類総合研究所）。</p>
+        <p>だから、造り手には選ぶ余地がある。糖がたくさん残っているうちに仕上げれば、甘くて軽い酒に。発酵を進めれば、糖が減って度数が上がり、辛口に寄る。水を加えて軽く仕上げることもできる。<strong>度数の幅は、造り手が目指した味の幅</strong>でもある。</p>
+        <h3 class="sub-h tight">同じ銘柄でも、<span class="accent">度数は動く</span></h3>
+        <p>遠野の nondo は、生酛や速醸の生のどぶろくを「10〜12%」と幅で表示している。ハッピー太郎醸造所の「オリエンタルホエイ」は、公式サイトでは5〜7%だが、2026年8月に確かめた瓶の裏ラベルは8%だった。小さな仕込みを重ねる酒なので、買うたびにラベルを見るのが確実だ。</p>
+        <p>ラベルの数字そのものにも、少し幅がある。国税庁の通達では、清酒やその他の醸造酒は、±1度の範囲をまとめて一つの度数で表示できる。「13度」とあれば、12度以上14度未満ということもある。</p>
+        <h3 class="sub-h tight">生のどぶろくは、<span class="accent">瓶の中でも</span>進む</h3>
+        <p>火入れ（加熱）をしていない生のどぶろくは、瓶に詰めたあとも発酵が続くことがある。どぶろくの里、高知県三原村の商工会は、発酵につれて度数が上がり、辛みが強くなったり、コクが出たりすると説明している。買ったときの味で飲みたいなら、冷蔵庫に入れて早めに飲みきりたい。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="calorie">
+{section_meta("04", "CALORIES / カロリーと糖質")}
+      <div class="prose">
+        <h2 class="sub-h">どぶろくのカロリーは、<span class="accent">度数だけでは決まらない</span>。</h2>
+        <p>どぶろくのカロリーに、公的な数字は見つからなかった。手がかりになるのは、同じ濁った酒の「にごり酒」だ。月桂冠のにごり酒（10度台の清酒）は、<strong>100mlあたり101kcal</strong>と公表されている。ただし、どぶろくは銘柄ごとに甘さが大きく違うので、あくまで参考の数字だ。</p>
+        <p>国の「日本食品標準成分表」には、清酒やビールはあっても、どぶろくの項目がない。日本酒の蔵などが造るどぶろくの商品ページもあたったが、比べるのに使えるカロリーの表示は見つからなかった。</p>
+        <p>ネットでよく見る「100mlあたり102kcal、糖質3.6g」は、成分表の<strong>純米酒</strong>（100gあたり）の数字だ。どぶろくは米や麹がそのまま入っていて、糖が多く残るものもある。こして澄ませた日本酒の値を、そのまま当てはめることはできない。</p>
+        <h3 class="sub-h tight">計算できるのは、<span class="accent">アルコールの分</span>だけ</h3>
+        <p>度数がわかれば、アルコールから来るカロリーは計算できる。アルコールは1gあたり7kcal（成分表の換算係数）。コップ1杯、180mlを飲んだときの目安を出してみた。</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp cmp--compare">
+          <thead><tr><th>度数（180ml）</th><th>純アルコール量</th><th>アルコールの分だけのカロリー</th></tr></thead>
+          <tbody>
+{kcal_rows}          </tbody>
+        </table>
+      </div>
+      <p class="pick-imgnote">saketto の計算。純アルコール量＝量（ml）×度数÷100×0.8（厚生労働省の計算式）、カロリー＝純アルコール量×7kcal。<strong>糖質など、ほかの分は入っていません。実際のカロリーはこれより高くなります。</strong></p>
+      <div class="prose" style="margin-top:1.8rem">
+        <p>糖質などの分は、どれくらいになるのか。さきほどのにごり酒で考えてみる。10度として計算すると、アルコールの分は100mlで約56kcal。残りの約45kcalは、おもに糖質などの分になる。同じ会社の上撰（15度台）は108kcalで、炭水化物は5.0g。にごり酒の9.5gの半分ほどだ（いずれも同社の推定値）。<strong>度数は5度ほど違うのに、カロリーはあまり変わらない</strong>。</p>
+        <p>どぶろくも同じ考え方ができる。度数が低くて甘いものは、アルコールの分が少ないかわりに、糖の分が乗る。<strong>「度数が低いからカロリーも低い」とは限らない</strong>。</p>
+        <h3 class="sub-h tight">甘さを知りたいときは、<span class="accent">日本酒度</span></h3>
+        <p>糖質の数字がなくても、甘さの見当はつく。日本酒度は、プラスなら辛口寄り、マイナスが大きいほど甘口寄りという目安の数字だ。たとえば国盛の純米どぶろくは−30前後、武重本家酒造の「十二六 甘酸泡楽」は−100前後と、どちらも甘口に大きく振れている。甘さを控えたいなら、日本酒度の数字がプラスのものや、「辛口」と書かれたものを選ぶとよい。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section">
+{section_meta("05", "HOW TO CHOOSE / 度数で選ぶ")}
+      <div class="prose">
+        <h2 class="sub-h">飲む場面から、<span class="accent">度数</span>を決める。</h2>
+        <ul class="answer-list">
+          <li><strong>はじめての一杯・軽く飲みたい日に</strong>　7度まで。同じ量なら、日本酒の半分ほどのアルコールで楽しめる。</li>
+          <li><strong>食前に、デザートに</strong>　8〜12度。ホップや果物を使ったものも、この濃さにいくつもある。</li>
+          <li><strong>食事と一緒に</strong>　13〜14度。日本酒と同じ感覚で料理に合わせられる。</li>
+          <li><strong>寒い夜に、ゆっくり</strong>　15度以上。小さな器で。燗をすすめる蔵もある。</li>
+        </ul>
+        <p style="margin-top:1.4rem">強いと感じたら、氷を入れたり、炭酸水で割ったりしてもいい。12度のどぶろくを同じ量の炭酸水で割れば、6度ほどになる。飲む温度や器のことは<a href="nomikata.html">飲み方・楽しみ方</a>に、いま通販で買えるものは<a href="doburoku-osusume.html">どぶろくのおすすめ12選</a>にまとめている。</p>
+        <h3 class="sub-h tight">量の目安は、<span class="accent">純アルコール</span>で考える</h3>
+        <p>厚生労働省の飲酒ガイドラインは、生活習慣病のリスクを高める量を、1日の純アルコールで男性40g以上、女性20g以上としている。14度のどぶろくなら、180mlで約20g。女性は、コップ1杯でこの量に届く。ただしガイドラインは、これが一人ひとりの許容量ではないこと、飲む量が少ないほどリスクは低くなるという報告もあることを、あわせて書いている。体質や体調に合わせて、少なめに楽しみたい。</p>
+      </div>
+    </section>
+{divider()}
+    <section class="section" id="faq">
+{section_meta("06", "FAQ / 度数についてのよくある質問")}
+      <div class="prose">
+        <h2 class="sub-h tight">どぶろくは日本酒より強いですか。</h2>
+        <p>多くは日本酒と同じか、少し軽めです。日本酒は15度前後が中心で、どぶろくは11〜14度に集まっています。ただし15度を超えるどぶろくもあるので、ラベルで確かめてください。</p>
+        <h2 class="sub-h tight">度数がいちばん低いどぶろくは？</h2>
+        <p>今回確かめた中では、武重本家酒造（長野県）の「十二六 ライト」の4度です。次が6度で、「十二六 甘酸泡楽」「黒松仙醸 どぶろく」「鶯印のどぶろく」が並びます。</p>
+        <h2 class="sub-h tight">度数がいちばん高いどぶろくは？</h2>
+        <p>今回確かめた中では、守屋酒造（千葉県）の「舞桜 純米どぶろく」の17.5度です。saketto の収録銘柄では、でじま芳扇堂（長崎県）の<a href="../brand/dejima-hosendo-11.html">芳扇 波 目黒米雄町</a>の17度がいちばん高くなります。どぶろくの多くが入る「その他の醸造酒」は、法律で20度未満と決まっています。</p>
+        <h2 class="sub-h tight">アルコールの入っていないどぶろくはありますか。</h2>
+        <p>どぶろくはお酒なので、アルコールが入っています。似た味でアルコールを避けたいときは、米麹の甘酒があります。アルコールは1%未満で、お酒ではありません。見た目の似た飲みものの違いは<a href="makkori-amazake.html">マッコリと甘酒の違い</a>でも説明しています。</p>
+        <h2 class="sub-h tight">家に置いておくと、度数は上がりますか。</h2>
+        <p>生のどぶろくは、瓶の中で発酵が続いて度数や味が変わることがあります。火入れしたものは変わりにくくなります。わざと常温に置いて発酵を進めるのはやめてください。瓶の中にガスがたまり、噴き出したり割れたりするおそれがあります。</p>
+        <h2 class="sub-h tight">飲んだあと、どれくらいで運転できますか。</h2>
+        <p>お酒が抜けるまでの時間は、量や体質、体調で大きく変わるので、「何時間たてば大丈夫」とは言えません。甘口で軽いどぶろくでも、飲んだら運転しないでください。</p>
+        <div class="callout">
+          <div class="callout__label">楽しむ前に</div>
+          <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
+        </div>
+        <div class="readmore">
+          <a href="nomikata.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">クラフトサケの飲み方・楽しみ方</div>
+          </a>
+          <a href="makkori-amazake.html">
+            <div class="readmore__k">あわせて読む</div>
+            <div class="readmore__t">マッコリと甘酒の違い</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+"""
+    html = page_head(f"どぶろくの度数は何度？ {n}本を低い順に一覧、カロリーと日本酒との違い",
+                     f"どぶろくのアルコール度数は4度から17度台、多いのは11〜14度で日本酒よりやや軽め。公式の表示で確かめた{n}本を低い順に一覧にしました。度数別のカロリーの目安、甘さの見分け方、はじめての人の選び方も紹介します。",
+                     "/guide/doburoku-dosuu.html", "article")
+    html += masthead(article_masthead_label("doburoku-dosuu"), "A Field Guide")
+    html += article_crumbs("doburoku-dosuu")
+    html += hero(
+        article_eyebrow("doburoku-dosuu"),
+        'どぶろくは、<br><span class="accent">何度</span>？',
+        f"4度から17度台まで。多いのは11〜14度で、15度前後の日本酒より少し軽い。公式の表示で確かめた{n}本を低い順に並べ、カロリーの考え方と選び方もまとめた。")
+    html += body
+    html += footer()
+    return html
+
+
 def main():
     OUT_DIR.mkdir(exist_ok=True)
     (OUT_DIR / "index.html").write_text(build_index(), encoding="utf-8")
@@ -4772,6 +5331,8 @@ def main():
     (OUT_DIR / "doburoku.html").write_text(build_doburoku(), encoding="utf-8")
     (OUT_DIR / "doburoku-hozon.html").write_text(build_hozon(), encoding="utf-8")
     (OUT_DIR / "doburoku-jikasei.html").write_text(build_jikasei(), encoding="utf-8")
+    (OUT_DIR / "doburoku-dosuu.html").write_text(build_dosuu(), encoding="utf-8")
+    (OUT_DIR / "doburoku-tokku.html").write_text(build_tokku(), encoding="utf-8")
     (OUT_DIR / "makkori-amazake.html").write_text(build_makkori(), encoding="utf-8")
     (OUT_DIR / "craftsake-award.html").write_text(build_craftsake_award(), encoding="utf-8")
     (OUT_DIR / "doburoku-osusume.html").write_text(build_doburoku_osusume(), encoding="utf-8")

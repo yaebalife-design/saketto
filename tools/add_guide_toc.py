@@ -31,9 +31,11 @@ RELATED = {
     "new-breweries":   [("nomeru-kura", "飲める醸造所"), ("craftsake-towa", "クラフトサケとは"), ("doko-de-kaeru", "どこで買える？")],
     "nomeru-kura":     [("new-breweries", "新しい蔵"), ("doko-de-kaeru", "どこで買える？"), ("nomikata", "飲み方・楽しみ方")],
     "doburoku-hozon":  [("doburoku", "どぶろくとは"), ("nomikata", "飲み方・楽しみ方"), ("doko-de-kaeru", "どこで買える？")],
-    "doburoku-jikasei": [("doburoku", "どぶろくとは"), ("nomeru-kura", "飲める醸造所"), ("hanamoto", "花酛とは")],
+    "doburoku-jikasei": [("doburoku", "どぶろくとは"), ("doburoku-tokku", "どぶろく特区とは"), ("nomeru-kura", "飲める醸造所")],
     "craftsake-award": [("osusume", "おすすめ12選"), ("craftsake-towa", "クラフトサケとは"), ("nomeru-kura", "飲める醸造所")],
-    "doburoku-osusume": [("doburoku", "どぶろくとは"), ("doburoku-hozon", "開け方・保存・賞味期限"), ("nomeru-kura", "飲める醸造所")],
+    "doburoku-osusume": [("doburoku", "どぶろくとは"), ("doburoku-hozon", "開け方・保存・賞味期限"), ("doburoku-dosuu", "度数は何度？")],
+    "doburoku-tokku":  [("doburoku-jikasei", "家で作ると違法？"), ("doburoku-osusume", "どぶろくのおすすめ12選"), ("nomeru-kura", "飲める醸造所")],
+    "doburoku-dosuu":  [("doburoku-osusume", "どぶろくのおすすめ12選"), ("doburoku", "どぶろくとは"), ("doburoku-tokku", "どぶろく特区とは")],
     "makkori-amazake": [("doburoku", "どぶろくとは"), ("doburoku-hozon", "開け方・保存・賞味期限"), ("doburoku-jikasei", "家で作ると違法？")],
 }
 
