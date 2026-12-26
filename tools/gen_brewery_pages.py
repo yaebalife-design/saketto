@@ -650,8 +650,8 @@ def render_brand_card(brand, idx=0, brewery_slug="", with_thumb=False):
         _shop.append(("Yahoo!で探す →", yh, "yahoo"))
     if az:
         _shop.append(("Amazonで探す →", az, "amazon"))
-        if amazon_note(brewery_slug, idx):
-            price_html += f'<div class="brand-card__price brand-card__price--na">{amazon_note(brewery_slug, idx)}</div>'
+    if amazon_note(brewery_slug, idx):
+        price_html += f'<div class="brand-card__price brand-card__price--na">{amazon_note(brewery_slug, idx)}</div>'
     shop_html = ''
     for _label, _url, _kind in _shop:
         shop_html += (f'<a class="brand-card__buybtn brand-card__buybtn--{_kind}" '
