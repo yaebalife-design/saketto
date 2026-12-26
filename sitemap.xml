@@ -57,7 +57,7 @@
   <url><loc>https://saketto.com/brewery/sakenova</loc><priority>0.8</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brewery/salmon-brewery</loc><priority>0.8</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brewery/tokyo-station</loc><priority>0.8</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://saketto.com/brewery/tsuchiura</loc><priority>0.8</priority><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://saketto.com/brewery/tsuchiura</loc><priority>0.8</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brewery/ubu</loc><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brewery/yamane</loc><priority>0.8</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/adachi-noujo-0</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
@@ -73,7 +73,7 @@
   <url><loc>https://saketto.com/brand/amanosato-6</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/amanosato-7</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/cultiva-0</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://saketto.com/brand/cultiva-1</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saketto.com/brand/cultiva-1</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/cultiva-2</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/cultiva-3</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/cultiva-4</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
@@ -87,11 +87,11 @@
   <url><loc>https://saketto.com/brand/dejima-hosendo-13</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/dejima-hosendo-14</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/dejima-hosendo-15</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://saketto.com/brand/dejima-hosendo-16</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saketto.com/brand/dejima-hosendo-16</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/dejima-hosendo-2</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/dejima-hosendo-3</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/dejima-hosendo-4</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://saketto.com/brand/dejima-hosendo-5</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saketto.com/brand/dejima-hosendo-5</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/dejima-hosendo-6</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/dejima-hosendo-7</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/dejima-hosendo-8</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
@@ -121,7 +121,7 @@
   <url><loc>https://saketto.com/brand/hajimari-8</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-0</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-1</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-10</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-10</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-11</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-12</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-13</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
@@ -134,15 +134,15 @@
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-2</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-20</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-21</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-22</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-23</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-24</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-22</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-23</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-24</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-3</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-4</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-5</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-6</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-7</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-8</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-8</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/hakutsuru-sakecraft-9</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/happy-taro-0</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/happy-taro-1</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
@@ -179,9 +179,9 @@
   <url><loc>https://saketto.com/brand/heiwa-namba-2</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/heiwa-namba-3</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/heiwa-namba-4</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://saketto.com/brand/heiwa-namba-5</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://saketto.com/brand/heiwa-namba-5</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/heiwa-namba-6</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://saketto.com/brand/ine-to-agave-0</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://saketto.com/brand/ine-to-agave-0</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/ine-to-agave-1</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/ine-to-agave-10</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/ine-to-agave-11</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
@@ -205,7 +205,7 @@
   <url><loc>https://saketto.com/brand/iyasaka-5</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/iyasaka-6</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/iyasaka-7</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://saketto.com/brand/konohanano-0</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saketto.com/brand/konohanano-0</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/konohanano-1</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/konohanano-10</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/konohanano-11</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
@@ -234,36 +234,36 @@
   <url><loc>https://saketto.com/brand/lagoon-5</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/lagoon-6</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/lagoon-7</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://saketto.com/brand/lagoon-8</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://saketto.com/brand/lagoon-8</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/lagoon-9</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/librom-0</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/librom-1</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/librom-2</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/librom-3</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/librom-4</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://saketto.com/brand/librom-5</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://saketto.com/brand/librom-5</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/linne-0</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/linne-1</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/linne-2</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/linne-3</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/linne-4</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://saketto.com/brand/linne-5</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://saketto.com/brand/linne-6</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://saketto.com/brand/linne-7</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saketto.com/brand/linne-5</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://saketto.com/brand/linne-6</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://saketto.com/brand/linne-7</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/mingura-0</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/mingura-1</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/mingura-2</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://saketto.com/brand/mingura-3</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://saketto.com/brand/mingura-4</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://saketto.com/brand/mingura-5</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://saketto.com/brand/mingura-6</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://saketto.com/brand/mingura-3</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://saketto.com/brand/mingura-4</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://saketto.com/brand/mingura-5</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://saketto.com/brand/mingura-6</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/mingura-7</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/mingura-8</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/nomu-0</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/nomu-1</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/nomu-2</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/nomu-3</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://saketto.com/brand/nondo-0</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saketto.com/brand/nondo-0</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/nondo-1</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/nondo-2</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://saketto.com/brand/nondo-3</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
@@ -304,21 +304,21 @@
   <url><loc>https://saketto.com/brand/tokyo-station-7</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/tsuchiura-0</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/tsuchiura-1</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://saketto.com/brand/tsuchiura-10</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saketto.com/brand/tsuchiura-10</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/tsuchiura-2</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/tsuchiura-3</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/tsuchiura-4</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://saketto.com/brand/tsuchiura-5</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://saketto.com/brand/tsuchiura-5</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/tsuchiura-6</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/tsuchiura-7</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://saketto.com/brand/tsuchiura-8</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://saketto.com/brand/tsuchiura-9</loc><priority>0.7</priority><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://saketto.com/brand/tsuchiura-8</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://saketto.com/brand/tsuchiura-9</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/ubu-0</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/ubu-1</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/ubu-2</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/ubu-3</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://saketto.com/brand/yamane-0</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://saketto.com/brand/yamane-1</loc><priority>0.7</priority><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://saketto.com/brand/yamane-1</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/brand/yamane-2</loc><priority>0.7</priority><lastmod>2026-12-26</lastmod></url>
   <url><loc>https://saketto.com/about</loc><priority>0.6</priority><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://saketto.com/contact</loc><priority>0.6</priority><lastmod>2026-12-11</lastmod></url>
