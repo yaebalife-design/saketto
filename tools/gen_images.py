@@ -78,7 +78,7 @@ IMAGES = [
      "amber agave syrup, a glass jar of golden honey, a tiny black ceramic bowl of dark miso "
      "paste — arranged elegantly on warm cream washi paper. " + SQUARE),
 
-    # ─── 地域カバー（6枚） ───
+    # ─── 地域カバー（四国だけは 2026-12-26 に ツール/generate_image.py で追加） ───
     ("region_tohoku",
      "Atmospheric landscape of a remote snowy mountain village in northeastern Japan "
      "(Tohoku region) in soft golden hour light. Distant snow-covered peaks, bare winter "

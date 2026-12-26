@@ -812,7 +812,7 @@ def gen_regions():
 
     REGION_IMG_MAP = {
         "東北": "region_tohoku", "関東": "region_kanto", "中部": "region_chubu",
-        "関西": "region_kansai", "九州": "region_kyushu", "沖縄": "region_okinawa",
+        "関西": "region_kansai", "四国": "region_shikoku", "九州": "region_kyushu", "沖縄": "region_okinawa",
     }
     # 他ハブと同じくアンカーを振る。蔵ページから「◯◯の蔵」へ直接送れるようにするため
     # （これが無いあいだ、蔵ページの導線は地域トップに落とすしかなかった）

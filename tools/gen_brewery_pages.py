@@ -91,7 +91,7 @@ def method_tags_for(slug):
 
 REGION_IMG = {
     "東北": "region_tohoku", "関東": "region_kanto", "中部": "region_chubu",
-    "関西": "region_kansai", "九州": "region_kyushu", "沖縄": "region_okinawa",
+    "関西": "region_kansai", "四国": "region_shikoku", "九州": "region_kyushu", "沖縄": "region_okinawa",
 }
 
 
