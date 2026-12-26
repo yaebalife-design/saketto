@@ -170,6 +170,12 @@ def resolve_yahoo(slug, idx, name):
     return yahoo_search(y.get("query") or name)
 
 
+def amazon_note(slug, idx):
+    """Amazon のボタンに添える注記（容量や価格が公式と違うとき）。ボタンを出していなければ None"""
+    a = (_load_overrides().get(f"{slug}:{idx}") or {}).get("amazon") or {}
+    return a.get("note") if a.get("show") else None
+
+
 def resolve_amazon(slug, idx, name):
     """AmazonリンクURLを返す。買えない判定ならNone（ボタン非表示）。未登録は名前検索にフォールバック。"""
     ov = _load_overrides().get(f"{slug}:{idx}")

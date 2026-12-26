@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from breweries_master import by_slug, BREWERIES
 from breweries_brands import BRANDS, is_alias
 from moshimo_link import (
-    resolve_rakuten, resolve_amazon, resolve_yahoo, yahoo_impression_tag, amazon_impression_tag,
+    resolve_rakuten, resolve_amazon, amazon_note, resolve_yahoo, yahoo_impression_tag, amazon_impression_tag,
 )
 from gen_sample_v2 import (
     CSS as _BASE_CSS, gen_scale4_svg, gen_radar6_svg,
@@ -869,12 +869,16 @@ def build_html(brand, detail, brewery, idx):
         _btns.append(f'<a class="purchase-card__btn purchase-card__btn--yahoo" href="{yahoo_href}" target="_blank" rel="nofollow sponsored noopener">Yahoo!ショッピングで探す →</a>')
     if AMAZON_ENABLED and amazon_url:
         _btns.append(f'<a class="purchase-card__btn purchase-card__btn--amazon" href="{amazon_url}" target="_blank" rel="noopener sponsored">Amazonで探す →</a>')
+        # Amazon だけで買える銘柄は、公式ショップの商品ページも並べる（公式のほうが安いことがある）
+        if len(_btns) == 1 and d.get("shop_url"):
+            _btns.append(f'<a class="purchase-card__btn purchase-card__btn--official" href="{d["shop_url"]}" target="_blank" rel="noopener">公式ショップの商品ページへ →</a>')
     if _btns:
         # Yahoo!のインプレッションタグは1ページ1回だけ（カードごとに出すと水増しになる）
         _imp = yahoo_impression_tag() if (YAHOO_ENABLED and yahoo_href) else ''
         if AMAZON_ENABLED and amazon_url:
             _imp += amazon_impression_tag()
         purchase_inner = ('<div class="purchase-card__btns">' + "".join(_btns) + '</div>'
+                          + (f'<div class="purchase-card__note">{esc(amazon_note(slug, idx))}</div>' if AMAZON_ENABLED and amazon_note(slug, idx) else '')
                           + (f'<div class="purchase-card__note">{esc(d["purchase_extra"])}</div>' if d.get("purchase_extra") else '')
                           + '<div class="purchase-card__note">PR ／ アフィリエイトリンクを含みます</div>'
                           + _imp)
@@ -1084,7 +1088,8 @@ def build_html(brand, detail, brewery, idx):
         _official = bool(d.get("official_in_stock") and d.get("shop_url"))
         _buyable = has_buy or _official
         _buy_url = ((RAKUTEN_ENABLED and rakuten_url) or (YAHOO_ENABLED and yahoo_href)
-                    or (AMAZON_ENABLED and amazon_url) or (d["shop_url"] if _official else SITE_URL + _path))
+                    # Amazon だけで買える銘柄は、価格の出どころである公式ショップを先にする（庵仁は Amazon のほうが高い）
+                    or (d["shop_url"] if _official else None) or (AMAZON_ENABLED and amazon_url) or SITE_URL + _path)
         _offer = {"@type": "Offer", "price": str(int(price)), "priceCurrency": "JPY",
                   # モールにも公式ショップにも無いが、店頭や取扱店で売っていると確かめた銘柄は availability で個別に指定する
                   "availability": "https://schema.org/" + ("InStock" if _buyable

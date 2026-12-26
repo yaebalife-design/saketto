@@ -501,7 +501,7 @@
  },
  "/brand/hermitage-valley-0": {
   "date": "2026-12-27",
-  "hash": "f84122a49e1b7e6305af7cfa1092d97c"
+  "hash": "e62dd008302c6bf38e39e98bf4b40805"
  },
  "/brand/hermitage-valley-1": {
   "date": "2026-12-27",
@@ -977,31 +977,31 @@
  },
  "/brand/sakata-hakko-0": {
   "date": "2026-12-27",
-  "hash": "3f011ffb341c78db415fb83ec563417e"
+  "hash": "aed922f20d7d72b551cc8146029a2628"
  },
  "/brand/sakata-hakko-1": {
   "date": "2026-12-27",
-  "hash": "625e700734edc73f2a2aa968aab2b935"
+  "hash": "ec4be2bbe828cf26ee4c2eec2e3f1a83"
  },
  "/brand/sakata-hakko-2": {
   "date": "2026-12-27",
-  "hash": "684f21695b0689fda3dba7b8d4bc25d7"
+  "hash": "6fbb603959037814b51d4a20062206c3"
  },
  "/brand/sakata-hakko-3": {
   "date": "2026-12-27",
-  "hash": "22fdc0eee43c2ca2ac64d007de5df36f"
+  "hash": "77c90cb3d39569039e421e731fef5244"
  },
  "/brand/sakata-hakko-4": {
   "date": "2026-12-27",
-  "hash": "a3a4074f2f906bf557baacb4a36803db"
+  "hash": "a7f699e24305dde26cba70073bf313f2"
  },
  "/brand/sakata-hakko-5": {
   "date": "2026-12-27",
-  "hash": "9530c6021fb998c4996bb3e036860caf"
+  "hash": "3d927286c0cc5b59894edcaef86caf9f"
  },
  "/brand/sakata-hakko-6": {
   "date": "2026-12-27",
-  "hash": "03c941e55c03c97d85d2939c9fc8b504"
+  "hash": "427a72baf80cc11c8704248145d6f205"
  },
  "/brand/sakata-hakko-7": {
   "date": "2026-12-27",
@@ -1233,7 +1233,7 @@
  },
  "/brewery/hermitage-valley": {
   "date": "2026-12-27",
-  "hash": "436b80c3e5fb891d3ebc2baffb7c15e1"
+  "hash": "bd21f1a901459a24a7f49abaa6d0b70e"
  },
  "/brewery/ine-to-agave": {
   "date": "2026-12-26",
@@ -1289,7 +1289,7 @@
  },
  "/brewery/sakata-hakko": {
   "date": "2026-12-27",
-  "hash": "8d5e6e84abde69053661d1bb805f7efa"
+  "hash": "66ad7071800b87016a8c8b0ab8f27615"
  },
  "/brewery/sakenova": {
   "date": "2026-12-26",
@@ -1384,8 +1384,8 @@
   "hash": "f612c74838410b93d1584c6a9ef82476"
  },
  "/guide/doko-de-kaeru": {
-  "date": "2026-12-26",
-  "hash": "ee223b90567cd978576eb73938ecf597"
+  "date": "2026-12-27",
+  "hash": "b68fdae6fd24c30293b1f5f89c4baab6"
  },
  "/guide/furusato": {
   "date": "2026-12-26",

@@ -105,7 +105,7 @@ ARTICLE_DATES = {
     "/guide/furusato.html": ("2026-09-02", "2026-12-26"),  # 12-23 期限の説明を追加・寄附額を更新
     "/guide/craftsake-towa.html": ("2026-05-31", "2026-12-24"),  # 12-24 用語「花酛」の説明を訂正
     "/guide/doburoku.html": ("2026-08-10", "2026-12-23"),  # 12-10 税関の事前教示を差し替え・マッコリ記事へのリンク
-    "/guide/doko-de-kaeru.html": ("2026-08-10", "2026-12-26"),
+    "/guide/doko-de-kaeru.html": ("2026-08-10", "2026-12-27"),
     "/guide/zenkoji.html": ("2026-08-10", "2026-10-29"),
     "/guide/kioke.html": ("2026-05-31", "2026-10-29"),
     "/guide/new-breweries.html": ("2026-08-10", "2026-12-26"),

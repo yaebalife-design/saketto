@@ -30,7 +30,7 @@ from brewery_faq import FAQ as BREWERY_FAQ, CHECKED as FAQ_CHECKED, SUBS_NOTE
 from seo_meta import BREWERY_SEO
 from gen_axes_pages import categorize_ingredient, region_anchor
 from site_common import head_extra, seo_head, breadcrumb, SITE_URL, pr_notice
-from moshimo_link import resolve_rakuten, resolve_yahoo, resolve_amazon, brewery_shop_links
+from moshimo_link import resolve_rakuten, resolve_yahoo, resolve_amazon, amazon_note, brewery_shop_links
 from bottle_images import bottle_file
 from gen_sample_v2 import RAKUTEN_ENABLED, AMAZON_ENABLED
 from moshimo_link import YAHOO_ENABLED
@@ -649,6 +649,8 @@ def render_brand_card(brand, idx=0, brewery_slug="", with_thumb=False):
         _shop.append(("Yahoo!で探す →", yh, "yahoo"))
     if az:
         _shop.append(("Amazonで探す →", az, "amazon"))
+        if amazon_note(brewery_slug, idx):
+            price_html += f'<div class="brand-card__price brand-card__price--na">{amazon_note(brewery_slug, idx)}</div>'
     shop_html = ''
     for _label, _url, _kind in _shop:
         shop_html += (f'<a class="brand-card__buybtn brand-card__buybtn--{_kind}" '

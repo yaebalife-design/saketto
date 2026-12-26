@@ -4,6 +4,7 @@
   "confidence_notes": "度数・容量・価格は公式に書かれたものだけ。書かれていないものは null",
   "brands": {
     "どぶろく庵仁": {
+      "purchase_extra": "上勝町のふるさと納税の返礼品にもなっています。",
       "abv": 8,
       "volume_ml": 700,
       "price": 2750,
