@@ -170,7 +170,7 @@ _PORTAL_SRC_HOSTS = ("furusato-tax.jp", "furunavi.jp", "satofull.jp", "furusato.
 
 # 蔵・運営会社の自前のショップで、公式サイトとドメインが違うもの
 _BREWERY_OWN_HOSTS = ("happytaro.thebase.in", "lagoonbrew.official.ec", "salmonbre.official.ec",
-                      "e-hakutsuru.com", "heiwashuzou.co.jp")
+                      "e-hakutsuru.com", "heiwashuzou.co.jp", "hasegawasaketen.com")
 
 
 def _host_core(host):
@@ -216,6 +216,8 @@ PURCHASE_WHERE = {
     "pukupuku": "南相馬市小高の酒蔵に併設した角打ちと、各地の特約店で販売しています。自社のオンラインストアは置いていません。",
     "iyasaka": "公式オンラインストアのほか、新潟県内外の酒販店で扱いがあります（蔵の取扱店一覧）。",
     "mingura": "大船渡の醸造所の店頭、魚の駅、公式オンラインショップで販売しています。",
+    "tokyo-station": "東京駅の改札内、グランスタ東京の「はせがわ酒店」に併設した醸造所の店頭で販売しています。",
+    "heiwa-kabutocho": "瓶の商品は、兜町醸造所の店頭、取扱いのある酒販店、和歌山県海南市のふるさと納税で扱いがあります。",
     "hajimari": "公式オンラインショップのほか、紫波町・盛岡・仙台・東京の取扱店で販売しています（蔵の取扱店一覧）。",
     "linne": "LINNÉは自社の醸造所を持たず、ほかの蔵で醸造しています（2027年春に京都・清水五条坂に自社醸造所を開く予定と公式が発表）。購入は公式の案内や取扱店でご確認ください。",
     "hakutsuru-sakecraft": "できた酒は基本的に白鶴酒造資料館で販売しています（THE PREMIUM 2026 は公式オンラインショップでも販売）。各回本数限定です。",
@@ -225,6 +227,7 @@ CATEGORY_OVERRIDE = {
     # 公式が品目を明記
     ("lagoon", 7): "発泡酒",            # 「蔵初の品目【発泡酒】製品」
     ("konohanano", 0): "濁酒（その他の醸造酒）",          # 「品目は『濁酒』」
+    ("konohanano", 14): "その他の醸造酒",  # ミードブロク：瓶のラベル（取扱店の写真・2026-12-26 確認）
     ("happy-taro", 3): "発泡酒",        # 公式ショップ「[品目] 発泡酒」（2026-12-23 確認）
     ("linne", 1): "雑酒",               # 公式リリース「品目：雑酒」（SAKETIMES 2025年4月）
     ("linne", 2): "清酒",               # 同「品目：清酒」
@@ -261,7 +264,7 @@ CATEGORY_OVERRIDE = {
 # 公式の商品ページ・ラベル画像・公式リリースに「その他の醸造酒」とある銘柄（2026-12-23 時点）
 _OTHER = "その他の醸造酒"
 _CONFIRMED_OTHER = {
-    "haccoba": (0, 2, 3, 4), "lagoon": (0, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15), "happy-taro": (10, 13, 14),
+    "haccoba": (0, 2, 3, 4), "lagoon": (0, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15), "happy-taro": (1, 10, 13, 14),
     "nondo": (1, 2, 4, 9), "fermenteria": (3, 4, 5, 6, 7, 8), "cultiva": (0, 1, 2, 3, 4, 5, 6),
     "iyasaka": (1, 2, 3, 4, 5, 6), "nomu": (0, 2), "hakutsuru-sakecraft": (3, 5, 7, 10, 12, 14, 17, 19, 22, 24),
     "mingura": tuple(range(9)), "ubu": (0, 1, 2, 3), "hajimari": tuple(range(9)),
@@ -519,10 +522,12 @@ def derive_flavor(detail, brand):
     _tag_text = re.sub(r"乳酸[^。、）)]{0,6}?(?:無添加|添加せず|添加しない|使わず|加えず)", "", _tag_text)
     _tag_text = re.sub(r"(?:ダブル)?ドライホッ(?:プ|ピング)|ドライジンジャー|ドライフルーツ|ドライハーブ|はドライ(?=[)）])", "", _tag_text)
     _tag_text = re.sub(r"リンゴ酸|りんご酸", "", _tag_text)
+    # 同じ素材の書き方違いは1つにまとめる（「りんご」「リンゴ」が並んで出ていた）
+    _SAME = {"りんご": "リンゴ", "ハチミツ": "蜂蜜", "いちご": "イチゴ", "ゆず": "柚子", "白葡萄": "白ぶどう"}
     seen = []
     for w in VOCAB:
-        if w in _tag_text and w not in seen:
-            seen.append(w)
+        if w in _tag_text and _SAME.get(w, w) not in seen:
+            seen.append(_SAME.get(w, w))
         if len(seen) >= 6:
             break
     # 語幹で拾った語は、表示では言い切りの形にする（「甘酸っぱ」で切れて見えていた）
@@ -677,11 +682,11 @@ def build_html(brand, detail, brewery, idx):
     row("仕込水", d.get("water"))
     row("発酵容器", d.get("vessel"))
     if d.get("pasteurized") is True:
-        row("火入れ／生酒", "火入れ")
+        row("火入れ／生酒", "火入れ", sub=clean_note(d.get("pasteurized_note")))
     elif d.get("pasteurized") is False:
-        row("火入れ／生酒", "生酒")
+        row("火入れ／生酒", "生酒", sub=clean_note(d.get("pasteurized_note")))
     if d.get("draft") is True:
-        row("加水／原酒", "原酒")
+        row("加水／原酒", "原酒", sub=clean_note(d.get("draft_note")))
     elif d.get("draft") is False:
         row("加水／原酒", "加水")
 
@@ -850,7 +855,8 @@ def build_html(brand, detail, brewery, idx):
         if AMAZON_ENABLED and amazon_url:
             _imp += amazon_impression_tag()
         purchase_inner = ('<div class="purchase-card__btns">' + "".join(_btns) + '</div>'
-                          '<div class="purchase-card__note">PR ／ アフィリエイトリンクを含みます</div>'
+                          + (f'<div class="purchase-card__note">{esc(d["purchase_extra"])}</div>' if d.get("purchase_extra") else '')
+                          + '<div class="purchase-card__note">PR ／ アフィリエイトリンクを含みます</div>'
                           + _imp)
     elif d.get("sold_out_text"):
         purchase_inner = (f'<div class="purchase-card__pending">{esc(d["sold_out_text"])}</div>'
@@ -867,7 +873,7 @@ def build_html(brand, detail, brewery, idx):
         if _ofs:
             _alt.append(f'<a class="purchase-card__btn purchase-card__btn--official" href="{_ofs}" target="_blank" rel="noopener">蔵の公式サイトで探す →</a>')
         _alt.append('<a class="purchase-card__btn purchase-card__btn--official" href="/guide/doko-de-kaeru.html">買える場所の探し方 →</a>')
-        _where = PURCHASE_WHERE.get(slug,
+        _where = d.get("purchase_text") or PURCHASE_WHERE.get(slug,
             '少量生産のため、蔵の公式オンラインショップや醸造所併設の店舗での販売が中心です。')
         purchase_inner = (
             f'<div class="purchase-card__pending">通販モールでの取り扱いは確認できていません。{_where}</div>'
@@ -918,6 +924,8 @@ def build_html(brand, detail, brewery, idx):
         _add_src(official_url_, f'{brewery["name"]} 公式サイト')
     _add_src(d.get("story_source_url"), _story_src_label(d.get("story_source_url"), brewery))
     _add_src(d.get("tasting_source_url"), clean_note(d.get("tasting_source_name")) or "テイスティング記述の出典")
+    for _u, _l in (d.get("extra_sources") or []):
+        _add_src(_u, _l)
     for _aw in (d.get("awards") or []):
         if isinstance(_aw, dict):
             _add_src(_aw.get("source"), _aw.get("title") or "受賞の公式発表")
@@ -1001,12 +1009,13 @@ def build_html(brand, detail, brewery, idx):
     _subs = [s for s in (b.get('sub_ingredients') or []) if s and not s.startswith("米のみ")]
     _rice_only = [s for s in (b.get('sub_ingredients') or []) if s and s.startswith("米のみ")]
     _sub_txt = (("副原料に" + "・".join(_subs) + "を使った") if _subs
+                else "米麹だけで醸す" if any("米麹100%" in s for s in _rice_only)
                 else ("米と米麹に米糠を加えて醸す" if any("米糠" in s for s in _rice_only) else "米と米麹で醸す"))
     _note = esc(b.get('note', '')).strip()
     if _note and not _note.endswith("。"):
         _note += "。"
     _head = f"{brewery['name']}（{brewery['prefecture']}）のクラフトサケ「{name}」。"
-    _tail = f"{_sub_txt}一本。味わい・参考価格・購入リンクをsaketto（クラフトサケの図鑑）で。"
+    _tail = f"{_sub_txt}一本。" + ("味わいと販売当時の価格を" if d.get("sold_out_text") and not has_buy else "味わい・参考価格・購入リンクを") + "saketto（クラフトサケの図鑑）で。"
     meta_desc = _head + _note + _tail
     # 155字を超えるときは note を文単位で後ろから削る。
     # [:155] の機械的な切断は文の途中でぶつ切りになり、SERPでの見え方が悪かった
@@ -1051,12 +1060,15 @@ def build_html(brand, detail, brewery, idx):
         # availability を省くと「在庫あり」と解釈されうるため、実際に購入導線がある
         # 銘柄だけ InStock とし、通販で取扱いを確認できないものは OutOfStock を明示する。
         # url も、購入できるなら購入先を指す（自ページを指すと購入導線と誤解される）。
-        _buyable = has_buy
+        # 公式ショップで販売中と確かめた銘柄（official_in_stock＝確認日）は、公式の商品ページを購入先にする
+        _official = bool(d.get("official_in_stock") and d.get("shop_url"))
+        _buyable = has_buy or _official
         _buy_url = ((RAKUTEN_ENABLED and rakuten_url) or (YAHOO_ENABLED and yahoo_href)
-                    or (AMAZON_ENABLED and amazon_url) or SITE_URL + _path)
+                    or (AMAZON_ENABLED and amazon_url) or (d["shop_url"] if _official else SITE_URL + _path))
         _offer = {"@type": "Offer", "price": str(int(price)), "priceCurrency": "JPY",
-                  "availability": "https://schema.org/InStock" if _buyable
-                                  else "https://schema.org/OutOfStock",
+                  # モールにも公式ショップにも無いが、店頭や取扱店で売っていると確かめた銘柄は availability で個別に指定する
+                  "availability": "https://schema.org/" + ("InStock" if _buyable
+                                  else (d.get("availability") or "OutOfStock")),
                   "url": _buy_url}
         _product["offers"] = _offer
     # 2026-09-24: 価格（offers）が無い銘柄では Product 自体を出さない。Google は Product に

@@ -129,9 +129,9 @@ TASTING = {
     "tokyo-station": [
         {
             "brand": "東京駅 どぶろく",
-            "notes": "なめらかな口当たりで、お米の甘みと爽やかな酸味のバランスが良い。フレッシュな甘味と爽やかな酸味は、まるで大人のヨーグルトのような飲みやすさ。三段仕込み（清酒同様）で、アルコール度数も7%と飲みやすく仕上げている（公式）。",
-            "source_name": "東京駅酒造場 公式 / 大人の週末",
-            "source_url": "https://www.tokyostation-sakebrewery.com/",
+            "notes": "なめらかな口当たりで、お米の甘みと爽やかな酸味のバランスが良い。フレッシュな甘味と爽やかな酸味は、まるで大人のヨーグルトのような飲みやすさ。三段仕込み（清酒同様）で、アルコール度数も7%と飲みやすく仕上げている。",
+            "source_name": "グランスタ公式（はせがわ酒店・おみやげページ）",
+            "source_url": "https://www.gransta.jp/mall/gransta_tokyo/hasegawasaketen_granstatokyo/",
         },
     ],
 

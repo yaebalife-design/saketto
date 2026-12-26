@@ -127,7 +127,8 @@
       "flavor_basis": "十割麹酒（米麹だけで仕込む全麹）。青リンゴのような華やかな香り",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://iyasaka-brewery.com/products/itteki%E4%B8%80%E6%93%B2-%E5%8D%81%E5%89%B2%E9%BA%B9%E9%85%92-%E5%90%9F%E9%A6%99"
+      "shop_url": "https://iyasaka-brewery.com/products/itteki%E4%B8%80%E6%93%B2-%E5%8D%81%E5%89%B2%E9%BA%B9%E9%85%92-%E5%90%9F%E9%A6%99",
+      "official_in_stock": "2026-12-10"
     },
     "ITTEKI（一擲）十割麹酒 月光（げっこう）": {
       "abv": 16,
@@ -142,8 +143,8 @@
       "yeast": null,
       "water": null,
       "vessel": null,
-      "pasteurized": null,
-      "draft": true,
+      "pasteurized": false,
+      "draft": null,
       "serving_temp": null,
       "glass": null,
       "preservation": "要冷蔵",
@@ -159,7 +160,8 @@
       "flavor_basis": "十割麹酒（米麹だけで仕込む全麹）。ドライ。旨みを残して後口が切れる。無濾過生酒",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://iyasaka-brewery.com/products/itteki%E4%B8%80%E6%93%B2-%E5%8D%81%E5%89%B2%E9%BA%B9%E9%85%92-%E6%9C%88%E5%85%89%E3%81%92%E3%81%A3%E3%81%93%E3%81%86"
+      "shop_url": "https://iyasaka-brewery.com/products/itteki%E4%B8%80%E6%93%B2-%E5%8D%81%E5%89%B2%E9%BA%B9%E9%85%92-%E6%9C%88%E5%85%89%E3%81%92%E3%81%A3%E3%81%93%E3%81%86",
+      "official_in_stock": "2026-12-10"
     },
     "ITTEKI（一擲）十割麹酒 北斗（ほくと）": {
       "abv": 16,
@@ -174,8 +176,8 @@
       "yeast": null,
       "water": null,
       "vessel": null,
-      "pasteurized": null,
-      "draft": true,
+      "pasteurized": false,
+      "draft": null,
       "serving_temp": null,
       "glass": null,
       "preservation": "要冷蔵",
@@ -191,7 +193,8 @@
       "flavor_basis": "十割麹酒（米麹だけで仕込む全麹）。ドライ。甘さを抑え、あとから旨み。無濾過生酒",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://iyasaka-brewery.com/products/itteki%E4%B8%80%E6%93%B2-%E5%8D%81%E5%89%B2%E9%BA%B9%E9%85%92-%E5%8C%97%E6%96%97%E3%81%BB%E3%81%8F%E3%81%A8"
+      "shop_url": "https://iyasaka-brewery.com/products/itteki%E4%B8%80%E6%93%B2-%E5%8D%81%E5%89%B2%E9%BA%B9%E9%85%92-%E5%8C%97%E6%96%97%E3%81%BB%E3%81%8F%E3%81%A8",
+      "official_in_stock": "2026-12-10"
     },
     "ITTEKI（一擲）十割麹酒 五分五分（ごぶごぶ）": {
       "abv": 18,
@@ -206,8 +209,8 @@
       "yeast": null,
       "water": null,
       "vessel": null,
-      "pasteurized": null,
-      "draft": true,
+      "pasteurized": false,
+      "draft": null,
       "serving_temp": null,
       "glass": null,
       "preservation": "要冷蔵",
@@ -226,7 +229,8 @@
       "flavor_basis": "十割麹酒（米麹だけで仕込む全麹）。白麹の酸と米麹の旨み。飲みごたえがある。無濾過生酒",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://iyasaka-brewery.com/products/itteki-gobugobu"
+      "shop_url": "https://iyasaka-brewery.com/products/itteki-gobugobu",
+      "official_in_stock": "2026-12-10"
     },
     "ITTEKI（一擲）十割麹酒 月下氷吟": {
       "abv": 15,
@@ -241,8 +245,8 @@
       "yeast": "6号酵母",
       "water": null,
       "vessel": null,
-      "pasteurized": null,
-      "draft": true,
+      "pasteurized": false,
+      "draft": null,
       "serving_temp": null,
       "glass": null,
       "preservation": "要冷蔵",

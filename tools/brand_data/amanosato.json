@@ -99,8 +99,8 @@
       "abv": 15,
       "volume_ml": 500,
       "price": 2750,
-      "price_note": "公式オンラインショップ・確認日 2026/08/09。2025年7月18日一般販売開始",
-      "sub_ingredients_detail": "八女産ほうじ茶を使用。米の旨味と芳ばしさが調和",
+      "price_note": "公式ショップの税込価格。公式ショップでは売り切れ（2026/12/26確認）",
+      "sub_ingredients_detail": "八女産ほうじ茶。水出しして仕込水に使う",
       "rice_variety": "福岡県産山田錦100%",
       "rice_polish": null,
       "shubo": null,
@@ -108,9 +108,9 @@
       "yeast": null,
       "water": null,
       "vessel": null,
-      "pasteurized": null,
-      "draft": true,
-      "serving_temp": null,
+      "pasteurized": false,
+      "draft": null,
+      "serving_temp": "冷酒〜常温。ぬる燗ではほうじ茶の香りがより引き立つ",
       "glass": null,
       "preservation": "要冷蔵（生酒）",
       "pairing": [],
@@ -123,7 +123,8 @@
       "story_source_url": "https://shop.amanosato-sake.com/products/hinoka_500",
       "awards": [],
       "flavor_basis": "ほうじ茶の苦味とコク。酸味と甘みのバランスで軽やか、キレのある後口",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_A: 「2025年7月発売」は免許交付（2025/9/1）より前で成り立たず削除"
     },
     "天郷 Flagship 1st [序]": {
       "abv": 18,

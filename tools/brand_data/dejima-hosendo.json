@@ -70,7 +70,7 @@
       "abv": 13,
       "volume_ml": 720,
       "price": 4400,
-      "price_note": "公式shop税込",
+      "price_note": "公式ショップの税込価格（2025BY・2026/12/26確認）",
       "sub_ingredients_detail": "米麹(熊本県産)。副原料なし(米のみ)",
       "rice_variety": "美山錦(熊本阿蘇市・内田農場、九州初作付)",
       "rice_polish": 50,
@@ -106,7 +106,10 @@
         }
       ],
       "flavor_basis": "にごり(どぶろく)・吟醸型・精米50・上品クリアな甘さ+引き締まる酸。どぶろく。",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_A: 公式（2025BY）・主催者の受賞一覧と一致。どのBYが受賞したかは不明",
+      "shop_url": "https://shop.djm-hosendo.co.jp/products/detail/119",
+      "official_in_stock": "2026-12-26"
     },
     "芳扇 桜雲": {
       "abv": 12,

@@ -129,7 +129,7 @@
       "abv": null,
       "volume_ml": 500,
       "price": 2959,
-      "price_note": "公式ショップ税込2,959円",
+      "price_note": "公式ショップの税込価格。公式ショップでは売り切れ（2026/12/26確認）",
       "sub_ingredients_detail": "秋田県横手市『紅の夢』(酸味と赤い果肉)使用。米・米麹・リンゴ発酵",
       "rice_variety": null,
       "rice_polish": 90,
@@ -142,7 +142,7 @@
       "draft": null,
       "serving_temp": null,
       "glass": null,
-      "preservation": "要冷蔵表示品は冷蔵、開封後冷蔵",
+      "preservation": "ラベルに「要冷蔵」とあるものは冷蔵。開封後も冷蔵",
       "pairing": null,
       "tasting_nose": "注ぐと薄く濁る。シードルを思わせるフレッシュなりんごの香りに、そっと酸い香り",
       "tasting_palate": "ほんのりしゅわりとしたガス感と共に広がるミネラリーな果実感。適度な甘さとフレッシュな酸味のバランス",
@@ -153,7 +153,8 @@
       "story_source_url": "https://shop.inetoagave.com/products/稲とリンゴ",
       "awards": [],
       "flavor_basis": "うすにごり・微発泡。適度な甘さとフレッシュな酸のバランスで軽快。精米歩合90%",
-      "tasting_source_type": "販売店"
+      "tasting_source_type": "販売店",
+      "_check_20261226": "2026-12-26 audit_A: 公式と一致。度数は公式に無い（取扱店 SAKE Street 2023BY は13%）"
     },
     "稲とブドウ": {
       "abv": null,
@@ -190,8 +191,8 @@
       "abv": null,
       "volume_ml": 720,
       "price": 7150,
-      "price_note": "公式オンラインショップ・確認日 2026/08/09。通常版『稲とリンゴ』(500ml/2,959円)とは別SKU",
-      "sub_ingredients_detail": "秋田県横手市産『紅の夢』(果肉まで赤く酸味が特徴)を米・米麹と発酵・熟成",
+      "price_note": "公式オンラインショップ・確認日 2026/12/26。通常版『稲とリンゴ』(500ml/2,959円)とは別商品",
+      "sub_ingredients_detail": "リンゴ「紅の夢」（果肉が赤く酸味が特徴）を米・米麹と発酵・熟成",
       "rice_variety": null,
       "rice_polish": 90,
       "shubo": null,
@@ -205,7 +206,7 @@
       "glass": null,
       "preservation": null,
       "pairing": [],
-      "tasting_nose": "ココナッツのような甘い香りや、アーモンド、キャラメルのような風味（オーク樽貯蔵）",
+      "tasting_nose": "ココナッツのような甘い香りや、アーモンド、キャラメルのような風味（取扱店の説明ではオーク樽貯蔵）",
       "tasting_palate": "リンゴの甘みと日本酒の米の甘み、麹の苦味とリンゴの酸っぱさが調和し、どちらかが際立つことなく密接に絡み合う。甘酸っぱくリンゴの果実感がしっかり",
       "tasting_finish": null,
       "tasting_source_name": "酒泉洞堀一",
@@ -213,8 +214,11 @@
       "story": "公式が「稲とアガベ最高峰のクラフトサケ」と位置づける720ml版",
       "story_source_url": "https://shop.inetoagave.com/products/%E7%A8%B2%E3%81%A8%E3%83%AA%E3%83%B3%E3%82%B4-special-edition-2024",
       "awards": [],
-      "flavor_basis": "オーク樽貯蔵。果肉が赤く酸味が特徴の「紅の夢」を使う。ココナッツやキャラメルの風味が加わり複雑で濃醇。甘酸っぱい。精米歩合90%",
-      "tasting_source_type": "販売店"
+      "flavor_basis": "取扱店の説明ではオーク樽貯蔵。果肉が赤く酸味が特徴の「紅の夢」を使う。ココナッツやキャラメルの風味が加わり複雑で濃醇。甘酸っぱい。精米歩合90%",
+      "tasting_source_type": "販売店",
+      "_check_20261226": "2026-12-26 audit_A: 公式ページに横手市・樽の記載は無い。樽は取扱店（酒泉洞堀一）の説明",
+      "shop_url": "https://shop.inetoagave.com/products/%E7%A8%B2%E3%81%A8%E3%83%AA%E3%83%B3%E3%82%B4-special-edition-2024",
+      "official_in_stock": "2026-12-26"
     },
     "稲とブドウ SPECIAL EDITION 2024": {
       "abv": null,
@@ -374,7 +378,7 @@
       "abv": null,
       "volume_ml": 500,
       "price": 2695,
-      "price_note": "公式オンラインショップ・確認日 2026/08/09",
+      "price_note": "公式ショップの税込価格。公式ショップでは売り切れ（2026/12/26確認）",
       "sub_ingredients_detail": "公式説明に『米と麹とホップを使用した、稲とアガベ定番のどぶろく』と明記",
       "rice_variety": null,
       "rice_polish": 90,
@@ -397,14 +401,15 @@
       "story": "年1回のみの仕込み。酸味を高めた設計",
       "story_source_url": "https://shop.inetoagave.com/products/doburoku-%E3%83%9B%E3%83%83%E3%83%97",
       "awards": [],
-      "flavor_basis": "どぶろく。ホップ由来のライチ・マスカット様の香りとミルキーな口当たり。精米歩合90%",
-      "tasting_source_type": "販売店"
+      "flavor_basis": "どぶろく。ホップ由来のライチやアロエのような香りとミルキーな口当たり。精米歩合90%",
+      "tasting_source_type": "販売店",
+      "_check_20261226": "2026-12-26 audit_A: 「マスカット様」は公式にも取扱店にも無く削除"
     },
     "稲とブドウとホップ": {
       "abv": null,
       "volume_ml": 500,
       "price": 2950,
-      "price_note": "公式オンラインショップ・確認日 2026/08/09",
+      "price_note": "公式ショップの税込価格。公式ショップでは売り切れ（2026/12/26確認）",
       "sub_ingredients_detail": "ブドウとホップを併用。公式説明では『日本酒とワインとビールを掛け合わせた』",
       "rice_variety": null,
       "rice_polish": 90,
@@ -424,11 +429,12 @@
       "tasting_finish": null,
       "tasting_source_name": "三重の地酒専門酒屋べんのや",
       "tasting_source_url": "https://jizake-mie.jp/SHOP/inetobudotohop-500.html",
-      "story": "その年のホップ成分のポリフェノールが多くピンク色に仕上がり、ロゼワインのような味わいになるとされる（公式説明）",
+      "story": "公式は、ホップの成分にポリフェノールが例年より多かったためか、ピンク色のロゼワインのような酒になったと書いている",
       "story_source_url": "https://shop.inetoagave.com/products/%E7%A8%B2%E3%81%A8%E3%83%96%E3%83%89%E3%82%A6%E3%81%A8%E3%83%9B%E3%83%83%E3%83%97",
       "awards": [],
       "flavor_basis": "濃醇でジューシー。葡萄の酸とホップの柑橘香が重なる。精米歩合90%",
-      "tasting_source_type": "販売店"
+      "tasting_source_type": "販売店",
+      "_check_20261226": "2026-12-26 audit_A: 色の話は「今年は」の話で、公式も推測で書いている"
     },
     "SAKE 稲とアガベ×土田酒造": {
       "abv": null,

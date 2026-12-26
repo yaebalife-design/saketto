@@ -264,7 +264,7 @@ BREWERIES = [
         "region": "沖縄",
         "founded": "2025",
         "official_url": "https://nomu.okinawa/",
-        "philosophy": "沖縄県内初の「その他の醸造酒製造免許」取得。沖縄の米や果物を活かしたクラフト酒を、自家製の白麹で醸す。",
+        "philosophy": "沖縄県内初の「その他の醸造酒製造免許」取得。沖縄の米や果物を活かしたクラフト酒を、白麹で醸す。",
         "features": "シークヮーサーなど沖縄の素材を使うクラフトサケ。木花之醸造所が技術協力。",
         "association": False,
     },

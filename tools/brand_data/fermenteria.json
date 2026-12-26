@@ -159,7 +159,7 @@
       "abv": null,
       "volume_ml": null,
       "price": null,
-      "price_note": "公式ショップ・確認日 2026/09/02",
+      "price_note": "公式ショップの税込価格。売り切れ（2026/12/26確認）",
       "sub_ingredients_detail": null,
       "rice_variety": "宮城県産ひとめぼれ",
       "rice_polish": 60,
@@ -183,13 +183,15 @@
       "story_source_url": null,
       "awards": null,
       "flavor_basis": "清酒以外の酵母を起点にするシリーズ第1作。酵母の酵素がホップの香りを引き出し、フローラルなアロマが立つ。澄んだ印象。精米歩合60%",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_B: 公式の商品ページと一致",
+      "sold_out_text": "公式ショップでは売り切れています（2026年12月26日確認）。"
     },
     "Yeastology 02 PHILLY SOUR": {
       "abv": null,
       "volume_ml": null,
       "price": null,
-      "price_note": "公式ショップ・確認日 2026/09/02",
+      "price_note": "公式ショップの税込価格。売り切れ（2026/12/26確認）",
       "sub_ingredients_detail": null,
       "rice_variety": "宮城県産ひとめぼれ",
       "rice_polish": 60,
@@ -213,13 +215,15 @@
       "story_source_url": null,
       "awards": null,
       "flavor_basis": "乳酸を添加せず、発酵の過程で穏やかな乳酸を生むPHILLY SOUR酵母だけで酸味を立ち上げた一本。瑞々しい酸が骨格。精米歩合60%",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_B: 公式の商品ページと一致",
+      "sold_out_text": "公式ショップでは売り切れています（2026年12月26日確認）。"
     },
     "CITRÈNE JAPAN 柚子×山椒": {
       "abv": null,
       "volume_ml": null,
       "price": null,
-      "price_note": "公式ショップ・確認日 2026/09/02",
+      "price_note": "公式ショップ・確認日 2026/12/26",
       "sub_ingredients_detail": null,
       "rice_variety": "宮城県産ササニシキ",
       "rice_polish": 60,
@@ -241,15 +245,24 @@
       "tasting_source_url": "https://fermenteria.co/products/citrene-japan-yuzu-sansho",
       "story": null,
       "story_source_url": null,
-      "awards": null,
+      "awards": [
+        {
+          "year": 2026,
+          "title": "第4回 美酒コンクール2026 ロウ・アルコール部門 金賞",
+          "source": "https://prtimes.jp/main/html/rd/p/000000014.000135255.html"
+        }
+      ],
       "flavor_basis": "乳酸は無添加で、白麹と柑橘がもたらすクエン酸だけで酸の骨格を設計した発泡酒質。柚子と山椒。精米歩合60%",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_B: 公式の商品ページと一致",
+      "shop_url": "https://fermenteria.co/products/citrene-japan-yuzu-sansho",
+      "official_in_stock": "2026-12-26"
     },
     "CITRÈNE TAIWAN ライム×馬告": {
       "abv": null,
       "volume_ml": null,
       "price": null,
-      "price_note": "公式ショップ・確認日 2026/09/02",
+      "price_note": "公式ショップ・確認日 2026/12/26",
       "sub_ingredients_detail": null,
       "rice_variety": "宮城県産ササニシキ",
       "rice_polish": 60,
@@ -273,7 +286,10 @@
       "story_source_url": null,
       "awards": null,
       "flavor_basis": "乳酸は無添加で、白麹と柑橘がもたらすクエン酸だけで酸の骨格を設計。ライムと馬告によるトロピカルな柑橘香。精米歩合60%",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_B: 公式の商品ページと一致",
+      "shop_url": "https://fermenteria.co/products/citrene-taiwan-lime-maqaw",
+      "official_in_stock": "2026-12-26"
     }
   },
   "confidence_notes": "公式site/勝花藏PR/SAKE Street/SAKETIMESから。カボセットショコラはフルスペック公式確認。サケベイビー共通(ひとめぼれ/8Lタンク/もろみ10日/生/どぶろく/微発泡)確認。精米歩合(サケベイビー)・酵母・水は非公開null。受賞なし。"

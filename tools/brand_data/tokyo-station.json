@@ -6,10 +6,10 @@
       "abv": 7,
       "volume_ml": 300,
       "price": 1320,
-      "price_note": "発売時(2020/09)税込1,320円(300ml)。小売は火入れ、バー提供は生90ml550円",
+      "price_note": "300ml・税込1,320円（グランスタ公式のおみやげページ、2026/12/26確認）。店では生どぶろくもグラスで出す",
       "sub_ingredients_detail": null,
-      "rice_variety": "兵庫県産特等山田錦(発売時)。現行は山田錦+ななつぼし併用言及あり、ロット変動",
-      "rice_polish": 60,
+      "rice_variety": "山田錦とななつぼし（公式サイト）",
+      "rice_polish": null,
       "shubo": null,
       "koji": null,
       "yeast": null,
@@ -19,19 +19,27 @@
       "draft": null,
       "serving_temp": null,
       "glass": null,
-      "preservation": "酵母が生き瓶内ガス発生のため要冷蔵、開栓注意",
+      "preservation": "要冷蔵。開栓時は噴き出しに注意",
       "pairing": null,
       "tasting_nose": null,
-      "tasting_palate": "米の甘さや香り、ぴちぴちした口当たりと酸味。三段仕込みでまろやか",
+      "tasting_palate": "なめらかな口当たりと米の甘み、爽やかな酸味",
       "tasting_finish": null,
-      "tasting_source_name": "はせがわ酒店の発売リリース(2020-08-28)",
-      "tasting_source_url": "https://www.hasegawasaketen.com/images/news/tokyostationsakebrewery_firstdoburoku.pdf",
-      "story": "はせがわ酒店が小売店初の酒類製造免許を取得、東京駅構内でエキナカ醸造。初醸造品が本どぶろく(2020/09/01)。もろみを濾さず『その他の醸造酒』",
+      "tasting_source_name": "グランスタ公式（はせがわ酒店 グランスタ東京店のページ）",
+      "tasting_source_url": "https://www.gransta.jp/mall/gransta_tokyo/hasegawasaketen_granstatokyo/",
+      "story": "はせがわ酒店が、小売店として初めて清酒・その他の醸造酒・リキュールの製造免許を新規取得して開いた、東京駅構内の醸造所のどぶろく。2020年9月1日に発売した。もろみを濾さないため、酒税法上は「その他の醸造酒」になる",
       "story_source_url": "https://www.hasegawasaketen.com/images/news/tokyostationsakebrewery_firstdoburoku.pdf",
       "awards": [],
-      "flavor_basis": "無濾過・白濁どぶろく・活性(瓶内発酵)。米の甘み旨み酸味・ぴちぴち発泡・精米60",
+      "flavor_basis": "無濾過・白濁どぶろく。なめらかな口当たり、米の甘み、爽やかな酸味",
       "tasting_source_type": "販売店",
-      "_check_20261223": "出典ははせがわ酒店のPDFのみなので種類を販売店に"
+      "_check_20261223": "出典ははせがわ酒店のPDFのみなので種類を販売店に",
+      "_check_20261226": "2026-12-26 audit_C: 価格は今も1,320円。精米60%は2020年の初回（山田錦だけ）の値で今の値は公式に無いので外した。公式の表示名は「東京駅酒造場 どぶろく」（改名は12/28以降にまとめて判断）",
+      "extra_sources": [
+        [
+          "https://www.gransta.jp/cp/tokyo_teiban/omiyage.html",
+          "グランスタ公式（おみやげのページ・価格）"
+        ]
+      ],
+      "availability": "InStoreOnly"
     },
     "季節のフルーツどぶろく マンゴー": {
       "abv": 5,
@@ -53,15 +61,17 @@
       "preservation": null,
       "pairing": null,
       "tasting_nose": null,
-      "tasting_palate": "ヨーグルトドリンクのような濃厚さ・フルーティー、デザート感覚(シリーズ共通)",
+      "tasting_palate": "果実のほのかな甘みと、どぶろくの酸味。ヨーグルトのような味わい（シリーズ共通の説明）",
       "tasting_finish": null,
-      "tasting_source_name": "東京駅酒造場公式/マルコメ取材",
+      "tasting_source_name": "東京駅酒造場 公式サイト",
       "tasting_source_url": "https://www.tokyostation-sakebrewery.com/",
-      "story": "日本酒が苦手な方や女性向けに開発した季節限定フルーツどぶろく。清酒に果汁を加えヨーグルトドリンク様に",
-      "story_source_url": "https://www.marukome.co.jp/marukome_omiso/hakkoubishoku/20230629/17990/",
+      "story": "季節限定のフルーツどぶろくの一つ",
+      "story_source_url": "https://www.tokyostation-sakebrewery.com/",
       "awards": [],
       "flavor_basis": "濁りベース+果汁・低アルコール5%・甘口・フルーティ・ヨーグルト様・マンゴー",
-      "tasting_source_type": "公式＋メディア"
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_C: 「濃厚さ」は桃の取材写真の説明だったので公式の共通文に。公式サイト以外に売られた記録は見つからず",
+      "purchase_text": "季節限定で、店頭に出る時期は味によって変わります。いまの販売は確認できていません。"
     },
     "季節のフルーツどぶろく リンゴ": {
       "abv": 5,
@@ -83,15 +93,16 @@
       "preservation": null,
       "pairing": null,
       "tasting_nose": null,
-      "tasting_palate": "ヨーグルトのような味わい(シリーズ共通)。秋フレーバー",
+      "tasting_palate": "ヨーグルトのような味わい（シリーズ共通の説明）",
       "tasting_finish": null,
-      "tasting_source_name": "東京駅酒造場公式/マルコメ取材",
+      "tasting_source_name": "東京駅酒造場 公式サイト",
       "tasting_source_url": "https://www.tokyostation-sakebrewery.com/",
-      "story": "季節限定フルーツどぶろく。秋はりんご",
+      "story": "季節限定のフルーツどぶろくの一つ。2023年の取材記事では、秋の味として紹介されている",
       "story_source_url": "https://www.marukome.co.jp/marukome_omiso/hakkoubishoku/20230629/17990/",
       "awards": [],
       "flavor_basis": "濁りベース+りんご果汁・低アルコール5%・甘口・ヨーグルト様",
-      "tasting_source_type": "公式＋メディア"
+      "tasting_source_type": "公式",
+      "purchase_text": "季節限定で、店頭に出る時期は味によって変わります。いまの販売は確認できていません。"
     },
     "季節のフルーツどぶろく ぶどう": {
       "abv": 5,
@@ -121,13 +132,14 @@
       "story_source_url": "https://www.tokyostation-sakebrewery.com/",
       "awards": [],
       "flavor_basis": "濁りベース+ぶどう果汁・低アルコール5%・甘口・ヨーグルト様",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "purchase_text": "季節限定で、店頭に出る時期は味によって変わります。いまの販売は確認できていません。"
     },
     "季節のフルーツどぶろく 桃": {
       "abv": 5,
-      "volume_ml": null,
-      "price": null,
-      "price_note": "個別価格は公式未掲載",
+      "volume_ml": 300,
+      "price": 1320,
+      "price_note": "300ml・税込1,320円、グラス1杯550円（グランスタ東京のリリース、2024年7〜8月）",
       "sub_ingredients_detail": "清酒(国内製造)+果汁(桃)",
       "rice_variety": null,
       "rice_polish": null,
@@ -143,15 +155,17 @@
       "preservation": null,
       "pairing": null,
       "tasting_nose": null,
-      "tasting_palate": "ヨーグルトのような味わい(シリーズ共通)。夏フレーバー",
+      "tasting_palate": "フルーティーな香りと爽やかな味わい",
       "tasting_finish": null,
-      "tasting_source_name": "東京駅酒造場公式/マルコメ取材",
-      "tasting_source_url": "https://www.tokyostation-sakebrewery.com/",
-      "story": "桃どぶろくは代表格、夏に提供",
-      "story_source_url": "https://www.marukome.co.jp/marukome_omiso/hakkoubishoku/20230629/17990/",
+      "tasting_source_name": "グランスタ東京のリリース（2024年7月）",
+      "tasting_source_url": "https://prtimes.jp/main/html/rd/p/000000603.000082978.html",
+      "story": "東京駅酒造場が最初に完成させた酒が桃のどぶろくだった（SAKETIMES）。夏に登場する",
+      "story_source_url": "https://jp.sake-times.com/enjoy/shop/sake_g_hasegawa-granstatokyo",
       "awards": [],
       "flavor_basis": "濁りベース+桃果汁・低アルコール5%・甘口・ヨーグルト様",
-      "tasting_source_type": "公式＋メディア"
+      "tasting_source_type": "プレスリリース",
+      "_check_20261226": "2026-12-26 audit_C: 「代表格」は根拠なしで削除。300ml・1,320円は2024年夏の値",
+      "purchase_text": "季節限定で、店頭に出る時期は味によって変わります。いまの販売は確認できていません。"
     },
     "季節のフルーツどぶろく パイナップル": {
       "abv": 5,
@@ -181,7 +195,8 @@
       "story_source_url": "https://www.tokyostation-sakebrewery.com/",
       "awards": [],
       "flavor_basis": "濁りベース+パイナップル果汁・低アルコール5%・甘口・ヨーグルト様",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "purchase_text": "季節限定で、店頭に出る時期は味によって変わります。いまの販売は確認できていません。"
     },
     "季節のフルーツどぶろく みかん": {
       "abv": 5,
@@ -203,22 +218,23 @@
       "preservation": null,
       "pairing": null,
       "tasting_nose": null,
-      "tasting_palate": "ヨーグルトのような味わい(シリーズ共通)。冬フレーバー",
+      "tasting_palate": "ヨーグルトのような味わい（シリーズ共通の説明）",
       "tasting_finish": null,
-      "tasting_source_name": "東京駅酒造場公式/マルコメ取材",
+      "tasting_source_name": "東京駅酒造場 公式サイト",
       "tasting_source_url": "https://www.tokyostation-sakebrewery.com/",
-      "story": "季節限定。冬にみかん",
+      "story": "季節限定のフルーツどぶろくの一つ。2023年の取材記事では、冬の味として紹介されている",
       "story_source_url": "https://www.marukome.co.jp/marukome_omiso/hakkoubishoku/20230629/17990/",
       "awards": [],
       "flavor_basis": "濁りベース+みかん果汁・低アルコール5%・甘口・ヨーグルト様",
-      "tasting_source_type": "公式＋メディア"
+      "tasting_source_type": "公式",
+      "purchase_text": "季節限定で、店頭に出る時期は味によって変わります。いまの販売は確認できていません。"
     },
     "季節のフルーツどぶろく ハニーレモン": {
       "abv": 5,
       "volume_ml": null,
       "price": null,
       "price_note": "個別価格は公式未掲載",
-      "sub_ingredients_detail": "清酒(国内製造)+果汁(レモン)+はちみつ",
+      "sub_ingredients_detail": "清酒（国内製造）、果汁",
       "rice_variety": null,
       "rice_polish": null,
       "shubo": null,
@@ -242,7 +258,8 @@
       "awards": [],
       "flavor_basis": "濁りベース+果汁（公式の原材料表示は清酒・果汁）・低アルコール5%・ヨーグルト様",
       "tasting_source_type": "公式",
-      "_check_20261210": "公式で再確認"
+      "_check_20261210": "公式で再確認",
+      "purchase_text": "季節限定で、店頭に出る時期は味によって変わります。いまの販売は確認できていません。"
     }
   },
   "confidence_notes": "どぶろく(米のみ)はせがわ酒店公式リリースで高信頼(ABV7/精米60/山田錦/300ml/三段仕込/火入れ)。フルーツどぶろくはABV5%・清酒+果汁・ヨーグルト様まで確認、個別容量/価格/製法は非公開null。原料米は2020年山田錦単独→現行山田錦+ななつぼし併用でロット変動。受賞なし。"

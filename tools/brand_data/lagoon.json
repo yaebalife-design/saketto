@@ -36,7 +36,7 @@
       "abv": 15.5,
       "volume_ml": 720,
       "price": 2420,
-      "price_note": "公式EC税込。限定・SOLD OUT",
+      "price_note": "公式ショップの税込価格。売り切れ（2026/12/26確認）",
       "sub_ingredients_detail": "ホップ=シトラ。HOP SAKEのニゴリ仕様。ロットごと100本前後の特別仕様",
       "rice_variety": "五百万石・こしいぶき(新潟市北区産)",
       "rice_polish": 70,
@@ -60,7 +60,9 @@
       "story_source_url": "https://lagoonbrew.official.ec/items/95950333",
       "awards": [],
       "flavor_basis": "搾ったあとににごりを絡めた生酒。精米70%・黄白麹。柑橘ホップ・ジューシー・飲みごたえ",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_A: 公式EC（R713）と一致。本数は「製造ロットごとに100本前後」",
+      "sold_out_text": "公式ショップでは売り切れています（2026年12月26日確認）。ロットごとに100本前後の限定品です。"
     },
     "翔空 酔いどれ洋梨2025-2026 槽搾り生": {
       "abv": 13,

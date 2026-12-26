@@ -136,9 +136,9 @@
       "abv": 13,
       "volume_ml": 500,
       "price": 2860,
-      "price_note": "水を編む -アグリロード- は公式EC税込¥2,860/500ml/13%。田んぼ・農家ごとに別ロットあり数値は同等",
+      "price_note": "公式ショップの「アグリロード」版の値（売り切れ・2026/12/26確認）。版によって度数11〜13%・精米歩合88〜90%。別誂の「蘇土」は720ml・8,800円",
       "sub_ingredients_detail": "唐花草(からはなそう＝日本在来のホップ)を使った花酛。副原料は唐花草",
-      "rice_variety": "田んぼ・農家ごとに異なる(アグリロード版は南相馬市鹿島区アグリロード製米。天のつぶ等)",
+      "rice_variety": "天のつぶ（アグリロード版・南相馬市鹿島区アグリロード）。ほかの版はコシヒカリや雄町",
       "rice_polish": 88,
       "shubo": "花酛(伝統製法の復刻)",
       "koji": "黄麹＋白麹",
@@ -155,7 +155,7 @@
       "tasting_palate": "黄麹由来のジューシーな旨み、白麹由来のキレのある酸味、唐花草由来のやわらかなハーバルなニュアンス",
       "tasting_finish": null,
       "tasting_source_name": "haccoba公式商品ページ",
-      "tasting_source_url": "https://haccoba.com/products/agriroad",
+      "tasting_source_url": "https://haccoba.com/products/agriroad2023",
       "story": "『地元農家のお米の味・生き様をお酒を通して伝える地酒をつくりたい』というシリーズ。花酛で田んぼごとの個性を表現。ラベルをめくると詩人・菅原敏の詩が現れる二層ラベル。日本パッケージデザイン大賞2025銀賞",
       "story_source_url": "https://prtimes.jp/main/html/rd/p/000000053.000061904.html",
       "awards": [
@@ -166,8 +166,10 @@
           "source": "https://prtimes.jp/main/html/rd/p/000000053.000061904.html"
         }
       ],
-      "flavor_basis": "度数13%。生のにごり・微発泡。黄麹のジューシーな旨み、白麹のキレのある酸、唐花草のやわらかなハーバルなニュアンス。田んぼ・農家ごとに味が変わる地酒設計",
-      "tasting_source_type": "公式"
+      "flavor_basis": "度数13%。生のにごり。黄麹のジューシーな旨み、白麹のキレのある酸、唐花草のやわらかなハーバルなニュアンス。田んぼ・農家ごとに味が変わる地酒設計",
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_A: 版ごとの差を price_note に。「微発泡」は公式に無く削除",
+      "purchase_extra": "通販モールで見つかるのは、田んぼ・農家ごとの別の版のことがあります。度数や精米歩合は商品ページで確かめてください。"
     }
   },
   "confidence_notes": "haccoba公式EC・公式note・公式PRTimesで確認。度数/容量/価格はロット依存のためprice_noteに代表値とロット差を明記。draftは加水/原酒の公式断定なしのため全銘柄null(嘘ゼロ)。yeastはkriek(ブレタノマイセス)以外は明記なくnull。kriek固有の価格/容量は未確認null。全銘柄その他の醸造酒・生のおり酒(火入れなし)。製造は浪江醸造所、本拠は南相馬市小高区。"

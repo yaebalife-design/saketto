@@ -97,9 +97,9 @@
     },
     "EVAN-GARDE 「木花之醸造所×初号機」": {
       "abv": 13,
-      "volume_ml": null,
+      "volume_ml": 500,
       "price": 3200,
-      "price_note": "公式オンラインストア・確認日 2026/08/09。容量は公式に記載なし",
+      "price_note": "公式オンラインストアの価格（2026/08/09確認）。容量500mlは取扱店の表記",
       "sub_ingredients_detail": "黒米（国産）・ホップ・エルダーフラワーを使用。黒米とホップ由来で紫色に仕上がる",
       "rice_variety": null,
       "rice_polish": 90,
@@ -123,7 +123,8 @@
       "story_source_url": "https://konohanano-brewery.shop/items/668691d988afc105e45c3fed",
       "awards": [],
       "flavor_basis": "黒米とホップ、エルダーフラワーを使う。品目は「その他醸造酒」。日本酒度・酸度は公式非開示。精米歩合90%",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_B: 容量は取扱店4店が500ml。公式ストアは403で読めず"
     },
     "HAZY SAKE": {
       "abv": 14,
@@ -438,7 +439,7 @@
       "abv": 11,
       "volume_ml": 500,
       "price": 2500,
-      "price_note": "公式オンラインストア(STORES)の税込価格。2026/08/31時点で在庫あり",
+      "price_note": "公式オンラインストアの税込価格。取扱店で販売を確認（2026/12/26）",
       "sub_ingredients_detail": "はちみつ（国産・上野エリアで養蜂）",
       "rice_variety": null,
       "rice_polish": null,
@@ -458,15 +459,17 @@
         "燻製ナッツ"
       ],
       "tasting_nose": null,
-      "tasting_palate": "ミードと日本酒の製造技術のフュージョン。荒漉しで、半年ほどの熟成により米とハチミツの甘さが引き立つ",
+      "tasting_palate": "ミードと日本酒の製造技術のフュージョン。荒越しで、半年ほどの熟成により米とハチミツの甘さが引き立つ",
       "tasting_finish": null,
       "tasting_source_name": "木花之醸造所 公式ストア",
       "tasting_source_url": "https://konohanano-brewery.shop/items/69e9f9299391c4d06f295ba1",
-      "story": "ミード（蜂蜜酒）と日本酒の製造技術を融合させたフュージョンSAKE。上野エリアで養蜂されたハチミツをふんだんに使い、荒漉しで仕上げている。公式に品目の記載はない。",
+      "story": "ミード（蜂蜜酒）と日本酒の製造技術を融合させたフュージョンSAKE。上野エリアで養蜂されたハチミツをふんだんに使い、荒越しで仕上げている。瓶のラベルの品目は「その他の醸造酒」。",
       "story_source_url": "https://konohanano-brewery.shop/items/69e9f9299391c4d06f295ba1",
       "awards": [],
       "flavor_basis": "蜂蜜と米の甘さを熟成でまとめる。塩味の強い料理に向く濃い味筋",
-      "tasting_source_type": "公式"
+      "tasting_source_type": "公式",
+      "_check_20261226": "2026-12-26 audit_B: ラベル写真（https://shop.hamadaya-saketen.com/items/170905092）で品目・11度・500ml・原材料を確認。荒漉し→公式の表記「荒越し」",
+      "availability": "LimitedAvailability"
     },
     "passionfruit sake [bartender waka collaboration]": {
       "abv": 7,

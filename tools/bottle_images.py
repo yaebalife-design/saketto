@@ -496,6 +496,8 @@ BOTTLE_IMAGES = {
                "checked": "2026-12-26 作り直し後、私＋別Agentの照合で合格。札の細字をぼかし"},
     "hakutsuru-sakecraft:22": {"file": "hakutsuru-sakecraft-22.webp", "ref": "https://www.hakutsuru.co.jp/corporate/news/detail/news_file/file/20261007N-hakutsuru-sake-craft-no22-wine-grape2.pdf",
                "checked": "2026-12-26 作り直し後、私＋別Agentの照合で合格"},
+    "konohanano:14": {"file": "konohanano-14.webp", "ref": "https://shop.hamadaya-saketen.com/items/170905092",
+               "checked": "2026-12-26 見本と照合（私＋別Agent）"},
 }
 
 

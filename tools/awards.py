@@ -31,7 +31,7 @@ AWARDS = {
         {"type": "award", "year": 2026, "title": "東北 クラフトサケ Award 2026 受賞（初開催・来場者の試飲投票で6蔵の頂点）",
          "brand": "zairai [海 sea]",
          "source": "https://prtimes.jp/main/html/rd/p/000000008.000186926.html"},
-        {"type": "award", "year": 2025, "title": "日本パッケージデザイン大賞 銀賞（酒類カテゴリ）",
+        {"type": "award", "year": 2025, "title": "日本パッケージデザイン大賞 銀賞（アルコール飲料部門）",
          "brand": "水を編む シリーズ",
          "source": "https://designcolon.com/haccoba-packageaward2025/"},
         {"type": "award", "year": 2025, "title": "東北アントレプレナー大賞（第32回東北ニュービジネス大賞）",
@@ -72,7 +72,7 @@ AWARDS = {
     ],
     "dejima-hosendo": [
         {"type": "award", "year": 2025, "title": "Tokyo酒チャレンジ 金賞",
-         "brand": "芳扇 吟雲（九州初作付・初収穫の美山錦100%どぶろく）",
+         "brand": "芳扇 吟雲（九州初作付の美山錦を使ったどぶろく）",
          "source": "https://www.atpress.ne.jp/news/433545"},
     ],
     "nondo": [
@@ -109,6 +109,9 @@ AWARDS = {
         {"type": "award", "year": 2026, "event": "ICC KYOTO 2026", "title": "ICC SAKE AWARD 準決勝進出",
          "brand": "サケベイビー オリジナル生",
          "source": "https://industry-co-creation.com/news/127652"},
+        {"type": "award", "year": 2026, "title": "第4回 美酒コンクール2026 ロウ・アルコール部門 金賞",
+         "brand": "CITRÈNE JAPAN 柚子×山椒",
+         "source": "https://prtimes.jp/main/html/rd/p/000000014.000135255.html"},
     ],
     "tokyo-station": [
         {"type": "media", "year": 2020, "title": "日経新聞「東京駅の店内で日本酒製造へ 国税庁、小売りに初認可」大型報道",
