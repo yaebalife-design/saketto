@@ -484,6 +484,18 @@ BOTTLE_IMAGES = {
                "checked": "2026-12-26 見本と照合（私＋別Agent）・小さい字はぼかし"},
     "hakutsuru-sakecraft:24": {"file": "hakutsuru-sakecraft-24.webp", "ref": "https://www.hakutsuru.co.jp/corporate/news/detail/news_file/file/20261204O-hakutsuru-sake-craft-no24-hop3-nectaron-limited.pdf",
                "checked": "2026-12-26 見本と照合（私＋別Agent）・小さい字はぼかし"},
+    "tsuchiura:6": {"file": "tsuchiura-6.webp", "ref": "https://www.sake-ibaraki.com/2026/06/11/",
+               "checked": "2026-12-26 作り直し後、私＋別Agentの照合で合格"},
+    "tsuchiura:7": {"file": "tsuchiura-7.webp", "ref": "https://www.sake-ibaraki.com/2026/06/11/",
+               "checked": "2026-12-26 作り直し後、私＋別Agentの照合で合格"},
+    "hakutsuru-sakecraft:10": {"file": "hakutsuru-sakecraft-10.webp", "ref": "https://www.hakutsuru.co.jp/news/news_file/file/20250619HAKUTSURU%20SAKE%20CRAFT%20No.9%E7%99%BA%E5%A3%B2.pdf",
+               "checked": "2026-12-26 作り直し後、私＋別Agentの照合で合格。札の細字をぼかし"},
+    "hakutsuru-sakecraft:20": {"file": "hakutsuru-sakecraft-20.webp", "ref": "https://www.hakutsuru.co.jp/corporate/news/detail/news_file/file/20260723O-HAKUTSURU-SAKE-CRAFT-No.20.pdf",
+               "checked": "2026-12-26 作り直し後、私＋別Agentの照合で合格。札の細字をぼかし"},
+    "hakutsuru-sakecraft:21": {"file": "hakutsuru-sakecraft-21.webp", "ref": "https://www.hakutsuru.co.jp/corporate/news/detail/news_file/file/20260910O-HAKUTSURU-SAKE-CRAFT-No.21.pdf",
+               "checked": "2026-12-26 作り直し後、私＋別Agentの照合で合格。札の細字をぼかし"},
+    "hakutsuru-sakecraft:22": {"file": "hakutsuru-sakecraft-22.webp", "ref": "https://www.hakutsuru.co.jp/corporate/news/detail/news_file/file/20261007N-hakutsuru-sake-craft-no22-wine-grape2.pdf",
+               "checked": "2026-12-26 作り直し後、私＋別Agentの照合で合格"},
 }
 
 
