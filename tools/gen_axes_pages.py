@@ -344,6 +344,8 @@ def categorize_ingredient(ing):
         return None
     if "醸造アルコール" in s:  # 酒税法上の原料で、香りや味を足す副原料ではない
         return None
+    if s.endswith("の葉"):   # コブミカンの葉・イチジクの葉は、果実ではなく香りのハーブ
+        return "tea-herb"
     if "ホップ" in s or "唐花草" in s:   # 唐花草（カラハナソウ）は日本に自生するホップの仲間。ジャンル「ホップサケ」とも揃える
         return "hop"
     if (any(k in s for k in ["リンゴ", "りんご", "ブドウ", "ぶどう", "洋梨", "洋ナシ",
@@ -355,7 +357,7 @@ def categorize_ingredient(ing):
                              "マスカット", "スイカ", "すいか", "西瓜",
                              "チェリー", "ライム", "ネクタリン", "キウイ", "いちじく",
                              "ラズベリー", "カシス", "クランベリー", "アサイー", "バナナ",
-                             "パッションフルーツ", "みかん", "モモ", "ライチ"])
+                             "パッションフルーツ", "みかん", "モモ", "ライチ", "ビターオレンジ", "晩柑"])
             and "レモングラス" not in s and "レモネード" not in s):  # レモングラス/レモネードは茶ハーブ
         return "fruit"
     if "茶" in s and "焼酎" not in s:
@@ -368,7 +370,8 @@ def categorize_ingredient(ing):
                             "ジンジャー", "唐辛子", "馬告", "カルダモン", "ペッパー",
                             "青文字", "榧", "花蓬", "アオノクマタケラン",
                             "在来", "バジル", "ミント", "レモングラス",
-                            "レモネード", "花酛", "ローズマリー"]):
+                            "レモネード", "花酛", "ローズマリー", "白檀", "パチョリ", "ベチバー",
+                            "キャラウェイ", "トンカ豆", "青森ヒバ"]):
         return "tea-herb"
     if "酢" in s:            # 米酢は「米」を含むが、米・麹の仲間ではない
         return "special"
@@ -795,7 +798,7 @@ def gen_regions():
     populated = [r for r in REGIONS if by_region[r]]
     empty = [r for r in REGIONS if not by_region[r]]
 
-    html = page_head("クラフトサケを地域から探す", f"全国のクラフトサケ醸造所{len(BREWERIES)}蔵を東北・関東・中部・関西・九州・沖縄の地域別に横断検索。震災復興の東北、駅ナカの都市型、南国素材の九州・沖縄まで、土地の物語から次の一本へ。", "/region/")
+    html = page_head("クラフトサケを地域から探す", f"全国のクラフトサケ醸造所{len(BREWERIES)}蔵を東北・関東・中部・関西・四国・九州・沖縄の地域別に横断検索。震災復興の東北、駅ナカの都市型、南国素材の九州・沖縄まで、土地の物語から次の一本へ。", "/region/")
     html += masthead("AXIS 03 — REGION", f"{len(populated)} regions populated")
     html += crumbs("地域から探す")
     html += hero(
@@ -849,8 +852,8 @@ def gen_regions():
       <span class="section-meta__rule"></span>
     </div>
     <div class="empty-region">
-      <em>— 拡張予定</em><br>
-      {' / '.join(empty)} は現時点で新興クラフトサケ醸造所の確認が取れていません。Phase 2 で発掘予定。
+      <em>— まだ載せていない地域</em><br>
+      {' / '.join(empty)}は、載せる条件を確かめられた醸造所がまだありません。見つかりしだい加えます。
     </div>
   </section>"""
 

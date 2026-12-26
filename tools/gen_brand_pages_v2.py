@@ -114,7 +114,7 @@ def structural_signals(detail, brand):
         why.append("燗を勧める設計")
     # 果実の副原料は甘さと華やかさに寄る
     subs = " ".join(str(x) for x in (brand.get("sub_ingredients") or []))
-    if categorize_ingredient(subs) == "fruit" or _has(subs, "ピューレ", "果汁"):
+    if any(categorize_ingredient(str(x)) == "fruit" for x in (brand.get("sub_ingredients") or [])) or _has(subs, "ピューレ", "果汁"):
         dsweet -= 0.08
         why.append("果実を副原料に使う")
     # 搾るか搾らないかは、**その銘柄自身**の情報だけで判断する。
@@ -137,7 +137,9 @@ def structural_signals(detail, brand):
             not _pressed_said and not _lees and _has(_own2, "どぶろく", "ドブロク", "濁酒", "にごり", "ニゴリ")):
         dclar += 0.22
         dbody += 0.08
-        why.append("搾らない造り（どぶろく・濁酒）")
+        # 「にごり酒」としか書いていない酒は、搾っていないとは言い切れない（久万高原 露峰。2026-12-26）
+        why.append("搾らない造り（どぶろく・濁酒）" if _has(_own2, "どぶろく", "ドブロク", "濁酒", "搾らない", "搾らず")
+                   else "濁りのある酒（にごり酒）")
     elif _has(own, "澄み酒", "澄酒"):
         # 「おりがらみ版は別SKU…この酒は澄み酒」のように、別の版の話が混ざることがある（平六 刹那）
         dclar -= 0.18
@@ -218,6 +220,11 @@ PURCHASE_WHERE = {
     "mingura": "大船渡の醸造所の店頭、魚の駅、公式オンラインショップで販売しています。",
     "tokyo-station": "東京駅の改札内、グランスタ東京の「はせがわ酒店」に併設した醸造所の店頭で販売しています。",
     "heiwa-kabutocho": "瓶の商品は、兜町醸造所の店頭、取扱いのある酒販店、和歌山県海南市のふるさと納税で扱いがあります。",
+    "tanjo": "公式オンラインショップと、久留米の醸造所の店頭で販売しています。取り扱い店は、公式サイトの一覧で確かめられます。",
+    "kumakogen": "公式オンラインショップで販売しています。「露峰 どぶろく」と「露峰 にごり酒」は、久万高原町のふるさと納税の返礼品にもなっています。",
+    "nikkoniko-taiyo": "蔵の公式サイトの通販で販売しています。",
+    "kofune": "運営会社・六二酒店の公式オンラインショップで販売しています。",
+    "hermitage-valley": "公式オンラインショップで販売しています。「どぶろく庵仁」は、上勝町のふるさと納税の返礼品にもなっています。",
     "hajimari": "公式オンラインショップのほか、紫波町・盛岡・仙台・東京の取扱店で販売しています（蔵の取扱店一覧）。",
     "linne": "LINNÉは自社の醸造所を持たず、ほかの蔵で醸造しています（2027年春に京都・清水五条坂に自社醸造所を開く予定と公式が発表）。購入は公式の案内や取扱店でご確認ください。",
     "hakutsuru-sakecraft": "できた酒は基本的に白鶴酒造資料館で販売しています（THE PREMIUM 2026 は公式オンラインショップでも販売）。各回本数限定です。",
@@ -268,6 +275,8 @@ _CONFIRMED_OTHER = {
     "nondo": (1, 2, 4, 9), "fermenteria": (3, 4, 5, 6, 7, 8), "cultiva": (0, 1, 2, 3, 4, 5, 6),
     "iyasaka": (1, 2, 3, 4, 5, 6), "nomu": (0, 2), "hakutsuru-sakecraft": (3, 5, 7, 10, 12, 14, 17, 19, 22, 24),
     "mingura": tuple(range(9)), "ubu": (0, 1, 2, 3), "hajimari": tuple(range(9)),
+    # 2026-12-26 追加の5蔵。いずれも公式の商品ページに「その他の醸造酒」とある
+    "tanjo": (0, 1, 2), "kumakogen": (0, 1, 2), "nikkoniko-taiyo": (0, 1, 2, 3), "kofune": tuple(range(9)), "hermitage-valley": (0, 1, 2, 3),
 }
 # 公式の表示が「濁酒」のもの（米・米麹・水だけで、こさない「その他の醸造酒」に認められた表示）
 _CONFIRMED_DAKUSHU = {"nondo": (5, 6, 7, 8), "nomu": (3,)}
@@ -509,7 +518,7 @@ def derive_flavor(detail, brand):
 
     # ── タグ（香り・味の印象。テキストに実在する語のみ）──
     VOCAB = ["シトラス", "グレープフルーツ", "柑橘", "マスカット", "白ぶどう", "白葡萄", "ライチ", "洋梨", "りんご", "リンゴ",
-             "メロン", "白桃", "パイナップル", "いちご", "イチゴ", "八朔", "ゆず", "柚子", "レモン", "オレンジ",
+             "メロン", "白桃", "パイナップル", "いちご", "イチゴ", "八朔", "ゆず", "柚子", "レモングラス", "レモン", "オレンジ",
              "蜂蜜", "ハチミツ", "ヨーグルト", "乳酸", "ミント", "ハーブ", "トロピカル", "バニラ", "シェリー",
              "緑茶", "ジャスミン", "ホップ", "クリーミー", "ミルキー", "香ばし", "ドライ", "甘酸っぱ"]
     # タグは**この酒自身の味の記述**から拾う。story と note には「No.6はイチゴ」のように
@@ -526,7 +535,9 @@ def derive_flavor(detail, brand):
     _SAME = {"りんご": "リンゴ", "ハチミツ": "蜂蜜", "いちご": "イチゴ", "ゆず": "柚子", "白葡萄": "白ぶどう"}
     seen = []
     for w in VOCAB:
-        if w in _tag_text and _SAME.get(w, w) not in seen:
+        # 「レモングラス」はハーブ。果物の「レモン」としては拾わない
+        _hay = _tag_text.replace("レモングラス", "") if w == "レモン" else _tag_text
+        if w in _hay and _SAME.get(w, w) not in seen:
             seen.append(_SAME.get(w, w))
         if len(seen) >= 6:
             break

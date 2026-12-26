@@ -259,18 +259,70 @@ VISIT = {
         "caution": "自前の酒蔵はまだ無く、近くの酒蔵を借りて醸している（公式「鮭酒造とは」）。訪ねられる施設は今のところ無いが、イベントに出店して試飲販売をしている（最新情報は公式Instagram）。",
         "sources": ["https://salmonbre.official.ec/about", "https://salmonbre.official.ec/p/00005", "https://salmonbre.official.ec/p/00004"],
     },
+    "tanjo": {
+        "checked": "2026-12-26",
+        "drink": None,
+        "buy": "営業時間内は、店頭でお酒を買える（公式）。",
+        "tour": None,
+        "address": "福岡県久留米市中央町38-12",
+        "access": "JR久留米駅から徒歩約15分、西鉄久留米駅から徒歩約20分",
+        "caution": "営業時間と角打ちの時間は「現在調整中」（公式・2026年12月26日）。不定休で、駐車場は無い。出かける前に公式サイトで確かめたい。",
+        "sources": ["https://www.tanjo.jp/p/00001", "https://www.tanjo.jp/p/00004"],
+    },
+    "kumakogen": {
+        "checked": "2026-12-26",
+        "drink": None,
+        "buy": None,
+        "tour": None,
+        "address": "愛媛県上浮穴郡久万高原町露峰甲2563",
+        "access": None,
+        "caution": "公式ショップの営業時間は10:00〜18:00（不定休）。見学や店頭販売の案内は、公式には見当たらないので、買うなら公式オンラインショップが確実。",
+        "sources": ["https://www.sakefrontier.jp/", "https://sakefrontier.base.shop/law"],
+    },
+    "nikkoniko-taiyo": {
+        "checked": "2026-12-26",
+        "drink": None,
+        "buy": None,
+        "tour": None,
+        "address": "大阪府岸和田市下松町2丁目16-24",
+        "access": "JR阪和線 下松駅の西側出口から徒歩8分。駐車場2台",
+        "caution": "営業は平日で、土日祝は休み（公式）。見学や店頭販売の案内は、公式には見当たらない。",
+        "sources": ["https://nnts.jp/pages/corp", "https://nnts.jp/pages/profile"],
+    },
+    "kofune": {
+        "checked": "2026-12-26",
+        "drink": "醸造所に併設した立ち呑みのパブで、タップから注ぐできたてのSAKEを飲める。ガラス越しに麹造りや仕込みの様子が見える。",
+        "buy": None,
+        "tour_kind": "glass",
+        "tour": "見学ツアーの案内はないが、パブからガラス越しに酒造りが見える。",
+        "address": "大阪府大阪市北区大淀中1-7-19",
+        "access": None,
+        "caution": "営業時間・定休日・イベントは公式Instagramで案内している（開業時の公式リリース）。",
+        "sources": ["https://prtimes.jp/main/html/rd/p/000000001.000169351.html", "https://saketen.62the.one/collections/kofune"],
+    },
+    "hermitage-valley": {
+        "checked": "2026-12-26",
+        "drink": "併設の「Bar IRORI」（金曜・土曜に営業）で、一般には売っていない生どぶろくを飲める。",
+        "buy": None,
+        "tour": "酒蔵見学ができる（要予約）。",
+        "address": "徳島県勝浦郡上勝町大字福原字庵ノ谷27",
+        "access": None,
+        "caution": "見学は予約制。Bar の営業日は変わることがあるので、公式で確かめてから出かけたい。",
+        "sources": ["https://kaitakudan.base.shop/about", "https://kaitakudan.base.shop/law"],
+    },
 }
 
 # 来訪の案内が公式に見つからなかった蔵（2026-10-28 の調査。記事で名前だけ挙げる）
-NO_INFO = ["nondo", "sakenova", "nomu", "cultiva", "hajimari"]
+NO_INFO = ["nondo", "sakenova", "nomu", "cultiva", "hajimari", "kumakogen", "nikkoniko-taiyo"]
 
 # 記事での地域のまとまり（並び順もこの順）
 REGIONS_VISIT = [
     ("tokyo", "東京", "TOKYO", ["konohanano", "heiwa-kabutocho", "tokyo-station", "ubu"]),
-    ("kansai", "関西", "KANSAI", ["heiwa-namba", "adachi-noujo", "hakutsuru-sakecraft", "happy-taro"]),
+    ("kansai", "関西", "KANSAI", ["heiwa-namba", "adachi-noujo", "hakutsuru-sakecraft", "happy-taro", "kofune"]),
     ("tohoku", "東北", "TOHOKU", ["haccoba", "pukupuku", "heiroku", "mingura", "fermenteria", "ine-to-agave"]),
     ("kanto", "関東・新潟", "KANTO / NIIGATA", ["tsuchiura", "yamane", "lagoon", "iyasaka"]),
-    ("kyushu", "九州", "KYUSHU", ["librom", "dejima-hosendo", "amanosato"]),
+    ("kyushu", "九州", "KYUSHU", ["librom", "dejima-hosendo", "amanosato", "tanjo"]),
+    ("shikoku", "四国", "SHIKOKU", ["hermitage-valley"]),
 ]
 
 

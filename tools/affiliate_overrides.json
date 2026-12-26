@@ -5924,5 +5924,511 @@
       "yahoo": "2026-12-10 蔵名・銘柄名で検索して出品なし（ふるさと納税・別商品のみ）",
       "amazon": "2026-12-10 蔵名・銘柄名で検索して出品なし"
     }
+  },
+  "tanjo:0": {
+    "name": "幕開 香草（檸檬草）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "tanjo:1": {
+    "name": "Muscle Sake ホワイト",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "tanjo:2": {
+    "name": "Muscle Sake プレーン",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kumakogen:0": {
+    "name": "露峰 にごり酒",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kumakogen:1": {
+    "name": "露峰 どぶろく",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kumakogen:2": {
+    "name": "露峰 辛口",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "nikkoniko-taiyo:0": {
+    "name": "希米 さらり",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "nikkoniko-taiyo:1": {
+    "name": "希米 とろり",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "nikkoniko-taiyo:2": {
+    "name": "希米 ふわり ブルーベリー",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "nikkoniko-taiyo:3": {
+    "name": "希米 ふわり 桃",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kofune:0": {
+    "name": "Kokuto Lemon",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kofune:1": {
+    "name": "Lemon Passion",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kofune:2": {
+    "name": "Pietà I : Armonia Bianca",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kofune:3": {
+    "name": "SceNt ~慈悲~",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kofune:4": {
+    "name": "SceNt ~慈愛~",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kofune:5": {
+    "name": "SceNt ~無垢~",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kofune:6": {
+    "name": "SceNt ~はじらい~",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kofune:7": {
+    "name": "NEW ENERGY SAKE",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "kofune:8": {
+    "name": "Team UEDA feat. \"ue.\"",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "hermitage-valley:0": {
+    "name": "どぶろく庵仁",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "hermitage-valley:1": {
+    "name": "茶ぶろく 2026",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "hermitage-valley:2": {
+    "name": "どぶろく庵仁 山椒",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "hermitage-valley:3": {
+    "name": "どぶろく庵仁14 原酒",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
   }
 }

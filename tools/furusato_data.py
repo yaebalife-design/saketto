@@ -264,6 +264,33 @@ FURUSATO = {
         "note": "返礼品は大阪市ではなく、親会社である平和酒造の地元・和歌山県海南市から出ている。兜町醸造所と同じ商品で、どちらの醸造所で仕込んだかは商品ページに記載がない。さとふるの返礼品ページには「製造地：和歌山県海南市」とある（2026-10-11 確認）",
     },
 
+    # 2026-12-26 追加。楽天と au PAY の返礼品ページを開いて確認（ほかのポータルは未確認）
+    "kumakogen": {
+        "city": "愛媛県久万高原町",
+        "items": [
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f383864-kumakogen/226647-50003488/",
+             "yen": 11000, "brand": "露峰どぶろく 720ml×1本", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2911778",
+             "yen": 11000, "brand": "露峰どぶろく 720ml×1本", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2911766",
+             "yen": 12000, "brand": "露峰（つゆみね）にごり酒 720ml×1本", "accepting": True},
+        ],
+        "note": "返礼品ページの製造者は久万高原醸造所。原料米は久万高原町産の酒米「しずく媛」。にごり酒の度数は、返礼品ページでは10度、公式ショップでは11度と書かれている",
+    },
+
+    "hermitage-valley": {
+        "city": "徳島県上勝町",
+        "items": [
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f363022-kamikatsu/10000152/",
+             "yen": 13000, "brand": "どぶろく庵仁 700ml×1本", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2871262",
+             "yen": 13000, "brand": "どぶろく庵仁 700ml×1本", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2871387",
+             "yen": 20000, "brand": "どぶろく庵仁 700ml×2本", "accepting": True},
+        ],
+        "note": "返礼品ページの提供元は株式会社上勝開拓団。原料米は上勝町産米100%",
+    },
+
     "mingura": {
         "city": "岩手県大船渡市",
         "items": [
@@ -366,7 +393,7 @@ def portals_of(slug, accepting_only=True):
 
 # 寄附額と在庫を各ポータルのページで確かめた日。全件を見直したときだけ書き換える
 # （さとふる・ANA は自動で開けないため、さとふるの額は None＝ページでは「額はリンク先で確認」）
-CHECKED_LABEL = "2026年12月23日"
+CHECKED_LABEL = "2026年12月23日〜26日"
 
 
 def shown_portals(slug):

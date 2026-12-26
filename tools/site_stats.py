@@ -79,7 +79,7 @@ def compute():
     for p, n in multi:
         by_count[n].append(p)
     multi_text = "、".join(
-        f"{'・'.join(ps)}が各{n}蔵" for n, ps in sorted(by_count.items(), reverse=True))
+        f"{'・'.join(ps)}が{'各' if len(ps) > 1 else ''}{n}蔵" for n, ps in sorted(by_count.items(), reverse=True))
 
     return {
         "brands": total,

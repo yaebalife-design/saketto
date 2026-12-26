@@ -25,7 +25,7 @@ from furusato_block import (
     CSS as FURUSATO_BLOCK_CSS,
 )
 from tasting import TASTING
-from brewery_about import about_of, founder_of
+from brewery_about import about_of, founder_of, ABOUT_SOURCES
 from brewery_faq import FAQ as BREWERY_FAQ, CHECKED as FAQ_CHECKED, SUBS_NOTE
 from seo_meta import BREWERY_SEO
 from gen_axes_pages import categorize_ingredient, region_anchor
@@ -783,7 +783,7 @@ def render(brewery, index, prev_brewery, next_brewery):
     # 受賞・メディア
     brewery_awards = AWARDS.get(brewery["slug"], [])
     awards_cards = []
-    extra_sources = []
+    extra_sources = list(ABOUT_SOURCES.get(brewery["slug"], []))
     for it in brewery_awards:
         typ = it["type"]
         if typ == "media":
@@ -978,7 +978,9 @@ def render(brewery, index, prev_brewery, next_brewery):
 
     _visit_label = (f"。「訪ねる」は{int(_vc[0])}年{int(_vc[1])}月" if visit_section_num else "")
     # 2026-12-10・12-23 に銘柄を追加・再確認した蔵は確認時期の幅を出す（追加分は12月、既存分は8月）
-    _brand_chk = "2026年8月〜12月" if any("_check_20261210" in d or "_check_20261223" in d for d in _DETAILS.get(slug, [])) else "2026年8月"
+    # 2026-12-26 に新しく加えた蔵は、全銘柄を12月に確認している
+    _dl = list(_DETAILS.get(slug, []))
+    _brand_chk = "2026年12月" if _dl and all("_check_20261226" in d for d in _dl) else "2026年8月〜12月" if any("_check_20261210" in d or "_check_20261223" in d or "_check_20261226" in d for d in _DETAILS.get(slug, [])) else "2026年8月"
     _faq_label = (f"。よくある質問と蔵の紹介は{int(_fc[0])}年{int(_fc[1])}月に確認" if faq_section_num else "")
     sources_section = f"""
   <section class="section">
