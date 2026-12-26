@@ -6430,5 +6430,181 @@
       "yahoo": "2026-12-26 蔵名・銘柄名で検索して、通常販売の出品なし",
       "amazon": "未調査のためボタンを出さない"
     }
+  },
+  "sakata-hakko:0": {
+    "name": "黒どぶ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "酒田醗酵 黒どぶ"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "酒田醗酵 黒どぶ",
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 「酒田醗酵 黒どぶ」で検索し、同じ商品の出品と在庫を確認",
+      "yahoo": "2026-12-26 「酒田醗酵 黒どぶ」で検索し、同じ商品の出品と在庫を確認",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "sakata-hakko:1": {
+    "name": "白どぶ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "酒田醗酵 白どぶ"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "酒田醗酵 白どぶ",
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 「酒田醗酵 白どぶ」で検索し、同じ商品の出品と在庫を確認",
+      "yahoo": "2026-12-26 「酒田醗酵 白どぶ」で検索し、同じ商品の出品と在庫を確認",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "sakata-hakko:2": {
+    "name": "ピンどぶ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "酒田醗酵 ピンどぶ"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "酒田醗酵 ピンどぶ",
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 「酒田醗酵 ピンどぶ」で検索し、同じ商品の出品と在庫を確認",
+      "yahoo": "2026-12-26 「酒田醗酵 ピンどぶ」で検索し、同じ商品の出品と在庫を確認",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "sakata-hakko:3": {
+    "name": "香り 吟どぶ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "酒田醗酵 香り 吟どぶ"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 「酒田醗酵 香り 吟どぶ」で検索し、同じ商品の出品と在庫を確認",
+      "yahoo": "2026-12-26 検索して出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "sakata-hakko:4": {
+    "name": "発泡 吟どぶ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "酒田醗酵 発泡 吟どぶ"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "酒田醗酵 発泡 吟どぶ",
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 「酒田醗酵 発泡 吟どぶ」で検索し、同じ商品の出品と在庫を確認",
+      "yahoo": "2026-12-26 「酒田醗酵 発泡 吟どぶ」で検索し、同じ商品の出品と在庫を確認",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "sakata-hakko:5": {
+    "name": "山田錦 大吟どぶ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "酒田醗酵 大吟醸どぶろく 山田錦"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "酒田醗酵 大吟醸どぶろく 山田錦",
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 「酒田醗酵 大吟醸どぶろく 山田錦」で検索し、同じ商品の出品と在庫を確認",
+      "yahoo": "2026-12-26 「酒田醗酵 大吟醸どぶろく 山田錦」で検索し、同じ商品の出品と在庫を確認",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "sakata-hakko:6": {
+    "name": "雪女神 大吟どぶ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "酒田醗酵 雪女神"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "酒田醗酵 雪女神",
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 「酒田醗酵 雪女神」で検索し、同じ商品の出品と在庫を確認",
+      "yahoo": "2026-12-26 「酒田醗酵 雪女神」で検索し、同じ商品の出品と在庫を確認",
+      "amazon": "未調査のためボタンを出さない"
+    }
+  },
+  "sakata-hakko:7": {
+    "name": "黒どぶ「生」",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261226": {
+      "rakuten": "2026-12-26 予約生産のため通常販売の出品なし",
+      "yahoo": "2026-12-26 検索して出品なし",
+      "amazon": "未調査のためボタンを出さない"
+    }
   }
 }

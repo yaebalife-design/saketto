@@ -310,10 +310,20 @@ VISIT = {
         "caution": "見学は予約制。Bar の営業日は変わることがあるので、公式で確かめてから出かけたい。",
         "sources": ["https://kaitakudan.base.shop/about", "https://kaitakudan.base.shop/law"],
     },
+    "sakata-hakko": {
+        "checked": "2026-12-26",
+        "drink": None,
+        "buy": None,
+        "tour": None,
+        "address": "山形県飽海郡遊佐町藤崎茂り松2-1174（遊佐醸造所）",
+        "access": None,
+        "caution": "公式は、全国の取扱店での購入を案内している。見学や直売の案内は見当たらない。",
+        "sources": ["https://sakatahakko.com/dealers", "https://sakatahakko.com/company"],
+    },
 }
 
 # 来訪の案内が公式に見つからなかった蔵（2026-10-28 の調査。記事で名前だけ挙げる）
-NO_INFO = ["nondo", "sakenova", "nomu", "cultiva", "hajimari", "kumakogen", "nikkoniko-taiyo"]
+NO_INFO = ["nondo", "sakenova", "nomu", "cultiva", "hajimari", "kumakogen", "nikkoniko-taiyo", "sakata-hakko"]
 
 # 記事での地域のまとまり（並び順もこの順）
 REGIONS_VISIT = [

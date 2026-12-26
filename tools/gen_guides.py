@@ -2543,7 +2543,7 @@ def build_doko_de_kaeru():
       <div class="prose">
         <h2 class="sub-h">{S['brands']}銘柄を、<span class="accent">全部検索</span>してみた。</h2>
         <p>「クラフトサケは手に入りにくい」とよく言われる。では実際どれくらいなのか。saketto では収録している<strong>{S['brands']}銘柄すべてを通販モールで実際に検索し、購入できる出品があるかを一件ずつ確認</strong>している。見るのは楽天市場・Yahoo!ショッピング・Amazonの3つ{_amazon_todo_note()}。銘柄名だけでなく蔵名でも検索し、その蔵の出品を一覧して突き合わせる方法をとっている。</p>
-        <p>結果は、<strong>購入リンクを出せたのが{B['buyable']}銘柄</strong>。全体の約{B['buyable'] * 10 // S['brands']}割である。残る{B['not_buyable']}銘柄については、確認した時点で取扱いが見つからなかった。<strong>収録の半分以上は、通販モールでは買えない</strong>——これがこのジャンルの現実だ。</p>
+        <p>結果は、<strong>購入リンクを出せたのが{B['buyable']}銘柄</strong>。全体の約{round(B['buyable'] * 10 / S['brands'])}割である。残る{B['not_buyable']}銘柄については、確認した時点で取扱いが見つからなかった。<strong>収録の半分以上は、通販モールでは買えない</strong>——これがこのジャンルの現実だ。</p>
         <p>蔵の単位で見ると、さらにはっきりする。<strong>{S['breweries']}蔵のうち{B['breweries_without_shop']}蔵は、通販モールでの取扱いを一件も確認できなかった</strong>。自社ECと店頭だけで売る方針の蔵、要冷蔵の生酒しか造っていない蔵、そもそも醸造所併設の店でしか出さない蔵。<strong>買えないのではなく、売り方がそういう設計になっている</strong>のだ。</p>
         <p>だからこそ、この記事で挙げた入口を使い分ける意味がある。<strong>モールで見つからないことは、その酒が手に入らないことを意味しない</strong>。公式ショップへ回り、ふるさと納税を調べ、取扱店を探す。経路を変えれば道は開ける。</p>
         <div class="callout">
@@ -2992,7 +2992,7 @@ def build_new_breweries():
 {section_meta("04", "TIMELINE / 開業年で読む")}
       <div class="prose">
         <h2 class="sub-h">2020年からの、<span class="accent">5年間</span>。</h2>
-        <p>ここからは、生まれた順に並べ直してみる。世代の輪郭がはっきりする。滋賀の<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>（2017年）や埼玉の<a href="../brewery/yamane.html">やまね酒造</a>（2019年）のような先行例はあるものの、収録蔵の多くは2020年以降に集まっている。なかでも<strong>2020〜2021年</strong>には、いまジャンルを牽引する蔵が集中して生まれた。福島・小高の<a href="../brewery/haccoba.html">haccoba</a>、秋田・男鹿の<a href="../brewery/ine-to-agave.html">稲とアガベ</a>、新潟・福島潟の<a href="../brewery/lagoon.html">LAGOON BREWERY</a>、福岡の<a href="../brewery/librom.html">LIBROM</a>、東京・浅草の<a href="../brewery/konohanano.html">木花之醸造所</a>——第一世代というべき蔵たちだ。</p>
+        <p>ここからは、生まれた順に並べ直してみる。世代の輪郭がはっきりする。山形のどぶろく専門の蔵元<a href="../brewery/sakata-hakko.html">酒田醗酵</a>（2007年）、滋賀の<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>（2017年）や埼玉の<a href="../brewery/yamane.html">やまね酒造</a>（2019年）のような先行例はあるものの、収録蔵の多くは2020年以降に集まっている。なかでも<strong>2020〜2021年</strong>には、いまジャンルを牽引する蔵が集中して生まれた。福島・小高の<a href="../brewery/haccoba.html">haccoba</a>、秋田・男鹿の<a href="../brewery/ine-to-agave.html">稲とアガベ</a>、新潟・福島潟の<a href="../brewery/lagoon.html">LAGOON BREWERY</a>、福岡の<a href="../brewery/librom.html">LIBROM</a>、東京・浅草の<a href="../brewery/konohanano.html">木花之醸造所</a>——第一世代というべき蔵たちだ。</p>
         <p><strong>2022〜2023年</strong>は、その背中を追う世代。<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>、岩手・遠野の<a href="../brewery/nondo.html">nondo</a>、岩手・紫波の<a href="../brewery/heiroku.html">平六醸造</a>、長崎・出島の<a href="../brewery/dejima-hosendo.html">でじま芳扇堂</a>。そして<strong>2024年以降</strong>になると、大手の参入（神戸の<a href="../brewery/hakutsuru-sakecraft.html">HAKUTSURU SAKE CRAFT</a>）や、駅・商店街・離島といった新しい立地が一気に増える。</p>
         <p>この5年で、<strong>クラフトサケは「一部の先進的な蔵の試み」から「毎年新しい蔵が生まれる領域」へ変わった</strong>。saketto が横断検索のデータベースをつくっているのも、追いかけきれない速さで銘柄が増えているからにほかならない。</p>
         <div class="pill-links">
@@ -3033,7 +3033,7 @@ def build_new_breweries():
         <p>多くの造り手は、まず<strong>どこかで酒造りを学ぶ</strong>。既存の酒蔵で働く人もいれば、醸造を学べる学校に通う人、先行するクラフトサケの蔵で修業する人もいる。実際、先発の蔵で経験を積んだ人が独立して次の蔵を立ち上げる——という連鎖が、この数年で起きている。<strong>ジャンルそのものが人を育てはじめている</strong>ということだ。</p>
         <p>次が<strong>免許と場所</strong>。「その他の醸造酒」の免許を取り、設備を置ける物件を探す。ここで自治体が関わる例もある。福岡県福智町のように<strong>醸造者を公募した町</strong>があり、ふるさと納税の返礼品として販路が用意される例もある。<strong>酒蔵の誘致を地域おこしに結びつける動きが出てきている</strong>。</p>
         <p>設備が整うまでのあいだ、<strong>既存の蔵に委託して醸す</strong>造り手もいる。京都の<a href="../brewery/linne.html">LINNÉ</a>は複数の蔵に委託して銘柄を世に出し、新潟の<a href="../brewery/iyasaka.html">弥栄醸造</a>も阿部酒造への委託から始まった。大阪の<a href="../brewery/adachi-noujo.html">足立農醸</a>の「KOYOI」も委託醸造だ。<strong>回り道に見えて、資金と経験の両方を確保できる現実的な進め方</strong>である。</p>
-        <p>そして一本目が出る。多くの場合、それは<strong>蔵の店頭と公式オンラインショップだけ</strong>で売られる。ここから評判が広がり、取扱う酒販店が増え、やがて通販モールにも並ぶようになる。<strong>saketto に載っている蔵は、みなこの道を通ってきた</strong>。</p>
+        <p>そして一本目が出る。多くの場合、それは<strong>蔵の店頭と公式オンラインショップだけ</strong>で売られる。ここから評判が広がり、取扱う酒販店が増え、やがて通販モールにも並ぶようになる。<strong>saketto に載っている蔵にも、この道を通ってきたところが多い</strong>。</p>
         <p>この道のりを知っていると、<strong>新しい蔵の酒が「どこにも売っていない」理由</strong>も腑に落ちる。まだ流通に乗る段階まで来ていないだけで、隠しているわけでも品薄商法でもない。公式サイトを直接訪ねれば、たいてい買える。<strong>できたばかりの蔵ほど、造り手との距離が近い</strong>——それは新しさの不便ではなく、この時期にしか味わえない特権かもしれない。</p>
         <p>そしてこの近さは、長くは続かない。蔵が育ち、流通が広がれば、造り手は忙しくなる。いま公式サイトのメッセージに直接返信をくれる造り手も、数年後には同じようにはいかないだろう。<strong>ジャンルが立ち上がっていく途中に居合わせている</strong>——飲み手にとって、それ自体がひとつの体験だと言っていい。</p>
         <p>もっとも、すべての蔵が続くとは限らない。小さな醸造所の経営は楽ではなく、設備投資も人手も重くのしかかる。<strong>いま飲める一本が、来年も同じように買えるとは限らない</strong>。だからこそ、気になる蔵があるなら早めに一本。飲むことが、いちばん直接的な応援になる。</p>
@@ -5163,6 +5163,7 @@ DOSUU_KURA = [
     # 2026-12-26 公式の商品ページで度数を確認して追加
     ("tanjo", 1, ""), ("tanjo", 2, ""), ("kumakogen", 1, ""),
     ("hermitage-valley", 0, ""), ("hermitage-valley", 1, ""), ("hermitage-valley", 2, ""), ("hermitage-valley", 3, ""),
+    ("sakata-hakko", 0, ""), ("sakata-hakko", 1, ""), ("sakata-hakko", 2, ""), ("sakata-hakko", 3, ""), ("sakata-hakko", 4, ""), ("sakata-hakko", 5, ""), ("sakata-hakko", 6, ""), ("sakata-hakko", 7, ""),
 ]
 # 収録していない、日本酒の蔵などのどぶろく（公式ページで 2026-12-23 に度数を確認。調査メモ dosuu.md 2章）
 DOSUU_OTHERS = [
@@ -5170,10 +5171,7 @@ DOSUU_OTHERS = [
     ("十二六 甘酸泡楽", "武重本家酒造・長野県", "6", "https://takeshige-honke.jp/doburoku/doburoku-products/"),
     ("黒松仙醸 どぶろく", "仙醸・長野県", "6", "https://www.senjyo.co.jp/prd_post/doburoku_new/"),
     ("鶯印のどぶろく", "山口酒造場・福岡県", "6", "https://niwanouguisu.com/products/"),
-    ("ピンどぶ", "酒田醗酵・山形県", "7", "https://sakatahakko.com/products/dobu"),
     ("天領 どぶろく", "天領酒造・岐阜県", "9〜10", "https://www.tenryou.co.jp/product/29"),
-    ("白どぶ", "酒田醗酵・山形県", "10", "https://sakatahakko.com/products/dobu"),
-    ("黒どぶ", "酒田醗酵・山形県", "12", "https://sakatahakko.com/products/dobu"),
     ("黄桜 どぶろく", "黄桜・京都府", "12", "https://kizakura.co.jp/ja/product_introduction/info.php?type=items4&id=IC000181"),
     ("生どぶろく 一六八九", "糀屋 雨風・大阪府", "13", "https://amekaze.jp/d01-0500/"),
     ("国盛 純米どぶろく", "中埜酒造・愛知県", "14", "https://www.nakanoshuzou.jp/product/detail.html?post=135"),
@@ -5289,7 +5287,7 @@ def build_dosuu():
         <p>saketto が収録するクラフトサケの蔵のどぶろくと、日本酒の蔵などが造るよく知られたどぶろくを、いっしょに並べた。どちらも公式の表示で度数を確かめたものだけだ。銘柄の名前から、収録銘柄はくわしいページへ、ほかは造り手のページへ進める。「＋」は、米と米麹のほかに使っている副原料だ。</p>
         <p>名前にある「生酛（きもと）」「速醸（そくじょう）」「水もと」「菩提酛（ぼだいもと）」は、酵母を育てる最初の仕込みの方法の違い、「BY」は造った年度を表す。</p>
       </div>
-{tables}      <p class="pick-imgnote">2026年12月23日確認（nondo と NOMU醸造所は12月10日、鍛醸・久万高原醸造所・エルミタージュ・バレー酒ブリュワリーは12月26日）。度数は仕込みごとに変わることがあり、売り切れや季節限定のものも含みます。平和どぶろくは蔵が出品するふるさと納税のページ、うぶの2本は運営会社の発表の表示です。</p>
+{tables}      <p class="pick-imgnote">2026年12月23日確認（nondo と NOMU醸造所は12月10日、鍛醸・久万高原醸造所・エルミタージュ・バレー酒ブリュワリー・酒田醗酵は12月26日）。度数は仕込みごとに変わることがあり、売り切れや季節限定のものも含みます。平和どぶろくは蔵が出品するふるさと納税のページ、うぶの2本は運営会社の発表の表示です。</p>
       <div class="prose" style="margin-top:1.8rem">
         <p>この表に入れなかったものもある。<a href="../brewery/tokyo-station.html">東京駅酒造場</a>の「フルーツどぶろく」は5度だが、原材料の表示が「清酒、果汁」で、米と麹から直接仕込んだどぶろくとは区別した。ハッピー太郎醸造所の「オリエンタルホエイ」は、下で書くように表示が仕込みごとに違うので外している。粗くこした「にごり酒」も、法律上は清酒なので外している。商品名に「どぶろく」とあっても、粗くこして仕上げたものは入れていない。違いは<a href="doburoku.html#nigori">にごり酒との違い</a>へ。</p>
       </div>

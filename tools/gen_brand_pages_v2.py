@@ -140,6 +140,9 @@ def structural_signals(detail, brand):
         # 「にごり酒」としか書いていない酒は、搾っていないとは言い切れない（久万高原 露峰。2026-12-26）
         why.append("搾らない造り（どぶろく・濁酒）" if _has(_own2, "どぶろく", "ドブロク", "濁酒", "搾らない", "搾らず")
                    else "濁りのある酒（にごり酒）")
+        if "上澄みの割合" in own:      # こさないが、上澄みを多くした酒（酒田醗酵 白どぶ）
+            dclar -= 0.12
+            why.append("上澄みの割合を多くした造り")
     elif _has(own, "澄み酒", "澄酒"):
         # 「おりがらみ版は別SKU…この酒は澄み酒」のように、別の版の話が混ざることがある（平六 刹那）
         dclar -= 0.18
@@ -220,6 +223,7 @@ PURCHASE_WHERE = {
     "mingura": "大船渡の醸造所の店頭、魚の駅、公式オンラインショップで販売しています。",
     "tokyo-station": "東京駅の改札内、グランスタ東京の「はせがわ酒店」に併設した醸造所の店頭で販売しています。",
     "heiwa-kabutocho": "瓶の商品は、兜町醸造所の店頭、取扱いのある酒販店、和歌山県海南市のふるさと納税で扱いがあります。",
+    "sakata-hakko": "全国の取扱店で販売しています（公式サイトに都道府県別の一覧）。",
     "tanjo": "公式オンラインショップと、久留米の醸造所の店頭で販売しています。取り扱い店は、公式サイトの一覧で確かめられます。",
     "kumakogen": "公式オンラインショップで販売しています。「露峰 どぶろく」と「露峰 にごり酒」は、久万高原町のふるさと納税の返礼品にもなっています。",
     "nikkoniko-taiyo": "蔵の公式サイトの通販で販売しています。",
@@ -548,6 +552,11 @@ def derive_flavor(detail, brand):
 
 
 # ────────────── HTML 構築（伸縮） ──────────────
+
+def _quote(name):
+    """銘柄名をかぎかっこで囲む。名前の中に「」があるときは『』にする（黒どぶ「生」）"""
+    return f"『{name}』" if "「" in name else f"「{name}」"
+
 
 def esc(s):
     return str(s) if s is not None else ""
@@ -901,7 +910,7 @@ def build_html(brand, detail, brewery, idx):
         <a class="kura-card__link" href="../brewery/{slug}.html">蔵の詳細を見る →</a>
       </div>
       <div class="purchase-card">
-        <div><div class="purchase-card__label">— PURCHASE</div><div class="purchase-card__title">「{name}」を探す</div></div>
+        <div><div class="purchase-card__label">— PURCHASE</div><div class="purchase-card__title">{_quote(name)}を探す</div></div>
         <div>{purchase_inner}</div>
       </div>
     </div>
@@ -1025,7 +1034,7 @@ def build_html(brand, detail, brewery, idx):
     _note = esc(b.get('note', '')).strip()
     if _note and not _note.endswith("。"):
         _note += "。"
-    _head = f"{brewery['name']}（{brewery['prefecture']}）のクラフトサケ「{name}」。"
+    _head = f"{brewery['name']}（{brewery['prefecture']}）のクラフトサケ{_quote(name)}。"
     _tail = f"{_sub_txt}一本。" + ("味わいと販売当時の価格を" if d.get("sold_out_text") and not has_buy else "味わい・参考価格・購入リンクを") + "saketto（クラフトサケの図鑑）で。"
     meta_desc = _head + _note + _tail
     # 155字を超えるときは note を文単位で後ろから削る。

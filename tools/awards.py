@@ -10,6 +10,14 @@ type: "award" | "media" | "global"
 """
 
 AWARDS = {
+    "sakata-hakko": [
+        {"type": "award", "year": 2012, "title": "TOKYOどぶろくフェスタ 火入れ部門 大賞",
+         "brand": "どぶろく ひとめぼれ（現在の「黒どぶ」）",
+         "source": "https://sakatahakko.com/2012-tokyo"},
+        {"type": "award", "year": 2012, "title": "TOKYOどぶろくフェスタ 火入れ部門 優秀賞",
+         "brand": "ピンどぶ",
+         "source": "https://sakatahakko.com/2012-tokyo"},
+    ],
     "ine-to-agave": [
         {"type": "award", "year": 2026, "title": "WORLD CRAFT SAKE AWARD 2026 総合グランプリ・プレミアム部門優勝",
          "brand": "ASIAN WISDOM SAKE",

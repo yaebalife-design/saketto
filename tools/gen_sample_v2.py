@@ -487,6 +487,8 @@ main { position:relative; z-index:1; }
   font-size:.82rem; color:var(--ink-soft); margin-top:.3rem; line-height:1.6;
 }
 .recipe-row__value.unknown { color:var(--ink-mute); font-style:italic; font-weight:400; }
+.recipe-row__value a { color:var(--accent); text-decoration:none; border-bottom:1px solid rgba(168,53,31,.35); transition:border-color .25s; }
+.recipe-row__value a:hover { border-bottom-color:var(--accent); }
 @media (max-width:640px) {
   .recipe-row { grid-template-columns:1fr; gap:.4rem; }
 }

@@ -1308,7 +1308,7 @@ def gen_furusato():
     </div>
     <p class="cat-desc">
       ふるさと納税ポータル(チョイス/楽天/au PAY/ふるなび/さとふる/ANA)での出品を現時点では確認できていない蔵。
-      新興・小規模・委託醸造の蔵が多く、今後の出品が期待される。各蔵の公式ECで購入可能。
+      新興・小規模・委託醸造の蔵が多く、今後の出品が期待される。買い方は、各蔵のページで確かめられる。
     </p>
     <div class="brewery-grid">"""
     for i, b in enumerate(not_confirmed, 1):

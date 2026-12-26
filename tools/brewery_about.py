@@ -160,6 +160,12 @@ ABOUT = {
         "公式ショップは、どぶろくを「こめしゅ」と呼んでほしいと案内している（2026年12月）。"
         "すだちや柚子を使ったリキュールも造っているが、品目がリキュールのため saketto の銘柄には入れていない。",
 
+    "sakata-hakko":
+        "山形県酒田市の地酒専門店・木川屋商店の代表だった髙橋昭夫が、2006年にどぶろく造りに乗り出し、2007年に濁酒の製造免許を取った。2011年に法人になっている。"
+        "2014年に、製造の場所を鳥海山のふもとの遊佐町へ移している。造りは気温の低い冬だけで、洗米はすべて手洗い（公式）。"
+        "定番の「黒どぶ」「白どぶ」「ピンどぶ」のほか、香りを引き出した数量限定の「吟どぶ」シリーズ、冬だけの生どぶろくがある。"
+        "ヨーグルトと合わせた「どぶDEヨーグルト」は、リキュールのため saketto の銘柄には入れていない。",
+
     "hakutsuru-sakecraft":
         "兵庫・神戸の大手・白鶴酒造が2024年9月、酒造資料館内に開設したマイクロブルワリー。"
         "自社開発の酒米「白鶴錦」と、保有する470種を超える酵母から選んだ未使用株を使い、型にはまらない造りに挑む。"
@@ -187,6 +193,7 @@ FOUNDERS = {
     "pukupuku": "立川 哲之",
     "linne": "今井 翔也（新政・WAKAZE出身）",
     "amanosato": "中山 雄介",
+    "sakata-hakko": "髙橋 修一",
     "iyasaka": "坂本 一浩（イッコー）",
     "yamane": "若林 福成（生物研究家）",
     "dejima-hosendo": "日向 勇人（醸造家）",
@@ -200,6 +207,7 @@ FOUNDERS = {
 
 # 紹介文のうち、公式サイト以外で確かめた部分の出典（蔵ページの「出典」に出す）
 ABOUT_SOURCES = {
+    "sakata-hakko": ["https://sakatahakko.com/company", "https://sakatahakko.com/doburoku-brewing"],
     "haccoba": ["https://www.fsrt.jp/notice/press-release/24002.html"],
     "librom": ["https://camp-fire.jp/projects/720095/view/activities/840180"],
     "kumakogen": ["https://camp-fire.jp/projects/944437/view"],
