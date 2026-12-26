@@ -63,6 +63,11 @@ FURUSATO = {
              "yen": 21000, "brand": "はなうたホップス 720ml×2本", "accepting": True},
             {"portal": "f", "url": "https://furunavi.jp/product_detail.aspx?pid=470819",
              "yen": 21000, "brand": "はなうたホップス 720ml×2本", "accepting": True},
+            # 2026-12-27 チョイスと au PAY に掲載が戻っていたので追加
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/07212/5278190",
+             "yen": 21000, "brand": "はなうたホップス 720ml×2本", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=553068",
+             "yen": 21000, "brand": "はなうたホップス 720ml×2本", "accepting": True},
             # 蔵の地元とは別の自治体からの出品。現在は品切れ
             {"portal": "ANA", "url": "https://furusato.ana.co.jp/donation/g/g43505-024-0701/",
              "yen": 14000, "brand": "I'm home! -TARAGI- 500ml", "accepting": False,
@@ -71,7 +76,7 @@ FURUSATO = {
              "yen": 28000, "brand": "I'm home! -TARAGI- 500ml×2本", "accepting": False,
              "city": "熊本県多良木町"},
         ],
-        "note": "多良木町との共同醸造「I'm home! -TARAGI-」は熊本県多良木町からの出品（ANA・さとふる）で、現在は品切れ。はなうたホップスはチョイス・ANA・au PAY の掲載が終わり（2026-10-11 確認）、楽天とふるなびで申し込める",
+        "note": "多良木町との共同醸造「I'm home! -TARAGI-」は熊本県多良木町からの出品（ANA・さとふる）で、現在は品切れ。はなうたホップスは楽天・ふるなび・チョイス・au PAY で申し込める（チョイスと au PAY は 2026-12-27 に掲載の復活を確認）",
     },
 
     "heiroku": {
@@ -111,6 +116,17 @@ FURUSATO = {
             # 2026-11-28 リンク先が404（取扱終了）のため削除: f406104-fukuchi/w37-02/
             {"portal": "r", "url": "https://item.rakuten.co.jp/f406104-fukuchi/w37-06/",
              "yen": 13500, "brand": "在る宵 寒夜（レモン）500ml", "accepting": True},
+            # 2026-12-27 追加（各返礼品ページで申込可・額を確認）
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2385618",
+             "yen": 13500, "brand": "在る宵 寒夜（レモン）500ml", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40610/6968024",
+             "yen": 13500, "brand": "在る宵 寒夜（レモン）500ml", "accepting": True},
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f406104-fukuchi/aa37-02/",
+             "yen": 19500, "brand": "在る 小暖Premium（あまおう）500ml", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2963175",
+             "yen": 19500, "brand": "在る 小暖Premium（あまおう）500ml", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40610/7342943",
+             "yen": 19500, "brand": "在る 小暖Premium（あまおう）500ml", "accepting": True},
             # 2026-10-11 チョイス：牛もつ鍋（4人前／10人前）＋緒奏180ml。返礼品ページで申込可・8,500円を確認（20人前は受付終了）
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40610/7220439",
              "yen": 8500, "brand": "牛もつ鍋（4〜10人前）＋緒奏 180ml", "accepting": True},
@@ -137,7 +153,7 @@ FURUSATO = {
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2391202",
              "yen": 22000, "brand": "牛もつ鍋（2人前×10）＋緒奏 180ml", "accepting": False},
         ],
-        "note": "収録中で最も選択肢が多い。2026-12-23 時点で申し込めるのは、寒夜（レモン）500ml（13,500円・楽天）と、牛もつ鍋と緒奏180mlのセット（8,500円から・チョイス）。緒奏720ml と、干物・漬け魚とのセットは品切れ（さとふるは確認できず）",
+        "note": "収録中で最も選択肢が多い。受付の状況は返礼品ごとの表示を見る（2026-12-27 に確認）",
     },
 
     "happy-taro": {
@@ -274,6 +290,12 @@ FURUSATO = {
              "yen": 11000, "brand": "露峰どぶろく 720ml×1本", "accepting": True},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2911766",
              "yen": 12000, "brand": "露峰（つゆみね）にごり酒 720ml×1本", "accepting": True},
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f383864-kumakogen/226647-50003487/",
+             "yen": 12000, "brand": "露峰（つゆみね）にごり酒 720ml×1本", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/38386/7295360",
+             "yen": 11000, "brand": "露峰どぶろく 720ml×1本", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/38386/7295348",
+             "yen": 12000, "brand": "露峰（つゆみね）にごり酒 720ml×1本", "accepting": True},
         ],
         "note": "返礼品ページの製造者は久万高原醸造所。原料米は久万高原町産の酒米「しずく媛」。にごり酒の度数は、返礼品ページでは10度、公式ショップでは11度と書かれている",
     },
@@ -283,12 +305,53 @@ FURUSATO = {
         "items": [
             {"portal": "r", "url": "https://item.rakuten.co.jp/f363022-kamikatsu/10000152/",
              "yen": 13000, "brand": "どぶろく庵仁 700ml×1本", "accepting": True},
+            # 2026-12-27 au PAY の2件は、返礼品ページから在庫と申込の欄が消えていたので受付なしにした
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2871262",
-             "yen": 13000, "brand": "どぶろく庵仁 700ml×1本", "accepting": True},
+             "yen": 13000, "brand": "どぶろく庵仁 700ml×1本", "accepting": False},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2871387",
+             "yen": 20000, "brand": "どぶろく庵仁 700ml×2本", "accepting": False},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/36302/5600855",
              "yen": 20000, "brand": "どぶろく庵仁 700ml×2本", "accepting": True},
         ],
         "note": "返礼品ページの提供元は株式会社上勝開拓団。原料米は上勝町産米100%",
+    },
+
+    # 2026-12-27 追加。楽天・チョイス・au PAY の返礼品ページを開いて確認（楽天だけ額が低い）
+    "cultiva": {
+        "city": "福岡県糸島市",
+        "items": [
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f402303-itoshima/ahs001/",
+             "yen": 13000, "brand": "Hinohikari FUKUOKA 2025BY 500ml", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2993087",
+             "yen": 14000, "brand": "Hinohikari FUKUOKA 2025BY 500ml", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40230/7372285",
+             "yen": 14000, "brand": "Hinohikari FUKUOKA 2025BY 500ml", "accepting": True},
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f402303-itoshima/ahs002/",
+             "yen": 13000, "brand": "Sankeinishiki NAGANO 2025BY -Koji Ratio 40- 500ml", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2993088",
+             "yen": 14000, "brand": "Sankeinishiki NAGANO 2025BY -Koji Ratio 40- 500ml", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40230/7372286",
+             "yen": 14000, "brand": "Sankeinishiki NAGANO 2025BY -Koji Ratio 40- 500ml", "accepting": True},
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f402303-itoshima/ahs003/",
+             "yen": 12000, "brand": "Sankeinishiki NAGANO 2025BY -Koji Ratio 20- 500ml", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2993089",
+             "yen": 13000, "brand": "Sankeinishiki NAGANO 2025BY -Koji Ratio 20- 500ml", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40230/7372287",
+             "yen": 13000, "brand": "Sankeinishiki NAGANO 2025BY -Koji Ratio 20- 500ml", "accepting": True},
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f402303-itoshima/ahs004/",
+             "yen": 11000, "brand": "Omachi NAGANO 2025BY 500ml", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2993090",
+             "yen": 12000, "brand": "Omachi NAGANO 2025BY 500ml", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40230/7372288",
+             "yen": 12000, "brand": "Omachi NAGANO 2025BY 500ml", "accepting": True},
+            {"portal": "r", "url": "https://item.rakuten.co.jp/f402303-itoshima/ahs005/",
+             "yen": 21000, "brand": "Sankeinishiki NAGANO 2025BY 麹歩合20%・40% 飲み比べ 500ml×2本", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2993091",
+             "yen": 23000, "brand": "Sankeinishiki NAGANO 2025BY 麹歩合20%・40% 飲み比べ 500ml×2本", "accepting": True},
+            {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/40230/7372289",
+             "yen": 23000, "brand": "Sankeinishiki NAGANO 2025BY 麹歩合20%・40% 飲み比べ 500ml×2本", "accepting": True},
+        ],
+        "note": "同じ返礼品でも、楽天ふるさと納税の寄附額はチョイス・au PAY より1,000〜2,000円低い（2026-12-27 確認）",
     },
 
     "mingura": {
@@ -354,6 +417,10 @@ FURUSATO = {
              "yen": 10500, "brand": "童豊露 ゆず 480ml 1本", "accepting": True},
             {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2801283",
              "yen": 17000, "brand": "童豊露・童豊露 ゆず 各1本セット", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2801239",
+             "yen": 16500, "brand": "童豊露 480ml 2本", "accepting": True},
+            {"portal": "a", "url": "https://furusato.wowma.jp/products/detail.php?product_id=2801238",
+             "yen": 17500, "brand": "童豊露 ゆず 480ml 2本", "accepting": True},
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/12347/7208894",
              "yen": 10000, "brand": "童豊露 480ml 1本", "accepting": True},
             {"portal": "c", "url": "https://www.furusato-tax.jp/product/detail/12347/7208895",
@@ -393,7 +460,7 @@ def portals_of(slug, accepting_only=True):
 
 # 寄附額と在庫を各ポータルのページで確かめた日。全件を見直したときだけ書き換える
 # （さとふる・ANA は自動で開けないため、さとふるの額は None＝ページでは「額はリンク先で確認」）
-CHECKED_LABEL = "2026年12月23日〜26日"
+CHECKED_LABEL = "2026年12月23日〜27日"
 
 
 def shown_portals(slug):

@@ -346,6 +346,8 @@ def categorize_ingredient(ing):
         return None
     if s.endswith("の葉"):   # コブミカンの葉・イチジクの葉は、果実ではなく香りのハーブ
         return "tea-herb"
+    if any(k in s for k in ("レモンバーベナ", "ぶどう山椒", "ジュニパーベリー", "スターアニス", "薄荷", "杉の葉", "松葉")):
+        return "tea-herb"  # 「レモン」「ぶどう」を含むが果実ではないもの・香りの葉と実
     if "ホップ" in s or "唐花草" in s:   # 唐花草（カラハナソウ）は日本に自生するホップの仲間。ジャンル「ホップサケ」とも揃える
         return "hop"
     if (any(k in s for k in ["リンゴ", "りんご", "ブドウ", "ぶどう", "洋梨", "洋ナシ",
@@ -357,7 +359,7 @@ def categorize_ingredient(ing):
                              "マスカット", "スイカ", "すいか", "西瓜",
                              "チェリー", "ライム", "ネクタリン", "キウイ", "いちじく",
                              "ラズベリー", "カシス", "クランベリー", "アサイー", "バナナ",
-                             "パッションフルーツ", "みかん", "モモ", "ライチ", "ビターオレンジ", "晩柑"])
+                             "パッションフルーツ", "みかん", "モモ", "ライチ", "ビターオレンジ", "晩柑", "橙", "大和橘", "さるなし", "イチジク"])
             and "レモングラス" not in s and "レモネード" not in s):  # レモングラス/レモネードは茶ハーブ
         return "fruit"
     if "茶" in s and "焼酎" not in s:
@@ -694,8 +696,8 @@ def brands_in_genre(brewery, genre_key):
         elif genre_key == "foreign-koji":
             hit = any(k in t for k in ["大麦", "蕎麦", "そば", "芋麹", "栗麹", "稗"])
         elif genre_key == "tea-herb-sake":
-            hit = any(k in t for k in ["茶", "山椒", "黒文字", "在来", "バジル", "ハーブ",
-                                       "ミント", "ハッカ", "薄荷", "紫蘇", "エルダーフラワー"])
+            # 果実と同じく副原料だけで判定する。note の「日本の在来種」などに当たっていた（2026-12-27）
+            hit = any(x and categorize_ingredient(x) == "tea-herb" for x in ings)
         if hit:
             out.append((b["name"], f"../brand/{slug}-{i}.html"))
     return out

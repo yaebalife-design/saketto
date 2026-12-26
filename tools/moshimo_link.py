@@ -121,6 +121,13 @@ def amazon_impression_tag():
     )
 
 
+def with_amazon_tag(html):
+    """Amazonのリンクがあるのに計測タグが無いページに、</body> の直前で1回だけ足す（蔵ページ・記事用）。"""
+    if f"a_id={AMAZON_AID}" in html and "/af/i/impression?" + f"a_id={AMAZON_AID}" not in html:
+        return html.replace("</body>", amazon_impression_tag() + "\n</body>", 1)
+    return html
+
+
 # ── 実購入可否オーバーライド ─────────────────────────────────
 # affiliate_overrides.json：銘柄ごとにAmazon/楽天で本当に買えるかをWeb調査して判定した結果。
 # キー "slug:idx" → {"amazon":{"show":bool,"query":str|None,"product_url":str|None},
@@ -171,9 +178,10 @@ def resolve_yahoo(slug, idx, name):
 
 
 def amazon_note(slug, idx):
-    """Amazon のボタンに添える注記（容量や価格が公式と違うとき）。ボタンを出していなければ None"""
-    a = (_load_overrides().get(f"{slug}:{idx}") or {}).get("amazon") or {}
-    return a.get("note") if a.get("show") else None
+    """購入ボタンに添える注記（容量や価格が公式と違うとき）。Amazon のほか Yahoo!・楽天の note も出す。無ければ None"""
+    ov = _load_overrides().get(f"{slug}:{idx}") or {}
+    notes = [(ov.get(m) or {}).get("note") for m in ("rakuten", "yahoo", "amazon") if (ov.get(m) or {}).get("show")]
+    return "。".join(x for x in notes if x) or None
 
 
 def resolve_amazon(slug, idx, name):
@@ -203,6 +211,55 @@ BREWERY_SHOPS = {
                + urllib.parse.quote("芳扇"),
         "checked": "2026-10-23 店舗内検索で でじま芳扇堂の酒23品（芳扇 友・波・雲・桜雲・雷雲、たすき 等）。"
                    "桜雲・波 目黒米雄町は在庫ありを銘柄ごとに確認済み",
+    }],
+    "librom": [{
+        "kind": "yahoo",
+        "label": "Yahoo!ショッピング（金二商事）でLIBROMの酒を見る →",
+        "url": "https://store.shopping.yahoo.co.jp/kaneni-shouji/search.html?p="
+               + urllib.parse.quote("LIBROM"),
+        "checked": "2026-12-27 店舗内検索で LIBROM の酒16品",
+    }],
+    "happy-taro": [{
+        "kind": "yahoo",
+        "label": "Yahoo!ショッピング（べんのや）でハッピー太郎醸造所の酒を見る →",
+        "url": "https://store.shopping.yahoo.co.jp/jizake-mie/search.html?p="
+               + urllib.parse.quote("ハッピー太郎"),
+        "checked": "2026-12-27 店舗内検索でハッピー太郎醸造所の酒19品",
+    }],
+    "ine-to-agave": [{
+        "kind": "yahoo",
+        "label": "Yahoo!ショッピング（べんのや）で稲とアガベの酒を見る →",
+        "url": "https://store.shopping.yahoo.co.jp/jizake-mie/search.html?p="
+               + urllib.parse.quote("稲とアガベ"),
+        "checked": "2026-12-27 店舗内検索で稲とアガベの酒30品以上",
+    }],
+    "nondo": [{
+        "kind": "yahoo",
+        "label": "Yahoo!ショッピング（金二商事）でnondo（とおの）の酒を見る →",
+        "url": "https://store.shopping.yahoo.co.jp/kaneni-shouji/search.html?p="
+               + urllib.parse.quote("とおの"),
+        "checked": "2026-12-27 店舗内検索でとおのの酒6品",
+    }],
+    "amanosato": [{
+        "kind": "yahoo",
+        "label": "Yahoo!ショッピング（友添本店）で天郷醸造所の酒を見る →",
+        "url": "https://store.shopping.yahoo.co.jp/tomozoehonten-sake/search.html?p="
+               + urllib.parse.quote("天郷"),
+        "checked": "2026-12-27 店舗内検索で天郷の酒7品",
+    }],
+    "haccoba": [{
+        "kind": "yahoo",
+        "label": "Yahoo!ショッピング（長左ヱ門商店）でhaccobaの酒を見る →",
+        "url": "https://store.shopping.yahoo.co.jp/s-wine/search.html?p="
+               + urllib.parse.quote("haccoba"),
+        "checked": "2026-12-27 店舗内検索で haccoba の酒8品",
+    }],
+    "lagoon": [{
+        "kind": "yahoo",
+        "label": "Yahoo!ショッピング（地酒の小島屋）でLAGOON BREWERYの酒を見る →",
+        "url": "https://store.shopping.yahoo.co.jp/kojimaya-jizake/search.html?p="
+               + urllib.parse.quote("翔空"),
+        "checked": "2026-12-27 店舗内検索で翔空の酒5品",
     }],
 }
 

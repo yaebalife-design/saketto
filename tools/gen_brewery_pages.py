@@ -30,7 +30,7 @@ from brewery_faq import FAQ as BREWERY_FAQ, CHECKED as FAQ_CHECKED, SUBS_NOTE
 from seo_meta import BREWERY_SEO
 from gen_axes_pages import categorize_ingredient, region_anchor
 from site_common import head_extra, seo_head, breadcrumb, SITE_URL, pr_notice
-from moshimo_link import resolve_rakuten, resolve_yahoo, resolve_amazon, amazon_note, brewery_shop_links
+from moshimo_link import resolve_rakuten, resolve_yahoo, resolve_amazon, amazon_note, brewery_shop_links, with_amazon_tag
 from bottle_images import bottle_file
 from gen_sample_v2 import RAKUTEN_ENABLED, AMAZON_ENABLED
 from moshimo_link import YAHOO_ENABLED
@@ -370,6 +370,7 @@ main { position:relative; z-index:1; }
 .brewery-shops__lead small { font-family:'Zen Kaku Gothic Antique', sans-serif; font-size:.75rem;
   color:var(--ink-mute); margin-left:.5rem; }
 .brewery-shops__btns { display:flex; flex-wrap:wrap; gap:.6rem; }
+.brewery-shops__btns .brand-card__buybtn { white-space:normal; max-width:100%; line-height:1.5; text-align:center; }
 .brewery-shops__pr { font-size:.7rem; color:var(--ink-mute); margin:.6rem 0 0; }
 
 .no-brands {
@@ -1148,7 +1149,7 @@ def main():
         next_b = BREWERIES[i + 1] if i < len(BREWERIES) - 1 else None
         html = render(brewery, i, prev_b, next_b)
         out_path = OUT_DIR / f'{brewery["slug"]}.html'
-        out_path.write_text(html, encoding="utf-8")
+        out_path.write_text(with_amazon_tag(html), encoding="utf-8")
         count += 1
         print(f"  {brewery['slug']:30s}  {brewery['name']}")
     print(f"\n✓ 生成完了: {count}件 ({OUT_DIR})")

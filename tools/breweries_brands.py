@@ -61,6 +61,17 @@ BRANDS = {
         {"name": "稲とアガベと谷泉", "abv": None, "volume_ml": None,
          "sub_ingredients": ["ブルーベリー"], "price": 2500,
          "note": "能登半島地震で全壊被害を受けた鶴野酒造店（谷泉）との共同醸造。「能登の酒を止めるな！」プロジェクト。公式PRで税込2,500円・1,550本限定（2025年3月発売）。度数・容量はPRに記載なし"},
+        {"name": "交酒 花風 KYOTO EDITION", "abv": 14, "volume_ml": 720, "sub_ingredients": ["ホップ"], "price": 3080, "note": "リカーマウンテン、農業法人の心拍との共同開発。兵庫県産の山田錦と京都・与謝野町産ホップを使う。2026年8月1日に数量限定で発売"},
+        {"name": "交酒 花風 5周年記念酒", "abv": 14, "volume_ml": 720, "sub_ingredients": ["ホップ"], "price": 3300, "note": "創業5周年の記念版。通常の花風のホップにネクタロンとリワカを加え、5種類のホップで仕込む"},
+        {"name": "交酒 花風 フィリーサワー", "abv": 13, "volume_ml": 500, "sub_ingredients": ["ホップ"], "price": 2420, "note": "乳酸発酵とアルコール発酵の両方を行う「フィリーサワー酵母」で仕込んだ花風の試験醸造品"},
+        {"name": "交酒 花風 ハツシボリ生", "abv": 14, "volume_ml": 720, "sub_ingredients": ["ホップ"], "price": 2530, "note": "シーズン最初に搾る季節限定の花風。薄にごりの生酒で、2026年版は稲穂をイメージした金色のラベル"},
+        {"name": "稲と和紅茶（IBUKI bottled tea）", "abv": 14, "volume_ml": 500, "sub_ingredients": ["和紅茶", "和烏龍茶"], "price": 3300, "note": "試し桶シリーズ。IBUKIで抽出した後の茶葉を煎じ直し、その液を仕込み水の代わりに使う"},
+        {"name": "稲とGOTOGIN（五島つばき蒸溜所）", "abv": None, "volume_ml": 500, "sub_ingredients": ["ジンの蒸溜残渣（GOTOGINのボタニカル）"], "price": 3300, "note": "試し桶シリーズ。クラフトジン「GOTOGIN」の蒸溜を終えたボタニカルを、米・米麹と発酵させる。度数の表示は取扱店で13度と16度に分かれる"},
+        {"name": "稲と海藻（シーベジタブル）", "abv": 14, "volume_ml": 500, "sub_ingredients": ["昆布", "ハマゴウ"], "price": 3300, "note": "試し桶シリーズ020。国産真昆布でひいた500L以上の出汁を仕込み水に使い、ハマゴウを合わせる"},
+        {"name": "稲とスパイス", "abv": 16, "volume_ml": 500, "sub_ingredients": ["レモングラス", "カルダモン", "ぶどう山椒", "スターアニス"], "price": 3300, "note": "試し桶シリーズ024。4種類のスパイスを米・米麹と一緒に発酵させる"},
+        {"name": "稲とイチジク", "abv": 15, "volume_ml": 500, "sub_ingredients": ["イチジク（甘露煮のシロップ）"], "price": 2750, "note": "イチジクの甘露煮を作るときに出る露を使い、オーク樽で貯蔵。試し桶の好評を受けて通常商品になった"},
+        {"name": "稲と綯交", "abv": 15, "volume_ml": 500, "sub_ingredients": ["ブドウ", "リンゴ", "梅シロップ", "ホップ"], "price": 2750, "note": "読みは「いねとないまぜ」。これまでの酒造りで余った素材をまとめて発酵させ、オークの新樽で貯蔵する"},
+        {"name": "杉葉酒 PROTOTYPE", "abv": 15, "volume_ml": 720, "sub_ingredients": ["杉の葉（新芽）"], "price": 3300, "note": "読みは「すぎはざけ」。樽の木香ではなく、春に芽吹く杉の新芽を一緒に仕込んだ試作品"},
     ],
 
     "haccoba": [
@@ -79,6 +90,10 @@ BRANDS = {
         {"name": "水を編む", "abv": 13, "volume_ml": 500,
          "sub_ingredients": ["唐花草"], "price": 2860,
          "note": "ドブロク製法「花酛」の復刻版。田んぼ・農家ごとの版があり、ここの数値は「アグリロード」のもの。日本パッケージデザイン大賞2025銀賞"},
+        {"name": "haccoba jam", "abv": 13, "volume_ml": 720, "sub_ingredients": ["エルダーフラワー", "ホップ", "山椒"], "price": 2860, "note": "蔵が看板銘柄と呼ぶ一本。エルダーフラワー、ホップ、山椒を米と一緒に発酵させる"},
+        {"name": "SECRET SPRING -Barrel Aged-", "abv": 13, "volume_ml": 500, "sub_ingredients": ["虫秘茶"], "price": 3630, "note": "haccobaLAB_48の樽熟成版。蛾の幼虫のふんから作るお茶「虫秘茶」を米と一緒に発酵させる"},
+        {"name": "空知蜜酒", "abv": 14, "volume_ml": 500, "sub_ingredients": ["はちみつ", "ホップ"], "price": 3146, "note": "読みは「ソラチミツザケ」。haccobaLAB_47。米麹と蜂蜜にホップのソラチエースを合わせ、少し熟成させて発売"},
+        {"name": "まとう [haccoba edition]", "abv": 11, "volume_ml": 500, "sub_ingredients": ["米のみ（全麹）"], "price": 2200, "note": "豊国酒造との共同企画。掛け米を使わず麹だけで仕込むため、副原料がなくても清酒にならない"},
     ],
 
     "lagoon": [
@@ -133,6 +148,7 @@ BRANDS = {
         {"name": "翔空 SAKEマルゲリータ Amber", "abv": 13.5, "volume_ml": 500,
          "sub_ingredients": ["トマト", "バジル"], "price": 1980,
          "note": "澄んだアンバー（琥珀）色の『SAKEマルゲリータ』。トマトとバジルは新潟の「タカギ農場」産。日本酒度-1.5／酸度4.5、酒母は高温糖化"},
+        {"name": "奥能登の白菊×LAGOON BREWERY", "abv": 15.5, "volume_ml": 500, "sub_ingredients": ["松葉（黒松）"], "price": 2500, "note": "能登半島地震で被災した白藤酒造店との共同醸造。輪島産五百万石と、蔵の黒松の葉を使う"},
     ],
 
     "librom": [
@@ -151,6 +167,12 @@ BRANDS = {
          "note": "ホップ品種Hallertau Blancを使った香り重視の一本"},
         {"name": "サワーコーラ", "abv": 10, "volume_ml": 500,
          "sub_ingredients": ["ホップ", "コーラシロップ"], "price": 3300, "note": "ホップとコーラシロップを合わせた少量仕込みシリーズ「prova」の第六弾"},
+        {"name": "Verbena", "abv": 10, "volume_ml": 500, "sub_ingredients": ["レモンバーベナ"], "price": 2640, "note": "レモンバーベナを米と一緒に発酵させた、柑橘を思わせるハーブの香りのクラフトサケ"},
+        {"name": "BATON TOUCH 橙 2026", "abv": 5, "volume_ml": 500, "sub_ingredients": ["橙"], "price": 2970, "note": "糸島の棚田で育てた自然栽培米「神力」に橙を合わせた、いとしまシェアハウス・WHW!とのコラボ"},
+        {"name": "パッションフルーツ", "abv": None, "volume_ml": 500, "sub_ingredients": ["パッションフルーツ"], "price": 2970, "note": "久留米市「ふぁみりぃ農園」のパッションフルーツを使う季節のクラフトサケ"},
+        {"name": "八女玉露", "abv": 12, "volume_ml": 500, "sub_ingredients": ["緑茶（八女玉露）"], "price": 4400, "note": "八女玉露を使ったお茶のクラフトサケ。原材料は福岡県産米・米麹・緑茶"},
+        {"name": "大和橘とジュニパーベリー 2026", "abv": 10, "volume_ml": 500, "sub_ingredients": ["大和橘", "ジュニパーベリー"], "price": 2860, "note": "奈良のジン「KIKKA GIN」とのコラボ。大和橘の果実とジュニパーベリーを使う"},
+        {"name": "招福みかん 2027", "abv": 6, "volume_ml": 500, "sub_ingredients": ["みかん", "ホップ（ペルレ）"], "price": 2970, "note": "2027年の干支・未にちなむ年末年始の限定酒。大牟田産みかんとペルレホップを使う"},
     ],
 
     "konohanano": [
@@ -208,8 +230,8 @@ BRANDS = {
 
     "happy-taro": [
         {"name": "ハッピーどぶろく 穂の恵み", "abv": 12, "volume_ml": 480,
-         "sub_ingredients": ["米のみ（穂の恵み米）"], "price": 2000,
-         "note": "定番どぶろくの『穂の恵み』ロット（過去の仕込み）。公式サイト・公式ショップには掲載なし"},
+         "sub_ingredients": ["米のみ（穂の恵み米）"], "price": 2110,
+         "note": "滋賀県長浜市の冬季湛水の田んぼで育てた米「穂の恵み」で醸す、日本酒タイプのどぶろく。令和7年収穫米の仕込みは協会7号酵母"},
         {"name": "ハッピーどぶろく 生もと 酵母無添加", "abv": 12, "volume_ml": 480,
          "sub_ingredients": ["米のみ（雄町・滋賀旭）"], "price": 2310,
          "note": "2025年4月に造った過去の限定品。公式の表記は「生酛 酵母無添加」。度数・価格は当時の公式ショップの値で、いまは公式サイト・公式ショップに掲載がない（2026/12/26確認）"},
@@ -252,6 +274,13 @@ BRANDS = {
         {"name": "something happy たぶん、恋。", "abv": 6, "volume_ml": 480,
          "sub_ingredients": ["苺"], "price": 3190,
          "note": "「ぜんぶ、恋。」で知られる色の濃い苺『真紅の美鈴』をメインに配合した苺のどぶろく。苺は滋賀県野洲市・ひょうたん鯰の真紅の美鈴・紅ほっぺ・章姫、米は同市の『ちゃた』辻和也さんの滋賀旭。品目は「その他の醸造酒」"},
+        {"name": "something happy 茶々様はいずこへ", "abv": 8, "volume_ml": 480, "sub_ingredients": ["茶"], "price": 2970, "note": "国産の茶を使ったどぶろく。花や蜜を思わせる香りに、ほのかな渋みが残る"},
+        {"name": "something happy いずみメロン", "abv": None, "volume_ml": 480, "sub_ingredients": ["メロン"], "price": 2904, "note": "ハッピー太郎醸造所の「something happy」シリーズで、メロンを使ったどぶろく。取扱店の度数表記は7度"},
+        {"name": "something happy メルシーホップ", "abv": None, "volume_ml": 480, "sub_ingredients": ["ホップ（Nelson Sauvin）"], "price": 2530, "note": "ニュージーランド産ホップ、ネルソン・ソーヴィンを使うどぶろく。度数は取扱店で8%と7度に分かれる"},
+        {"name": "something happy 赤丸薄荷", "abv": None, "volume_ml": 480, "sub_ingredients": ["薄荷（赤丸薄荷）"], "price": 2750, "note": "北海道在来の和種ハッカ『赤丸薄荷』を浸した全麹仕込み。度数は公式の2022年12月製造分が5%"},
+        {"name": "something happy ハニカム葡萄", "abv": None, "volume_ml": 480, "sub_ingredients": ["ぶどう"], "price": 2530, "note": "滋賀県彦根市の農園の規格外ぶどうを皮ごと使う季節品。公式の度数表記は7〜11%、2025年9月製造分は11%"},
+        {"name": "something happy ハニカム葡萄 extra", "abv": 9, "volume_ml": 480, "sub_ingredients": ["ぶどう"], "price": 2970, "note": "『ハニカム葡萄』の造りを変えた版。ぶどうの皮を一粒ずつ手でむき、果肉をもろみに入れる"},
+        {"name": "やまのかみさん CRAFT COLA", "abv": 9, "volume_ml": 480, "sub_ingredients": ["りんご果汁", "コーラシロップ粕"], "price": 2970, "note": "黒米クラフトコーラシロップの搾り粕と、完熟りんごジュースを合わせたどぶろく"},
     ],
 
     "heiroku": [
@@ -304,6 +333,7 @@ BRANDS = {
         {"name": "アマーロどぶろく feat.伊勢屋酒造", "abv": 7, "volume_ml": 460,
          "sub_ingredients": ["ハーブ（アマーロ粕由来）"], "price": 2640,
          "note": "和製アマーロで知られる伊勢屋酒造とのコラボ。アマーロ粕を米と醸したハーブどぶろく。度数・容量・価格は取扱店 浜田屋の掲載時の記載"},
+        {"name": "本田屋商店×ぷくぷく醸造 クラフトどぶろくVerdant", "abv": None, "volume_ml": 460, "sub_ingredients": ["さるなし", "スペアミント"], "price": 4990, "note": "会津若松の本田屋とのコラボ。さるなしとスペアミントを使う、福島県産原料のどぶろく"},
     ],
 
     "adachi-noujo": [
@@ -319,6 +349,7 @@ BRANDS = {
         {"name": "MIYOI -旨すぎて御燗弁。- 燗酒専用酒 720ml", "abv": 15, "volume_ml": None,
          "sub_ingredients": ["出汁（かつお節）", "出汁（昆布）"], "price": 2530,
          "note": "昆布と鰹節の特製出汁を醪へ仕込んだ燗酒専用クラフトサケ。公式の推奨温度は「50℃〜」"},
+        {"name": "MIYOI（美酔）ホップ", "abv": 10, "volume_ml": 720, "sub_ingredients": ["ホップ"], "price": 2750, "note": "発酵途中のもろみにホップを加え、一緒に発酵させた、MIYOIシリーズの一本"},
     ],
 
     # ── 協会非加盟16社（Agent A 2026/05/30公式EC個別確認版） ──
@@ -794,6 +825,10 @@ BRANDS = {
         {"name": "芳扇 波 二夏越熟成（レイホウ）", "abv": 14, "volume_ml": 720,
          "sub_ingredients": ["米のみ"], "price": 3520,
          "note": "熊本県阿蘇市・内田農場のレイホウを100%使い菩提酛仕込で醸した2024酒造年度の酒を、二夏越して出した秋酒。燗にすると熟成由来の柔らかい米の甘旨みが膨らむと公式が説明する"},
+        {"name": "たすき Art label 樺塩レモン", "abv": 7, "volume_ml": 480, "sub_ingredients": ["レモン", "塩"], "price": 3500, "note": "長崎・樺島の塩「樺塩」と、長崎市琴海町のレモン「ビアフランカ」で醸した塩レモンのどぶろく"},
+        {"name": "たすき Art label やまぶどう×ニホンミツバチ", "abv": 9, "volume_ml": 480, "sub_ingredients": ["やまぶどう", "蜂蜜（ニホンミツバチ）"], "price": 5000, "note": "日本の在来種にこだわり、やまぶどうとニホンミツバチの蜂蜜を米麹と醸したどぶろく"},
+        {"name": "たすき 令和七年霜月 レインボーレッドキウイ", "abv": 7, "volume_ml": 480, "sub_ingredients": ["キウイ（レインボーレッド）"], "price": 3000, "note": "雲仙市 Flat.Field.Farm のレインボーレッドキウイを米と発酵させた季節のどぶろく"},
+        {"name": "芳扇 雲 まめ農園 雄町", "abv": 13, "volume_ml": 500, "sub_ingredients": ["米のみ"], "price": 2695, "note": "米粒をすり潰した濃醇甘口「雲」を、まめ農園の雄町100%で仕込んだどぶろく"},
     ],
 
     # Cultiva糸島醸造所（福岡・糸島）/ 米のテロワール

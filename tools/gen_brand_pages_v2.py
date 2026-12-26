@@ -166,10 +166,11 @@ def structural_signals(detail, brand):
 # 以前は一律「記事・公式リリース」と出していて、取扱店の商品ページまで蔵の発表に見えていた。
 _RETAILER_HOSTS = ("imadeya.co.jp", "sake-kagiya.com", "store.sakestreet.com", "wakamatsuyasaketen.com", "filament-jp.net",
                    "syusendo-horiichi.co.jp", "jizake-mie.jp", "sake-wadaya.com", "hamadaya-saketen.com",
-                   "hasegawasaketen.com", "reika-sake.com")
+                   "hasegawasaketen.com", "reika-sake.com",
+                   "item.rakuten.co.jp", "store.shopping.yahoo.co.jp", "nobori-sake.com", "ozakishouten.com", "shop.hondaya.jp", "sake-miyazaki.com", "takahashi-sake.ocnk.net")
 _MEDIA_HOSTS = ("sakestreet.com", "sake-times.com", "sakeworld.jp", "industry-co-creation.com",
                 "marukome.co.jp")
-_PRESS_HOSTS = ("prtimes.jp",)
+_PRESS_HOSTS = ("prtimes.jp", "prtimes.com")
 _PORTAL_SRC_HOSTS = ("furusato-tax.jp", "furunavi.jp", "satofull.jp", "furusato.ana.co.jp", "furusato.wowma.jp")
 
 
@@ -275,7 +276,7 @@ CATEGORY_OVERRIDE = {
 # 公式の商品ページ・ラベル画像・公式リリースに「その他の醸造酒」とある銘柄（2026-12-23 時点）
 _OTHER = "その他の醸造酒"
 _CONFIRMED_OTHER = {
-    "haccoba": (0, 2, 3, 4), "lagoon": (0, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15), "happy-taro": (1, 10, 13, 14),
+    "haccoba": (0, 2, 3, 4, 8), "lagoon": (0, 2, 3, 4, 5, 6, 8, 9, 11, 12, 13, 14, 15), "happy-taro": (0, 1, 10, 13, 14, 18, 19), "ine-to-agave": (20, 21),
     "nondo": (1, 2, 4, 9), "fermenteria": (3, 4, 5, 6, 7, 8), "cultiva": (0, 1, 2, 3, 4, 5, 6),
     "iyasaka": (1, 2, 3, 4, 5, 6), "nomu": (0, 2), "hakutsuru-sakecraft": (3, 5, 7, 10, 12, 14, 17, 19, 22, 24),
     "mingura": tuple(range(9)), "ubu": (0, 1, 2, 3), "hajimari": tuple(range(9)),
@@ -443,6 +444,9 @@ def derive_flavor(detail, brand):
         decided.add("acid")
     # 「甘酸っぱい」「酸っぱい」は酸の記述として一般的だが、
     # 「酸味」という語を含まないため以前は拾えていなかった。
+    elif _has(text, "酸味は控えめ", "酸味を抑え", "酸味控えめ"):
+        acid = 0.35
+        decided.add("acid")
     elif _has(text, "酸味", "酸が", "爽やかな酸", "心地よい酸", "柔らかな酸", "乳酸",
               "甘酸っぱ", "酸っぱ", "酸を", "酸の立"):
         acid = 0.6
@@ -878,7 +882,7 @@ def build_html(brand, detail, brewery, idx):
         if AMAZON_ENABLED and amazon_url:
             _imp += amazon_impression_tag()
         purchase_inner = ('<div class="purchase-card__btns">' + "".join(_btns) + '</div>'
-                          + (f'<div class="purchase-card__note">{esc(amazon_note(slug, idx))}</div>' if AMAZON_ENABLED and amazon_note(slug, idx) else '')
+                          + (f'<div class="purchase-card__note">{esc(amazon_note(slug, idx))}</div>' if amazon_note(slug, idx) else '')
                           + (f'<div class="purchase-card__note">{esc(d["purchase_extra"])}</div>' if d.get("purchase_extra") else '')
                           + '<div class="purchase-card__note">PR ／ アフィリエイトリンクを含みます</div>'
                           + _imp)

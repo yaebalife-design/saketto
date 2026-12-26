@@ -884,7 +884,7 @@ def build_towa():
 {section_meta("07", "BY THE NUMBERS / 数字で見る")}
       <div class="prose">
         <h2 class="sub-h">値段・度数・容量の<span class="accent">目安</span>。</h2>
-        <p>収録する{S['brands']}銘柄の公式情報から、買う前に気になる数字をまとめた。</p>
+        <p>収録する{S['brands']}銘柄の、公式サイトや取扱店の情報から、買う前に気になる数字をまとめた。</p>
         <ul class="answer-list">
           <li><strong>値段</strong>　価格がわかる{S['price_known']}銘柄の中央値は{S['price_median']:,}円。2,000円台がいちばん多く、5,000円を超えるものは一部だ。</li>
           <li><strong>度数</strong>　ノンアルコールの甘酒を除くと{S['abv_min']:g}〜{S['abv_max']:g}度で、真ん中は{S['abv_median']:g}度ほど。</li>
@@ -989,6 +989,9 @@ def build_towa():
 # ────────────── 記事②：飲み方・楽しみ方 ──────────────
 
 def build_nomikata():
+    # グラス: Amazon の商品ページで形・容量・価格・在庫を確認（2026-12-27。はなやか ¥1,021・つややか ¥1,236、販売元 Amazon.co.jp）
+    from moshimo_link import amazon_product as _ap
+    glass_hana, glass_tsuya = _ap("https://www.amazon.co.jp/dp/B07L55V6Q9"), _ap("https://www.amazon.co.jp/dp/B07ZJ4D498")
     temp_rows = [
         ("grp", "冷やして — COLD", ""),
         ("", "雪冷え", "5℃", "香りは控えめ、きりりと締まった口当たり"),
@@ -1075,6 +1078,8 @@ def build_nomikata():
         <p>同じ酒でも、注ぐ器で印象が変わる。口の広い<strong>ワイングラス</strong>は、グラスの中で香りがふわりと広がり、フルーティーな果実サケや華やかなホップサケの魅力を引き出す。香りを楽しみたいなら、まずはワイングラスがおすすめだ。</p>
         <p>小ぶりな<strong>おちょこ</strong>は、温度が変わる前に飲み切れるので冷酒や燗に向く。少し深い<strong>ぐい呑み</strong>は、温度や香りの移ろいを味わえる。木の<strong>升</strong>は、木の香りが移って爽やかさが加わる。器を替えるだけで、一本の酒がいくつもの顔を見せてくれる。</p>
         <p>ちなみに、ワイングラスで香りが引き立つのには理由がある。ワインを対象にしたある研究では、グラスの中でアルコールの蒸気がリング状に分布し、中央では刺激が抑えられて香りだけを感じやすくなることが示された。口のすぼまった形が、立ちのぼる香りをやさしくまとめてくれるのだ。</p>
+        <p>専用のグラスを一つ持つなら、アデリアの<strong>クラフトサケグラス</strong>がある。日本酒向けに作られた日本製のグラスで、下がふくらみ口がすぼまった形。食洗機にも対応している。形ちがいのシリーズで、香りを引き立てる「はなやか」（約230ml）や、旨味を引き立てる「つややか」（約210ml）などがある。Amazonではこの2つがどちらも1,000円台だ（2026年12月27日確認）。</p>
+        <p style="display:flex;flex-wrap:wrap;gap:.6rem"><a class="pick__btn pick__btn--amazon" style="margin-left:0" href="{glass_hana}" target="_blank" rel="nofollow sponsored noopener">「はなやか」をAmazonで見る →</a> <a class="pick__btn pick__btn--amazon" style="margin-left:0" href="{glass_tsuya}" target="_blank" rel="nofollow sponsored noopener">「つややか」をAmazonで見る →</a></p>
       </div>
     </section>
 {divider()}
@@ -2113,7 +2118,7 @@ def build_hanamoto():
 {section_meta("07", "HOP SAKE / ホップを使うクラフトサケ")}
       <div class="prose">
         <h2 class="sub-h">ホップを使う、<span class="accent">米の酒</span>。</h2>
-        <p>花酛から離れて、いまのクラフトサケ全体を見てみる。saketto の収録銘柄のうち、副原料にホップを使うのは<strong>{hop_brands_ja}銘柄</strong>で、{hop_breweries_ja}蔵が手がけている。{hop_rank_ja}</p>
+        <p>花酛から離れて、いまのクラフトサケ全体を見てみる。saketto の収録銘柄のうち、副原料にホップを使うのは<strong>{hop_brands_ja}の銘柄</strong>で、{hop_breweries_ja}の蔵が手がけている。{hop_rank_ja}</p>
         <p>ホップを使うクラフトサケのすべてが花酛から生まれたわけではなく、理由は蔵ごとにさまざまだ。それでも、haccoba などが伝える<strong>米の酒にホップの仲間の植物を入れる古い造り</strong>は、この酒を「どこか遠くから来た新しいもの」とだけ見ないための手がかりになる。</p>
         <p>ホップの使い方も蔵ごとに違う。品種名をラベルや公式の説明に載せる蔵もあり、saketto のデータにはシトラ、ソラチエース、ネルソンソーヴィン、ハラタウ系の名前が出てくる。クラフトビールでおなじみの品種名が、米の酒の説明に並んでいる。</p>
       </div>
@@ -2877,7 +2882,7 @@ def build_zenkoji():
 {section_meta("06", "IN SAKETTO / 全麹の一本を探す")}
       <div class="prose">
         <h2 class="sub-h">saketto で出会える、<span class="accent">麹だけの酒</span>。</h2>
-        <p>saketto に収録しているクラフトサケのうち、全麹・十割麹の銘柄は{len(fk)}本。どれも日本酒ではなく「その他の醸造酒」として造られている。</p>
+        <p>saketto に収録しているクラフトサケのうち、全麹・十割麹の銘柄は{len(fk)}本。どれも日本酒（清酒）ではなく、多くは「その他の醸造酒」として造られている。</p>
         <ul class="answer-list">
           {fk_html}
         </ul>
@@ -5158,6 +5163,7 @@ DOSUU_KURA = [
     ("konohanano", 0, ""), ("ubu", 1, ""), ("ubu", 2, ""),
     ("dejima-hosendo", 3, ""), ("dejima-hosendo", 4, ""), ("dejima-hosendo", 12, ""), ("dejima-hosendo", 1, ""), ("dejima-hosendo", 2, ""),
     ("dejima-hosendo", 6, ""), ("dejima-hosendo", 8, ""), ("dejima-hosendo", 7, ""), ("dejima-hosendo", 9, ""), ("dejima-hosendo", 11, ""),
+    ("dejima-hosendo", 17, ""), ("dejima-hosendo", 18, ""), ("dejima-hosendo", 19, ""),   # 2026-12-27 公式ショップで度数を確認
     ("cultiva", 1, ""), ("cultiva", 2, ""), ("cultiva", 0, "麹歩合40%の版"),
     ("nomu", 3, ""),
     # 2026-12-26 公式の商品ページで度数を確認して追加
@@ -5209,7 +5215,7 @@ def build_dosuu():
         name = f'平和どぶろく {extra}' if s == "heiwa-namba" else b["name"]
         extra = "" if s == "heiwa-namba" else extra
         kura = f'<a href="../brewery/{s}.html">{"平和酒造" if s == "heiwa-namba" else k["name"]}</a><span class="pf">{"和歌山県" if s == "heiwa-namba" else k["prefecture"]}</span>'
-        raw = None if plain or s == "dejima-hosendo" else "＋" + "・".join(_re.sub(r"（.*?）", "", x) for x in subs[:2])
+        raw = None if plain or (s == "dejima-hosendo" and i < 17) else "＋" + "・".join(_re.sub(r"（.*?）", "", x) for x in subs[:2])
         note = f'<span class="cmp-sub">{extra}</span>' if extra else ""
         rows.append((_mid(b["abv"]), str(b["abv"]), f'<a href="../brand/{s}-{i}.html">{name}</a>{note}', kura, raw))
     for nm, maker, abv, url in DOSUU_OTHERS:
@@ -5287,7 +5293,7 @@ def build_dosuu():
         <p>saketto が収録するクラフトサケの蔵のどぶろくと、日本酒の蔵などが造るよく知られたどぶろくを、いっしょに並べた。どちらも公式の表示で度数を確かめたものだけだ。銘柄の名前から、収録銘柄はくわしいページへ、ほかは造り手のページへ進める。「＋」は、米と米麹のほかに使っている副原料だ。</p>
         <p>名前にある「生酛（きもと）」「速醸（そくじょう）」「水もと」「菩提酛（ぼだいもと）」は、酵母を育てる最初の仕込みの方法の違い、「BY」は造った年度を表す。</p>
       </div>
-{tables}      <p class="pick-imgnote">2026年12月23日確認（nondo と NOMU醸造所は12月10日、鍛醸・久万高原醸造所・エルミタージュ・バレー酒ブリュワリー・酒田醗酵は12月26日）。度数は仕込みごとに変わることがあり、売り切れや季節限定のものも含みます。平和どぶろくは蔵が出品するふるさと納税のページ、うぶの2本は運営会社の発表の表示です。</p>
+{tables}      <p class="pick-imgnote">2026年12月23日確認（nondo と NOMU醸造所は12月10日、鍛醸・久万高原醸造所・エルミタージュ・バレー酒ブリュワリー・酒田醗酵は12月26日、でじま芳扇堂の「たすき」は12月27日）。度数は仕込みごとに変わることがあり、売り切れや季節限定のものも含みます。平和どぶろくは蔵が出品するふるさと納税のページ、うぶの2本は運営会社の発表の表示です。</p>
       <div class="prose" style="margin-top:1.8rem">
         <p>この表に入れなかったものもある。<a href="../brewery/tokyo-station.html">東京駅酒造場</a>の「フルーツどぶろく」は5度だが、原材料の表示が「清酒、果汁」で、米と麹から直接仕込んだどぶろくとは区別した。ハッピー太郎醸造所の「オリエンタルホエイ」は、下で書くように表示が仕込みごとに違うので外している。粗くこした「にごり酒」も、法律上は清酒なので外している。商品名に「どぶろく」とあっても、粗くこして仕上げたものは入れていない。違いは<a href="doburoku.html#nigori">にごり酒との違い</a>へ。</p>
       </div>
@@ -6420,10 +6426,11 @@ def build_matsuri():
 
 def main():
     OUT_DIR.mkdir(exist_ok=True)
+    from moshimo_link import with_amazon_tag as _wat
     (OUT_DIR / "index.html").write_text(build_index(), encoding="utf-8")
     (OUT_DIR / "craftsake-towa.html").write_text(build_towa(), encoding="utf-8")
-    (OUT_DIR / "nomikata.html").write_text(build_nomikata(), encoding="utf-8")
-    (OUT_DIR / "osusume.html").write_text(build_osusume(), encoding="utf-8")
+    (OUT_DIR / "nomikata.html").write_text(_wat(build_nomikata()), encoding="utf-8")
+    (OUT_DIR / "osusume.html").write_text(_wat(build_osusume()), encoding="utf-8")
     (OUT_DIR / "kioke.html").write_text(build_kioke(), encoding="utf-8")
     (OUT_DIR / "gift.html").write_text(build_gift(), encoding="utf-8")
     (OUT_DIR / "hanamoto.html").write_text(build_hanamoto(), encoding="utf-8")

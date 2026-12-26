@@ -225,6 +225,40 @@
       "flavor_basis": "にごり・精米90・差酛・酵母無添加",
       "tasting_source_type": null,
       "_check_20261223": "出典の浜田屋の商品ページが404になり、取扱店由来のテイスティングの裏付けが切れたため、テイスティングとflavor_basisの味の部分を削除。差酛・愛国・精米90・5℃以下などの仕様も同じページが出典で、今は裏付けが切れている（別の出典で再確認が必要）。ストーリーは取扱店由来と明記（audit_D） / 12/23ページQC: 浜田屋の商品ページは404だが、Wayback Machineの2026/08/14保存版で「原料米：福島県南相馬市産 有機栽培 愛国（根本有機農園）」「精米歩合：90%」「製法：酵母無添加 差酛」「アルコール：7%」「内容量：460ml」「小売希望価格：2,640円(税込)」「要冷蔵（5℃以下）」を確認。各欄に取扱店の掲載時の記載と明記し、story_source_urlを保存版に。rice_polishは数値だと蔵の公表値に見えるためnullにして米品種欄へ。IMADEYAのカカオアマーロ価格は別商品なのでprice_noteから削除"
+    },
+    "本田屋商店×ぷくぷく醸造 クラフトどぶろくVerdant": {
+      "abv": null,
+      "volume_ml": 460,
+      "price": 4990,
+      "price_note": "本田屋 楽天市場店の税込価格（送料無料の表示。北海道・沖縄・一部離島は別途）（確認日 2026/12/27）",
+      "sub_ingredients_detail": "さるなし（南会津産。酸味を生かすため少し固めの実を使う）、スペアミント（福島県産）",
+      "rice_variety": "本田屋のブランド米「米でいいの田゛」（会津産うるち米）",
+      "rice_polish": null,
+      "shubo": null,
+      "koji": null,
+      "yeast": null,
+      "water": null,
+      "vessel": null,
+      "pasteurized": null,
+      "draft": null,
+      "serving_temp": null,
+      "glass": null,
+      "preservation": null,
+      "pairing": [],
+      "tasting_nose": null,
+      "tasting_palate": "さるなしのフレッシュな酸味に、スペアミントの清涼感。軽やかな飲み口（本田屋の説明）",
+      "tasting_finish": null,
+      "tasting_source_name": "本田屋公式オンラインショップ",
+      "tasting_source_url": "https://shop.hondaya.jp/view/page/doburoku26",
+      "story": "本田屋が自社のブランド米を主原料に、ぷくぷく醸造と造った数量限定のどぶろく。本田屋は「初のフレーバーどぶろく」と案内している。酒販免許の都合により楽天市場店だけで売る。",
+      "story_source_url": "https://shop.hondaya.jp/view/page/doburoku26",
+      "awards": [],
+      "flavor_basis": null,
+      "tasting_source_type": "販売店",
+      "_check_20261227": "共同開発した本田屋の公式ショップと、同社の楽天店（唯一の販売先）で確認。度数はどちらにも記載がなく null。",
+      "_other_sources": [
+        "https://item.rakuten.co.jp/localtoglobal/202612verdant/"
+      ]
     }
   },
   "confidence_notes": "IMADEYA/ワダヤ/酒泉洞堀一/浜田屋/SAKETIMES等から収集。製法豊富(水酛/差酛/花酛/白麹3倍/木桶/全麹)。蔵は第5回ICC SAKE AWARD優勝(ICC KYOTO 2025)だが銘柄紐付け不可で各awards=null。共通null=仕込水・容器詳細・グラス。"

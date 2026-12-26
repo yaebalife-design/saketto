@@ -141,6 +141,40 @@
       "_check_20261210": "白麹・日本酒度などは今の公式で確認できないため外した。容量も今の商品ページに表示なし",
       "shop_url": "https://shop.adachi-noujo.com/items/all",
       "official_in_stock": "2026-12-26"
+    },
+    "MIYOI（美酔）ホップ": {
+      "abv": 10,
+      "volume_ml": 720,
+      "price": 2750,
+      "price_note": "公式オンラインショップの税込価格（12月搾り）。精米歩合70%と酵母は取扱店・酒の秋山の記載（確認日 2026/12/27）",
+      "sub_ingredients_detail": "ホップ（公式の原材料名は米、米麹、ホップ）",
+      "rice_variety": null,
+      "rice_polish": 70,
+      "shubo": null,
+      "koji": null,
+      "yeast": "9号酵母（酒の秋山の記載）",
+      "water": null,
+      "vessel": null,
+      "pasteurized": null,
+      "draft": null,
+      "serving_temp": null,
+      "glass": null,
+      "preservation": null,
+      "pairing": [],
+      "tasting_nose": null,
+      "tasting_palate": "グレープフルーツを思わせる果実感と柑橘系の香り。米の味わいは強すぎず自然（公式の説明）",
+      "tasting_finish": null,
+      "tasting_source_name": "足立農醸 公式オンラインショップ",
+      "tasting_source_url": "https://shop.adachi-noujo.com/items/156833555",
+      "story": null,
+      "story_source_url": "https://shop.adachi-noujo.com/items/156833555",
+      "awards": [],
+      "flavor_basis": null,
+      "tasting_source_type": "公式",
+      "_check_20261227": "公式ショップで度数・容量・原材料・価格を確認。副原料は、公式が「ホップ」だけ、酒の秋山は「ホップ、レモングラス（団地産）」で食い違うため、公式に合わせた。精米歩合と酵母は酒の秋山の記載。",
+      "_other_sources": [
+        "https://item.rakuten.co.jp/sake-akiyama/adachi_miyoi_hop_720/"
+      ]
     }
   },
   "confidence_notes": "abv/容量/価格/丹波コシヒカリは公式確認。la première année精米80%・酵母・1回火入れ・袋吊りは祝寿で確認。白麹は全ソースで未確認のためnull(嘘ゼロ)。La deuxièmeは直汲み生原酒。委託先=八戸酒造。"

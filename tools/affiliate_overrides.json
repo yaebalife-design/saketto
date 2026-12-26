@@ -59,8 +59,8 @@
       "old_product_url": "https://www.amazon.co.jp/dp/B0CSJTDVHB"
     },
     "rakuten": {
-      "show": true,
-      "query": "翔空 酔いどれ洋梨"
+      "show": false,
+      "query": null
     },
     "yahoo": {
       "show": false,
@@ -74,6 +74,9 @@
       "rakuten": "2026-10-11 「翔空 酔いどれ洋梨」の上位2位に「【2024年01月瓶詰め】翔空 Alcoholic Pear 槽搾り #R505 720ml【日本酒」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（「酔いどれ洋梨」0件、「翔空 洋梨」は消臭スプレー・ドアノブ等の無関係商品のみ）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 出るのは2023年の別の版だけ（前の検索語: 翔空 酔いどれ洋梨）"
     }
   },
   "lagoon:3": {
@@ -194,8 +197,8 @@
       "query": null
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "LIBROM モスコミュール",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/kaneni-shouji/102015.html"
     },
@@ -204,6 +207,9 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（他社のモスコミュール缶・コンク等のみ。LIBROMの商品なし）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "yahoo": "2026-12-27 「LIBROM モスコミュール」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "librom:1": {
@@ -264,8 +270,8 @@
       "query": null
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "LIBROM あまおうのおさけ",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/kaneni-shouji/102014.html"
     },
@@ -274,6 +280,9 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（あまおうのふるさと納税・香水・キング醸造『あまおうのお酒』（別の蔵）のみ）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "yahoo": "2026-12-27 「LIBROM あまおうのおさけ」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "librom:4": {
@@ -288,8 +297,8 @@
       "query": null
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "LIBROM FREROM",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/kaneni-shouji/102012.html"
     },
@@ -298,6 +307,9 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（靴・服・香水・電子書籍のみ。酒なし）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "yahoo": "2026-12-27 「LIBROM FREROM」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "librom:5": {
@@ -566,8 +578,8 @@
       "product_url": null
     },
     "rakuten": {
-      "show": true,
-      "query": "平和どぶろく 弐ノ濁"
+      "show": false,
+      "query": null
     },
     "yahoo": {
       "show": false,
@@ -580,6 +592,9 @@
       "rakuten": "2026-10-11 「平和どぶろく 弐ノ濁」の上位1位に「平和どぶろく 弐ノ濁 平和酒造 720ml」。商品名に含まれる語で検索（別Agentの目視2回＋自分で引いて確認）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（ふるさと納税の返礼品（壱ノ濁・弐ノ濁・参ノ濁の3本セット）のみ。購入ではなくセット品。弐ノ濁単品なし）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 検索し直しても、目的の酒の出品が出ない（前の検索語: 平和どぶろく 弐ノ濁）"
     }
   },
   "heiwa-namba:5": {
@@ -1221,8 +1236,8 @@
       "query": null
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "天郷醸造所 緒奏",
       "product_url": null
     },
     "_note_yahoo": "2026/09/01 Yahoo!確認。ヒットするのは「ふるさと納税」の寄附商品のみで通常の物販出品はゼロ。寄附はふるさと納税セクションで案内するため購入ボタンにはしない",
@@ -1232,6 +1247,9 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（緒奏はふるさと納税のもつ鍋セット（180ml）でしか出ない。単品は同じ蔵の別銘柄『在る陽香』のみ）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（「在る宵 緒奏」0件、「天郷醸造所」はふるさと納税の返礼品（寒夜・もつ鍋と緒奏180mlのセット）のみ）",
       "amazon": "2026-10-11 検索には出るが商品ページ(B0GJZPZN13)に出品者・カートが無く購入できない"
+    },
+    "_check_20261227": {
+      "yahoo": "2026-12-27 「天郷醸造所 緒奏」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "amanosato:1": {
@@ -1242,12 +1260,12 @@
       "product_url": null
     },
     "rakuten": {
-      "show": false,
-      "query": null
+      "show": true,
+      "query": "天郷 小暖"
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "天郷 小暖",
       "product_url": null
     },
     "_note_yahoo": "2026/09/01 Yahoo!確認。ヒットするのは「ふるさと納税」の寄附商品のみで通常の物販出品はゼロ。寄附はふるさと納税セクションで案内するため購入ボタンにはしない",
@@ -1256,22 +1274,26 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（小暖は出ない。他蔵の酒・酒器のみ）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「天郷 小暖」で検索し、上位に同じ酒の出品と価格を確認。",
+      "yahoo": "2026-12-27 「天郷 小暖」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "amanosato:2": {
     "name": "在る 寒夜（かんや）500ml",
     "amazon": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "天郷醸造所 在る 寒夜",
       "product_url": null
     },
     "rakuten": {
-      "show": false,
-      "query": null
+      "show": true,
+      "query": "天郷 在る 寒夜"
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "天郷 在る 寒夜",
       "product_url": null
     },
     "_note_yahoo": "2026/09/01 Yahoo!確認。ヒットするのは「ふるさと納税」の寄附商品のみで通常の物販出品はゼロ。寄附はふるさと納税セクションで案内するため購入ボタンにはしない",
@@ -1280,6 +1302,11 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（寒夜は出ない。同じ蔵の別銘柄『在る陽香』と他蔵の酒・酒器のみ）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（「在る宵 寒夜(レモン)500ml」は出るが、ふるさと納税の返礼品のみ（購入ではない））",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「天郷 在る 寒夜」で検索し、上位に同じ酒の出品と価格を確認。ふるさと納税の出品も並ぶが、通常販売（500ml ¥2,860・Amazon ¥2,970）がある",
+      "yahoo": "2026-12-27 「天郷 在る 寒夜」で検索し、上位に同じ酒の出品と価格を確認。ふるさと納税の出品も並ぶが、通常販売（500ml ¥2,860・Amazon ¥2,970）がある",
+      "amazon": "2026-12-27 「天郷醸造所 在る 寒夜」で検索し、上位に同じ酒の出品と価格を確認。ふるさと納税の出品も並ぶが、通常販売（500ml ¥2,860・Amazon ¥2,970）がある"
     }
   },
   "nomu:0": {
@@ -1503,8 +1530,8 @@
       "query": null
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "芳扇 雷雲",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/hirogaru-saketen/hosendo19.html"
     },
@@ -1514,6 +1541,9 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（飾り・照明・扇子・茶道具のみ。酒なし）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "yahoo": "2026-12-27 「芳扇 雷雲」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "dejima-hosendo:5": {
@@ -1927,11 +1957,11 @@
     },
     "rakuten": {
       "show": true,
-      "query": "稲とアガベ CRAFT series"
+      "query": "稲とアガベ 01 火入"
     },
     "yahoo": {
       "show": true,
-      "query": "稲とアガベ CRAFT series",
+      "query": "稲とアガベ 01 火入",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/horie-saketen/inetoagave69.html"
     },
@@ -1942,6 +1972,10 @@
       "rakuten": "2026-10-11 「稲とアガベ CRAFT series」の上位1位に「稲とアガベ CRAFT series 500ml craft sake クラフトサケ 秋田県 男鹿市」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 「稲とアガベ CRAFT series」の上位2位に「10/11限定 全品P2倍 稲とアガベ CRAFT series 500ml craft sake 」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「稲とアガベ 01 火入」で検索し、上位に同じ酒の出品と価格を確認。",
+      "yahoo": "2026-12-27 「稲とアガベ 01 火入」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "ine-to-agave:1": {
@@ -1952,8 +1986,8 @@
       "product_url": null
     },
     "rakuten": {
-      "show": true,
-      "query": "稲とアガベ 花風 ぐるりこ"
+      "show": false,
+      "query": null
     },
     "yahoo": {
       "show": true,
@@ -1967,6 +2001,9 @@
       "rakuten": "2026-10-11 「稲とアガベ 花風 ぐるりこ」の上位1位に「稲とアガベ 花風ぐるりこ よなよなエールver クラフトサケ 720ml【秋田県男鹿市 稲とアガベ】」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 「稲とアガベ 花風 ぐるりこ」の上位1位に「稲とアガベ 花風 ぐるりこ ver.よなよなエール 720ml」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 出るのは通常の花風だけ（前の検索語: 稲とアガベ 花風 ぐるりこ）"
     }
   },
   "ine-to-agave:2": {
@@ -2025,12 +2062,12 @@
       "product_url": null
     },
     "rakuten": {
-      "show": true,
-      "query": "稲とアガベ 稲とリンゴ 紅の夢"
+      "show": false,
+      "query": null
     },
     "yahoo": {
-      "show": true,
-      "query": "稲とアガベ 稲とリンゴ",
+      "show": false,
+      "query": null,
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/kojimaya-jizake/inetoringo.html"
     },
@@ -2040,6 +2077,10 @@
       "rakuten": "2026-10-11 「稲とアガベ 稲とリンゴ 紅の夢」の上位1位に「稲とリンゴ （紅の夢）01 BY2026 500ml 秋田県 男鹿 冷蔵便 要冷蔵 (秋田県／稲とア」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 「稲とアガベ 稲とリンゴ」の上位1位に「【稲とアガベ】稲とリンゴ 500ml」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 検索し直しても、目的の酒の出品が出ない（前の検索語: 稲とアガベ 稲とリンゴ 紅の夢）",
+      "yahoo": "2026-12-27 検索し直しても、目的の酒の出品が出ない（前の検索語: 稲とアガベ 稲とリンゴ）"
     }
   },
   "ine-to-agave:5": {
@@ -2075,11 +2116,11 @@
       "product_url": null
     },
     "rakuten": {
-      "show": false,
+      "show": true,
       "query": "haccoba はなうたホップス"
     },
     "yahoo": {
-      "show": false,
+      "show": true,
       "query": "haccoba はなうたホップス",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/s-wine/523.html"
@@ -2094,6 +2135,10 @@
     "_check_20261210": {
       "rakuten": "2026-12-10 「haccoba はなうたホップス」の上位はふるさと納税（南相馬市）の2本セットだけ。単品の出品なし→ボタン非表示",
       "yahoo": "2026-12-10 同じくふるさと納税の2件だけ→ボタン非表示。公式ECは2026BY新酒の在庫あり"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「haccoba はなうたホップス」で検索し、上位に同じ酒の出品と価格を確認。",
+      "yahoo": "2026-12-27 「haccoba はなうたホップス」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "haccoba:1": {
@@ -2128,12 +2173,12 @@
       "product_url": null
     },
     "rakuten": {
-      "show": true,
-      "query": "haccoba zairai forest"
+      "show": false,
+      "query": null
     },
     "yahoo": {
-      "show": true,
-      "query": "haccoba zairai forest",
+      "show": false,
+      "query": null,
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/s-wine/8174-f.html"
     },
@@ -2143,6 +2188,10 @@
       "rakuten": "2026-10-11 「haccoba zairai forest」の上位1位に「haccoba zairai (forest/秋) 500ml 【要冷蔵】 日本酒 清酒 福島 浪江」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 「haccoba zairai forest」の上位1位に「haccoba zairai (forest/秋) 500ml 要冷蔵 日本酒 清酒 福島 浪江醸造」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 検索し直しても、目的の酒の出品が出ない（前の検索語: haccoba zairai forest）",
+      "yahoo": "2026-12-27 検索し直しても、目的の酒の出品が出ない（前の検索語: haccoba zairai forest）"
     }
   },
   "haccoba:3": {
@@ -2269,9 +2318,10 @@
   "happy-taro:0": {
     "name": "ハッピーどぶろく 穂の恵み",
     "amazon": {
-      "show": false,
-      "query": null,
-      "product_url": null
+      "show": true,
+      "query": "ハッピーどぶろく 生詰",
+      "product_url": null,
+      "note": "Amazonの商品名は「ハッピーどぶろく生詰」（2026年12月27日確認）。販売店が載せている裏ラベルの銘柄名は「穂の恵み」"
     },
     "rakuten": {
       "show": true,
@@ -2289,6 +2339,9 @@
       "rakuten": "2026-10-11 「ハッピーどぶろく 生詰 ハッピー太郎醸造所」の上位1位に「要冷蔵 ハッピーどぶろく 生詰 480ml ハッピー太郎醸造所」。商品名に含まれる語で検索（別Agentの目視2回＋自分で引いて確認）",
       "yahoo": "2026-10-11 「ハッピーどぶろく 生詰」の上位1位に「要冷蔵 ハッピーどぶろく 生詰 480ml ハッピー太郎醸造所 滋賀県長浜市 湖のスコーレ内」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 「ハッピーどぶろく生詰」(B0CLKRKJCF)は商品ページにカートが無く購入できない"
+    },
+    "_check_20261227": {
+      "amazon": "2026-12-27 「ハッピーどぶろく 生詰」で検索し、上位に同じ酒の出品と価格を確認。B0CLKRKJCF ¥2,000。店が載せる裏ラベルに「穂の恵み」"
     }
   },
   "happy-taro:1": {
@@ -2378,9 +2431,10 @@
     },
     "yahoo": {
       "show": true,
-      "query": "something happy 菅浦の八朔",
+      "query": "菅浦の八朔 どぶろく",
       "product_url": null,
-      "old_product_url": "https://store.shopping.yahoo.co.jp/bishukan/sale0017.html"
+      "old_product_url": "https://store.shopping.yahoo.co.jp/bishukan/sale0017.html",
+      "note": "Yahoo!ショッピングの出品は480ml×2本のセットで8,400円（2026年12月27日確認）"
     },
     "_note_yahoo": "2026/09/01 Yahoo!確認。美酒館「クラフトどぶろく 菅浦の八朔 6度 480ml×2本」¥8,400。※2本セットのため単品価格2,970円とは異なる",
     "_note_0921": "2026/09/21 楽天・Yahoo!再確認。楽天は八朔BITTERのみ／Yahoo bishukan 2本セット",
@@ -2388,6 +2442,9 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（「somethinghappy 八朔BITTER 2026 480ml」（2,970円）が1位だが商品名が「菅浦の八朔」と違い、同じ酒か改称か別エディションかシ）",
       "yahoo": "2026-10-11 「something happy 菅浦の八朔」の上位1位に「クラフトどぶろく 菅浦の八朔 6度 480ml×2本 ハッピー太郎 柑橘 濁り酒 滋賀 要冷蔵」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "yahoo": "2026-12-27 「菅浦の八朔 どぶろく」で検索し、上位に同じ酒の出品と価格を確認。480ml×2本 ¥8,400 の出品"
     }
   },
   "happy-taro:5": {
@@ -2469,8 +2526,8 @@
       "product_url": null
     },
     "rakuten": {
-      "show": true,
-      "query": "平六醸造 Re:vive 刹那"
+      "show": false,
+      "query": null
     },
     "yahoo": {
       "show": false,
@@ -2484,6 +2541,9 @@
       "rakuten": "2026-10-11 「平六醸造 Re:vive 刹那」の上位1位に「【岩手県紫波・平六醸造】【クラフトサケ】Re:vive 刹那（せつな）おりがらみ 720ml」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 検索し直しても、目的の酒の出品が出ない（前の検索語: 平六醸造 Re:vive 刹那）"
     }
   },
   "heiroku:2": {
@@ -2544,8 +2604,8 @@
       "product_url": null
     },
     "rakuten": {
-      "show": true,
-      "query": "平六醸造 layer ぶどう"
+      "show": false,
+      "query": null
     },
     "yahoo": {
       "show": false,
@@ -2559,6 +2619,9 @@
       "rakuten": "2026-10-11 「平六醸造 layer ぶどう」の上位1位に「【岩手県紫波・平六醸造】【クラフトサケ】「layer レイヤー ブドウ」 720ml」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（「平六醸造 layer」は別の味 layer キウイだけ。ぶどうの検索は0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 検索し直しても、目的の酒の出品が出ない（前の検索語: 平六醸造 layer ぶどう）"
     }
   },
   "heiroku:5": {
@@ -2867,12 +2930,12 @@
       "product_url": null
     },
     "rakuten": {
-      "show": false,
-      "query": null
+      "show": true,
+      "query": "とおの 権化 RAFTERS"
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "とおの 権化 RAFTERS",
       "product_url": null
     },
     "_note_yahoo": "2026/09/01 Yahoo!確認。金二商事に「権化 どぶろく完全発酵 木桶無添加水もと仕込 500ml」¥3,630（在庫なし）が1点あるが、DBの権化は525ml・4,950円で容量も価格も合わず、商品名にも各銘柄の識別子が無いため充当しない",
@@ -2881,6 +2944,10 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（国権（國権酒造）・書籍・田の喜怒哀楽のみ。権化は0件）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「とおの 権化 RAFTERS」で検索し、上位に同じ酒の出品と価格を確認。",
+      "yahoo": "2026-12-27 「とおの 権化 RAFTERS」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "nondo:2": {
@@ -2891,8 +2958,8 @@
       "product_url": null
     },
     "rakuten": {
-      "show": false,
-      "query": null
+      "show": true,
+      "query": "とおの 権化 MARO"
     },
     "yahoo": {
       "show": false,
@@ -2905,6 +2972,9 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（国権（國権酒造）・書籍・田の喜怒哀楽のみ。権化は0件）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「とおの 権化 MARO」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "nondo:3": {
@@ -2915,12 +2985,12 @@
       "product_url": null
     },
     "rakuten": {
-      "show": false,
-      "query": null
+      "show": true,
+      "query": "とおの 権化 MO CHUISLE"
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "とおの 権化 MO CHUISLE",
       "product_url": null
     },
     "_note_yahoo": "2026/09/01 Yahoo!確認。金二商事に「権化 どぶろく完全発酵 木桶無添加水もと仕込 500ml」¥3,630（在庫なし）が1点あるが、DBの権化は525ml・4,950円で容量も価格も合わず、商品名にも各銘柄の識別子が無いため充当しない",
@@ -2929,6 +2999,10 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（国権（國権酒造）・書籍・田の喜怒哀楽のみ。権化は0件）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「とおの 権化 MO CHUISLE」で検索し、上位に同じ酒の出品と価格を確認。",
+      "yahoo": "2026-12-27 「とおの 権化 MO CHUISLE」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "nondo:4": {
@@ -2939,12 +3013,12 @@
       "product_url": null
     },
     "rakuten": {
-      "show": false,
-      "query": null
+      "show": true,
+      "query": "とおの 権化 生もと"
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "とおの 権化 生もと",
       "product_url": null
     },
     "_note_yahoo": "2026/09/01 Yahoo!確認。金二商事に「権化 どぶろく完全発酵 木桶無添加水もと仕込 500ml」¥3,630（在庫なし）が1点あるが、DBの権化は525ml・4,950円で容量も価格も合わず、商品名にも各銘柄の識別子が無いため充当しない",
@@ -2953,6 +3027,10 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（書籍・切り文字・国権のみ。権化は0件）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「とおの 権化 生もと」で検索し、上位に同じ酒の出品と価格を確認。",
+      "yahoo": "2026-12-27 「とおの 権化 生もと」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "nondo:5": {
@@ -2967,8 +3045,8 @@
       "query": null
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "とおのどぶろく 水もと無添加生",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/kaneni-shouji/85001.html"
     },
@@ -2978,6 +3056,9 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（同じ蔵は「とおの どぶろく 即醸火入れ」（=nondo:8・別版）のみ。水もと無添加 生は0件。遠野どぶろく（宮守川上流生産組合）は別の蔵）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（「とおの どぶろく」は別の蔵（宮守川上流生産組合）の遠野どぶろくのセット品と書籍だけ。nondoの商品なし）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "yahoo": "2026-12-27 「とおのどぶろく 水もと無添加生」で検索し、同じ酒1件だけ（¥2,750）"
     }
   },
   "nondo:6": {
@@ -3041,8 +3122,8 @@
       "query": "とおの どぶろく 速醸火入れ"
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "とおの どぶろく 火入れ",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/kaneni-shouji/85002.html"
     },
@@ -3052,6 +3133,9 @@
       "rakuten": "2026-10-11 「とおの どぶろく 速醸火入れ」の上位1位に「とおの どぶろく 即醸火入れ 500ml 醸し田屋 民宿とおの 日本酒 岩手県 ギフト」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（「とおの どぶろく」は別の蔵（宮守川上流生産組合）の遠野どぶろくのセット品と書籍だけ。「火入れ」付きは0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "yahoo": "2026-12-27 「とおの どぶろく 火入れ」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "nondo:9": {
@@ -3844,8 +3928,8 @@
       "query": "稲とアガベ 廻"
     },
     "yahoo": {
-      "show": true,
-      "query": "稲とアガベ 廻",
+      "show": false,
+      "query": null,
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/kojimaya-jizake/meguru.html"
     },
@@ -3855,6 +3939,9 @@
       "rakuten": "2026-10-11 「稲とアガベ 廻」の上位1位に「稲とアガベ 廻 02 2026 720ml SAKE series 冷蔵便 いねとあがべ めぐる (」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 「稲とアガベ 廻」の上位1位に「【稲とアガベ】廻-めぐる- 720ml」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "yahoo": "2026-12-27 検索し直しても、目的の酒の出品が出ない（前の検索語: 稲とアガベ 廻）"
     }
   },
   "ine-to-agave:12": {
@@ -3914,17 +4001,17 @@
   "ine-to-agave:14": {
     "name": "SAKE 稲とアガベ×土田酒造",
     "amazon": {
-      "show": true,
+      "show": false,
       "query": null,
-      "product_url": "https://www.amazon.co.jp/dp/B0HH6495CN"
+      "product_url": null
     },
     "rakuten": {
       "show": true,
       "query": "稲とアガベ 土田酒造"
     },
     "yahoo": {
-      "show": true,
-      "query": "稲とアガベ×土田酒造",
+      "show": false,
+      "query": null,
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/kaneni-shouji/86040.html"
     },
@@ -3935,6 +4022,10 @@
       "rakuten": "2026-10-11 「稲とアガベ 土田酒造」の上位1位に「稲とアガベ×土田酒造×協会4号酵母 720ml 稲とアガベ SAKE series」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 「稲とアガベ×土田酒造」の上位1位に「10/11限定 全品P2倍 稲とアガベ×土田酒造×協会4号酵母 720ml craft sake ク」。別Agentの目視2回＋自分で引き直して確認",
       "amazon": "2026-10-11 商品ページで在庫あり・カートあり（稲とアガベ × 土田酒造 × 協会4号酵母 720ml ¥3,300）"
+    },
+    "_check_20261227": {
+      "yahoo": "2026-12-27 検索し直しても、目的の酒の出品が出ない（前の検索語: 稲とアガベ×土田酒造）",
+      "amazon": "2026-12-27 商品ページ B0HH6495CN がなくなった（前の検索語: None）"
     }
   },
   "ine-to-agave:15": {
@@ -3970,12 +4061,12 @@
       "product_url": null
     },
     "rakuten": {
-      "show": false,
-      "query": null
+      "show": true,
+      "query": "something happy オリエンタルホエイ"
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "something happy オリエンタルホエイ",
       "product_url": null,
       "old_product_url": "https://store.shopping.yahoo.co.jp/jizake-mie/happy-hoe-480.html"
     },
@@ -3985,6 +4076,10 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（オリエンタルホエイが出ない。同蔵の別の味（うきうきホップ・ハニカム葡萄）だけ）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「something happy オリエンタルホエイ」で検索し、上位に同じ酒の出品と価格を確認。",
+      "yahoo": "2026-12-27 「something happy オリエンタルホエイ」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "happy-taro:8": {
@@ -4070,8 +4165,8 @@
       "product_url": null
     },
     "rakuten": {
-      "show": true,
-      "query": "天郷醸造所 在る 陽香"
+      "show": false,
+      "query": null
     },
     "yahoo": {
       "show": false,
@@ -4084,6 +4179,9 @@
       "rakuten": "2026-10-11 「天郷醸造所 在る 陽香」の上位1位に「在る陽香（ひのか）生酒 クラフトサケ 500ml【福岡県福智町 天郷醸造所】」。別Agentの目視2回＋自分で引き直して確認",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 検索し直しても、目的の酒の出品が出ない（前の検索語: 天郷醸造所 在る 陽香）"
     }
   },
   "adachi-noujo:2": {
@@ -4119,8 +4217,8 @@
       "product_url": null
     },
     "rakuten": {
-      "show": false,
-      "query": null
+      "show": true,
+      "query": "足立農醸 MIYOI 御燗弁"
     },
     "yahoo": {
       "show": false,
@@ -4133,6 +4231,9 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（MIYOI御燗弁が出ない。酒器・お米など無関係の商品だけ）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「足立農醸 MIYOI 御燗弁」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "konohanano:3": {
@@ -4213,13 +4314,13 @@
       "product_url": null
     },
     "rakuten": {
-      "show": false,
-      "query": null
+      "show": true,
+      "query": "something happy 苺屋はな"
     },
     "_note": "2026/08/31 楽天を蔵名クエリ含め複数条件で検索したが出品を確認できず。非表示",
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "something happy 苺屋はな",
       "product_url": null
     },
     "_note_yahoo": "2026/09/01 Yahoo!確認。蔵の出品はあるが、この銘柄は見つからず",
@@ -4227,6 +4328,10 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（苺屋はなが出ない。同蔵の別の味（ハニカム葡萄・いずみメロン）とお菓子だけ）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（入浴剤・駄菓子など無関係商品のみ）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「something happy 苺屋はな」で検索し、上位に同じ酒の出品と価格を確認。",
+      "yahoo": "2026-12-27 「something happy 苺屋はな」で検索し、上位に同じ酒の出品と価格を確認。"
     }
   },
   "happy-taro:11": {
@@ -4307,20 +4412,26 @@
   "happy-taro:14": {
     "name": "something happy たぶん、恋。",
     "amazon": {
-      "show": false,
-      "query": null,
-      "product_url": null
+      "show": true,
+      "query": "something happy いちご どぶろく",
+      "product_url": null,
+      "note": "各モールでの商品名は「something happy いちご」（2026年12月27日確認）。販売店が載せている裏ラベルの苺の品種・農家・度数は「たぶん、恋。」と同じ"
     },
     "rakuten": {
-      "show": false,
-      "query": null
+      "show": true,
+      "query": "something happy いちご 生詰"
     },
     "yahoo": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "something happy いちご 生詰",
       "product_url": null
     },
-    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認",
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「something happy いちご 生詰」で検索し、上位に同じ酒の出品と価格を確認。店の商品名は「いちご」。店が載せる裏ラベルの苺の品種・農家・米・度数6%が「たぶん、恋。」と一致。中身が差し替わることがあるので定期確認",
+      "yahoo": "2026-12-27 「something happy いちご 生詰」で検索し、上位に同じ酒の出品と価格を確認。店の商品名は「いちご」。店が載せる裏ラベルの苺の品種・農家・米・度数6%が「たぶん、恋。」と一致。中身が差し替わることがあるので定期確認",
+      "amazon": "2026-12-27 「something happy いちご どぶろく」で検索し、上位に同じ酒の出品と価格を確認。店の商品名は「いちご」。店が載せる裏ラベルの苺の品種・農家・米・度数6%が「たぶん、恋。」と一致。中身が差し替わることがあるので定期確認"
+    }
   },
   "lagoon:8": {
     "name": "翔空 森のSAKE クロモジ",
@@ -4643,8 +4754,8 @@
   "amanosato:5": {
     "name": "天郷 Flagship 2nd",
     "amazon": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "天郷 フラッグシップ 2nd",
       "product_url": null
     },
     "rakuten": {
@@ -4662,13 +4773,16 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（天郷 Flagship 2nd が出ない。バイク用品・真澄フラッグシップ（別蔵）だけ）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（缶バッジのみ（無関係））",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "amazon": "2026-12-27 「天郷 フラッグシップ 2nd」で検索し1件だけ・同じ酒。商品ページでカートと在庫を確認（B0HWLJBQ6M ¥17,600）"
     }
   },
   "amanosato:6": {
     "name": "在る 小暖（こはる）Premium 苺フレーバー酒 500ml",
     "amazon": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "天郷醸造所 小暖 Premium",
       "product_url": null
     },
     "rakuten": {
@@ -4686,13 +4800,16 @@
       "rakuten": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（在る小暖 Premium が出ない。暖房器具・別蔵の酒だけ）",
       "yahoo": "2026-10-11 検索語を変えて引き直しても上位5件に出ず（全検索語0件）",
       "amazon": "2026-10-11 検索語を変えて引き直しても購入できる出品が上位5件に出ず"
+    },
+    "_check_20261227": {
+      "amazon": "2026-12-27 「天郷醸造所 小暖 Premium」で検索し、上位に同じ酒の出品と価格を確認。B0HWLKXJX6 ¥4,950・箱入り B0HWLHJF1Y ¥5,280"
     }
   },
   "amanosato:7": {
     "name": "在る 秋暁（しゅうぎょう）500ml",
     "amazon": {
-      "show": false,
-      "query": null,
+      "show": true,
+      "query": "天郷醸造所 在る 秋暁",
       "product_url": null
     },
     "rakuten": {
@@ -4704,7 +4821,10 @@
       "query": null,
       "product_url": null
     },
-    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認"
+    "_check_20261223": "2026-12-23 楽天・Yahoo!で商品名検索したが同じ商品（名前・容量）の出品は上位に出ず。Amazonは未確認",
+    "_check_20261227": {
+      "amazon": "2026-12-27 「天郷醸造所 在る 秋暁」で検索し、上位に同じ酒の出品と価格を確認。B0HWL6D8GF ¥2,970"
+    }
   },
   "konohanano:9": {
     "name": "Daiginjo Method",
@@ -6607,6 +6727,776 @@
       "rakuten": "2026-12-26 予約生産のため通常販売の出品なし",
       "yahoo": "2026-12-26 検索して出品なし",
       "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の出品なし"
+    }
+  },
+  "ine-to-agave:16": {
+    "name": "交酒 花風 KYOTO EDITION",
+    "amazon": {
+      "show": true,
+      "query": "稲とアガベ 花風 KYOTO EDITION",
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "稲とアガベ 花風 KYOTO EDITION"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "稲とアガベ 花風 KYOTO EDITION",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「稲とアガベ 花風 KYOTO EDITION」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「稲とアガベ 花風 KYOTO EDITION」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 「稲とアガベ 花風 KYOTO EDITION」で検索し1位に同じ酒。商品ページでカートと在庫を確認"
+    }
+  },
+  "ine-to-agave:17": {
+    "name": "交酒 花風 5周年記念酒",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "稲とアガベ 花風 周年記念"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "稲とアガベ 花風 周年記念",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「稲とアガベ 花風 周年記念」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「稲とアガベ 花風 周年記念」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "ine-to-agave:18": {
+    "name": "交酒 花風 フィリーサワー",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "花風 フィリーサワー",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「花風 フィリーサワー」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "ine-to-agave:19": {
+    "name": "交酒 花風 ハツシボリ生",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "稲とアガベ ハツシボリ",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「稲とアガベ ハツシボリ」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "ine-to-agave:20": {
+    "name": "稲と和紅茶（IBUKI bottled tea）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "稲と和紅茶",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「稲と和紅茶」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "ine-to-agave:21": {
+    "name": "稲とGOTOGIN（五島つばき蒸溜所）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "稲とGOTOGIN"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "稲とGOTOGIN",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「稲とGOTOGIN」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「稲とGOTOGIN」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "ine-to-agave:22": {
+    "name": "稲と海藻（シーベジタブル）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "稲と海藻"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「稲と海藻」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "ine-to-agave:23": {
+    "name": "稲とスパイス",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "稲とスパイス"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「稲とスパイス」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "ine-to-agave:24": {
+    "name": "稲とイチジク",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "稲とイチジク"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「稲とイチジク」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "ine-to-agave:25": {
+    "name": "稲と綯交",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "稲と綯交"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「稲と綯交」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "ine-to-agave:26": {
+    "name": "杉葉酒 PROTOTYPE",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "杉葉酒 稲とアガベ"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「杉葉酒 稲とアガベ」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "haccoba:5": {
+    "name": "haccoba jam",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "haccoba jam"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "haccoba jam",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「haccoba jam」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「haccoba jam」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "haccoba:6": {
+    "name": "SECRET SPRING -Barrel Aged-",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "haccoba secret spring",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「haccoba secret spring」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "haccoba:7": {
+    "name": "空知蜜酒",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "haccoba 空知蜜酒",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「haccoba 空知蜜酒」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "haccoba:8": {
+    "name": "まとう [haccoba edition]",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "まとう haccoba edition"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "まとう haccoba edition",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「まとう haccoba edition」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「まとう haccoba edition」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "librom:6": {
+    "name": "Verbena",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "LIBROM Verbena",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「LIBROM Verbena」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "librom:7": {
+    "name": "BATON TOUCH 橙 2026",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "LIBROM BATON TOUCH",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「LIBROM BATON TOUCH」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "librom:8": {
+    "name": "パッションフルーツ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "LIBROM パッションフルーツ",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「LIBROM パッションフルーツ」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "librom:9": {
+    "name": "八女玉露",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "LIBROM 八女玉露",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「LIBROM 八女玉露」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "librom:10": {
+    "name": "大和橘とジュニパーベリー 2026",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "LIBROM 大和橘×ジュニパーベリー",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「LIBROM 大和橘×ジュニパーベリー」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "librom:11": {
+    "name": "招福みかん 2027",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "LIBROM 招福みかん",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「LIBROM 招福みかん」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "lagoon:16": {
+    "name": "奥能登の白菊×LAGOON BREWERY",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "奥能登の白菊 LAGOON BREWERY",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「奥能登の白菊 LAGOON BREWERY」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "dejima-hosendo:17": {
+    "name": "たすき Art label 樺塩レモン",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "たすき 樺塩レモン",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「たすき 樺塩レモン」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "dejima-hosendo:18": {
+    "name": "たすき Art label やまぶどう×ニホンミツバチ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "たすき やまぶどう ニホンミツバチ",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「たすき やまぶどう ニホンミツバチ」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "dejima-hosendo:19": {
+    "name": "たすき 令和七年霜月 レインボーレッドキウイ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "たすき レインボーレッド どぶろく",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「たすき レインボーレッド どぶろく」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "dejima-hosendo:20": {
+    "name": "芳扇 雲 まめ農園 雄町",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "芳扇 雲 まめ農園",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「芳扇 雲 まめ農園」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "pukupuku:7": {
+    "name": "本田屋商店×ぷくぷく醸造 クラフトどぶろくVerdant",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "ぷくぷく醸造 本田屋 どぶろく Verdant"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「ぷくぷく醸造 本田屋 どぶろく Verdant」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "adachi-noujo:4": {
+    "name": "MIYOI（美酔）ホップ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "足立農醸 MIYOI ホップ"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「足立農醸 MIYOI ホップ」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "happy-taro:15": {
+    "name": "something happy 茶々様はいずこへ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "茶々様はいずこへ"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "茶々様はいずこへ",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「茶々様はいずこへ」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「茶々様はいずこへ」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "happy-taro:16": {
+    "name": "something happy いずみメロン",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": true,
+      "query": "ハッピー太郎 いずみメロン",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし",
+      "yahoo": "2026-12-27 「ハッピー太郎 いずみメロン」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "happy-taro:17": {
+    "name": "something happy メルシーホップ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "ハッピー太郎 メルシーホップ"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "ハッピー太郎 メルシーホップ",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「ハッピー太郎 メルシーホップ」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「ハッピー太郎 メルシーホップ」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "happy-taro:18": {
+    "name": "something happy 赤丸薄荷",
+    "amazon": {
+      "show": true,
+      "query": "something happy 赤丸薄荷",
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "ハッピー太郎 赤丸薄荷"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "ハッピー太郎 赤丸薄荷",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「ハッピー太郎 赤丸薄荷」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「ハッピー太郎 赤丸薄荷」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 「something happy 赤丸薄荷」で検索し1位に同じ酒。商品ページでカートと在庫を確認"
+    }
+  },
+  "happy-taro:19": {
+    "name": "something happy ハニカム葡萄",
+    "amazon": {
+      "show": true,
+      "query": "something happy ハニカム葡萄 生詰",
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "something happy ハニカム葡萄 生詰"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "something happy ハニカム葡萄 生詰",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「something happy ハニカム葡萄 生詰」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「something happy ハニカム葡萄 生詰」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 「something happy ハニカム葡萄 生詰」で検索し1位に同じ酒。商品ページでカートと在庫を確認"
+    }
+  },
+  "happy-taro:20": {
+    "name": "something happy ハニカム葡萄 extra",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "ハッピー太郎 ハニカム葡萄 extra"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "ハッピー太郎 ハニカム葡萄 extra",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「ハッピー太郎 ハニカム葡萄 extra」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「ハッピー太郎 ハニカム葡萄 extra」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
+    }
+  },
+  "happy-taro:21": {
+    "name": "やまのかみさん CRAFT COLA",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "やまのかみさん CRAFT COLA"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "やまのかみさん CRAFT COLA",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「やまのかみさん CRAFT COLA」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「やまのかみさん CRAFT COLA」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
     }
   }
 }
