@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
-from breweries_master import by_slug, BREWERIES
+from breweries_master import by_slug, BREWERIES, NO_OWN_BREWERY
 from breweries_brands import BRANDS, is_alias
 from moshimo_link import (
     resolve_rakuten, resolve_amazon, amazon_note, resolve_yahoo, yahoo_impression_tag, amazon_impression_tag,
@@ -166,7 +166,7 @@ def structural_signals(detail, brand):
 # 以前は一律「記事・公式リリース」と出していて、取扱店の商品ページまで蔵の発表に見えていた。
 _RETAILER_HOSTS = ("imadeya.co.jp", "sake-kagiya.com", "store.sakestreet.com", "wakamatsuyasaketen.com", "filament-jp.net",
                    "syusendo-horiichi.co.jp", "jizake-mie.jp", "sake-wadaya.com", "hamadaya-saketen.com",
-                   "hasegawasaketen.com", "reika-sake.com",
+                   "hasegawasaketen.com", "reika-sake.com", "imanaka-sakeshop.com",
                    "item.rakuten.co.jp", "store.shopping.yahoo.co.jp", "nobori-sake.com", "ozakishouten.com", "shop.hondaya.jp", "sake-miyazaki.com", "takahashi-sake.ocnk.net")
 _MEDIA_HOSTS = ("sakestreet.com", "sake-times.com", "sakeworld.jp", "industry-co-creation.com",
                 "marukome.co.jp")
@@ -225,6 +225,7 @@ PURCHASE_WHERE = {
     "tokyo-station": "東京駅の改札内、グランスタ東京の「はせがわ酒店」に併設した醸造所の店頭で販売しています。",
     "heiwa-kabutocho": "瓶の商品は、兜町醸造所の店頭、取扱いのある酒販店、和歌山県海南市のふるさと納税で扱いがあります。",
     "sakata-hakko": "全国の取扱店で販売しています（公式サイトに都道府県別の一覧）。",
+    "akiu-heartrock": "公式オンラインショップはなく、全国の取扱店で販売しています（公式サイトに一覧）。",
     "tanjo": "公式オンラインショップと、久留米の醸造所の店頭で販売しています。取り扱い店は、公式サイトの一覧で確かめられます。",
     "kumakogen": "公式オンラインショップで販売しています。「露峰 どぶろく」と「露峰 にごり酒」は、久万高原町のふるさと納税の返礼品にもなっています。",
     "nikkoniko-taiyo": "蔵の公式サイトの通販で販売しています。",
@@ -263,6 +264,8 @@ CATEGORY_OVERRIDE = {
     ("ine-to-agave", 14): "清酒",        # 土田酒造で醸造。副原料なし（酒母は年ごとに変わり現行ロットは未確認）
     ("adachi-noujo", 0): "清酒",         # 公式表記「清酒(純米)」
     ("adachi-noujo", 1): "清酒",         # 公式表記「清酒・生原酒(直汲み)」
+    ("akiu-heartrock", 5): "清酒",       # 公式の製品一覧で「SEISHU」に分類
+    **{("akiu-heartrock", i): None for i in range(5)},   # 公式に品目の記載なし（0〜2 は今仲酒店、3 は ECHIGOYA の表示だけ）
     ("salmon-brewery", 0): "清酒",       # 公式「90％精米の生酛造り純米酒」（純米酒＝清酒）
     # 公式に品目の記載がないものは None ＝ 品目の行を出さない（推測で「その他の醸造酒」と書かない）
     ("nomu", 1): None,                   # ノンアルコールの甘酒。酒税法の品目はない
@@ -379,6 +382,8 @@ def derive_flavor(detail, brand):
     # 残すと香りタグ「乳酸」と酸味の判定が造りの語から付いてしまう（nondo・fermenteria で実際に起きていた）。
     text = re.sub(r"(?:醸造用)?乳酸(?:菌)?(?:は|も)?(?:無添加|不使用|を?添加せず|を?使わず|を?加えず|を?入れず|を?添加しない|を?使用しない)", "", text)
     text = text.replace("醸造用乳酸", "")
+    # 「きめ細かな炭酸が」の「酸が」は酸味の記述ではない（磊眞 和紅茶スパークリング。2026-12-27）
+    text = text.replace("炭酸", "")
     text = re.sub(r"(?:自然の|天然の?|蔵付きの?|蔵付の?)乳酸菌", "", text)
     text = re.sub(r"(?:自然界の)?乳酸菌を(?:育て|増や|利用|働かせ)", "", text)
     text = re.sub(r"乳酸[^。、）)]{0,6}?(?:無添加|添加せず|添加しない|使わず|加えず)", "", text)
@@ -697,7 +702,7 @@ def build_html(brand, detail, brewery, idx):
     row("米品種", d.get("rice_variety"))
     rp = d.get("rice_polish")
     if isinstance(rp, (int, float)):
-        row("精米歩合", f"{rp}%")
+        row("精米歩合", f"{rp}%", sub=clean_note(d.get("rice_polish_note")))
     elif isinstance(rp, str) and rp:
         row("精米歩合", rp)
     row("酒母", d.get("shubo"), sub=clean_note(d.get("shubo_note")))
@@ -1006,7 +1011,7 @@ def build_html(brand, detail, brewery, idx):
     hero = f"""
   <section class="hero">
     <div class="hero__brewery">
-      <span class="role-chip role-chip--kura">蔵</span><a href="../brewery/{slug}.html">{brewery['name']}</a><span class="hero__brewery-loc">（{brewery['prefecture']}）が醸造</span>
+      <span class="role-chip role-chip--kura">蔵</span><a href="../brewery/{slug}.html">{brewery['name']}</a><span class="hero__brewery-loc">（{brewery['prefecture']}）{NO_OWN_BREWERY.get(slug, 'が醸造')}</span>
     </div>
     <div class="hero__brandrow"><span class="role-chip role-chip--brand">銘柄</span></div>
     <h1 class="hero__name">{name}</h1>
@@ -1042,7 +1047,7 @@ def build_html(brand, detail, brewery, idx):
     _note = esc(b.get('note', '')).strip()
     if _note and not _note.endswith("。"):
         _note += "。"
-    _head = f"{brewery['name']}（{brewery['prefecture']}）のクラフトサケ{_quote(name)}。"
+    _head = f"{brewery['name']}（{brewery['prefecture']}）の{'清酒' if CATEGORY_OVERRIDE.get((slug, idx)) == '清酒' else 'クラフトサケ'}{_quote(name)}。"
     _tail = f"{_sub_txt}一本。" + ("味わいと販売当時の価格を" if d.get("sold_out_text") and not has_buy else "味わい・参考価格・購入リンクを") + "saketto（クラフトサケの図鑑）で。"
     meta_desc = _head + _note + _tail
     # 155字を超えるときは note を文単位で後ろから削る。

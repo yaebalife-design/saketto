@@ -15,7 +15,7 @@ import glob
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
-from breweries_master import BREWERIES
+from breweries_master import BREWERIES, NO_OWN_BREWERY
 from breweries_brands import BRANDS, listed, is_alias
 import visit_info as VI
 from awards import AWARDS, icc_match_label
@@ -191,7 +191,7 @@ main { position:relative; z-index:1; }
   border-top:1px solid var(--line); border-bottom:1px solid var(--line);
   padding:1.1rem 0; margin-bottom:2.5rem;
 }
-.hero__meta dt {
+.hero__meta dt { flex:none; white-space:nowrap;
   display:inline-block;
   font-family:'Zen Kaku Gothic Antique', sans-serif; font-weight:700;
   font-size:.78rem; letter-spacing:.15em; color:var(--accent);
@@ -983,7 +983,7 @@ def render(brewery, index, prev_brewery, next_brewery):
     # 2026-12-10・12-23 に銘柄を追加・再確認した蔵は確認時期の幅を出す（追加分は12月、既存分は8月）
     # 2026-12-26 に新しく加えた蔵は、全銘柄を12月に確認している
     _dl = list(_DETAILS.get(slug, []))
-    _brand_chk = "2026年12月" if _dl and all("_check_20261226" in d for d in _dl) else "2026年8月〜12月" if any("_check_20261210" in d or "_check_20261223" in d or "_check_20261226" in d for d in _DETAILS.get(slug, [])) else "2026年8月"
+    _brand_chk = "2026年12月" if _dl and all("_check_20261226" in d or "_check_20261227" in d for d in _dl) else "2026年8月〜12月" if any("_check_20261210" in d or "_check_20261223" in d or "_check_20261226" in d or "_check_20261227" in d for d in _DETAILS.get(slug, [])) else "2026年8月"
     _faq_label = (f"。よくある質問と蔵の紹介は{int(_fc[0])}年{int(_fc[1])}月に確認" if faq_section_num else "")
     sources_section = f"""
   <section class="section">
@@ -1004,11 +1004,11 @@ def render(brewery, index, prev_brewery, next_brewery):
         f"{brewery['name']}（{brewery['prefecture']}・{brewery['city']}）のクラフトサケ醸造所情報。{philosophy_short}"))
     _seo_t, _seo_d = _seo_t.format(n=_n_brands), _seo_d.format(n=_n_brands)
     _bdesc = _seo_d
-    _org = {"@context": "https://schema.org/", "@type": ["Brewery", "LocalBusiness"],
+    _org = {"@context": "https://schema.org/", "@type": "Organization" if brewery["slug"] in NO_OWN_BREWERY else ["Brewery", "LocalBusiness"],
             "@id": SITE_URL + _path + "#brewery",
             "name": brewery["name"],
             "address": {"@type": "PostalAddress", "addressRegion": brewery["prefecture"],
-                        "addressLocality": brewery["city"], "addressCountry": "JP",
+                        "addressLocality": brewery["city"].split("（")[0] if brewery["slug"] in NO_OWN_BREWERY else brewery["city"], "addressCountry": "JP",
                         **({"streetAddress": _v["address"].removeprefix(brewery["prefecture"])} if _v.get("address") else {})},
             "url": SITE_URL + _path,
             "description": philosophy_short}
@@ -1052,7 +1052,7 @@ def render(brewery, index, prev_brewery, next_brewery):
   <section class="hero">
     <div class="hero__rolerow">
       <span class="role-chip role-chip--kura">蔵</span>
-      <span class="hero__rolenote">BREWERY No. {n:02d} / {total} ・ {brewery["prefecture"]}の醸造所（造り手）</span>
+      <span class="hero__rolenote">BREWERY No. {n:02d} / {total} ・ {brewery["prefecture"]}の{"造り手（自社の醸造所はまだない）" if brewery["slug"] in NO_OWN_BREWERY else "醸造所（造り手）"}</span>
     </div>
     <h1 class="hero__name">{brewery["name"]}</h1>
     <div class="hero__kana">{brewery["name_kana"]}</div>

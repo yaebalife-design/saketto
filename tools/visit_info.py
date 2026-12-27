@@ -320,6 +320,13 @@ VISIT = {
         "caution": "公式は、全国の取扱店での購入を案内している。見学や直売の案内は見当たらない。",
         "sources": ["https://sakatahakko.com/dealers", "https://sakatahakko.com/company"],
     },
+    "akiu-heartrock": {
+        "checked": "2026-12-27",
+        "drink": None, "tour": None, "address": None, "access": None,
+        "buy": "公式サイトの取扱店一覧にある酒販店などで買える。仙台駅の「むとう屋 仙台駅店」や、仙台市太白区の「秋保ヴィレッジ アグリエの森」も載っている。",
+        "caution": "自社の醸造所はまだなく、浅勘酒造店（宮城県大崎市）の場所を借りて醸している。訪ねられる自社の拠点は、今のところ案内されていない。",
+        "sources": ["https://heartrock-sake.co.jp/storelist", "https://heartrock-sake.co.jp/"],
+    },
 }
 
 # 来訪の案内が公式に見つからなかった蔵（2026-10-28 の調査。記事で名前だけ挙げる）

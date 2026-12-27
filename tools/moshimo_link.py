@@ -204,6 +204,13 @@ def resolve_amazon(slug, idx, name):
 # 文言は「見る」にして、在庫は商品ごとに違うと添える）。
 # checked: 確認日と、その時に並んでいた物。月次点検で並びが消えていたら外す。
 BREWERY_SHOPS = {
+    "akiu-heartrock": [{
+        "kind": "yahoo",
+        "label": "Yahoo!ショッピング（IMANAKA SAKESHOP）で秋保ハートロックサケの酒を見る →",
+        "url": "https://store.shopping.yahoo.co.jp/imanaka-sakeshop/search.html?p="
+               + urllib.parse.quote("秋保ハートロック"),
+        "checked": "2026-12-27 店舗内検索で 磊眞 ホップ・磊眞 和紅茶スパークリング・磊峡 ホップ・伊達武神 の4品",
+    }],
     "dejima-hosendo": [{
         "kind": "yahoo",
         "label": "Yahoo!ショッピング（ひろがる酒店）で芳扇堂の酒を見る →",

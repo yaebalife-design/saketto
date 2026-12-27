@@ -7498,5 +7498,137 @@
       "yahoo": "2026-12-27 「やまのかみさん CRAFT COLA」で検索し、上位に同じ酒の出品と価格を確認",
       "amazon": "2026-12-27 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし"
     }
+  },
+  "akiu-heartrock:0": {
+    "name": "磊眞 ホップ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "磊眞 ホップ"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "磊眞 ホップ",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「磊眞 ホップ」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「磊眞 ホップ」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "akiu-heartrock:1": {
+    "name": "磊眞 和紅茶スパークリング",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "磊眞 和紅茶"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "磊眞 和紅茶",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「磊眞 和紅茶」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「磊眞 和紅茶」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "akiu-heartrock:2": {
+    "name": "磊峡 ホップ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "磊峡 ホップ"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "磊峡 ホップ",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「磊峡 ホップ」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「磊峡 ホップ」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 磊峡の出品は、定価の約1.5倍の値付けの1店だけ。出さない"
+    }
+  },
+  "akiu-heartrock:3": {
+    "name": "磊峡 和紅茶",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "磊峡 和紅茶"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「磊峡 和紅茶」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 出品は1件だけで、同じシリーズの定価の約1.5倍の値付け（ELUA）。出さない",
+      "amazon": "2026-12-27 磊峡の出品は、定価の約1.5倍の値付けの1店だけ。出さない"
+    }
+  },
+  "akiu-heartrock:4": {
+    "name": "磊眞 鳳凰単叢烏龍茶",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "磊眞 鳳凰"
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「磊眞 鳳凰」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 検索して出品なし",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して出品なし"
+    }
+  },
+  "akiu-heartrock:5": {
+    "name": "伊達武神",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": true,
+      "query": "伊達武神 秋保"
+    },
+    "yahoo": {
+      "show": true,
+      "query": "伊達武神 秋保",
+      "product_url": null
+    },
+    "_check_20261227": {
+      "rakuten": "2026-12-27 「伊達武神 秋保」で検索し、上位に同じ酒の出品と価格を確認",
+      "yahoo": "2026-12-27 「伊達武神 秋保」で検索し、上位に同じ酒の出品と価格を確認",
+      "amazon": "2026-12-27 蔵名・銘柄名で検索して出品なし"
+    }
   }
 }

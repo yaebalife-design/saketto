@@ -800,7 +800,7 @@ def gen_regions():
     populated = [r for r in REGIONS if by_region[r]]
     empty = [r for r in REGIONS if not by_region[r]]
 
-    html = page_head("クラフトサケを地域から探す", f"全国のクラフトサケ醸造所{len(BREWERIES)}蔵を東北・関東・中部・関西・四国・九州・沖縄の地域別に横断検索。震災復興の東北、駅ナカの都市型、南国素材の九州・沖縄まで、土地の物語から次の一本へ。", "/region/")
+    html = page_head("クラフトサケを地域から探す", f"全国のクラフトサケの醸造所・造り手{len(BREWERIES)}蔵を東北・関東・中部・関西・四国・九州・沖縄の地域別に横断検索。震災復興の東北、駅ナカの都市型、南国素材の九州・沖縄まで、土地の物語から次の一本へ。", "/region/")
     html += masthead("AXIS 03 — REGION", f"{len(populated)} regions populated")
     html += crumbs("地域から探す")
     html += hero(
@@ -1661,7 +1661,7 @@ def gen_breweries_hub():
 
     html = page_head(
         f"クラフトサケ醸造所一覧｜全国{total}蔵の所在地・特徴・銘柄",
-        f"全国のクラフトサケ醸造所{total}蔵（協会加盟{assoc}＋独立系{indep}）を一覧で横断。所在地・創業・特徴・収録銘柄まで、公式サイトで一次確認した情報だけを収録した蔵の索引。",
+        f"全国のクラフトサケの醸造所・造り手{total}蔵（協会加盟{assoc}＋独立系{indep}）を一覧で横断。所在地・創業・特徴・収録銘柄まで、公式サイトで一次確認した情報だけを収録した蔵の索引。",
         "/brewery/")
     html += masthead("AXIS 02 — BREWERIES", f"{total} breweries")
     html += crumbs("蔵から探す")

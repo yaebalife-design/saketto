@@ -166,6 +166,12 @@ ABOUT = {
         "定番の「黒どぶ」「白どぶ」「ピンどぶ」のほか、香りを引き出した数量限定の「吟どぶ」シリーズ、冬だけの生どぶろくがある。"
         "ヨーグルトと合わせた「どぶDEヨーグルト」は、リキュールのため saketto の銘柄には入れていない。",
 
+    "akiu-heartrock":
+        "2024年11月に仙台市で設立された会社のブランド。名前は、秋保温泉の渓谷「磊々峡（らいらいきょう）」にある、ハート型のくぼみの岩に由来する。"
+        "自社の醸造所はまだなく、宮城県大崎市の浅勘酒造店の場所を借りて酒を造っている（取扱店のさぶん酒店の紹介。2026年7月）。公式は、近い将来に秋保で醸造する予定だとしている。"
+        "ホップや和紅茶で醸す低アルコールの「磊眞（らいじん）」と、価格を抑えた「磊峡（らいきょう）」、清酒の「伊達武神」がある。"
+        "「磊眞 和紅茶スパークリング」は、WORLD CRAFT SAKE AWARD 2026 のサケ部門で優勝した。",
+
     "hakutsuru-sakecraft":
         "兵庫・神戸の大手・白鶴酒造が2024年9月、酒造資料館内に開設したマイクロブルワリー。"
         "自社開発の酒米「白鶴錦」と、保有する470種を超える酵母から選んだ未使用株を使い、型にはまらない造りに挑む。"
@@ -194,6 +200,7 @@ FOUNDERS = {
     "linne": "今井 翔也（新政・WAKAZE出身）",
     "amanosato": "中山 雄介",
     "sakata-hakko": "髙橋 修一",
+    "akiu-heartrock": "伊澤 平輝（代表取締役社長）",
     "iyasaka": "坂本 一浩（イッコー）",
     "yamane": "若林 福成（生物研究家）",
     "dejima-hosendo": "日向 勇人（醸造家）",
@@ -207,6 +214,7 @@ FOUNDERS = {
 
 # 紹介文のうち、公式サイト以外で確かめた部分の出典（蔵ページの「出典」に出す）
 ABOUT_SOURCES = {
+    "akiu-heartrock": ["https://heartrock-sake.co.jp/about", "https://ameblo.jp/sabun-saketen/entry-12972707704.html", "https://event.stables.jp/worldcraftsakeaward2026/"],
     "sakata-hakko": ["https://sakatahakko.com/company", "https://sakatahakko.com/doburoku-brewing"],
     "haccoba": ["https://www.fsrt.jp/notice/press-release/24002.html"],
     "librom": ["https://camp-fire.jp/projects/720095/view/activities/840180"],

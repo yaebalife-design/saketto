@@ -10,6 +10,11 @@ type: "award" | "media" | "global"
 """
 
 AWARDS = {
+    "akiu-heartrock": [
+        {"type": "award", "year": 2026, "title": "WORLD CRAFT SAKE AWARD 2026 サケ部門優勝",
+         "brand": "磊眞 -RAIZIN- 和紅茶スパークリング",
+         "source": "https://event.stables.jp/worldcraftsakeaward2026/"},
+    ],
     "sakata-hakko": [
         {"type": "award", "year": 2012, "title": "TOKYOどぶろくフェスタ 火入れ部門 大賞",
          "brand": "どぶろく ひとめぼれ（現在の「黒どぶ」）",
@@ -155,7 +160,7 @@ WCSA_2026_SOURCE = "https://event.stables.jp/worldcraftsakeaward2026/"
 WCSA_2026 = [
     # (賞, 部門, 銘柄, 蔵, 所在地, slug)
     ("総合グランプリ・プレミアム部門優勝", "プレミアム", "ASIAN WISDOM SAKE", "稲とアガベ", "秋田県男鹿市", "ine-to-agave"),
-    ("サケ部門優勝", "サケ", "磊眞 -RAIZIN- 和紅茶スパークリング", "秋保ハートロックサケ", "宮城県仙台市", None),
+    ("サケ部門優勝", "サケ", "磊眞 -RAIZIN- 和紅茶スパークリング", "秋保ハートロックサケ", "宮城県仙台市", "akiu-heartrock"),
     ("どぶろく部門優勝・Makuake賞", "どぶろく", "ぷくぷくホップ VaVaVa -DDH Doburoku-", "ぷくぷく醸造", "福島県南相馬市", "pukupuku"),
     ("決勝進出", "サケ", "Pulcino（プルチーノ）あまおうのおさけ", "LIBROM", "福岡県福岡市", "librom"),
     ("決勝進出", "どぶろく", "やまのかみさん 園田のクレオパトラ", "ハッピー太郎醸造所", "滋賀県長浜市", "happy-taro"),
