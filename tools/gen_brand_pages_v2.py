@@ -167,7 +167,8 @@ def structural_signals(detail, brand):
 _RETAILER_HOSTS = ("imadeya.co.jp", "sake-kagiya.com", "store.sakestreet.com", "wakamatsuyasaketen.com", "filament-jp.net",
                    "syusendo-horiichi.co.jp", "jizake-mie.jp", "sake-wadaya.com", "hamadaya-saketen.com",
                    "hasegawasaketen.com", "reika-sake.com", "imanaka-sakeshop.com",
-                   "item.rakuten.co.jp", "store.shopping.yahoo.co.jp", "nobori-sake.com", "ozakishouten.com", "shop.hondaya.jp", "sake-miyazaki.com", "takahashi-sake.ocnk.net")
+                   "item.rakuten.co.jp", "store.shopping.yahoo.co.jp", "nobori-sake.com", "ozakishouten.com", "shop.hondaya.jp", "sake-miyazaki.com", "takahashi-sake.ocnk.net",
+                   "yoshidawines.com", "sakefuruki.base.shop")
 _MEDIA_HOSTS = ("sakestreet.com", "sake-times.com", "sakeworld.jp", "industry-co-creation.com",
                 "marukome.co.jp")
 _PRESS_HOSTS = ("prtimes.jp", "prtimes.com")
