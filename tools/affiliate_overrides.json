@@ -7633,5 +7633,291 @@
       "yahoo": "2026-12-27 「伊達武神 秋保」で検索し、上位に同じ酒の出品と価格を確認",
       "amazon": "2026-12-27 蔵名・銘柄名で検索して出品なし"
     }
+  },
+  "dejima-hosendo:21": {
+    "name": "たすき 柑橘Mix",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "dejima-hosendo:22": {
+    "name": "たすき Art label せとかハニー",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "dejima-hosendo:23": {
+    "name": "たすき 黒ぶどうMix",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "dejima-hosendo:24": {
+    "name": "芳扇 翠雲（亀の尾）",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "adachi-noujo:5": {
+    "name": "MIYOI ORIGIN 8月搾り",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "adachi-noujo:6": {
+    "name": "団地CRAFT 2-1 団地と果樹園物語 -柚子とハーブ-",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "adachi-noujo:7": {
+    "name": "団地CRAFT 3-1 団地と果樹園物語 ダンチオールスターズ",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "adachi-noujo:8": {
+    "name": "MIYOI Craft 団地とゲートウェイ -薫るブルーベリーハニー-",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "adachi-noujo:9": {
+    "name": "MIYOI Craft -華麗なる団地の休日-",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "adachi-noujo:10": {
+    "name": "MIYOI Craft アップルシナモン -呑むアップルパイ-",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "adachi-noujo:11": {
+    "name": "MIYOI Craft -ときめきストロベリー-",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "adachi-noujo:12": {
+    "name": "MIYOI Craft Cola Sake -団地のコーラで酒。-",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
+  },
+  "cultiva:7": {
+    "name": "糸島いちじく",
+    "amazon": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "rakuten": {
+      "show": false,
+      "query": null
+    },
+    "yahoo": {
+      "show": false,
+      "query": null,
+      "product_url": null
+    },
+    "_check_20261229": {
+      "rakuten": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "yahoo": "2026-12-29 蔵名・銘柄名で検索して、同じ酒の通常販売の出品なし（蔵名の一括検索は12-27）",
+      "amazon": "2026-12-27 蔵名で検索して、同じ酒の出品なし"
+    }
   }
 }

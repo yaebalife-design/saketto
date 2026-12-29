@@ -544,13 +544,13 @@ def derive_flavor(detail, brand):
     _tag_text = re.sub(r"醸造用乳酸|(?:自然の|天然の?|蔵付きの?|蔵付の?)乳酸菌|(?:自然界の)?乳酸菌を(?:育て|増や|利用|働かせ)", "", _tag_text)
     _tag_text = re.sub(r"乳酸[^。、）)]{0,6}?(?:無添加|添加せず|添加しない|使わず|加えず)", "", _tag_text)
     _tag_text = re.sub(r"(?:ダブル)?ドライホッ(?:プ|ピング)|ドライジンジャー|ドライフルーツ|ドライハーブ|はドライ(?=[)）])", "", _tag_text)
-    _tag_text = re.sub(r"リンゴ酸|りんご酸", "", _tag_text)
+    _tag_text = re.sub(r"リンゴ酸|りんご酸|リンゴ酢|りんご酢", "", _tag_text)
     # 同じ素材の書き方違いは1つにまとめる（「りんご」「リンゴ」が並んで出ていた）
     _SAME = {"りんご": "リンゴ", "ハチミツ": "蜂蜜", "いちご": "イチゴ", "ゆず": "柚子", "白葡萄": "白ぶどう"}
     seen = []
     for w in VOCAB:
-        # 「レモングラス」はハーブ。果物の「レモン」としては拾わない
-        _hay = _tag_text.replace("レモングラス", "") if w == "レモン" else _tag_text
+        # 「レモングラス」「レモンバーム」はハーブ。果物の「レモン」としては拾わない
+        _hay = _tag_text.replace("レモングラス", "").replace("レモンバーム", "") if w == "レモン" else _tag_text
         if w in _hay and _SAME.get(w, w) not in seen:
             seen.append(_SAME.get(w, w))
         if len(seen) >= 6:
