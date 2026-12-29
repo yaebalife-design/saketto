@@ -26,7 +26,7 @@ from furusato_block import (
 )
 from tasting import TASTING
 from brewery_about import about_of, founder_of, ABOUT_SOURCES
-from brewery_faq import FAQ as BREWERY_FAQ, CHECKED as FAQ_CHECKED, SUBS_NOTE
+from brewery_faq import FAQ as BREWERY_FAQ, CHECKED as FAQ_CHECKED, CHECKED_BY as FAQ_CHECKED_BY, SUBS_NOTE
 from seo_meta import BREWERY_SEO
 from gen_axes_pages import categorize_ingredient, region_anchor
 from site_common import head_extra, seo_head, breadcrumb, SITE_URL, pr_notice
@@ -670,7 +670,7 @@ def render_brand_card(brand, idx=0, brewery_slug="", with_thumb=False):
         body_html = f'<div class="brand-card__main"><div class="brand-card__text">{body_html}</div>{thumb}</div>'
     return f"""
       <div class="brand-card" id="b{idx}">
-        <div class="brand-card__no">{idx + 1:02d}</div>
+        <div class="brand-card__no">{sum(1 for i, _ in listed(brewery_slug) if i <= idx):02d}</div>
         <h3 class="brand-card__title"><span class="role-chip role-chip--brand brand-card__chip">銘柄</span><a class="brand-card__name" href="{href}">{name}</a></h3>
         {body_html}
         <div class="brand-card__links">
@@ -919,7 +919,7 @@ def render(brewery, index, prev_brewery, next_brewery):
     <p class="brands-note visit-note">{int(_vc[0])}年{int(_vc[1])}月{int(_vc[2])}日に公式サイトなどで確かめた内容です。営業日・時間・料金は変わることがあるので、訪ねる前に{(f'<a href="{_v_official}" target="_blank" rel="noopener">蔵の公式サイト</a>') if _v_official else "蔵の最新の案内"}で確かめてください。ほかの蔵は<a href="../guide/nomeru-kura.html{VI.anchor(brewery["slug"])}">クラフトサケが飲める醸造所</a>にまとめています。</p>
   </section>""" if visit_section_num else ''
 
-    _fc = FAQ_CHECKED.split("-")
+    _fc = FAQ_CHECKED_BY.get(brewery["slug"], FAQ_CHECKED).split("-")
     faq_section = f"""
   <section class="section" id="faq">
     <div class="section-meta">

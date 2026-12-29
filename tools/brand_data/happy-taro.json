@@ -262,7 +262,7 @@
       "tasting_source_name": "ハッピー太郎醸造所 公式サイト",
       "tasting_source_url": "https://happytaro.jp/doburoku/seasonal/whey/",
       "story": "シタール奏者・石濱匡雄がスパイスを監修。チャイとラッシーを合わせたようなミルキーかつスパイシーな味わいに仕立てられている",
-      "story_source_url": "https://happytaro.thebase.in/items/124517442",
+      "story_source_url": "https://web.archive.org/web/20251212125409/https://happytaro.thebase.in/items/124517442",
       "awards": [],
       "flavor_basis": "ホエイ＋8種スパイス。ミルキーでスパイシー、チャイとラッシーを合わせたような味わい。どぶろく(にごり)。公式の度数表記は5〜7%",
       "tasting_source_type": "公式",
@@ -321,14 +321,24 @@
       "tasting_nose": null,
       "tasting_palate": "種由来の苦味を効かせたビター仕様",
       "tasting_finish": null,
-      "tasting_source_name": "ハッピー太郎醸造所 公式オンラインショップ",
-      "tasting_source_url": "https://happytaro.thebase.in/items/71577253",
+      "tasting_source_name": "ハッピー太郎醸造所 公式オンラインショップ（2026年8月に確認。いまは掲載終了）",
+      "tasting_source_url": null,
       "story": "既収録『菅浦の八朔』の今期初登場BITTERバージョン。3か月熟成させ、冬限定商品を夏向けに仕立てた",
       "story_source_url": "https://happytaro.jp/doburoku/seasonal/hassaku/",
       "awards": [],
       "flavor_basis": "菅浦産八朔の苦味を多めに抽出し3か月熟成。ビター。柑橘の酸味。どぶろく(にごり)。度数9%",
       "tasting_source_type": "公式",
-      "_check_20261223": "audit_B H16: 公式ショップの商品ページが404のため掲載終了を追記"
+      "_check_20261223": "audit_B H16: 公式ショップの商品ページが404のため掲載終了を追記",
+      "plain_sources": [
+        "ハッピー太郎醸造所 公式オンラインショップの商品ページ（2026年8月に確認。いまは掲載終了）"
+      ],
+      "extra_sources": [
+        [
+          "https://store.shopping.yahoo.co.jp/umeshu/1272-18-0480.html",
+          "梅酒屋 Yahoo!店（取扱店）"
+        ]
+      ],
+      "_check_20261229": "旧出典の保存ページは通常版の八朔だったので外した。公式の商品ページは2026/08/09に確認済みで、いまは消えている。度数9%・480ml・2,970円・原材料は梅酒屋 Yahoo!店で再確認。苦味と3か月熟成は8月の公式ページの記述"
     },
     "something happy 苺屋はな": {
       "abv": null,
@@ -415,16 +425,17 @@
       "preservation": "要冷蔵",
       "pairing": [],
       "tasting_nose": null,
-      "tasting_palate": "ラブリーで爽やかな夏のどぶろく。香り高く鮮やかな色合い。全糀仕込みならではの糀のふわふわとした口当たり",
+      "tasting_palate": "どこか懐かしい赤紫蘇の香り。全糀仕込みらしいふわふわとした口当たりで、軽やかですっきりした飲み心地",
       "tasting_finish": null,
-      "tasting_source_name": "ハッピー太郎醸造所 公式ショップ",
-      "tasting_source_url": "https://happytaro.thebase.in/items/149636742",
-      "story": "「やまのかみさん」名義の夏季どぶろく。京都・大原で代々受け継がれてきた赤紫蘇を使う。公式説明に「全糀仕込み」と明記があり、原材料も米麹と赤紫蘇のみで掛米の記載がない。品目は「その他の醸造酒」。",
-      "story_source_url": "https://happytaro.thebase.in/items/149636742",
+      "tasting_source_name": "三重の地酒専門酒屋べんのや（取扱店）",
+      "tasting_source_url": "https://store.shopping.yahoo.co.jp/jizake-mie/happy-akajiso-480.html",
+      "story": "「やまのかみさん」シリーズの夏季限定どぶろく。京都・大原で受け継がれてきた香り高い赤紫蘇を使う。全糀仕込みで、原材料は米麹と赤紫蘇だけ。",
+      "story_source_url": "https://store.shopping.yahoo.co.jp/jizake-mie/happy-akajiso-480.html",
       "awards": [],
       "flavor_basis": "その他の醸造酒・全糀仕込み。赤紫蘇由来の色と香り、糀のふわりとした口当たり",
-      "tasting_source_type": "公式",
-      "_check_20261223": "audit_B H16: 公式ショップの商品ページが404のため掲載終了を追記。味の記述は公式の商品一覧の説明と食い違わないので据え置き"
+      "tasting_source_type": "販売店",
+      "_check_20261223": "audit_B H16: 公式ショップの商品ページが404のため掲載終了を追記。味の記述は公式の商品一覧の説明と食い違わないので据え置き",
+      "_check_20261229": "公式の商品ページ（items/149636742）が404で保存も無いため、取扱店べんのやの商品説明に差し替え"
     },
     "ハッピーどぶろく 湖北はみ出し米": {
       "abv": 13,
@@ -455,7 +466,9 @@
       "awards": [],
       "flavor_basis": "蔵のどぶろくの中で唯一、日本酒らしい味わいという位置づけ。クエン酸糀甘酒酛（乳酸不使用）で仕込む。清々しい綺麗な香りと豊かなお米の旨味（公式）",
       "tasting_source_type": "公式",
-      "_check_20261223": "audit_B H8-H10: 公式ショップに再掲載（¥2,110・仕込No.169・R8/10・2点まで）のためprice_noteを更新。味は公式の「豊かなお米の旨味」までにし、口コミ由来のとろみ・ピチピチ・強めの酸味・苦味と余韻を削除。ラベル名を公式表記「田んぼの護り神としての狐」に訂正"
+      "_check_20261223": "audit_B H8-H10: 公式ショップに再掲載（¥2,110・仕込No.169・R8/10・2点まで）のためprice_noteを更新。味は公式の「豊かなお米の旨味」までにし、口コミ由来のとろみ・ピチピチ・強めの酸味・苦味と余韻を削除。ラベル名を公式表記「田んぼの護り神としての狐」に訂正",
+      "shop_url": "https://happytaro.thebase.in/items/65530586",
+      "official_in_stock": "2026-12-29"
     },
     "something happy たぶん、恋。": {
       "abv": 6,

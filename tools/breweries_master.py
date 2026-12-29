@@ -172,7 +172,7 @@ BREWERIES = [
         "city": "中央区日本橋兜町",
         "region": "関東",
         "founded": "2022",
-        "official_url": "https://www.heiwashuzou.co.jp/heiwa-doburoku-kabutocho",
+        "official_url": "https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-kabutocho/",
         "philosophy": "和歌山「紀土」蔵元の平和酒造が、東京・兜町で都市型どぶろく醸造所を展開。",
         "features": "定番から期間限定まで、どぶろくは常時5〜8種類ほど（平和酒造）。紀土・鶴梅・平和クラフトも飲める。支払いはキャッシュレス決済のみ（公式）。",
         "association": False,

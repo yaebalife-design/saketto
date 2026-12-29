@@ -30,7 +30,7 @@
       "tasting_source_name": "酒専門店鍵や",
       "tasting_source_url": "https://www.sake-kagiya.com/view/item/000000002222",
       "story": "平和酒造(1928年創業・和歌山海南)の紀土を醸す蔵のどぶろく。壱ノ濁は最もスタンダード",
-      "story_source_url": "https://www.heiwashuzou.co.jp/heiwa-doburoku-namba",
+      "story_source_url": "https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-namba/",
       "awards": [],
       "flavor_basis": "にごり(濃醇)・微発泡・やわらかい甘み・炊き立て米・コク",
       "tasting_source_type": "販売店",
@@ -127,7 +127,13 @@
       "awards": [],
       "flavor_basis": "にごり・微発泡(炭酸)・ホップの苦み+酸味・ジューシーなホップ・米の甘み",
       "tasting_source_type": "販売店",
-      "_check_20261210": "難波の米・仕込み水・容器は一次ソースに記載がないため外した（兜町の取材記事から推した値だった）"
+      "_check_20261210": "難波の米・仕込み水・容器は一次ソースに記載がないため外した（兜町の取材記事から推した値だった）",
+      "extra_sources": [
+        [
+          "https://www.furusato-tax.jp/product/detail/30202/6984105",
+          "ふるさとチョイス 平和どぶろく3本セットの商品説明"
+        ]
+      ]
     },
     "どぶろく 白麹": {
       "abv": 9,
@@ -158,7 +164,13 @@
       "awards": [],
       "flavor_basis": "にごり・クリーミー・白麹由来の爽やかな酸味・柑橘・ヨーグルト・ミルキー",
       "tasting_source_type": "販売店",
-      "_check_20261210": "難波の米・仕込み水・容器は一次ソースに記載がないため外した（兜町の取材記事から推した値だった）"
+      "_check_20261210": "難波の米・仕込み水・容器は一次ソースに記載がないため外した（兜町の取材記事から推した値だった）",
+      "extra_sources": [
+        [
+          "https://www.furusato-tax.jp/product/detail/30202/6984105",
+          "ふるさとチョイス 平和どぶろく3本セットの商品説明"
+        ]
+      ]
     },
     "どぶろく 桜（季節限定）": {
       "abv": null,

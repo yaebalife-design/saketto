@@ -2,11 +2,13 @@
 """どぶろく特区（構造改革特別区域法 第25条「特定酒類（その他の醸造酒）」の特例）の全国一覧。
 出典: 国税庁「構造改革特別区域法による酒税法の特例措置の認定状況一覧（令和８年８月認定分まで）」
   https://www.nta.go.jp/taxes/sake/qa/30/03/01.pdf （2026-12-23 取得。全313件のうち「特定酒類・その他の醸造酒」に○の190件）
+2026-12-29 追加: 第70回認定（令和8年12月22日）の3件。国税庁の一覧にはまだ無いので、内閣府の発表と計画書で確認（番号は 9001〜の仮番号）
+  https://www.chisou.go.jp/tiiki/kouzou2/nintei/nintei70/keikakunintei.html ／計画書 https://www.chisou.go.jp/tiiki/kouzou2/nintei/nintei70/pdf/plan_02.pdf ・plan_04.pdf ・plan_05.pdf
 市町村名は一覧の表記のまま（合併前の名前は「旧〜」）。市町村や区の数が多い3件（28・192・291）は短く縮めた。
 (一覧の番号, 認定回, 認定年, 認定月, 都道府県, 市町村, 特区の名称)
 """
-CHECKED = "2026-12-23"
-LIST_LABEL = "令和8年8月認定分まで"
+CHECKED = "2026-12-29"
+LIST_LABEL = "令和8年12月認定分まで"
 LIST_URL = "https://www.nta.go.jp/taxes/sake/qa/30/03/01.pdf"
 
 TOKKU = [
@@ -200,6 +202,10 @@ TOKKU = [
     (303, 30, 2013, 3, '宮崎県', '門川町', '門川どぶろく特区'),
     (306, 48, 2019, 8, '宮崎県', '高原町', '高原町どぶろく・果実酒特区'),
     (307, 58, 2023, 1, '宮崎県', '椎葉村', '椎葉村どぶろく特区'),
+    # 第70回（2026-12-22）。国税庁の一覧に載ったら番号を直す
+    (9001, 70, 2026, 12, '富山県', '魚津市', '魚津市どぶろく特区'),
+    (9002, 70, 2026, 12, '大阪府', '島本町', '名水百選「離宮の水」のまち・島本でつくる「島本どぶろく特区」'),
+    (9003, 70, 2026, 12, '奈良県', '曽爾村', '曽爾村どぶろく特区'),
 ]
 
 # 濁酒（特定酒類）の製造場数・認定計画数。各年度末。国税庁「酒のしおり（令和8年）」付表3
@@ -247,6 +253,6 @@ def by_pref(pref):
 
 if __name__ == "__main__":
     import collections
-    assert len(TOKKU) == 190 and sum(len(p) for _, p in REGIONS) == 47
+    assert len(TOKKU) == 193 and sum(len(p) for _, p in REGIONS) == 47
     print(len(TOKKU), collections.Counter(t[4] for t in TOKKU).most_common())
     print([p for _, ps in REGIONS for p in ps if not by_pref(p)])

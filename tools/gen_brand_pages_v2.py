@@ -941,7 +941,8 @@ def build_html(brand, detail, brewery, idx):
     # **リンクにせずテキストで示す**。アフィリ経由にはしない——出典は広告ではなく
     # 根拠であり、成果リンクに変えると役割が混ざるため。
     _PORTAL_HOSTS = ("furusato-tax.jp", "furunavi.jp", "satofull.jp",
-                     "furusato.ana.co.jp", "furusato.wowma.jp")
+                     "furusato.ana.co.jp", "furusato.wowma.jp",
+                     "ji-sake-ibaraki.jp")  # 2026-12-29 証明書切れで開けないため、名前だけ出す（直ったら外す）
 
     def _add_src(url, label):
         if url and url not in _seen_url:
@@ -959,6 +960,8 @@ def build_html(brand, detail, brewery, idx):
     _add_src(d.get("tasting_source_url"), clean_note(d.get("tasting_source_name")) or "テイスティング記述の出典")
     for _u, _l in (d.get("extra_sources") or []):
         _add_src(_u, _l)
+    for _l in (d.get("plain_sources") or []):  # 消えたページ。リンクにせず、いつ確かめたかだけ書く
+        _src.append(f'<li><span class="src-plain">{esc(_l)}</span></li>')
     for _aw in (d.get("awards") or []):
         if isinstance(_aw, dict):
             _add_src(_aw.get("source"), _aw.get("title") or "受賞の公式発表")
@@ -1011,7 +1014,7 @@ def build_html(brand, detail, brewery, idx):
     hero = f"""
   <section class="hero">
     <div class="hero__brewery">
-      <span class="role-chip role-chip--kura">蔵</span><a href="../brewery/{slug}.html">{brewery['name']}</a><span class="hero__brewery-loc">（{brewery['prefecture']}）{NO_OWN_BREWERY.get(slug, 'が醸造')}</span>
+      <span class="role-chip role-chip--kura">蔵</span><a href="../brewery/{slug}.html">{brewery['name']}</a><span class="hero__brewery-loc">（{brewery['prefecture']}）{NO_OWN_BREWERY.get(slug) or ('／ 平和酒造（和歌山県）の直営' if slug.startswith('heiwa-') else 'が醸造')}</span>
     </div>
     <div class="hero__brandrow"><span class="role-chip role-chip--brand">銘柄</span></div>
     <h1 class="hero__name">{name}</h1>
@@ -1099,7 +1102,7 @@ def build_html(brand, detail, brewery, idx):
         _buy_url = ((RAKUTEN_ENABLED and rakuten_url) or (YAHOO_ENABLED and yahoo_href)
                     # Amazon だけで買える銘柄は、価格の出どころである公式ショップを先にする（庵仁は Amazon のほうが高い）
                     or (d["shop_url"] if _official else None) or (AMAZON_ENABLED and amazon_url) or SITE_URL + _path)
-        _offer = {"@type": "Offer", "price": str(int(price)), "priceCurrency": "JPY",
+        _offer = {"@type": "Offer", "price": str(int(d.get("offer_price") or price)), "priceCurrency": "JPY",
                   # モールにも公式ショップにも無いが、店頭や取扱店で売っていると確かめた銘柄は availability で個別に指定する
                   "availability": "https://schema.org/" + ("InStock" if _buyable
                                   else (d.get("availability") or "OutOfStock")),

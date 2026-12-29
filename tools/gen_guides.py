@@ -13,6 +13,7 @@
 実行: cd ツール/saketto_repo/tools && python gen_guides.py
 """
 
+import json
 import os
 import sys
 from pathlib import Path
@@ -103,25 +104,27 @@ ARTICLE_MODIFIED = "2026-06-03"
 # 全記事で同じ日付を配信すると、新しい記事も旧日付で公開されたとGoogleに伝わるため。
 ARTICLE_DATES = {
     "/guide/furusato.html": ("2026-09-02", "2026-12-26"),  # 12-23 期限の説明を追加・寄附額を更新
-    "/guide/craftsake-towa.html": ("2026-05-31", "2026-12-24"),  # 12-24 用語「花酛」の説明を訂正
-    "/guide/doburoku.html": ("2026-08-10", "2026-12-23"),  # 12-10 税関の事前教示を差し替え・マッコリ記事へのリンク
+    "/guide/craftsake-towa.html": ("2026-05-31", "2026-12-29"),  # 12-24 用語「花酛」の説明を訂正
+    "/guide/doburoku.html": ("2026-08-10", "2026-12-29"),  # 12-10 税関の事前教示を差し替え・マッコリ記事へのリンク
     "/guide/doko-de-kaeru.html": ("2026-08-10", "2026-12-27"),
     "/guide/zenkoji.html": ("2026-08-10", "2026-10-29"),
     "/guide/kioke.html": ("2026-05-31", "2026-10-29"),
     "/guide/new-breweries.html": ("2026-08-10", "2026-12-26"),
-    "/guide/nomeru-kura.html": ("2026-10-28", "2026-12-26"),  # 10-28 夜に解説型へ全面改稿・12-10 天郷の蔵開きを過去形に
-    "/guide/hanamoto.html": ("2026-05-31", "2026-12-24"),  # 12-24 「花酛は haccoba だけ」の誤りを訂正（ぷくぷく醸造・WAKAZE）
+    "/guide/nomeru-kura.html": ("2026-10-28", "2026-12-29"),  # 10-28 夜に解説型へ全面改稿・12-10 天郷の蔵開きを過去形に
+    "/guide/hanamoto.html": ("2026-05-31", "2026-12-29"),  # 12-24 「花酛は haccoba だけ」の誤りを訂正（ぷくぷく醸造・WAKAZE）
     "/guide/doburoku-hozon.html": ("2026-12-10", "2026-12-23"),  # 12-23 開封後の日数に上代の目安を追加
     "/guide/doburoku-jikasei.html": ("2026-12-10", "2026-12-23"),  # 12-23 特区の製造場数を令和6年度末に更新
-    "/guide/doburoku-tokku.html": ("2026-12-23", "2026-12-23"),
+    "/guide/doburoku-tokku.html": ("2026-12-23", "2026-12-29"),
     "/guide/doburoku-dosuu.html": ("2026-12-23", "2026-12-26"),
     "/guide/doburoku-nomikata.html": ("2026-12-23", "2026-12-23"),
     "/guide/sonota-no-jozoshu.html": ("2026-12-23", "2026-12-23"),
-    "/guide/doburoku-matsuri.html": ("2026-12-23", "2026-12-23"),
-    "/guide/craft-sake-week.html": ("2026-12-23", "2026-12-23"),
+    "/guide/doburoku-matsuri.html": ("2026-12-23", "2026-12-29"),
+    "/guide/craft-sake-week.html": ("2026-12-23", "2026-12-29"),
     "/guide/makkori-amazake.html": ("2026-12-10", "2026-12-10"),
-    "/guide/craftsake-award.html": ("2026-12-10", "2026-12-23"),
+    "/guide/craftsake-award.html": ("2026-12-10", "2026-12-29"),
     "/guide/doburoku-osusume.html": ("2026-12-10", "2026-12-10"),
+    "/guide/osusume.html": ("2026-05-31", "2026-12-29"),  # 12-29 Yahoo!・公式ショップのボタンを追加
+    "/guide/gift.html": ("2026-05-31", "2026-12-29"),  # 12-29 同上
 }
 
 
@@ -567,7 +570,7 @@ ARTICLES = [
         "category": "know",
         "eyebrow_en": "DOBUROKU ZONES",
         "title": "どぶろく特区とは・全国一覧",
-        "summary": "農家民宿などを営む農家が、少しの量からどぶろくを造れる地域。国税庁の一覧から全国190件を都道府県別に並べ、造れる人の条件、特区の外でも買える理由、遠野の第1号、白川郷との違い、飲める・買える場所まで。",
+        "summary": "農家民宿などを営む農家が、少しの量からどぶろくを造れる地域。国税庁の一覧と内閣府の発表から全国193件を都道府県別に並べ、造れる人の条件、特区の外でも買える理由、遠野の第1号、白川郷との違い、飲める・買える場所まで。",
     },
     {
         "slug": "doburoku-matsuri",
@@ -832,7 +835,7 @@ def build_towa():
         <ul class="answer-list">
           <li><strong>清酒・日本酒</strong>　日本酒。国税庁の説明では、「日本酒」と書けるのは、地理的表示「日本酒」の条件を満たした清酒だけだ。</li>
           <li><strong>その他の醸造酒</strong>　クラフトサケの多くはここ。どぶろくもこの品目になる。紹興酒なども入る区分で、くわしくは<a href="sonota-no-jozoshu.html">その他の醸造酒とは</a>で説明している。</li>
-          <li><strong>リキュール・発泡酒・雑酒 など</strong>　副原料の使い方や発泡性などによっては、別の品目になる。LINNÉ の「800 蕎麦」は、公式発表で品目が「雑酒」だ。</li>
+          <li><strong>リキュール・発泡酒・雑酒 など</strong>　副原料の使い方や発泡性などによっては、別の品目になる。LINNÉ の「<a href="../brand/linne-1.html">800 蕎麦</a>」は、公式発表で品目が「雑酒」だ。</li>
         </ul>
         <p>店頭やネットでは「クラフト日本酒」という言葉も見かけるが、協会や国税庁、日本酒造組合中央会に、この言葉の定義は見当たらない。<strong>品目が「清酒」なら日本酒、「その他の醸造酒」ならクラフトサケやどぶろくの仲間</strong>と覚えておくと迷わない。</p>
       </div>
@@ -854,7 +857,7 @@ def build_towa():
       <div class="prose">
         <p>味の方向は、ジャンルの大まかな傾向にすぎない。同じジャンルでも蔵や銘柄によってかなり違うので、気になったら銘柄ページの公式の説明も読んでほしい。副原料ひとつから探したいときは<a href="../subingredients/">副原料から探す</a>が便利だ。</p>
         <p>なお、木桶仕込みや生酛は日本酒でも使われる造りで、それだけで日本酒の枠を外れるわけではない。saketto に収録した木桶仕込みの銘柄も、どれもこさないどぶろくや、副原料・麹だけで造る酒だ。</p>
-        <p>副原料を使わない、米と米麹だけの銘柄も<strong>{rice_only_ja}</strong>ある（{S['rice_only']}銘柄）。その多くは、こさずに仕上げたどぶろくや、麹だけで造った酒で、<strong>造り方の違いで日本酒の定義から外れている</strong>。ただし saketto は蔵ごとに銘柄を収録しているので、白鶴 SAKE CRAFT の純米大吟醸や LINNÉ の「800 米」のように、品目が清酒（日本酒）の銘柄も一部含んでいる。</p>
+        <p>副原料を使わない、米と米麹だけの銘柄も<strong>{rice_only_ja}</strong>ある（{S['rice_only']}銘柄）。その多くは、こさずに仕上げたどぶろくや、麹だけで造った酒で、<strong>造り方の違いで日本酒の定義から外れている</strong>。ただし saketto は蔵ごとに銘柄を収録しているので、白鶴 SAKE CRAFT の純米大吟醸や LINNÉ の「<a href="../brand/linne-2.html">800 米</a>」のように、品目が清酒（日本酒）の銘柄も一部含んでいる。</p>
       </div>
     </section>
 {divider()}
@@ -1260,7 +1263,30 @@ PICK_IMGNOTE = ('    <p class="pick-imgnote">ボトルの画像は、商品写�
                 '（線画は画像の無い銘柄）。</p>\n')
 
 
+def _pick_buttons(slug, idx, name):
+    """おすすめ・ギフトのカードのボタン。モール（楽天・Yahoo!・Amazon）があればそれだけ。
+    無ければ公式ショップの商品ページ、それも無ければ蔵の公式サイト（売り切れ・掲載終了の銘柄には出さない）。
+    返り値: (html, Yahoo!のボタンを出したか)"""
+    from moshimo_link import resolve_yahoo
+    rk = resolve_rakuten(slug, idx, name) if RAKUTEN_ENABLED else None
+    yh = resolve_yahoo(slug, idx, name)
+    az = resolve_amazon(slug, idx, name) if AMAZON_ENABLED else None
+    malls = [(rk, "楽天市場で探す"), (yh, "Yahoo!で探す"), (az, "Amazonで探す")]
+    btns = [f'<a class="pick__btn{{CLS}}" href="{u}" target="_blank" rel="nofollow sponsored noopener">{t} →</a>' for u, t in malls if u]
+    if btns:
+        out = "".join(x.replace("{CLS}", "" if i == 0 else " pick__btn--line") for i, x in enumerate(btns))
+        return out + '<span class="pick__pr">PR</span>', bool(yh)
+    data = json.loads((Path(__file__).parent / "brand_data" / f"{slug}.json").read_text(encoding="utf-8"))["brands"]
+    d = list(data.values())[idx]
+    if d.get("sold_out_text"):
+        return "", False
+    url, label = (d["shop_url"], "公式ショップの商品ページへ") if d.get("shop_url") else (by_slug(slug).get("official_url"), "蔵の公式サイトで探す")
+    return (f'<a class="pick__btn pick__btn--line" href="{url}" target="_blank" rel="noopener">{label} →</a>' if url else ""), False
+
+
 def build_osusume():
+    from moshimo_link import yahoo_impression_tag
+    any_yahoo = False
     cards = PICK_IMGNOTE
     cur_group = None
     for i, (group, group_en, slug, idx, comment) in enumerate(OSUSUME_PICKS, start=1):
@@ -1270,15 +1296,8 @@ def build_osusume():
             cards += f'    <p class="cat-lead" style="max-width:820px;">{GROUP_INTROS[group]}</p>\n'
         kura = by_slug(slug)
         b = BRANDS[slug][idx]
-        btn = ""
-        _rk = resolve_rakuten(slug, idx, b["name"]) if RAKUTEN_ENABLED else None
-        _az = resolve_amazon(slug, idx, b["name"]) if AMAZON_ENABLED else None
-        if _rk:
-            btn += f'<a class="pick__btn" href="{_rk}" target="_blank" rel="noopener sponsored">楽天市場で探す →</a>'
-        if _az:
-            btn += f'<a class="pick__btn pick__btn--amazon" href="{_az}" target="_blank" rel="noopener sponsored">Amazonで探す →</a>'
-        if btn:
-            btn += '<span class="pick__pr">PR</span>'
+        btn, _yh = _pick_buttons(slug, idx, b["name"])
+        any_yahoo = any_yahoo or _yh
         cards += f"""    <div class="pick">
       <div class="pick__no">{i:02d}</div>
       <div class="pick__body">
@@ -1332,7 +1351,7 @@ def build_osusume():
         <p>「日本酒は知っているけれど、クラフトサケは初めて」という人も、「もう何本か飲んだから、次の一本を」という人も。下のグループを入り口に、自分に合いそうな一本を見つけてください。各銘柄のスペックは、saketto が一次ソース（各蔵の公式情報）で確認したものです。</p>
         <div class="callout">
           <div class="callout__label">この12選について</div>
-          <p>このリストは、収録銘柄の中から「タイプの代表性・はじめての入りやすさ・話題性・入手のしやすさ」を目安に編集部が選んだものです。<strong>番号は人気や売上の順位ではなく</strong>、タイプ別に読みやすく並べた見取り図です。価格・度数などは2026年8月時点の確認値で、ロットや時期によって変わります。最新の価格・在庫は各リンク先でご確認ください。</p>
+          <p>このリストは、収録銘柄の中から「タイプの代表性・はじめての入りやすさ・話題性・入手のしやすさ」を目安に編集部が選んだものです。<strong>番号は人気や売上の順位ではなく</strong>、タイプ別に読みやすく並べた見取り図です。価格・度数などは2026年12月までに確認した値（発売時の価格を含みます）で、ロットや時期によって変わります。最新の価格・在庫は各リンク先でご確認ください。</p>
         </div>
       </div>
     </section>
@@ -1340,7 +1359,7 @@ def build_osusume():
     <section class="section">
 {section_meta("02", "THE 12 / 12本")}
       <div class="prose">
-        <p>気になった一本は、銘柄ページから味わいの詳細や蔵の物語を辿れます。購入ボタンは、その銘柄の取扱いを実際に確認できたモールにだけ表示しています（在庫・価格は時期により変動します）。</p>
+        <p>気になった一本は、銘柄ページから味わいの詳細や蔵の物語を辿れます。購入ボタンは、その銘柄の取扱いを実際に確認できたモールにだけ表示し、モールに無い銘柄は蔵の公式ショップか公式サイトへつないでいます。売り切れや掲載終了の銘柄には、ボタンを出していません（在庫・価格は時期により変動します）。</p>
       </div>
 {cards}    </section>
 {divider()}
@@ -1415,7 +1434,7 @@ def build_osusume():
         <p>「編集部が選んだ」と言われても、どこまで信用していいか分からない——そう感じる方には、<strong>第三者の評価という物差し</strong>があります。クラフトサケにも、審査を経て評価された蔵と酒があります。</p>
         <p>クラフトサケ専門の賞としては、2026年に始まった<strong>WORLD CRAFT SAKE AWARD</strong>があります。第1回の総合グランプリは<a href="../brewery/ine-to-agave.html">稲とアガベ</a>の「ASIAN WISDOM SAKE」、どぶろく部門の優勝は<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>の「ぷくぷくホップ VaVaVa -DDH Doburoku-」でした（<a href="craftsake-award.html">結果と決勝6銘柄の解説</a>）。</p>
         <p>酒の種類を問わない勝ち抜き戦が<strong>ICC SAKE AWARD</strong>です。順位は<strong>蔵（酒造）に贈られ</strong>、試合ごとに酒を替えて出します。2023年京都大会の初代優勝は稲とアガベ（決勝で出したのは「稲とアガベ OGAラベル」）、2025年京都大会の優勝はぷくぷく醸造（決勝は木桶どぶろく「#ODAKA」）。準優勝には<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>（2024年京都）、<a href="../brewery/haccoba.html">haccoba</a>（2025年福岡）、<a href="../brewery/linne.html">LINNÉ</a>（2025年京都）が入っています。稲とアガベとぷくぷく醸造は別の大会でも勝ち上がっており、<strong>くり返し評価されている蔵</strong>と言えます。</p>
-        <p>ほかにも、長崎の<a href="../brewery/dejima-hosendo.html">でじま芳扇堂</a>「芳扇 吟雲」が2025年のTokyo酒チャレンジで金賞を受賞。九州で初めて作付け・収穫された美山錦を100%使ったどぶろくです。<a href="../brewery/haccoba.html">haccoba</a>は2025年、日本パッケージデザイン大賞の銀賞（酒類カテゴリ）を「水を編む」シリーズで受賞しました。<strong>味だけでなく、瓶に立つ姿まで評価されている</strong>という点で、贈りものを探す方には見逃せない一本です。</p>
+        <p>ほかにも、長崎の<a href="../brewery/dejima-hosendo.html">でじま芳扇堂</a>「<a href="../brand/dejima-hosendo-2.html">芳扇 吟雲</a>」が2025年のTokyo酒チャレンジで金賞を受賞。九州で初めて作付け・収穫された美山錦を100%使ったどぶろくです。<a href="../brewery/haccoba.html">haccoba</a>は2025年、日本パッケージデザイン大賞の銀賞（酒類カテゴリ）を「水を編む」シリーズで受賞しました。<strong>味だけでなく、瓶に立つ姿まで評価されている</strong>という点で、贈りものを探す方には見逃せない一本です。</p>
         <p>視点を海外に移すと、評価はさらに鮮明です。岩手・遠野の<a href="../brewery/nondo.html">nondo</a>は、世界ベストレストラン2024年1位に選ばれたバルセロナの「Disfrutar」と、スペインの旧3つ星「Mugaritz」で提供されました。<strong>世界最高峰の料理人が、日本のどぶろくを自分たちの皿に合わせている</strong>——これ以上の評価はそうありません。</p>
         <div class="callout">
           <div class="callout__label">賞との付き合い方</div>
@@ -1492,7 +1511,7 @@ def build_osusume():
         article_eyebrow("osusume"),
         'クラフトサケ、<br><span class="accent">最初の12本</span>。',
         "ホップ、果実、米だけの濃いどぶろく——自由な酒だから、入り口も自由。編集部がタイプ別に選んだ12本を、確認済みのスペックとともに。")
-    html += body
+    html += body + (yahoo_impression_tag() if any_yahoo else "")
     html += footer()
     return html
 
@@ -1704,7 +1723,7 @@ GIFT_SCENE_INTROS = {
 # breweries_master / breweries_brands / awards の確認済データに基づく（味/贈答の所感は編集部）。
 GIFT_PICKS = [
     ("手土産・ちょっとしたお礼に", "CASUAL", "konohanano", 0,
-     "微発泡のにごりは、開けた瞬間の華やぎで場を和ませる。浅草・木花之醸造所の看板で、2,000円を切る手頃さも気軽な手土産にぴったり。日本酒好きにも、にごり初心者にも喜ばれる、外さない一本。"),
+     "微発泡のにごりは、開けた瞬間の華やぎで場を和ませる。浅草・木花之醸造所の看板で、2,000円台前半の手頃さも気軽な手土産にぴったり。日本酒好きにも、にごり初心者にも喜ばれる、外さない一本。"),
     ("手土産・ちょっとしたお礼に", "CASUAL", "haccoba", 0,
      "「クラフトサケって何？」から会話が弾む、話題性のある一本。ジャンルを切り拓いたhaccobaの看板で、ホップの華やかな香りは贈った相手の記憶に残る。物語ごと渡せるのが、ギフトとして嬉しい。"),
     ("手土産・ちょっとしたお礼に", "CASUAL", "lagoon", 4,
@@ -1731,6 +1750,8 @@ GIFT_PICKS = [
 
 
 def build_gift():
+    from moshimo_link import yahoo_impression_tag
+    any_yahoo = False
     cards = PICK_IMGNOTE
     cur = None
     for i, (scene, scene_en, slug, idx, comment) in enumerate(GIFT_PICKS, start=1):
@@ -1740,15 +1761,8 @@ def build_gift():
             cards += f'    <p class="cat-lead" style="max-width:820px;">{GIFT_SCENE_INTROS[scene]}</p>\n'
         kura = by_slug(slug)
         b = BRANDS[slug][idx]
-        btn = ""
-        _rk = resolve_rakuten(slug, idx, b["name"]) if RAKUTEN_ENABLED else None
-        _az = resolve_amazon(slug, idx, b["name"]) if AMAZON_ENABLED else None
-        if _rk:
-            btn += f'<a class="pick__btn" href="{_rk}" target="_blank" rel="noopener sponsored">楽天市場で探す →</a>'
-        if _az:
-            btn += f'<a class="pick__btn pick__btn--amazon" href="{_az}" target="_blank" rel="noopener sponsored">Amazonで探す →</a>'
-        if btn:
-            btn += '<span class="pick__pr">PR</span>'
+        btn, _yh = _pick_buttons(slug, idx, b["name"])
+        any_yahoo = any_yahoo or _yh
         cards += f"""    <div class="pick">
       <div class="pick__no">{i:02d}</div>
       <div class="pick__body">
@@ -1790,7 +1804,7 @@ def build_gift():
         <p>少量生産で、ほかではなかなか手に入らない特別感。蔵ごとの背景や、ホップ・果実・木桶といった造りのストーリー。渡しながら「これはね」と一言添えられるのが、クラフトサケのギフトの楽しさだ。この記事では、saketto 編集部が<strong>シーンと予算</strong>に分けて、贈って喜ばれる一本を選びました。スペックは、すべて一次ソースで確認した値です。</p>
         <div class="callout">
           <div class="callout__label">この選びかたについて</div>
-          <p>収録銘柄の中から「贈り物としての華やかさ・話題性・物語性・予算帯のバランス」を目安に編集部が選びました。<strong>番号は順位ではなく、シーン別の並び</strong>です。価格は2026年8月時点の確認値で、ロットや時期により変わります。最新の価格・在庫・ギフト対応は各リンク先でご確認ください。</p>
+          <p>収録銘柄の中から「贈り物としての華やかさ・話題性・物語性・予算帯のバランス」を目安に編集部が選びました。<strong>番号は順位ではなく、シーン別の並び</strong>です。価格は2026年12月までに確認した値（発売時の価格を含みます）で、ロットや時期により変わります。最新の価格・在庫・ギフト対応は各リンク先でご確認ください。</p>
         </div>
       </div>
     </section>
@@ -1798,7 +1812,7 @@ def build_gift():
     <section class="section">
 {section_meta("02", "BY SCENE / シーンで選ぶ")}
       <div class="prose">
-        <p>気になった一本は、銘柄ページから味わいや蔵の物語を辿れます。購入ボタンは、その銘柄の取扱いを実際に確認できたモールにだけ表示しています（在庫・価格・ギフト対応は時期や販売店により異なります）。</p>
+        <p>気になった一本は、銘柄ページから味わいや蔵の物語を辿れます。購入ボタンは、その銘柄の取扱いを実際に確認できたモールにだけ表示し、モールに無い銘柄は蔵の公式ショップか公式サイトへつないでいます。売り切れや掲載終了の銘柄には、ボタンを出していません（在庫・価格・ギフト対応は時期や販売店により異なります）。</p>
       </div>
 {cards}    </section>
 {divider()}
@@ -1925,7 +1939,7 @@ def build_gift():
         article_eyebrow("gift"),
         'クラフトサケを、<br><span class="accent">贈る</span>。',
         "話題性も、華やかさも、物語も。シーンと予算で選ぶ、贈って喜ばれるクラフトサケ。贈るときに気をつけたいことまで。")
-    html += body
+    html += body + (yahoo_impression_tag() if any_yahoo else "")
     html += footer()
     return html
 
@@ -2108,7 +2122,7 @@ def build_hanamoto():
         <h3 class="sub-h tight">2019年、<span class="accent">三軒茶屋</span>でも</h3>
         <p>haccoba が酒づくりを始める前の2019年には、東京・三軒茶屋の WAKAZE が「FONIA SALT prototype 〜花酛〜」という酒を造っている。設計した今井翔也氏は、『諸国ドブロク宝典』にある花酛を、<strong>唐花草の毬花（まりばな）を煮出し、その煮汁を仕込み水に使う</strong>製法だと説明する。ただし唐花草は手に入りにくく、このときはビール用のホップで代用したという（今井氏の Medium、2019年7月）。</p>
         <h3 class="sub-h tight">秋田でも、<span class="accent">伝承</span>されてきた</h3>
-        <p>花酛の名前は、秋田の<a href="../brewery/ine-to-agave.html">稲とアガベ</a>の話にも出てくる。定番酒「交酒 花風」の名前について、代表の岡住修兵氏は、同社の WEB メディアで「「花」は、ホップの和名である「西洋唐花草」から来ています」と話し、続けて「古くから、唐花草を使用したどぶろくは「花酛（はなもと）」と呼ばれていて、秋田の農村でも伝承されてきました」と語っている。</p>
+        <p>花酛の名前は、秋田の<a href="../brewery/ine-to-agave.html">稲とアガベ</a>の話にも出てくる。定番酒「<a href="../brand/ine-to-agave-8.html">交酒 花風</a>」の名前について、代表の岡住修兵氏は、同社の WEB メディアで「「花」は、ホップの和名である「西洋唐花草」から来ています」と話し、続けて「古くから、唐花草を使用したどぶろくは「花酛（はなもと）」と呼ばれていて、秋田の農村でも伝承されてきました」と語っている。</p>
         <p>ただし、ふつうの「交酒 花風」の原材料は「米・米麹・ホップ」（公式ショップ）で、使っているのはホップだ。同社の WEB メディアによれば、唐花草を使っているのは花風の中でも最も高級なラインの「寵深花風（ちょうしんかふう）」だという。</p>
         <p>伝わる地域については、haccoba は「東北」、本の目次は「岩手」、岡住氏は「秋田の農村でも」と、語る人によって少しずつ違う。<strong>確かなのは「東北に伝わるとされる」というところまで</strong>だ。</p>
       </div>
@@ -2362,7 +2376,7 @@ def build_doburoku():
       <div class="prose">
         <h2 class="sub-h">米と麹だけの、<span class="accent">まっすぐな一杯</span>。</h2>
         <p>saketto では、副原料を使わず米と麹だけで醸したものを「<strong>古典どぶろく</strong>」として分類している。ここには、東京駅のエキナカで醸す<a href="../brewery/tokyo-station.html">東京駅酒造場</a>、大阪の<a href="../brewery/heiwa-namba.html">平和どぶろく難波醸造所</a>と日本橋の<a href="../brewery/heiwa-kabutocho.html">兜町醸造所</a>、岩手・遠野の<a href="../brewery/nondo.html">nondo</a>、福島・小高の<a href="../brewery/pukupuku.html">ぷくぷく醸造</a>、滋賀の糀屋<a href="../brewery/happy-taro.html">ハッピー太郎醸造所</a>などが並ぶ。</p>
-        <p>いっぽうで、ホップや果実を使ったどぶろくも数多い。<a href="../brewery/ine-to-agave.html">稲とアガベ</a>の「DOBUROKU ホップ」、<a href="../brewery/lagoon.html">LAGOON BREWERY</a>の「酔いどれメロン ドブロク」などがその例だ。<strong>こさないことだけが共通で、あとは自由</strong>——どぶろくというジャンルの広さが、そのまま棚に並んでいる。買える場所は<a href="doko-de-kaeru.html">どこで買える？</a>に、造っている蔵で飲める店は<a href="nomeru-kura.html">クラフトサケが飲める醸造所</a>にまとめている。</p>
+        <p>いっぽうで、ホップや果実を使ったどぶろくも数多い。<a href="../brewery/ine-to-agave.html">稲とアガベ</a>の「<a href="../brand/ine-to-agave-12.html">DOBUROKU ホップ</a>」、<a href="../brewery/lagoon.html">LAGOON BREWERY</a>の「<a href="../brand/lagoon-3.html">酔いどれメロン ドブロク</a>」などがその例だ。<strong>こさないことだけが共通で、あとは自由</strong>——どぶろくというジャンルの広さが、そのまま棚に並んでいる。買える場所は<a href="doko-de-kaeru.html">どこで買える？</a>に、造っている蔵で飲める店は<a href="nomeru-kura.html">クラフトサケが飲める醸造所</a>にまとめている。</p>
         <div class="pill-links">
           <a href="../genre/">ジャンル「古典どぶろく」から<span class="arr">→</span></a>
           <a href="../subingredients/">副原料から探す<span class="arr">→</span></a>
@@ -3142,16 +3156,16 @@ NOMERU_STORY = {
         "<strong>営業時間内は、店頭でお酒を買える</strong>。角打ちと営業の時間は、2026年12月26日の時点で「現在調整中」。酒造りや製麹の体験を通して、造り手と飲み手が交流する場にすることも掲げている。",
     ],
     "hermitage-valley": [
-        "棚田の広がる上勝町で、町の米を使ってどぶろくを造る蔵。主力の「どぶろく庵仁（あんじん）」は毎月仕込むので、一年を通して新酒が出る。",
+        "棚田の広がる上勝町で、町の米を使ってどぶろくを造る蔵。主力の「<a href=\"../brand/hermitage-valley-0.html\">どぶろく庵仁（あんじん）</a>」は毎月仕込むので、一年を通して新酒が出る。",
         "<strong>酒蔵の見学は要予約</strong>。金曜・土曜に開く併設の「Bar IRORI」では、<strong>一般には売っていない生どぶろく</strong>を飲める。",
     ],
     "konohanano": [
         "浅草で「国内外に誇れる名物の酒」を造ろうと、2020年に開いたどぶろく醸造所。若い醸造家が独立に向けて腕を磨く<strong>「新しい修行の場」</strong>という顔も持ち、3代目醸造長の「LAB」シリーズや、醸造スタッフの名を冠した「ねねRock」シリーズのように、造り手の個性がそのまま酒になっている。",
-        "醸造所に併設した店「ALL (W)RIGHT -sake place-」では、自家醸造の酒のほか、<strong>100種以上の日本酒を和の肴と</strong>楽しめる。看板は米だけで醸す「ハナグモリ」。ホップとハーブの「HAZY SAKE」、鰹節の出汁で仕込む「出汁パンチ」など、ほかでは見ない酒が多いのもこの蔵らしさだ（店に並ぶ酒は時期で変わる）。どぶろくは店で常時売っていて（売り切れの日もある）、<strong>営業時間内ならガラス越しに醸造の様子をいつでも眺められる</strong>。造りの話を聞きたいときは、醸造長が不在のこともあるので事前に問い合わせを。",
+        "醸造所に併設した店「ALL (W)RIGHT -sake place-」では、自家醸造の酒のほか、<strong>100種以上の日本酒を和の肴と</strong>楽しめる。看板は米だけで醸す「<a href=\"../brand/konohanano-0.html\">ハナグモリ</a>」。ホップとハーブの「<a href=\"../brand/konohanano-4.html\">HAZY SAKE</a>」、鰹節の出汁で仕込む「<a href=\"../brand/konohanano-12.html\">出汁パンチ</a>」など、ほかでは見ない酒が多いのもこの蔵らしさだ（店に並ぶ酒は時期で変わる）。どぶろくは店で常時売っていて（売り切れの日もある）、<strong>営業時間内ならガラス越しに醸造の様子をいつでも眺められる</strong>。造りの話を聞きたいときは、醸造長が不在のこともあるので事前に問い合わせを。",
     ],
     "heiwa-kabutocho": [
-        "和歌山で「紀土」を醸す平和酒造が、2022年に日本橋兜町に開いたどぶろくのブルワリーパブ。<strong>造り手がその場で、できたてのどぶろくを出してくれる</strong>。どぶろくは定番から期間限定まで常時5〜8種類ほど（平和酒造）。取材記事（マルコメ、2022年）では、小豆・黒豆・白麹・ホップが定番と紹介されている。",
-        "母体の「紀土」なども飲めるので、<strong>同じ蔵元のどぶろくと日本酒を飲み比べられる</strong>のがおもしろい。こした日本酒と、こさないどぶろくの違いを、舌で確かめられる。店内では物販もある。支払いはキャッシュレスのみで、現金は使えない。",
+        "和歌山で「紀土」を醸す平和酒造が、2022年に日本橋兜町に開いたどぶろくのブルワリーパブ。<strong>造り手がその場で、できたてのどぶろくを出してくれる</strong>。どぶろくは定番から期間限定まで常時5〜8種類ほど（平和酒造）。定番のプレーンのほか、黒豆・ホップ・小豆・フルーツなどを使ったどぶろくも造る（公式）。",
+        "母体の「紀土」なども飲めるので、<strong>同じ蔵元のどぶろくと日本酒を飲み比べられる</strong>のがおもしろい。こした日本酒と、こさないどぶろくの違いを、舌で確かめられる。紀土・鶴梅・平和クラフトは、気に入ったボトルを買って帰れる。支払いはキャッシュレスのみで、現金は使えない。",
     ],
     "tokyo-station": [
         "2020年、JR東京駅の改札内・地下1階に生まれた蔵。公式は「世界でも例を見ないエキナカにある酒蔵」と紹介している。運営ははせがわ酒店で、醸造所とテイスティングバーを併設した「はせがわ酒店 グランスタ東京店」の中にある。",
@@ -3162,8 +3176,8 @@ NOMERU_STORY = {
         "使い方は二通りある。<strong>食事の時間帯は前日23時までの完全予約制</strong>で、<strong>後半のバーの時間帯は予約なしで入れる</strong>。じっくり食事と合わせる日と、仕事帰りに一杯だけの日で、使い分けられる。",
     ],
     "heiwa-namba": [
-        "平和酒造が兜町に続く2つ目のどぶろくブルワリーパブとして、2025年4月に大阪高島屋の地下1階・西ゾーンに開いた。どぶろくを店内で醸造し、できたてを出す（大阪高島屋公式）。取材記事（Sake World、2025年4月）では、桜や抹茶を使った季節限定のどぶろくも紹介されている。",
-        "兜町と同じく、母体の「紀土」なども飲める。<strong>百貨店での買い物のついでに、できたてのどぶろくを一杯</strong>という寄り方ができる。飲食とは別に、店内で物販の時間も設けられている。定休日は高島屋に準じる。",
+        "平和酒造が兜町に続く2つ目のどぶろくブルワリーパブとして、2025年4月に大阪高島屋の地下1階・西ゾーンに開いた。どぶろくを店内で醸造し、できたてを出す（大阪高島屋公式）。定番のプレーンに加えて、難波限定の仕込みや、季節の素材を合わせたどぶろくもある（平和酒造）。取材記事（Sake World、2025年4月）では、桜や抹茶を使ったものが紹介されている。",
+        "兜町と同じく、母体の「紀土」なども飲める。<strong>百貨店での買い物のついでに、できたてのどぶろくを一杯</strong>という寄り方ができる。物販コーナーでは店内で瓶詰めしたどぶろくも買え、飲食より早い時間から開いている。支払いは現金もキャッシュレスも使える。定休日は高島屋に準じる。",
     ],
     "adachi-noujo": [
         "高槻市の富田団地の中にある、「日本初の団地酒蔵」を掲げる8坪の蔵（2024年）。米と麹に、農家から仕入れた果実やハーブなどを重ねて醸す。ライチ果汁の「MIYOI -ライチ-」、かつお節と昆布の出汁を使う燗酒専用の「MIYOI -旨すぎて御燗弁。-」と、発想の幅が広い。発酵させたノンアルコールの飲みものも造っている。",
@@ -3180,6 +3194,7 @@ NOMERU_STORY = {
     "haccoba": [
         "かつての民俗的なドブロクづくりを、クラフトビールの自由なカルチャーで編み直す——クラフトサケの先駆けのひとつ（2021年、福島・南相馬市小高区）。東北の一部に伝わるドブロク製法「花酛（はなもと）」の復刻や、ホップ、ベルギービールの製法まで試してきた。",
         "醸造所とパブが一体の「haccoba 小高醸造所 &KITCHEN」では、<strong>酒蔵を眺めながら酒と料理を楽しめる</strong>。ただしブリューパブは<strong>金・土・日の夜だけ、予約制（公式のフォームかメール）、8席</strong>。同じ建物のショップは別の時間帯に開いていて、小高駅舎の中の「haccoba 小高駅舎醸造所&PUBLIC MARKET」も公式の販売先として案内されている。",
+        "2026年10月には、東京・大手町駅の近くに<strong>「haccoba 内神田醸造所」（愛称 haccoba {kankan}＝ハッコウバカンカン）</strong>も開いた。醸造所とスタンディングバー、ボトルショップがひとつになった店で、開いているのは火曜から金曜の夜。予約は Instagram か電話で、席が空いていれば予約なしでも入れる（公式note、2026年9月26日）。",
     ],
     "pukupuku": [
         "haccoba の醸造責任者だった立川氏が独立し、同じ小高で、古民家を改装して2024年秋に開いた蔵。<strong>酵母を加えない自然発酵</strong>とビールの技法を掛け合わせ、ホップサケや、木桶で仕込む全麹酒を醸す。",
@@ -3198,7 +3213,7 @@ NOMERU_STORY = {
         "店頭では無料試飲ができ、造りたての生のクラフトサケ「サケベイビー」を<strong>店頭限定でカップで出している</strong>（持ち帰りもできる）。日持ちする火入れのボトルや、ノンアルコールの麹ドリンクも売っているので、<strong>お酒を飲まない人へのおみやげも選べる</strong>。8Lから頼めるオリジナルの酒造りプランもある（事前相談）。店頭限定の新作は入れ替わりが早い。",
     ],
     "ine-to-agave": [
-        "秋田・男鹿で、旧駅舎を改装して2021年に開いた醸造所。自然栽培米をすべて精米歩合90%で使い、米と麹をフルーツやハーブと一緒に発酵させる。看板の「稲とアガベ」は、その名のとおりアガベシロップを副原料にしている。",
+        "秋田・男鹿で、旧駅舎を改装して2021年に開いた醸造所。自然栽培米をすべて精米歩合90%で使い、米と麹をフルーツやハーブと一緒に発酵させる。看板の「<a href=\"../brand/ine-to-agave-0.html\">稲とアガベ</a>」は、その名のとおりアガベシロップを副原料にしている。",
         "公式の案内で飲めると確かめられたのは、醸造所とは別の<strong>直営のラーメン店「RAMEN おがや」</strong>（男鹿市内）。ここでは<strong>ラーメン専用の「稲とアガベ」とのペアリング</strong>を出している。醸造所に併設した「土と風」は、公式サイト内でカフェ営業・完全予約制のレストランと書き方が分かれているので、行く前に確認を。定期的な見学の案内はないが、創業祭（2025年11月の4周年「OṃOn」）などのイベントを開いていて、告知は公式のnote・SNSに出る。",
     ],
     "tsuchiura": [
@@ -3222,7 +3237,7 @@ NOMERU_STORY = {
         "醸造所に併設したパブでは、<strong>搾りたての酒と、麹や酒粕を使った料理</strong>を出していて、<strong>酒造りの様子を目の前に見ながら</strong>飲める。予約は電話かInstagramのDMで受け付けている（公式）。",
     ],
     "dejima-hosendo": [
-        "長崎・出島町で、「九州初の都市型どぶろく醸造所」をうたう蔵（2023年）。醸造所と、さけのバー、うつわのギャラリーをひとつにした場所だ。雲仙市産の黒米を使う「芳扇 紫雲」のように、長崎の米の酒もある。",
+        "長崎・出島町で、「九州初の都市型どぶろく醸造所」をうたう蔵（2023年）。醸造所と、さけのバー、うつわのギャラリーをひとつにした場所だ。雲仙市産の黒米を使う「<a href=\"../brand/dejima-hosendo-1.html\">芳扇 紫雲</a>」のように、長崎の米の酒もある。",
         "醸造所に隣接したカウンター6席の「でじま芳扇堂 BAR」で、<strong>出島で醸したどぶろくを、長崎の季節の肴と</strong>楽しめる。席が少ないので予約がすすめられている。時間帯によっては紹介制の貸切営業があり、<strong>未成年連れ・食事だけの利用はできない</strong>。酒造期は短縮営業や臨時休業がある。となりで醸造しているため、強い香水は控えるよう求めている。",
     ],
     "amanosato": [
@@ -3232,7 +3247,7 @@ NOMERU_STORY = {
 }
 
 NOMERU_INTRO = {
-    "tokyo": "東京の4蔵は、浅草、日本橋兜町、東京駅の改札内、新橋の地下と、どれも都心の街なかにある。観光の途中や仕事帰りに、できたてのどぶろくを飲みに立ち寄れるのが、都市の醸造所のいいところだ。",
+    "tokyo": "東京の4蔵は、浅草、日本橋兜町、東京駅の改札内、新橋の地下と、どれも都心の街なかにある。2026年10月には、福島の haccoba も大手町駅の近くに「haccoba 内神田醸造所」を開いた（下の<a href=\"#v-tohoku\">東北</a>の haccoba の項へ）。観光の途中や仕事帰りに、できたてのどぶろくを飲みに立ち寄れるのが、都市の醸造所のいいところだ。",
     "kansai": "関西の5蔵は、楽しみ方がそれぞれ違う。大阪で一杯なら、高島屋の地下か、大淀中の立ち呑みパブか、高槻の団地の1階へ。神戸の白鶴酒造資料館は、造りを眺めて、ここでしか売らない酒を買いに行く場所。滋賀・長浜では、試飲と予約制の見学ができる。",
     "tohoku": "東北には、旅の目的地になる蔵が多い。福島・小高の2蔵、重要文化財の古民家にある紫波の蔵、旧駅舎を改装した男鹿の蔵、そして仙台駅の中の蔵。<strong>金・土・日の夜だけ・予約制の店や、営業の案内が公式に無い蔵もある</strong>ので、出かける前の確認が欠かせない。",
     "kanto": "茨城・埼玉・新潟の4蔵は、飲むより「見る・学ぶ・買う」が中心だ。予約して蔵の中まで入れる見学や、仕込みの体験、窓越しに発酵を眺められる蔵がある。",
@@ -3316,7 +3331,7 @@ def build_nomeru_kura():
 {section_meta("01", "WHY GO / 醸造所で飲むということ")}
       <div class="prose">
         <h2 class="sub-h">「醸造所で飲む」と、<span class="accent">何が違う</span>のか。</h2>
-        <p class="lead">クラフトサケやどぶろくは、<span class="accent">造っている蔵で飲める</span>。東京なら浅草・日本橋兜町・東京駅の改札内・新橋の4か所に、醸造所と一体のバーやパブがある。saketto に載せている{len(_ALL)}蔵を公式情報などで調べると、<strong>蔵の店や直営店で飲めるのは{n_drink}蔵</strong>。直売は{n_buy}蔵、見学や体験の案内は{n_tour}蔵（うち{n_event}蔵はイベントのときだけ）、ガラス越しなどに造りを見られる蔵が{n_glass}あった（{checked_ja}時点。あとから加えた蔵は2026年12月に確認）。</p>
+        <p class="lead">クラフトサケやどぶろくは、<span class="accent">造っている蔵で飲める</span>。東京なら浅草・日本橋兜町・東京駅の改札内・新橋・内神田の5か所に、醸造所と一体のバーやパブがある。saketto に載せている{len(_ALL)}蔵を公式情報などで調べると、<strong>蔵の店や直営店で飲めるのは{n_drink}蔵</strong>。直売は{n_buy}蔵、見学や体験の案内は{n_tour}蔵（うち{n_event}蔵はイベントのときだけ）、ガラス越しなどに造りを見られる蔵が{n_glass}あった（{checked_ja}時点。あとから加えた蔵は2026年12月に確認）。</p>
         <p>では、わざわざ造る場所まで行くと、何がいいのか。理由は3つある。</p>
         <p>ひとつめは、<strong>生まれたての酒が飲める</strong>こと。クラフトサケには、火入れ（加熱処理）をしない生酒や、生のにごりが多い。火入れしない酒は酵素が（にごりなら酵母も）働いていて味が動くため、冷蔵が欠かせず、遠くへ運ぶほど手間がかかる。造った場所で飲めば、その心配がない。{k("tokyo-station")}は完成から1週間ほどの生どぶろくを少量出し、{k("fermenteria")}は造りたての生の酒を店頭限定でカップに注ぐ。{k("librom")}のパブで出すのは搾りたての酒だ。</p>
         <p>ふたつめは、<strong>そこでしか買えない酒</strong>があること。{k("hakutsuru-sakecraft")}は毎回本数限定で同じ酒質を二度と造らず、公式の発表では、できた酒は資料館でだけ販売される。{k("heiroku")}には醸造所限定の酒があり、{k("happy-taro")}の店には店でしか買えないどぶろくが並ぶ。</p>
@@ -3440,7 +3455,7 @@ def build_nomeru_kura():
   </div>
 """
     html = page_head(f"クラフトサケ・どぶろくが飲める醸造所 — 東京・大阪ほか{n_drink}蔵と、見学できる蔵",
-                     f"東京なら浅草・日本橋兜町・東京駅改札内・新橋の4か所。醸造所に併設したバーやパブでクラフトサケ・どぶろくを飲める蔵を、全国{n_drink}蔵、公式情報などで確かめて紹介。目的別の選び方、予約・支払い・見学前の注意点も。",
+                     f"東京なら浅草・日本橋兜町・東京駅改札内・新橋・内神田の5か所。醸造所に併設したバーやパブでクラフトサケ・どぶろくを飲める蔵を、全国{n_drink}蔵、公式情報などで確かめて紹介。目的別の選び方、予約・支払い・見学前の注意点も。",
                      "/guide/nomeru-kura.html", "article")
     html += masthead(article_masthead_label("nomeru-kura"), "A Field Guide")
     html += article_crumbs("nomeru-kura")
@@ -4410,7 +4425,7 @@ def build_craftsake_award():
         <p>事前選考は2段階だ。最初は、銘柄や醸造所の名前を伏せた<strong>ブラインドテイスティング</strong>（70点）。味わい・香り・ワクワク感を見る。次は、ボトルのデザインやお酒の情報を見せたうえでの<strong>オープン審査</strong>（30点）。製法へのこだわりとクラフトマンシップ、創造性・革新性、想いへの共感、デザインとブランディングを評価する。</p>
         <p>決勝では、6つの醸造所の造り手がステージで5分ずつプレゼンテーションをし、審査員がそろってテイスティングして採点した。評価シートはテイスティング70点＋プレゼン30点で、もっとも心を動かされた1銘柄に「Best Impression」5点を加える。審査員は決勝審査員15名とオーディエンス審査員10名の予定で、当日は「決勝審査員14名・オーディエンス審査員9名で審査しました」と公式は記している。</p>
         <p>決勝審査員には、獺祭の桜井一宏さん、コエドブルワリーの朝霧重治さん、ヤッホーブルーイングの森田正文さん、発酵デザイナーの小倉ヒラクさん、『dancyu』編集長の藤岡郷子さん、Bar BenFiddich の鹿山博康さんらが名を連ねる。公式は審査員を「酒類業界の専門家をはじめ、ガストロノミー・メディア・ビジネスの最前線で活躍する文化の創造者たち」と紹介している。</p>
-        <p>Makuake賞は、決勝の投票権つき観覧チケットを持つ観客の投票で決まる。チケットを持つ人は、決勝の6銘柄を審査員と同じ条件で飲み比べて投票した（審査に加わるオーディエンス審査員とは別）。</p>
+        <p>Makuake賞は、決勝の投票権つき観覧チケットを持つ観客の投票で決まる。チケットを持つ人は、決勝の6銘柄を審査員と同じ条件で飲み比べて投票した。</p>
       </div>
     </section>
 {divider()}
@@ -4457,7 +4472,7 @@ def build_craftsake_award():
         <h3 class="sub-h tight">どんなお酒が<span class="accent">出品</span>できる？</h3>
         <p>米・米麹を主体として「従来の日本酒ではできない表現に挑戦している醸造酒」です。醸造酒をベースとしたリキュールなども対象で、蒸留酒は対象外です。</p>
         <h3 class="sub-h tight">受賞酒は<span class="accent">買える</span>？</h3>
-        <p>限定品や、公式の通販に載っていない酒が多く、12月10日の時点で公式ショップから買えるものは見当たりません。蔵ごとの入手の手がかりは<a href="#buy">上の表</a>へ。</p>
+        <p>限定品や、公式の通販に載っていない酒が多く、12月29日の時点で、公式ショップで販売中と確かめられたのは、LIBROM の「あまおうのおさけ」だけです。蔵ごとの入手の手がかりは<a href="#buy">上の表</a>へ。</p>
         <h3 class="sub-h tight">ICC SAKE AWARD とは<span class="accent">違う</span>？</h3>
         <p>違う賞です。ICC SAKE AWARD は酒の種類を問わない勝ち抜き戦で、蔵ごとの順位を決めます（<a href="#icc">比較表</a>）。</p>
         <h3 class="sub-h tight">ほかにクラフトサケの<span class="accent">アワード</span>はある？</h3>
@@ -4551,7 +4566,7 @@ def _award_buy_html():
         ("ASIAN WISDOM SAKE", "稲とアガベ", "2026年9月に大丸東京店で1,000本限定（15,000円・税抜）の販売が発表された。公式オンラインショップでは見当たらない"),
         ("磊眞 -RAIZIN- 和紅茶スパークリング", "秋保ハートロックサケ", "公式のオンラインショップはなく、公式サイトの取扱店一覧で販売店を案内（在庫は各店に問い合わせ、と公式）。楽天市場・Yahoo!ショッピングにも取扱店の出品がある（2026年12月27日に確認）"),
         ("ぷくぷくホップ VaVaVa -DDH Doburoku-", "ぷくぷく醸造", "自社のオンラインストアは持たず、酒販店で扱う。発売の告知は Instagram・X"),
-        ("Pulcino あまおうのおさけ", "LIBROM", "公式ショップの定番酒（税込2,750円）。12月10日の時点では売り切れ"),
+        ("Pulcino あまおうのおさけ", "LIBROM", "公式ショップの定番酒（税込2,750円）で、12月29日の時点では販売中。Yahoo!ショッピングに取扱店の出品がある（2026年12月27日に確認）"),
         ("やまのかみさん 園田のクレオパトラ", "ハッピー太郎醸造所", "公式サイト・公式ショップに掲載なし"),
         ("SAMHAE", "OMONA YANGJO", "公式の通販に掲載なし"),
     ]
@@ -4574,6 +4589,7 @@ def _award_buy_html():
         <p>大会の公式サイトによれば、受賞した酒には、提携する飲食店・酒販店・ECでの取り扱いの後押しと、駅ビルや商業施設の期間限定イベントへの出店権がつく。どこで扱われるかは、12月10日の時点ではまだ発表されていない。</p>
         <div class="pill-links">
           <a href="../brewery/ine-to-agave.html">稲とアガベの銘柄<span class="arr">→</span></a>
+          <a href="../brewery/akiu-heartrock.html">秋保ハートロックサケの銘柄<span class="arr">→</span></a>
           <a href="../brewery/pukupuku.html">ぷくぷく醸造の銘柄<span class="arr">→</span></a>
           <a href="../brewery/librom.html">LIBROMの銘柄<span class="arr">→</span></a>
           <a href="../brewery/happy-taro.html">ハッピー太郎醸造所の銘柄<span class="arr">→</span></a>
@@ -4875,7 +4891,7 @@ def build_tokku():
     prefs = {p: T.by_pref(p) for _, ps in T.REGIONS for p in ps}
     n_pref = sum(1 for v in prefs.values() if v)
     zero = [p for p, v in prefs.items() if not v]
-    assert n == 190 and n_pref == 41 and zero == ["東京都", "福井県", "滋賀県", "福岡県", "鹿児島県", "沖縄県"]  # 本文と一致
+    assert n == 193 and n_pref == 41 and zero == ["東京都", "福井県", "滋賀県", "福岡県", "鹿児島県", "沖縄県"]  # 本文と一致
     top = sorted(((len(v), p) for p, v in prefs.items()), key=lambda x: -x[0])
     assert [(c, p) for c, p in top[:6]] == [(14, "高知県"), (13, "秋田県"), (13, "長野県"), (11, "福島県"), (11, "新潟県"), (10, "山形県")]
     peak = max(T.SEIZOUJOU, key=lambda y: T.SEIZOUJOU[y][0])
@@ -4897,7 +4913,7 @@ def build_tokku():
             inner += f'<h3 class="tk-p">{p}<span>{len(prefs[p])}件</span></h3><ul class="tk-l">{rows}</ul>'
         none = [p for p in ps if not prefs[p]]
         if none:
-            inner += f'<p class="tk-0">{"・".join(none)}は、国税庁の一覧にどぶろくの特区がありません（{T.LIST_LABEL}）。</p>'
+            inner += f'<p class="tk-0">{"・".join(none)}には、どぶろくの特区がありません（{T.LIST_LABEL}）。</p>'
         lead = "・".join(f"{p if p == '北海道' else p[:-1]}{len(prefs[p])}" for p in have)
         blocks += (f'      <details class="tk"><summary><span class="tk-r">{region}</span><span class="tk-c">{cnt}件</span>'
                    f'<span class="tk-s">{lead}</span></summary><div class="tk-b">{inner}</div></details>\n')
@@ -4987,7 +5003,7 @@ def build_tokku():
         <p class="lead">どぶろく特区とは、農家民宿や農園レストランを営む農家が、自分で作った米で<span class="accent">少しの量からどぶろくを造れる</span>ように、国が条件をゆるめた地域のこと。ふつうは年6キロリットル（720mlの瓶で約8,300本）以上を造る見込みがないと免許が下りないが、特区ではこの下限がなくなる。</p>
         <p>正式には、構造改革特別区域法という法律の特例だ。自治体が計画を立てて国に申請し、内閣総理大臣の認定を受けると、その区域が特区になる。「どぶろく特区」は通称で、計画の名前に「どぶろく」が入っていない特区も多い。</p>
         <ul class="answer-list">
-          <li><strong>いくつある？</strong>　全国に{n}件。{n_pref}の道府県にある（国税庁の一覧・{T.LIST_LABEL}）。</li>
+          <li><strong>いくつある？</strong>　全国に{n}件。{n_pref}の道府県にある（国税庁の一覧〔令和8年8月認定分まで〕の190件に、内閣府が12月22日に発表した3件を加えた数）。</li>
           <li><strong>多いのは？</strong>　高知県の14件。秋田県と長野県が13件で続く。</li>
           <li><strong>免許は？</strong>　特区でも必要。住民なら誰でも家で造れる、という制度ではない。</li>
           <li><strong>買える？</strong>　買える。特区の外の店や、通販で売られているものもある。</li>
@@ -4999,9 +5015,9 @@ def build_tokku():
 {section_meta("02", "LIST / 都道府県別の一覧")}
       <div class="prose">
         <h2 class="sub-h">全国{n}件を、<span class="accent">地方ごと</span>に。</h2>
-        <p>国税庁の一覧から、どぶろくを造れる特区を抜き出し、都道府県ごとに並べた。名前に「ワイン」や「果実酒」とある特区も、どぶろくが対象に入っているものは載せている。地方の名前を押すと開く。年月は、その計画が認定された時期だ。</p>
+        <p>国税庁の一覧から、どぶろくを造れる特区を抜き出し、2026年12月22日に認定されたばかりの3件（富山県魚津市・大阪府島本町・奈良県曽爾村）を足して、都道府県ごとに並べた。名前に「ワイン」や「果実酒」とある特区も、どぶろくが対象に入っているものは載せている。地方の名前を押すと開く。年月は、その計画が認定された時期だ。</p>
       </div>
-{blocks}      <p class="pick-imgnote" style="margin-top:1rem">出典：国税庁「構造改革特別区域法による酒税法の特例措置の認定状況一覧（令和8年8月認定分まで）」をもとに saketto が作成（2026年12月23日確認）。市町村名と特区の名前は一覧の表記のままで、合併などで今の名前と違うものがあります。市町村の数が多い一部の特区は、名前を省略しました。</p>
+{blocks}      <p class="pick-imgnote" style="margin-top:1rem">出典：国税庁「構造改革特別区域法による酒税法の特例措置の認定状況一覧（令和8年8月認定分まで）」と、内閣府「<a href="https://www.chisou.go.jp/tiiki/kouzou2/nintei/nintei70/keikakunintei.html" target="_blank" rel="noopener">第70回認定</a>」の発表をもとに saketto が作成（2026年12月29日確認）。市町村名と特区の名前は一覧の表記のままで、合併などで今の名前と違うものがあります。市町村の数が多い一部の特区は、名前を省略しました。</p>
       <div class="prose" style="margin-top:1.8rem">
         <p>見てほしいのは、<strong>特区があることと、いまどぶろくを造っている人がいることは別</strong>だという点だ。この一覧は「計画が認定された地域」の表で、造り手の名簿ではない。飲みに行くなら、自治体や観光協会の案内で、いまの造り手を確かめてからにしたい。下の<a href="#nomu">飲める・買える場所</a>には、公式の案内が見つかった地域を挙げた。</p>
       </div>
@@ -5102,7 +5118,7 @@ def build_tokku():
 {section_meta("09", "FAQ / 特区についてのよくある質問")}
       <div class="prose">
         <h2 class="sub-h tight">どぶろく特区は全国にいくつありますか。</h2>
-        <p>国税庁の一覧（令和8年8月認定分まで）では190件で、41の道府県にあります。いちばん多いのは高知県の14件、次が秋田県と長野県の13件です。市町村ごとの名前は、上の<a href="#list">一覧</a>で確かめられます。</p>
+        <p>193件で、41の道府県にあります。国税庁の一覧（令和8年8月認定分まで）の190件に、内閣府が2026年12月22日に認定を発表した3件を加えた数です。いちばん多いのは高知県の14件、次が秋田県と長野県の13件です。市町村ごとの名前は、上の<a href="#list">一覧</a>で確かめられます。</p>
         <h2 class="sub-h tight">九州にどぶろく特区はありますか。</h2>
         <p>あります。宮崎県6件、長崎県5件、熊本県と大分県が3件ずつ、佐賀県が2件で、合わせて19件です。福岡県・鹿児島県・沖縄県には、国税庁の一覧でどぶろくの特区がありません。</p>
         <h2 class="sub-h tight">特区に引っ越せば、どぶろくを造れますか。</h2>
@@ -5132,14 +5148,14 @@ def build_tokku():
 
   </div>
 """
-    html = page_head("どぶろく特区とは？ 全国190件の一覧と制度のしくみ、飲める・買える場所",
-                     "どぶろく特区は、農家民宿などを営む農家が少量からどぶろくを造れる地域。国税庁の一覧をもとに、全国190件（41道府県・2026年8月認定分まで）を都道府県別に掲載。造れる人の条件、特区の外でも買える理由、遠野の第1号、白川郷との違いまで解説します。",
+    html = page_head("どぶろく特区とは？ 全国193件の一覧と制度のしくみ、飲める・買える場所",
+                     "どぶろく特区は、農家民宿などを営む農家が少量からどぶろくを造れる地域。国税庁の一覧と内閣府の発表をもとに、全国193件（41道府県・2026年12月認定分まで）を都道府県別に掲載。造れる人の条件、特区の外でも買える理由、遠野の第1号、白川郷との違いまで解説します。",
                      "/guide/doburoku-tokku.html", "article")
     html += masthead(article_masthead_label("doburoku-tokku"), "A Field Guide")
     html += article_crumbs("doburoku-tokku")
     html += hero(
         article_eyebrow("doburoku-tokku"),
-        'どぶろく特区、<br><span class="accent">全国190件</span>。',
+        'どぶろく特区、<br><span class="accent">全国193件</span>。',
         f"農家が自分の米で、少ない量からどぶろくを造れるように、国が条件をゆるめた地域のこと。全国に{n}件、{n_pref}の道府県にある。県ごとの一覧と、飲める・買える場所をまとめた。")
     html += body
     html += footer()
@@ -6140,7 +6156,7 @@ def build_csw():
         <h2 class="sub-h tight">気に入ったお酒を会場で買えますか。</h2>
         <p>2026年は、会場でのボトルの販売はありませんでした。公式は、一部のお酒を通販の「Sakenomy Shop」で売ると案内していました。クラフトサケの買い方は、<a href="doko-de-kaeru.html">クラフトサケはどこで買える？</a>で紹介しています。</p>
         <h2 class="sub-h tight">イベントのない時期に、クラフトサケを飲める場所はありますか。</h2>
-        <p>あります。東京なら、浅草、日本橋兜町、東京駅の改札内、新橋に、造った酒をその場で飲める醸造所があります。営業時間や予約の要・不要は<a href="nomeru-kura.html">飲める醸造所</a>で確かめてください。</p>
+        <p>あります。東京なら、浅草、日本橋兜町、東京駅の改札内、新橋、内神田に、造った酒をその場で飲める醸造所があります。営業時間や予約の要・不要は<a href="nomeru-kura.html">飲める醸造所</a>で確かめてください。</p>
         <div class="callout">
           <div class="callout__label">楽しむ前に</div>
           <p><strong>20歳未満の飲酒は法律で禁じられています。</strong>　飲酒運転は法律で禁止されています。妊娠中・授乳期の飲酒はお控えください。適量を守り、自分のペースでお楽しみください。</p>
@@ -6271,14 +6287,14 @@ def build_matsuri():
 {section_meta("02", "THIS WINTER / この冬に行けるところ")}
       <div class="prose">
         <h2 class="sub-h">年末から2月に<span class="accent">どぶろくを飲める</span>ところ。</h2>
-        <p>秋まで待たなくても、この冬に行けるところがある。2026年12月23日の時点で確かめられたのは、次の3つだ。</p>
+        <p>秋まで待たなくても、この冬に行けるところがある。2026年12月29日の時点で確かめられたのは、次の3つだ。</p>
         <ul class="answer-list">
-          <li><strong>12月〜2月　遠野どべっこ祭り</strong>　岩手県遠野市。「どべっこ」は、どぶろくのこと。古い民家で、どぶろく2合と郷土料理を味わい、昔話や神楽を楽しむ。神社の祭りではなく予約制の宴で、1人8,000円。遠野駅からの送迎もある。<br>残りは12月30日、1月16日・30日、2月13日・20日・27日。12月30日と1月16日は残りが少なく、1月30日は満席だった。申し込みは5日前の正午まで。20歳未満の人は入場できない。</li>
+          <li><strong>12月〜2月　遠野どべっこ祭り</strong>　岩手県遠野市。「どべっこ」は、どぶろくのこと。古い民家で、どぶろく2合と郷土料理を味わい、昔話や神楽を楽しむ。神社の祭りではなく予約制の宴で、1人8,000円。遠野駅からの送迎もある。<br>残りは2月13日・20日・27日の3回（いずれも土曜）。12月30日は募集が終わり、1月16日と30日は満席になった。申し込みは5日前の正午まで。20歳未満の人は入場できない。</li>
           <li><strong>初詣　天日陰比咩（あめひかげひめ）神社</strong>　石川県中能登町。県の観光サイトによると、正月三が日は、初詣に来た人に神社のどぶろくが振る舞われる。例年の案内なので、行く前に神社に確かめたい。</li>
           <li><strong>2月21日（日）　長草天神社 どぶろくまつり</strong>　愛知県大府市。振る舞いは12時頃から14時頃まで。1個500円の「梅花杯」を先に買い、約30mlを受ける。なくなると終わる。駐車場はなく、JR共和駅から無料のシャトルバスが出る。</li>
         </ul>
       </div>
-      <p class="pick-imgnote">出典：<a href="https://www.hot-ishikawa.jp/spot/detail_21454.html" target="_blank" rel="noopener">ほっと石川旅ねっと</a>、<a href="https://www.tono-furusato.jp/event/20261128-20270227_dobekko/" target="_blank" rel="noopener">遠野ふるさと村</a>、<a href="https://obu-kankou.gr.jp/info/post-2998" target="_blank" rel="noopener">大府市観光協会</a>（2026年12月23日に確認）。空席や振る舞いの時間は、行く前に確かめてください。</p>
+      <p class="pick-imgnote">出典：<a href="https://www.hot-ishikawa.jp/spot/detail_21454.html" target="_blank" rel="noopener">ほっと石川旅ねっと</a>、<a href="https://www.tono-furusato.jp/event/20261128-20270227_dobekko/" target="_blank" rel="noopener">遠野ふるさと村</a>、<a href="https://obu-kankou.gr.jp/info/post-2998" target="_blank" rel="noopener">大府市観光協会</a>（2026年12月29日に確認）。空席や振る舞いの時間は、行く前に確かめてください。</p>
     </section>
 {divider()}
     <section class="section" id="list">
@@ -6432,7 +6448,7 @@ def main():
     (OUT_DIR / "nomikata.html").write_text(_wat(build_nomikata()), encoding="utf-8")
     (OUT_DIR / "osusume.html").write_text(_wat(build_osusume()), encoding="utf-8")
     (OUT_DIR / "kioke.html").write_text(build_kioke(), encoding="utf-8")
-    (OUT_DIR / "gift.html").write_text(build_gift(), encoding="utf-8")
+    (OUT_DIR / "gift.html").write_text(_wat(build_gift()), encoding="utf-8")
     (OUT_DIR / "hanamoto.html").write_text(build_hanamoto(), encoding="utf-8")
     (OUT_DIR / "doburoku.html").write_text(build_doburoku(), encoding="utf-8")
     (OUT_DIR / "doburoku-hozon.html").write_text(build_hozon(), encoding="utf-8")

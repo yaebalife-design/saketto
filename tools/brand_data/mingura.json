@@ -31,7 +31,8 @@
       "flavor_basis": "もろみをたっぷり残したつぶつぶ感。シュワッと弾ける",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=TSUBUTSUBU202604"
+      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=TSUBUTSUBU202604",
+      "official_in_stock": "2026-12-29"
     },
     "どぶろく トロトロっ": {
       "abv": 12,
@@ -63,7 +64,8 @@
       "flavor_basis": "濃厚な甘みととろみ。乳酸由来の甘酸っぱさ",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=TORO202604"
+      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=TORO202604",
+      "official_in_stock": "2026-12-29"
     },
     "うまっ つぶ": {
       "abv": 12,
@@ -95,7 +97,8 @@
       "flavor_basis": "濃厚でつぶつぶ。甘口寄り",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=UMA-TSUBUTSUBU202606"
+      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=UMA-TSUBUTSUBU202606",
+      "official_in_stock": "2026-12-29"
     },
     "うまっ トロっ": {
       "abv": 12,
@@ -127,7 +130,8 @@
       "flavor_basis": "なめらかでとろみのあるシルキーな質感",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=UMA-TORO202606"
+      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=UMA-TORO202606",
+      "sold_out_text": "公式ショップでは売り切れています（2026年12月29日確認）。"
     },
     "あおっ": {
       "abv": 12,
@@ -159,7 +163,8 @@
       "flavor_basis": "濾したクリアなタイプ。やさしい米の甘みのあとに、ほんのり海を思わせるしょっぱさ",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=blue202512"
+      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=blue202512",
+      "official_in_stock": "2026-12-29"
     },
     "どぶろく あおっ": {
       "abv": 12,
@@ -191,7 +196,8 @@
       "flavor_basis": "とろりとした甘みとほのかな塩味",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=blue-db202607"
+      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=blue-db202607",
+      "official_in_stock": "2026-12-29"
     },
     "あかっ": {
       "abv": 12,
@@ -223,7 +229,8 @@
       "flavor_basis": "濾したクリアなタイプ。ふくよかな米の甘さに、きれいな酸味",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=AKA-HAIBI202601"
+      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=AKA-HAIBI202601",
+      "sold_out_text": "公式ショップでは売り切れています（2026年12月29日確認）。"
     },
     "どぶろく あかっ": {
       "abv": 12,
@@ -255,7 +262,8 @@
       "flavor_basis": "米の甘さとハイビスカスの酸味",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=HAIBI202601"
+      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=HAIBI202601",
+      "official_in_stock": "2026-12-29"
     },
     "いちごヨーグル": {
       "abv": 13,
@@ -287,7 +295,8 @@
       "flavor_basis": "甘さ控えめで、後味にヨーグルトのような乳酸",
       "tasting_source_type": "公式",
       "_check_20261210": "2026-12-10 公式で確認して追加",
-      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=ICHIGO202605"
+      "shop_url": "https://shop.mingura-sake.com/Form/Product/ProductDetail.aspx?shop=0&cat=001&pid=ICHIGO202605",
+      "sold_out_text": "公式ショップでは売り切れています（2026年12月29日確認）。"
     }
   },
   "_note": "2026-12-10 公式（EC・note・運営会社の発表）で確認して作成",

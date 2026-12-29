@@ -10,6 +10,8 @@ FAQ[slug] = [(質問, 答え(HTML可), [出典URL, ...]), ...]
 """
 
 CHECKED = "2026-12-10"
+# 蔵ごとに確かめ直した日（無い蔵は CHECKED）
+CHECKED_BY = {"heiwa-namba": "2026-12-29", "heiwa-kabutocho": "2026-12-29", "tsuchiura": "2026-12-29"}
 
 # 蔵ページの「主な副原料」欄を、銘柄行から自動で作らずに書く蔵（収録銘柄が古い／銘柄行に無い現行品がある）
 SUBS_NOTE = {
@@ -53,52 +55,52 @@ FAQ = {
         ("どこにある？ 行き方は？",
          "大阪高島屋（難波）の地下1階・西ゾーンです。平和酒造は、大阪メトロ御堂筋線「なんば駅」と南海「なんば駅」の間にある地下通路沿いと案内しています。"
          "南海「なんば」駅2F中央口、Osaka Metro「なんば」駅2番口からは、それぞれ徒歩4分です（開業前の平和酒造の案内）。",
-         ["https://www.heiwashuzou.co.jp/heiwa-doburoku-namba", "https://www.makuake.com/project/heiwashuzou_namba/"]),
+         ["https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-namba/", "https://www.makuake.com/project/heiwashuzou_namba/"]),
         ("どんな店？ 何が飲める・食べられる？",
          "どぶろくを店内で醸造し、できたてを出すブルワリーパブです（大阪高島屋公式）。平和酒造の日本酒「紀土」やビール「平和クラフト」も飲めます。"
          "高島屋の案内では、つまみにサバ寿司・山椒のポテトチップス・どぶろく入りのカレー・金山寺味噌を使ったあてなど、和歌山の食材を使ったものが並びます。"
          "席は11席と、立ち飲みのカウンター・丸テーブルです（2026年2月時点）。",
          ["https://www.takashimaya.co.jp/osaka/special/eatin_b01/index.html", "https://www.takashimaya.co.jp/osaka/pickup/depachika_250527.html"]),
         ("持ち帰りや、通販はできる？",
-         "店に物販コーナーがあり、飲食より早い時間から開いています。"
-         "蔵元の平和酒造は直接の通販をしておらず（公式のよくある質問）、取扱店やそのオンラインショップを使うよう案内しています。"
+         "店に物販コーナーがあり、店内で瓶詰めしたどぶろくのほか、紀土・鶴梅・平和クラフトを買えます（平和酒造）。飲食より早い時間から開いています。"
+         "蔵元の平和酒造は、2026年4月時点の公式のよくある質問で、直接の通販はせず、取扱店やそのオンラインショップを使うよう案内していました。"
          "瓶詰の平和どぶろく3本セットは、和歌山県海南市のふるさと納税の返礼品にもなっています（下の欄）。",
-         ["https://www.heiwashuzou.co.jp/heiwa-doburoku-namba", "https://www.heiwashuzou.co.jp/archives/faq"]),
+         ["https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-namba/", "https://web.archive.org/web/20260422075944/https://www.heiwashuzou.co.jp/archives/faq"]),
         ("だれが運営している？ いつできた？",
          "和歌山県海南市の平和酒造株式会社（昭和3年創業）の直営店で、2025年4月12日に開きました。"
          "2022年に開いた<a href=\"heiwa-kabutocho.html\">平和どぶろく兜町醸造所</a>（東京・日本橋）に続く、2つ目のどぶろく醸造所です。",
-         ["https://www.heiwashuzou.co.jp/archives/2390", "https://www.heiwashuzou.co.jp/heiwa-doburoku-namba"]),
+         ["https://web.archive.org/web/20260718051058/https://www.heiwashuzou.co.jp/archives/2390", "https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-namba/"]),
         ("支払いに現金は使える？",
-         "平和酒造の難波醸造所のページには「現金、キャッシュレス対応可」とあります。ただし同じ公式サイトの全ページ共通の欄には「弊社関連店舗の決済方法は全てキャッシュレス」とも書かれていて、案内が食い違っています。"
-         "キャッシュレス決済の手段を用意して行くと安心です。",
-         ["https://www.heiwashuzou.co.jp/heiwa-doburoku-namba"]),
+         "使えます。平和酒造の公式ページは、支払い方法を「現金、クレジットカード、電子マネー、QRコード決済」と案内しています（2026年12月29日確認）。"
+         "同じ平和酒造の兜町醸造所（東京）は現金が使えないので、そちらへ行くときは注意してください。",
+         ["https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-namba/"]),
         ("和歌山の本社の蔵は見学できる？",
-         "ふだんは見学できません。平和酒造は公式のよくある質問で、衛生管理のため一般の蔵見学と常設の試飲会は行っていないとしています。"
-         "ただし、毎年6月の山田錦お田植え祭と10月の収穫祭では、田植え・稲刈りのほか蔵見学も開いていて、成人ならだれでも参加できると案内しています。",
-         ["https://www.heiwashuzou.co.jp/archives/faq"]),
+         "ふだんは見学できません。平和酒造は公式サイトで、品質保持と衛生管理のため、本社の酒蔵の常時見学と、店頭での直販・試飲は行っていないとしています。"
+         "ただし、毎年6月の田植え体験と10月の稲刈り体験・収穫祭では、参加者に限って蔵見学を開いていて、開催は公式のお知らせで案内しています。和歌山では、南海和歌山市駅につながる「キーノ和歌山」2階の直営店「平和酒店」で、試飲と購入ができます。",
+         ["https://www.heiwashuzou.co.jp/experience/"]),
     ],
 
     # ── 平和どぶろく兜町醸造所 ──
     "heiwa-kabutocho": [
         ("どこにある？ 最寄り駅は？",
          "東京都中央区日本橋兜町のビル「KITOKI」の1階です。開業前の平和酒造の案内では、東京メトロ東西線「茅場町駅」から徒歩1分です。",
-         ["https://www.heiwashuzou.co.jp/heiwa-doburoku-kabutocho", "https://www.makuake.com/project/heiwashuzou/"]),
+         ["https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-kabutocho/", "https://www.makuake.com/project/heiwashuzou/"]),
         ("どんな店？ 何が飲める・食べられる？",
-         "カウンターの中に醸造所があるブルワリーパブで、造り手自らできたてのどぶろくを出します。どぶろくは定番から期間限定まで常時5〜8種類ほど（平和酒造）。"
+         "店の奥に醸造室があるブルワリーパブで、造り手自らできたてのどぶろくを出します。どぶろくは定番から期間限定まで常時5〜8種類ほど（平和酒造）。"
          "バーで出すどぶろくは火入れをしないので、できたてはプチプチとしたガス感があります。紀土・鶴梅・平和クラフトも飲めます。"
          "料理は、しらすや灰干しの魚、金山寺味噌など、本社のある和歌山の食材を使ったものです。",
-         ["https://www.heiwashuzou.co.jp/heiwa-doburoku-kabutocho", "https://www.makuake.com/project/heiwashuzou_namba/"]),
+         ["https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-kabutocho/", "https://www.makuake.com/project/heiwashuzou_namba/"]),
         ("支払いに現金は使える？",
          "使えません。公式に「現金はご利用いただけません」とあり、キャッシュレス決済のみです。",
-         ["https://www.heiwashuzou.co.jp/heiwa-doburoku-kabutocho"]),
+         ["https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-kabutocho/"]),
         ("持ち帰りや、通販はできる？",
-         "店内に物販があります（物販の受付は閉店30分前まで）。"
-         "蔵元の平和酒造は直接の通販をしておらず（公式のよくある質問）、取扱店やそのオンラインショップを案内しています。瓶詰の平和どぶろく3本セットは、和歌山県海南市のふるさと納税の返礼品にもなっています。",
-         ["https://www.heiwashuzou.co.jp/heiwa-doburoku-kabutocho", "https://www.heiwashuzou.co.jp/archives/faq"]),
+         "店内に物販があり、紀土・鶴梅・平和クラフトなど、気に入ったボトルを持ち帰れます（物販の受付は閉店30分前まで。平和酒造）。"
+         "蔵元の平和酒造は、2026年4月時点の公式のよくある質問で、直接の通販はせず、取扱店やそのオンラインショップを使うよう案内していました。瓶詰の平和どぶろく3本セットは、和歌山県海南市のふるさと納税の返礼品にもなっています。",
+         ["https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-kabutocho/", "https://web.archive.org/web/20260422075944/https://www.heiwashuzou.co.jp/archives/faq"]),
         ("なぜ兜町に？ いつできた？",
-         "平和酒造が2022年6月17日に開きました。兜町はかつて江戸の船着き場として栄え、日本酒の発信拠点でもあったことに共感して出店を決めたと説明しています。"
+         "平和酒造が2022年6月17日に開きました。兜町はかつて江戸の船着き場として栄え、日本酒の発信拠点でもあったことに共感して出店を決めたと、平和酒造は以前の公式サイトで説明していました。"
          "2025年には大阪に2店目の<a href=\"heiwa-namba.html\">平和どぶろく難波醸造所</a>を開いています。",
-         ["https://www.heiwashuzou.co.jp/heiwa-doburoku-kabutocho"]),
+         ["https://www.heiwashuzou.co.jp/experience/heiwa-doburoku-kabutocho/", "https://web.archive.org/web/20260614201528/https://www.heiwashuzou.co.jp/heiwa-doburoku-kabutocho"]),
     ],
 
     # ── 新橋クラフトサケ醸造所 / UBU ──
@@ -133,19 +135,19 @@ FAQ = {
          "土浦醸造は、1948年に創業した土浦の地酒店「佐藤酒店」の4代目・佐藤栄介さんが開いた醸造所です。醸造所（製造）と佐藤酒店の沢辺本店・イオンモール土浦店（販売）は株式会社豊栄が営み、JR土浦駅のプレイアトレ土浦店にある角打ちの「IBARAKI佐藤酒店」は関連会社の有限会社サトウが営んでいます（代表はどちらも佐藤さん）。公式サイトは一つにまとまっていて、店の住所は醸造所と別です。",
          ["https://prtimes.jp/main/html/rd/p/000000001.000182850.html", "https://www.sake-ibaraki.com/access/"]),
         ("「土浦酒造」という酒蔵とは別？",
-         "「土浦酒造」という名前の蔵は見当たりません。代表の佐藤さんは、開業前の土浦には酒蔵がなかったと書いています。土浦駅前のクラフトサケの蔵の正式な名前は「土浦醸造」です。",
-         ["https://note.com/tsuchi_bre/n/nb0f750dd6422"]),
+         "「土浦酒造」という名前の蔵は見当たりません。土浦駅前のクラフトサケの蔵の正式な名前は「土浦醸造」です。",
+         ["https://www.sake-ibaraki.com/access/"]),
         ("どこにある？ その場で買える？",
          "茨城県土浦市桜町1丁目6-16 日下部ビル1階、JR土浦駅西口から徒歩2分です。醸造所で直売しています。"
          "60〜90分の見学プログラム（予約制）が開業時に発表されましたが、予約ページは2026年12月10日に開けず、いまの受付状況は確かめられていません。",
          ["https://www.sake-ibaraki.com/access/", "https://prtimes.jp/main/html/rd/p/000000001.000182850.html"]),
         ("クラフトビールも造っている？",
-         "公式にビール造りの案内はありません。土浦醸造が造るのはクラフトサケ（品目は「その他の醸造酒」）で、どぶろくと澄み酒が中心です。「ツチブルほっぷ」はホップを使ったクラフトサケで、ビールではありません。"
+         "公式にビール造りの案内はありません。土浦醸造が造るのはクラフトサケで、どぶろくと澄み酒が中心です。「ツチブルほっぷ」はホップを使ったクラフトサケで、公式は「クラフトビールとも、日本酒とも違う、新しい味わい」と紹介しています。"
          "ビールは、佐藤酒店のプレイアトレ土浦店の角打ちで、常陸野ネストビールの飲み比べができます。",
-         ["https://note.com/tsuchi_bre/n/nb0f750dd6422", "https://www.sake-ibaraki.com/ibaraki-佐藤酒店/"]),
+         ["https://prtimes.jp/main/html/rd/p/000000001.000182850.html", "https://www.sake-ibaraki.com/2026/07/10/茨城を旅する-発酵シリーズ-第２弾-ツチブルほっぷ-４種発売のお知らせ-予約受付開始/", "https://www.sake-ibaraki.com/ibaraki-佐藤酒店/"]),
         ("通販はある？",
          "公式オンラインショップ（ji-sake-ibaraki.jp）に「土浦醸造」の売り場があります。新作は醸造所のほか、佐藤酒店の3店舗でも売っています。要冷蔵の商品があるので、届いたらすぐ冷蔵庫へ。"
-         "（2026年12月10日はオンラインショップが開けず、いまの品ぞろえは確かめられませんでした）",
+         "（2026年12月10日と29日はオンラインショップが開けず、いまの品ぞろえは確かめられませんでした）",
          ["https://www.sake-ibaraki.com/2026/07/10/茨城を旅する-発酵シリーズ-第２弾-ツチブルほっぷ-４種発売のお知らせ-予約受付開始/",
           "https://www.sake-ibaraki.com/2026/04/25/土浦醸造-1st-brew-2026-発売のお知らせ-予約受付開始/"]),
         ("どんな酒がある？",

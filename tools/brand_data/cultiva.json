@@ -43,7 +43,8 @@
       ],
       "flavor_basis": "にごり(どぶろく)・瓶内わずかに発酵継続・テロワール表現・90%精米で旨味残す・瓶燗火入れ+生酛の酸。麹歩合40%",
       "tasting_source_type": "公式",
-      "_check_20261223": "公式の今の商品名は「Sankeinishiki NAGANO 2025BY -Koji Ratio 40-」（銘柄名はキーなので変えずnoteに書いた）。麹歩合20%・14度の「Koji Ratio 20」は別商品で未掲載。公式に載っているTokyo Sake Challenge 2026銀賞と、常温のおすすめを追加（audit_D）"
+      "_check_20261223": "公式の今の商品名は「Sankeinishiki NAGANO 2025BY -Koji Ratio 40-」（銘柄名はキーなので変えずnoteに書いた）。麹歩合20%・14度の「Koji Ratio 20」は別商品で未掲載。公式に載っているTokyo Sake Challenge 2026銀賞と、常温のおすすめを追加（audit_D）",
+      "shop_url": "https://cultiva-sake.com/item/sankeinishiki-nagano-2025by/"
     },
     "Hinohikari FUKUOKA 2025BY": {
       "abv": 13,
@@ -78,7 +79,8 @@
       "awards": [],
       "flavor_basis": "どぶろく。生酛・木桶仕込み。酸度が高くすっきり、後味に苦味と木桶の渋味。精米歩合90%",
       "tasting_source_type": "公式",
-      "_check_20261223": "ストーリーの「精米しない酒」は出典に無く実際は精米歩合90%なので、公式の「米の違いを、酒の違いに」に直した（audit_D）"
+      "_check_20261223": "ストーリーの「精米しない酒」は出典に無く実際は精米歩合90%なので、公式の「米の違いを、酒の違いに」に直した（audit_D）",
+      "shop_url": "https://cultiva-sake.com/item/hinohikari-fukuoka-2025by/"
     },
     "Yamadanishiki FUKUOKA 2025BY": {
       "abv": 13,
@@ -115,7 +117,8 @@
       "awards": [],
       "flavor_basis": "どぶろく。生酛・木桶仕込み。濃い甘味ととろみのある濃醇な質感に、生酛の酸と木桶の渋味。精米歩合90%",
       "tasting_source_type": "公式",
-      "_check_20261223": "公式の商品名に【完売 / SOLD OUT】・蔵元完売とあるためnoteに明記（audit_D）"
+      "_check_20261223": "公式の商品名に【完売 / SOLD OUT】・蔵元完売とあるためnoteに明記（audit_D）",
+      "sold_out_text": "公式サイトで「完売 / SOLD OUT」となっています（2026年12月29日確認）。"
     },
     "Sankeinishiki NAGANO 2025BY -Koji Ratio 20-": {
       "abv": 14,
@@ -146,7 +149,8 @@
       "awards": [],
       "flavor_basis": "どぶろく・生酛造り・木桶仕込み・瓶燗火入れ・90%精米・麹歩合20%。麹歩合40%版より軽やかでスッキリ（公式）",
       "tasting_source_type": "公式",
-      "_check_20261223": "公式 item/sankeinishiki-nagano-2025by-koji-ratio-20/（2026/12/23 curl）で2,750円（税込）・品目その他の醸造酒・14度・500ml・原材料名・原料米・米生産者・精米90%・麹歩合20%・製法（生酛造り、木桶仕込み、瓶燗火入れ）・要冷蔵4℃以下・飲み方・説明文を確認。購入ページ（STORES）は開いていない"
+      "_check_20261223": "公式 item/sankeinishiki-nagano-2025by-koji-ratio-20/（2026/12/23 curl）で2,750円（税込）・品目その他の醸造酒・14度・500ml・原材料名・原料米・米生産者・精米90%・麹歩合20%・製法（生酛造り、木桶仕込み、瓶燗火入れ）・要冷蔵4℃以下・飲み方・説明文を確認。購入ページ（STORES）は開いていない",
+      "shop_url": "https://cultiva-sake.com/item/sankeinishiki-nagano-2025by-koji-ratio-20/"
     },
     "Omachi NAGANO 2025BY": {
       "abv": 15,
@@ -182,7 +186,8 @@
       "awards": [],
       "flavor_basis": "どぶろく・生酛造り・木桶仕込み・瓶燗火入れ・90%精米。雄町のふくらみのある旨味、生酛の酸、木桶由来のほのかな苦味や渋味（公式）",
       "tasting_source_type": "公式",
-      "_check_20261223": "公式 item/omachi-nagano-2025by/（2026/12/23 curl）で2,640円（税込）・品目その他の醸造酒・15度・500ml・原材料名・原料米・米生産者・精米90%・製法（生酛造り、木桶仕込み、瓶燗火入れ）・要冷蔵4℃以下・料理・飲み方・説明文を確認。購入ページ（STORES）は開いていない"
+      "_check_20261223": "公式 item/omachi-nagano-2025by/（2026/12/23 curl）で2,640円（税込）・品目その他の醸造酒・15度・500ml・原材料名・原料米・米生産者・精米90%・製法（生酛造り、木桶仕込み、瓶燗火入れ）・要冷蔵4℃以下・料理・飲み方・説明文を確認。購入ページ（STORES）は開いていない",
+      "shop_url": "https://cultiva-sake.com/item/omachi-nagano-2025by/"
     },
     "Omachi HOPPED DOBUROKU ホップ雄町": {
       "abv": 15,
@@ -213,13 +218,14 @@
       "awards": [],
       "flavor_basis": "ホップどぶろく。ベースは生酛・木桶仕込みの雄町どぶろく、90%精米。香りは控えめで、口に含むと雄町のジューシーな旨味にオレンジのような香り（公式）",
       "tasting_source_type": "公式",
-      "_check_20261223": "公式 item/omachi-hopped-doburoku/（2026/12/23 curl）で2,860円（税込）・品目その他の醸造酒・原材料名・原料米 長野県産雄町100％・精米90%・15度・500ml・要冷蔵4℃以下・「Cultiva初のホップどぶろく」・約80本の試験醸造・ベースが「生酛で木桶に仕込んだ雄町」・ホップのブレンドと低温での香りの引き出し・味・飲み方を確認。火入れの記載はこのページに無いため pasteurized は null。購入ページ（STORES）は開いていない"
+      "_check_20261223": "公式 item/omachi-hopped-doburoku/（2026/12/23 curl）で2,860円（税込）・品目その他の醸造酒・原材料名・原料米 長野県産雄町100％・精米90%・15度・500ml・要冷蔵4℃以下・「Cultiva初のホップどぶろく」・約80本の試験醸造・ベースが「生酛で木桶に仕込んだ雄町」・ホップのブレンドと低温での香りの引き出し・味・飲み方を確認。火入れの記載はこのページに無いため pasteurized は null。購入ページ（STORES）は開いていない",
+      "shop_url": "https://cultiva-sake.com/item/omachi-hopped-doburoku/"
     },
     "BATON TOUCH No.16 AKEBONO DOBUROKU（アケボノどぶろく）": {
       "abv": 14,
       "volume_ml": 500,
       "price": 2970,
-      "price_note": "公式サイトの税込価格。公式で「完売 / SOLD OUT」（2026/12/23確認）",
+      "price_note": "公式サイトの税込価格。公式で「完売 / SOLD OUT」（2026/12/29確認）",
       "sub_ingredients_detail": "米糠（精米で生じた米糠を仕込みに戻し入れる）。原材料名は米（糸島市産）、米麹（糸島市産米）、米糠",
       "rice_variety": "アケボノ（福岡県糸島市産100%・いとしまシェアハウスの自然栽培・自家採種）",
       "rice_polish": 88,
@@ -244,7 +250,8 @@
       "awards": [],
       "flavor_basis": "どぶろく・野生酵母醸造・米糠添加・88%精米。自然栽培米アケボノ100%。公式に味わいの説明は無い",
       "tasting_source_type": "公式",
-      "_check_20261223": "公式 item/akebono-doburoku-baton-touch-no16/（2026/12/23 curl）で「【完売 / SOLD OUT】」・2,970円（税込）・品目その他の醸造酒・14度・500ml・原材料名（米糠を含む）・原料米・米生産者・精米88%・製法（野生酵母醸造、米糠添加）・10月26日発売・直販1本500円の支援・保管を確認。味わいの説明なし。火入れ・酒母の記載なし"
+      "_check_20261223": "公式 item/akebono-doburoku-baton-touch-no16/（2026/12/23 curl）で「【完売 / SOLD OUT】」・2,970円（税込）・品目その他の醸造酒・14度・500ml・原材料名（米糠を含む）・原料米・米生産者・精米88%・製法（野生酵母醸造、米糠添加）・10月26日発売・直販1本500円の支援・保管を確認。味わいの説明なし。火入れ・酒母の記載なし",
+      "sold_out_text": "公式サイトで「完売 / SOLD OUT」となっています（2026年12月29日確認）。"
     }
   },
   "confidence_notes": "公式site各商品ページ(一次)から。3銘柄共通どぶろく・米のみ・500ml3,080円・生酛・木桶・瓶燗火入れ・90%精米。酵母・水・麹菌・グラス・温度は非公開null。麹歩合は山恵錦のみ40%。受賞なし(2025夏新蔵)。"
